@@ -51,6 +51,7 @@ class Api:
         self._steam = (None, "")
         self._busy = False
         self._cancel = False
+        self._reopen = False
         self._mods_answer = None
         self._mods_event = threading.Event()
         self._update = None
@@ -250,6 +251,18 @@ class Api:
     def stop(self):
         self._cancel = True
         self.log(t("stopping"))
+
+    def reopen(self):
+        """The "Reopen game" button: your game closed mid-match and this server keeps your seat (sessions._while_kept)."""
+        self._reopen = True
+
+    def offer_reopen(self, on):
+        self._reopen = False
+        js("reopen", bool(on))
+
+    def reopen_requested(self):
+        asked, self._reopen = self._reopen, False
+        return asked
 
     # sessions.py context
     def log(self, text, kind=None):

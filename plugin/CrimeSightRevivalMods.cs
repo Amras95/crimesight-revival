@@ -51,6 +51,7 @@ namespace CrimeSightRevival.Mods
             QuickRematch.Init(h);
             RoleLock.Init(h);
             ResultNames.Init(h);
+            Rejoin.Init(h);
             L.LogInfo("Mods en caliente activos. Carpeta: " + LiveMods.LiveDir);
         }
     }
@@ -244,6 +245,7 @@ namespace CrimeSightRevival.Mods
             { long t0 = Perf.T(); try { Models.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Modelos] " + e.Message); } Perf.Done("Models.Frame", t0); }
             { long t0 = Perf.T(); try { Roster.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Personajes] " + e.Message); } Perf.Done("Roster.Frame", t0); }
             try { TalkSkip.Frame(); } catch { }
+            try { Rejoin.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Rejoin] " + e.Message); }
             try { Team.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Team] " + e.Message); }
             { long t0 = Perf.T(); try { RosterUi.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Selector] " + e.Message); } Perf.Done("RosterUi.Frame", t0); }
             if (Time.unscaledTime < _next) return;

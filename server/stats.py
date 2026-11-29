@@ -177,26 +177,41 @@ def _add(rec, role, outcome, actions, base=None, acts=None, finish=None):
 HISTORY_MAX = 20000          # quite a few lifetimes of matches; the log is recalculated from here
 
 
-def record_match(user, role, outcome, actions=(), stage="", match_id=None, level=None, finish=None):
+def record_match(user, role, outcome, actions=(), stage="", match_id=None, level=None, finish=None,
+                 provisional=False):
     """Records a finished match. Returns the points earned.
     match_id identifies the match on any server: merging profiles doesn't duplicate it.
     level: "easy"/"normal"/"hard"/"expert"/"nightmare" (against the AI) or "online" (against people).
-    finish: how the match ended: "kill", "deduction" or "abandon" (someone gave up or left)."""
+    finish: how the match ended: "kill", "deduction" or "abandon" (someone gave up or left).
+    provisional: the abandon of someone who dropped out and may still come back to the match. It counts (as a
+    loss) from now on, but the match's real result replaces it if they finish it (also when profiles merge)."""
     if role not in COUNT_IDS or outcome not in RESULT_POINTS:
         return 0
     hist = user.setdefault("history", [])
     now = int(time.time())
     mid = match_id or f"{now}-{role}-{len(hist)}"
-    if any(h.get("mid") == mid for h in hist):
-        return 0
+    old = next((h for h in hist if h.get("mid") == mid), None)
+    if old is not None:
+        if provisional or not old.get("provisional"):
+            return 0
+        hist.remove(old)                    # the real result replaces the provisional abandon
+        user.pop("record", None)            # totals recalculated without it
+        user["match_count"] = max(0, int(user.get("match_count", 0)) - 1)
     rec = _record(user)
     actions = [] if outcome == "abandon" else list(dict.fromkeys(a for a in actions if a in ACTIONS))
     base = result_points(outcome, level)
     acts = {a: ACTIONS[a][1] for a in actions}
     pts = _add(rec, role, outcome, actions, base, acts, finish)
-    hist.append({"mid": mid, "time": now, "role": role, "outcome": outcome, "win": outcome == "win",
-                 "points": pts, "actions": actions, "stage": stage, "level": level, "base": base, "acts": acts,
-                 "finish": finish})
+    entry = {"mid": mid, "time": now, "role": role, "outcome": outcome, "win": outcome == "win",
+             "points": pts, "actions": actions, "stage": stage, "level": level, "base": base, "acts": acts,
+             "finish": finish}
+    if old is not None:
+        entry["time"] = old.get("time", now)       # it keeps its place in the history
+    if provisional:
+        entry["provisional"] = True
+    hist.append(entry)
+    if old is not None:
+        hist.sort(key=lambda h: (h.get("time", 0), _mid(h)))
     del hist[:-HISTORY_MAX]
     user["match_count"] = int(user.get("match_count", 0)) + 1
     # What shows on the results screen
@@ -271,14 +286,17 @@ def merge_into(user, other, prefer_other=False):
     """Merges 'other' (exported profile) into 'user'. It only adds: matches by unique id,
     tutorial/progress the most advanced, settings and name the most recent change.
     If a match is in both, 'user''s stays; with prefer_other, 'other''s (the server uses it
-    when a player syncs: their copy of their own matches rules, so a correction reaches everywhere)."""
+    when a player syncs: their copy of their own matches rules, so a correction reaches everywhere).
+    Either way a real result beats a provisional abandon of the same match (someone who dropped out and came back)."""
     if not isinstance(other, dict):
         return user
     seen = {}
     mine, theirs = user.get("history") or [], other.get("history") or []
     for h in (theirs + mine) if prefer_other else (mine + theirs):
         if isinstance(h, dict):
-            seen.setdefault(_mid(h), dict(h, mid=_mid(h)))
+            k = _mid(h)
+            if k not in seen or (seen[k].get("provisional") and not h.get("provisional")):
+                seen[k] = dict(h, mid=k)
     user["history"] = sorted(seen.values(), key=lambda h: (h.get("time", 0), h["mid"]))[-HISTORY_MAX:]
     for k in ("progress", "tutorial_step"):
         user[k] = max(int(user.get(k, 0) or 0), int(other.get(k, 0) or 0))

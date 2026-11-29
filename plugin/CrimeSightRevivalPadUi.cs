@@ -57,6 +57,7 @@ namespace CrimeSightRevival.Mods
         static int _stampCloseAt = -1;
         static string _uiWhere = "";
         static bool _uiPicker;                                   // an AI's difficulty window (AiPicker)
+        static bool _uiRejoin;                                   // the rejoin window (Rejoin): Start rejoins, B abandons
         static float _uiNext;
 
         // The waiting room behind a window (settings, confirmations...): its icons stay, paler and
@@ -159,6 +160,7 @@ namespace CrimeSightRevival.Mods
             _tagOnly.Clear();
             _uiTalkClose = null;
             _uiPicker = false;
+            _uiRejoin = false;
             _bgRoom = false;
             _bgB = _bgStart = _bgBack = _bgKick = _bgPlus = _bgMinus = null;
             string where = "";
@@ -176,6 +178,7 @@ namespace CrimeSightRevival.Mods
         {
             // from the topmost window to the bottom one: the first one that is visible wins
             try { if (ErrorMessageManager.IsDisplayErrorMessage()) { _uiError = true; return "aviso"; } } catch { }
+            if (Rejoin.Asking) { _uiRejoin = true; return "volver a la partida"; }
             if (AiPicker.IsOpen) { _uiPicker = true; return "dificultad de la IA"; }
             if (RevivalCredits.IsOpen && RevivalCredits.CloseButton != null) { _uiB = RevivalCredits.CloseButton; _uiStart = RevivalCredits.JoinButton; return "creditos revival"; }
             var kick = Find<OutGameRoomPopupKickConfirm>();
@@ -555,6 +558,18 @@ namespace CrimeSightRevival.Mods
             return null;
         }
 
+        /// <summary>Play: with a match to go back to, the rejoin window asks first (CrimeSightRevivalRejoin.cs).</summary>
+        static bool HomePlay()
+        {
+            var home = _home;
+            if (Rejoin.HoldPlay(home, () =>
+            {
+                try { string n = "Home_221B00_mgame_chess"; home.CallMenu(ref n); }
+                catch (Exception e) { Warn("inicio: " + e.Message); }
+            })) return true;
+            return HomeMenu("Home_221B00_mgame_chess");
+        }
+
         static bool HomeMenu(string name)
         {
             try
@@ -675,7 +690,13 @@ namespace CrimeSightRevival.Mods
         {
             UiScan();
             startDone = backDone = false;
-            if (_uiPicker)
+            if (_uiRejoin)
+            {
+                if (Pressed(START)) { Rejoin.PadAnswer(true); startDone = true; _uiNext = 0; }
+                if (Pressed(B)) { Rejoin.PadAnswer(false); _bConsumed = true; _uiNext = 0; }
+                if (Pressed(BACK)) backDone = true;
+            }
+            else if (_uiPicker)
             {
                 if (Pressed(B)) { AiPicker.PadCancel(); _bConsumed = true; }
                 if (Pressed(Y)) { AiPicker.PadAll(); _yTaken = true; }
@@ -703,7 +724,7 @@ namespace CrimeSightRevival.Mods
                 {
                     // home: the menu is called directly (the diamonds only take the click with the cursor on them for
                     // a while)
-                    if (Pressed(START)) startDone = HomeMenu("Home_221B00_mgame_chess");
+                    if (Pressed(START)) startDone = HomePlay();
                     if (Pressed(BACK)) backDone = HomeMenu("Home_221B00_m_info_paper");
                 }
                 else

@@ -246,6 +246,7 @@ footer .updpill.on{display:inline-block}
     <div class="status">
       <div><span class="pulse"></span><b id="sesstitle" data-t="session_running"></b></div>
       <div class="addr" id="addr"><code id="addrtxt"></code><button class="btn ghost small" onclick="copyAddr()" data-t="copy"></button></div>
+      <button class="btn small" id="reopenbtn" onclick="reopenGame()" data-t="reopen_game" style="display:none"></button>
       <button class="btn small" id="stopbtn" onclick="stopSession()" data-t="stop_session"></button>
     </div>
     <div id="log"></div>
@@ -558,6 +559,7 @@ async function start(mode){
   if(r&&r.error){toast(r.error);return}
 }
 function stopSession(){api('stop');$('#stopbtn').disabled=true}
+function reopenGame(){api('reopen');$('#reopenbtn').disabled=true}
 function copyAddr(){api('copy',$('#addrtxt').textContent);toast(T('copied'))}
 async function pickGame(){const s=await api('pick_game');if(s)render(s)}
 async function restoreGame(){const t=await api('restore');if(t)toast(t)}
@@ -784,8 +786,9 @@ window.ui={
   update(u){setUpdate(u,true)},
   log(t,kind){const d=document.createElement('div');if(kind)d.className=kind;d.textContent=t;const L=$('#log');L.appendChild(d);L.scrollTop=L.scrollHeight},
   busy(on,title){BUSY=on;$('#panel').style.display=on?'none':'flex';$('#session').classList.toggle('on',on);
-    $('#stopbtn').disabled=false;$('#sesstitle').textContent=title||T('session_running');if(on)$('#log').innerHTML=''},
+    $('#stopbtn').disabled=false;$('#reopenbtn').style.display='none';$('#sesstitle').textContent=title||T('session_running');if(on)$('#log').innerHTML=''},
   address(a){$('#addr').classList.toggle('on',!!a);$('#addrtxt').textContent=a||''},
+  reopen(on){const b=$('#reopenbtn');b.style.display=on?'':'none';b.disabled=false},
   state(s){render(s)},
   loading(msg){if(msg){$('#loadmsg').textContent=msg;$('#loading').classList.remove('off')}else $('#loading').classList.add('off')},
   error(t){toast(t)},

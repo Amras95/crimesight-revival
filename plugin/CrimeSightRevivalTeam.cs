@@ -11,6 +11,10 @@
 // AI and sends "CsrReplaced". Here the other players get a short notice at the top of the screen (and a line in the
 // in-game log), and the name in the player list gets the same "(AI)" mark the server now uses for that player.
 //
+// Rejoin: when that player comes back, the server sends "CsrRejoined" to the others (the notice says so and the name
+// loses the "(AI)" mark), and "CsrCatchUp" to the one coming back (see CrimeSightRevivalRejoin.cs). Both notices play the
+// game's own sounds for someone leaving or entering a room.
+//
 // The server also sends "CsrPartnerIcons" here (the room's "Reveal Partner (Detective Team)" setting, see CrimeSightRevivalPartner.cs).
 using System;
 using System.Collections.Generic;
@@ -40,7 +44,7 @@ namespace CrimeSightRevival.Mods
 
         // ---------------------------------------------------------------- messages from the server
         static readonly string[] Commands = { "CsrSurrenderVote", "CsrSurrenderWait", "CsrSurrenderVoteEnd", "CsrReplaced",
-                                                     "CsrPartnerIcons" };
+                                                     "CsrPartnerIcons", "CsrCatchUp", "CsrRejoined" };
         static readonly Queue<(string cmd, Dictionary<string, string> data)> _queue = new();
 
         // The command can come as the first argument, as a key of the dictionary or inside its "Control" entry
@@ -108,9 +112,20 @@ namespace CrimeSightRevival.Mods
                     case "CsrSurrenderWait": Notify(Text(Waiting)); break;
                     case "CsrSurrenderVoteEnd": EndVote(Get(data, "Result"), Get(data, "PlayerName")); break;
                     case "CsrPartnerIcons": PartnerIcon.FromServer(Get(data, "Show")); break;
+                    case "CsrCatchUp": Rejoin.SetCatchUp(Get(data, "On"), Get(data, "Turns")); break;
+                    case "CsrRejoined":
+                        // a player the AI covered is back (CrimeSightRevivalRejoin.cs): their own name goes back into
+                        // the player list once, and they are no longer taken for an AI
+                        _renamed[Get(data, "PlayerId")] = Get(data, "PlayerName");
+                        try { ApplyNames(); } catch (Exception e) { Plugin.L.LogWarning("[Team] " + e.Message); }
+                        _renamed.Remove(Get(data, "PlayerId"));
+                        Notify(string.Format(Text(Rejoined), Get(data, "PlayerName")));
+                        Sound("Play_sfx_sys_room_entry");
+                        break;
                     case "CsrReplaced":
                         _renamed[Get(data, "PlayerId")] = Get(data, "NewName");
                         Notify(string.Format(Text(Replaced), Get(data, "PlayerName")));
+                        Sound("Play_sfx_sys_room_exit");
                         _nextName = 0f;
                         break;
                 }
@@ -345,6 +360,21 @@ namespace CrimeSightRevival.Mods
             }
         }
 
+        // ---------------------------------------------------------------- sound with a notice
+        // The same sounds as someone leaving or entering a room (both in the game's ctg_common sound bank, which stays
+        // loaded during the match). The sound engine returns 0 when a sound doesn't start: it goes to the log.
+        static void Sound(string ev)
+        {
+            try
+            {
+                var go = Rejoin.AudioManagerObject();
+                uint id = go != null ? AudioManager.PostWWiseEvent(ev, go) : 0u;
+                if (id == 0) Plugin.L.LogWarning("[Team] sound " + ev + " didn't play");
+                else Plugin.L.LogInfo("[Team] sound " + ev + " (" + id + ")");
+            }
+            catch (Exception e) { Plugin.L.LogWarning("[Team] sound " + ev + ": " + e.Message); }
+        }
+
         // ---------------------------------------------------------------- notice at the top of the screen
         static GameObject _toast;
         static CanvasGroup _toastGroup;
@@ -480,6 +510,20 @@ namespace CrimeSightRevival.Mods
             "{0}이(가) 게임을 나갔습니다. AI가 대신 플레이합니다.",
             "{0} 离开了对局。由AI接替。",
             "{0} 離開了對局。由AI接替。",
+        };
+        static readonly string[] Rejoined =
+        {
+            "{0}がゲームに戻りました。",
+            "{0} is back in the match.",
+            "{0} est de retour dans la partie.",
+            "{0} è di nuovo in partita.",
+            "{0} ist wieder im Spiel.",
+            "{0} ha vuelto a la partida.",
+            "{0} voltou para a partida.",
+            "{0} вернулся в матч.",
+            "{0}이(가) 게임에 돌아왔습니다.",
+            "{0} 回到了对局。",
+            "{0} 回到了對局。",
         };
     }
 }

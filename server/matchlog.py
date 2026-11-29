@@ -104,6 +104,10 @@ class MatchLog:
         """A player left mid-match and an AI played their role from that turn on."""
         self.rec.setdefault("left", []).append({"turn": turn, "player": player})
 
+    def rejoined(self, turn, player):
+        """A player who dropped out came back and played their role again from that turn on."""
+        self.rec.setdefault("rejoined", []).append({"turn": turn, "player": player})
+
     def killed(self, turn, assault):
         self.rec["kill"] = {"turn": turn, "assault": bool(assault)}
 

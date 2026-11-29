@@ -48,6 +48,8 @@ def _play(ctx, game_dir, url, rs=None, watch=None, every=3):
         core.install_models(game_dir)
     except OSError as e:
         log.warning("No pude guardar los modelos: %s", e)
+    core.set_rejoin(game_dir, None)        # a kept match only counts on its own server: this session's watcher
+                                           # (_rejoin_watcher) writes it again if this server keeps one
     ctx.log(t("pointing", url=url))
     core.point_game_to(game_dir, url)
     ctx.log(t("opening"))
@@ -187,16 +189,23 @@ def _stages(ctx, cfg, url, password, steam_id, srv=None, room=False):
     return check
 
 
-def _host_gone_watcher(ctx, url, steam_id):
+def _host_gone_watcher(ctx, url, steam_id, password=""):
     """In someone else's room: if the host disappears mid-match (closes the launcher, loses
     connection...), their server can no longer record the result. Then it counts as a win for you,
-    as long as you do have internet (if the one who dropped is you, no)."""
+    as long as you do have internet (if the one who dropped is you, no).
+    When a match ends, its result comes to your profile right away (not only when your game closes: by then the
+    host may have closed their server)."""
     state = {"match": None, "fails": 0}
 
     def check():
         try:
-            state["match"] = core.match_state(url, steam_id) or None
-            state["fails"] = 0
+            now = core.match_state(url, steam_id) or None
+            ended, state["match"], state["fails"] = state["match"] and not now, now, 0
+            if ended:
+                try:
+                    ctx.log(t("record", **core.sync_profile(url, steam_id, password)))
+                except ValueError:
+                    log.exception("No pude traer el resultado de la partida (se traera al terminar la sesion)")
             return
         except ValueError:
             state["fails"] += 1
@@ -204,6 +213,57 @@ def _host_gone_watcher(ctx, url, steam_id):
             m, state["match"] = state["match"], None
             pts = core.record_host_left(steam_id, m)
             ctx.log(t("host_left_win", points=pts))
+    return check
+
+
+def _while_kept(ctx, srv, steam_id, play_again):
+    """Host / Play solo: your game closed. If it was mid-match, this server keeps your seat (an AI plays for you if
+    others are playing; alone, the match waits), so the session doesn't end: the launcher says so and shows
+    "Reopen game". It ends when the match stops waiting for you (it ended, the time ran out) or with "End session".
+    play_again() opens the game again (the rejoin window shows when you press Play)."""
+    offer = getattr(ctx, "offer_reopen", None)
+    if offer is None:
+        return                                          # an interface without the button: as before
+    while not ctx.cancelled():
+        kept = None
+        for _ in range(8):                              # the server notices the drop a moment after the game closes
+            kept = srv.kept(steam_id)
+            if kept or ctx.cancelled():
+                break
+            time.sleep(1)
+        if not kept:
+            return
+        _room, left, covered = kept
+        ctx.log(t("kept_host" if covered else "kept_solo", min=max(1, round(left / 60))))
+        offer(True)
+        try:
+            while not ctx.cancelled() and not ctx.reopen_requested():
+                if not srv.kept(steam_id):
+                    ctx.log(t("kept_over"))
+                    return
+                time.sleep(1)
+        finally:
+            offer(False)
+        if ctx.cancelled():
+            return
+        play_again()
+
+
+def _rejoin_watcher(game_dir, url, steam_id):
+    """A match you dropped out of on this server: the plugin asks you whether to go back when you press Play
+    (csr_live/rejoin.json). It goes away once you go back, start something else or the match ends."""
+    state = {"room": None}
+
+    def check():
+        try:
+            room = core.kept_match(url, steam_id)
+        except ValueError:
+            return
+        # also when the file is gone: opening the game again (Host / Play solo "Reopen game") clears it
+        if room != state["room"] or (room and not core.rejoin_pending(game_dir)):
+            core.set_rejoin(game_dir, room)
+            state["room"] = room
+            log.info("Partida guardada en el servidor: %s", room or "ninguna")
     return check
 
 
@@ -253,11 +313,14 @@ def solo(ctx, cfg):
         stages = _stages(ctx, cfg, url, "", steam_id, srv=srv)
         _first(ctx, stages)
         roster = _roster_watcher(ctx, cfg, url, steam_id, srv)
-        _play(ctx, gd, url, rs, watch=_both(_own_watcher(ctx, cfg, rs, srv), _host_models_watcher(ctx, cfg, srv),
-                                            roster, stages))
+        watch = _both(_own_watcher(ctx, cfg, rs, srv), _host_models_watcher(ctx, cfg, srv), roster, stages,
+                      _rejoin_watcher(gd, url, steam_id))
+        _play(ctx, gd, url, rs, watch=watch)
+        _while_kept(ctx, srv, steam_id, lambda: _play(ctx, gd, url, None, watch=watch))   # mods already in the game
     finally:
         if roster is not None:
             roster.stop()
+        core.set_rejoin(gd, None)
         _models_room_end(gd)
         srv.stop()
         ctx.log(t("srv_stopped"))
@@ -293,11 +356,15 @@ def host(ctx, cfg, port):
         _first(ctx, stages)
         steam_id = core.steam_account()[0]
         roster = _roster_watcher(ctx, cfg, url, steam_id, srv)
-        _play(ctx, gd, url, rs, watch=_both(_host_watcher(ctx, cfg, srv), _host_models_watcher(ctx, cfg, srv),
-                                            roster, stages))
+        watch = _both(_host_watcher(ctx, cfg, srv), _host_models_watcher(ctx, cfg, srv), roster, stages,
+                      _rejoin_watcher(gd, url, steam_id))
+        _play(ctx, gd, url, rs, watch=watch)
+        # mid-match the guests keep playing (an AI plays for you) and you can come back: the server stays up
+        _while_kept(ctx, srv, steam_id, lambda: _play(ctx, gd, url, None, watch=watch))   # mods already in the game
     finally:
         if roster is not None:
             roster.stop()
+        core.set_rejoin(gd, None)
         mapping.close()
         _models_room_end(gd)                           # the guests' ones were only for this room
         if srv.room.accepted:                      # the players' mods were only for this room
@@ -334,9 +401,11 @@ def join(ctx, cfg, steam_id, address, password=""):
         # stages are checked every 3 s (the room doesn't allow starting until it has them); mods and models, every 9
         _play(ctx, gd, url, rs, watch=_both(_every(3, _room_watcher(ctx, cfg, url, password, rs)),
                                             _every(3, _room_models_watcher(ctx, cfg, url, password, rm, offer)),
-                                            roster, stages, _host_gone_watcher(ctx, url, steam_id)), every=3)
+                                            roster, stages, _host_gone_watcher(ctx, url, steam_id, password),
+                                            _rejoin_watcher(gd, url, steam_id)), every=3)
     finally:
         roster.stop()
+        core.set_rejoin(gd, None)
         _models_room_end(gd)                           # your models come back
         core.clear_temp_models()
         try:                                           # your stages come back to the game's list
