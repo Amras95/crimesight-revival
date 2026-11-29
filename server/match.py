@@ -2660,11 +2660,14 @@ class Room:
         self.candidates.update(now)
 
     def level(self):
-        """Level of the match for the points: against people "online"; otherwise, the AI's."""
-        if len([p for p, m in self.members.items() if not m.get("bot") or m.get("replaced")]) >= 2:
+        """Level of the match for the points: against people "online"; otherwise, the AI's.
+        A person the AI replaced or is covering (dropped out, may come back) still counts as a person."""
+        def person(m):
+            return not m.get("bot") or m.get("replaced") or m.get("covering")
+        if len([m for m in self.members.values() if person(m)]) >= 2:
             return "online"
         order = ai.RANK
-        diffs = [m.get("difficulty", "normal") for m in self.members.values() if m.get("bot") and not m.get("replaced")]
+        diffs = [m.get("difficulty", "normal") for m in self.members.values() if not person(m)]
         return max(diffs, key=lambda d: order.get(d, 1)) if diffs else "normal"
 
     def remember(self, commands, ordered_by_sherlock):
