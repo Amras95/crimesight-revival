@@ -707,6 +707,10 @@ class LocalServer:
     def models(self):
         return self.bg.models
 
+    def kept(self, steam_id):
+        """Seat this server keeps for you after your game closed mid-match: (room, seconds left, AI covers you) or None."""
+        return self.bg.kept(steam_id)
+
     def stop(self):
         self.bg.stop()
 
@@ -2320,17 +2324,57 @@ def server_info(url, timeout=6):
         raise ValueError(t("err_unreachable", url=url, reason=e.reason))
 
 
-def match_state(url, steam_id, timeout=5):
-    """Your ongoing match on that server ({"role", "match_id", ...} or None). ValueError if it doesn't answer."""
+_match_cache = {}
+
+
+def _match_info(url, steam_id, timeout=5):
+    """/revival/match on that server ({} if it is a version without it). ValueError if it doesn't answer.
+    The session's watchers ask it on the same tick (match_state, kept_match): one answer serves both for 2 s."""
+    key = (url, str(steam_id))
+    hit = _match_cache.get(key)
+    if hit and time.time() - hit[0] < 2:
+        return hit[1]
     try:
         with urllib.request.urlopen(f"{url}/revival/match?platform_id={steam_id}", timeout=timeout) as r:
-            return json.load(r).get("match")
+            info = json.load(r)
     except urllib.error.HTTPError as e:
-        if e.code == 404:              # host with a version without this
-            return None
-        raise ValueError(str(e))
+        if e.code != 404:              # 404: host with a version without this
+            raise ValueError(str(e))
+        info = {}
     except (urllib.error.URLError, OSError, ValueError) as e:
         raise ValueError(str(e))
+    _match_cache[key] = (time.time(), info)
+    return info
+
+
+def match_state(url, steam_id, timeout=5):
+    """Your ongoing match on that server ({"role", "match_id", ...} or None). ValueError if it doesn't answer."""
+    return _match_info(url, steam_id, timeout).get("match")
+
+
+def kept_match(url, steam_id, timeout=5):
+    """Room of a match you dropped out of on that server and can go back to, or None. ValueError if it doesn't answer."""
+    return _match_info(url, steam_id, timeout).get("kept") or None
+
+
+def set_rejoin(game_dir, room):
+    """Tells the plugin about a kept match (csr_live/rejoin.json): it asks you whether to go back when you press Play.
+    None removes it."""
+    path = os.path.join(live_dir(game_dir), "rejoin.json")
+    try:
+        if room:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"room": str(room)}, f)
+        elif os.path.exists(path):
+            os.remove(path)
+    except OSError as e:
+        logging.getLogger("crimesight").warning("No pude actualizar rejoin.json: %s", e)
+
+
+def rejoin_pending(game_dir):
+    """Whether the plugin has a kept match to ask about (csr_live/rejoin.json)."""
+    return os.path.exists(os.path.join(live_dir(game_dir), "rejoin.json"))
 
 
 def internet_ok(timeout=5):

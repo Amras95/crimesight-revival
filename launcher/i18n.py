@@ -3613,3 +3613,53 @@ for _l, (_mods, _models, _cursor) in _READMES.items():
     S[_l]["mods_readme"] = _mods
     S[_l]["models_readme"] = _models
     S[_l]["cursor_readme"] = _cursor
+
+# --- rejoin after the game closes in Host / Play solo: the session stays open while the match keeps your seat
+_KEPT = {
+    "en": dict(reopen_game="Reopen game",
+               kept_host="Your match goes on: an AI plays for you meanwhile. Press “Reopen game” within {min} min to rejoin it, or end the session.",
+               kept_solo="Your match is waiting for you. Press “Reopen game” within {min} min to rejoin it, or end the session.",
+               kept_over="The match is no longer waiting for you."),
+    "es": dict(reopen_game="Reabrir el juego",
+               kept_host="Tu partida sigue: mientras, una IA juega por ti. Pulsa «Reabrir el juego» antes de {min} min para volver a ella, o termina la sesión.",
+               kept_solo="Tu partida te espera. Pulsa «Reabrir el juego» antes de {min} min para volver a ella, o termina la sesión.",
+               kept_over="La partida ya no te espera."),
+    "fr": dict(reopen_game="Rouvrir le jeu",
+               kept_host="Votre partie continue : en attendant, une IA joue à votre place. Appuyez sur « Rouvrir le jeu » dans les {min} min pour la rejoindre, ou terminez la session.",
+               kept_solo="Votre partie vous attend. Appuyez sur « Rouvrir le jeu » dans les {min} min pour la rejoindre, ou terminez la session.",
+               kept_over="La partie ne vous attend plus."),
+    "it": dict(reopen_game="Riapri il gioco",
+               kept_host="La tua partita continua: nel frattempo un'IA gioca al tuo posto. Premi «Riapri il gioco» entro {min} min per rientrare, oppure termina la sessione.",
+               kept_solo="La tua partita ti aspetta. Premi «Riapri il gioco» entro {min} min per rientrare, oppure termina la sessione.",
+               kept_over="La partita non ti aspetta più."),
+    "de": dict(reopen_game="Spiel erneut öffnen",
+               kept_host="Dein Spiel läuft weiter: Solange spielt eine KI für dich. Drücke innerhalb von {min} Min. „Spiel erneut öffnen“, um wieder beizutreten, oder beende die Sitzung.",
+               kept_solo="Dein Spiel wartet auf dich. Drücke innerhalb von {min} Min. „Spiel erneut öffnen“, um wieder beizutreten, oder beende die Sitzung.",
+               kept_over="Das Spiel wartet nicht mehr auf dich."),
+    "pt": dict(reopen_game="Reabrir o jogo",
+               kept_host="Sua partida continua: enquanto isso, uma IA joga por você. Pressione “Reabrir o jogo” em até {min} min para voltar, ou encerre a sessão.",
+               kept_solo="Sua partida está esperando por você. Pressione “Reabrir o jogo” em até {min} min para voltar, ou encerre a sessão.",
+               kept_over="A partida não está mais esperando por você."),
+    "ru": dict(reopen_game="Открыть игру снова",
+               kept_host="Ваш матч продолжается: пока вас нет, за вас играет ИИ. Нажмите «Открыть игру снова» в течение {min} мин., чтобы вернуться, или завершите сеанс.",
+               kept_solo="Ваш матч ждёт вас. Нажмите «Открыть игру снова» в течение {min} мин., чтобы вернуться, или завершите сеанс.",
+               kept_over="Матч больше вас не ждёт."),
+    "ja": dict(reopen_game="ゲームを再度開く",
+               kept_host="マッチは続いています。その間はAIがあなたの代わりにプレイします。{min}分以内に「ゲームを再度開く」を押すと復帰できます。セッションを終了することもできます。",
+               kept_solo="マッチはあなたを待っています。{min}分以内に「ゲームを再度開く」を押すと復帰できます。セッションを終了することもできます。",
+               kept_over="マッチはもうあなたを待っていません。"),
+    "ko": dict(reopen_game="게임 다시 열기",
+               kept_host="매치가 계속됩니다. 그동안 AI가 대신 플레이합니다. {min}분 안에 「게임 다시 열기」를 눌러 복귀하거나 세션을 종료하세요.",
+               kept_solo="매치가 당신을 기다리고 있습니다. {min}분 안에 「게임 다시 열기」를 눌러 복귀하거나 세션을 종료하세요.",
+               kept_over="매치가 더 이상 기다리지 않습니다."),
+    "zh-CN": dict(reopen_game="重新打开游戏",
+                  kept_host="你的比赛仍在进行：在此期间由AI代你游玩。请在{min}分钟内点击“重新打开游戏”重新加入，或结束会话。",
+                  kept_solo="你的比赛正在等你。请在{min}分钟内点击“重新打开游戏”重新加入，或结束会话。",
+                  kept_over="比赛已不再等你。"),
+    "zh-TW": dict(reopen_game="重新開啟遊戲",
+                  kept_host="你的比賽仍在進行：在此期間由AI代你遊玩。請在{min}分鐘內點擊「重新開啟遊戲」重新加入，或結束工作階段。",
+                  kept_solo="你的比賽正在等你。請在{min}分鐘內點擊「重新開啟遊戲」重新加入，或結束工作階段。",
+                  kept_over="比賽已不再等你。"),
+}
+for _l, _d in _KEPT.items():
+    S[_l].update(_d)
