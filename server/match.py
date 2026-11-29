@@ -2400,11 +2400,13 @@ class Room:
             if c["isBatting"]:
                 log.info("Sala %s turno %s: Moriarty pisa la orden de Sherlock sobre %s", self.id, self.turn, k)
             commands.append(c)
+        # Characters nobody ordered act on their own; decided before the points so that a heal on a square only
+        # counts for whoever is really there (someone who wanders off isn't healed)
+        commands += self.npc_orders(by_pawn)
         try:
             self.score_actions(commands, owner)
         except Exception:  # noqa: BLE001 - action points must never stop the match
             log.exception("Sala %s turno %s: fallo mirando las acciones del turno", self.id, self.turn)
-        commands += self.npc_orders(by_pawn)
         self.remember(commands, set(from_detective))
         sides = {p: ("M" if o == GHOST_CRIMINAL or self.side(o) == "moriarty" else "S") for p, o in owner.items()}
         who = {p: ("criminal" if o == GHOST_CRIMINAL else ROLE_KEY.get(self.members.get(o, {}).get("role")), o)
