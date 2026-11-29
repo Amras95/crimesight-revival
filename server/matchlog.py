@@ -6,8 +6,10 @@ played each role (and against which difficulty), where each character was at the
 order of the turn (which side it came from, or whether the character acted on its own), whether someone ran,
 the overridden orders, the murder and the final accusations. Since version 2, also what is needed to check
 the action points: the settings (plans, dogs, gas), what came out when searching each piece of furniture, how
-each turn ends and which actions with points happened. Only what happens in the match: nothing about anyone's
-PC or account, and it stays on the computer of whoever runs the server.
+each turn ends and which actions with points happened. Since version 3, also every order that can give points and
+what came of it ("tries": scored, already had it, or why not), and the injuries, hunger, dogs, gas leaks and
+blackout count at the start of each turn, to explain a point that doesn't come. Only what happens in the match:
+nothing about anyone's PC or account, and it stays on the computer of whoever runs the server.
 
 With this, later on, the AI can learn each player's habits (who they usually pick as the killer, on which
 turn they attack, who they watch...). If something fails while writing, the match goes on the same.
@@ -22,7 +24,7 @@ class MatchLog:
     def __init__(self, data_dir, match_id, stage, settings, members, killer, target, role_names):
         self.dir = os.path.join(data_dir, "match_logs") if data_dir else None
         self.rec = {
-            "v": 2, "match_id": match_id, "date": int(time.time()), "stage": stage,
+            "v": 3, "match_id": match_id, "date": int(time.time()), "stage": stage,
             "max_turn": settings.get("max_turn"), "time_limit": settings.get("time_limit"),
             "killer": killer, "target": target,
             "players": [{"id": pid, "name": m.get("name", ""), "role": role_names.get(m.get("role"), m.get("role")),
@@ -36,16 +38,29 @@ class MatchLog:
         self.done = False
 
     def turn_state(self, turn, ref):
-        """Where each character starts the turn (what anyone in the match sees)."""
+        """Where each character starts the turn (what anyone in the match sees). Version 3 adds, at the end of each
+        character, its injuries, whether it is injured and whether it is hungry; and the dogs (threats), gas leaks and
+        blackout count at the start of the turn."""
+        def num(x, key):
+            try:
+                return int(x.get(key, 0) or 0)
+            except (TypeError, ValueError):
+                return 0
         pawns = []
         for p in ref.get("pawns") or []:
             if not isinstance(p, dict) or "pawnId" not in p:
                 continue
             pawns.append([int(p["pawnId"]), p.get("gridId"), p.get("roomId"), int(bool(p.get("isHaveWeapon"))),
                           int(bool(p.get("isKillerCandidate", 1))), int(bool(p.get("isTargetCandidate", 1))),
-                          int(bool(p.get("isBlind")))])        # critical (version 2: at the end, nothing before it changes)
-        self._turn(turn)["pawns"] = pawns
-        self._turn(turn)["dark"] = int(bool(int(ref.get("isBlack", 0) or 0)))
+                          int(bool(p.get("isBlind"))),         # critical (version 2: at the end, nothing before it changes)
+                          num(p, "injureCount"), num(p, "isInjure"), int(bool(p.get("isHungry")))])   # version 3
+        t = self._turn(turn)
+        t["pawns"] = pawns
+        t["dark"] = int(bool(int(ref.get("isBlack", 0) or 0)))
+        t["black_count"] = ref.get("blackTurnCount")
+        t["threats"] = [[num(x, "uniqId"), x.get("roomId"), num(x, "isDie")]
+                        for x in ref.get("threatList") or [] if isinstance(x, dict)]
+        t["gas"] = [[g.get("uniqId"), g.get("roomId")] for g in ref.get("gaspipeList") or [] if isinstance(g, dict)]
 
     def turn_orders(self, turn, commands, owner_side, kill, owner_who=None):
         """The orders that run: [character, type, square, runs, furniture, side, overridden, role, player].
@@ -90,6 +105,12 @@ class MatchLog:
         t["end_gas"] = [g.get("roomId") for g in ref.get("gaspipeList") or [] if isinstance(g, dict)]
         t["end_gas_ids"] = [g.get("uniqId") for g in ref.get("gaspipeList") or [] if isinstance(g, dict)]
         t["end_dark"] = num(ref, "isBlack")
+        t["end_black_count"] = ref.get("blackTurnCount")
+
+    def tried(self, turn, player, action, result, detail):
+        """An order that can give points and what came of it: "scored", "already had it" or "no: <why>", with what
+        was checked (the order, the room, who was there, the leaks, the blackout count...)."""
+        self.rec.setdefault("tries", []).append([turn, player, action.replace("ctg_name_result_", ""), result, detail])
 
     def action(self, turn, player, action):
         """An action with points, the first time a player gets it in the match."""

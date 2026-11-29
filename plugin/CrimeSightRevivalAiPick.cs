@@ -85,6 +85,10 @@ namespace CrimeSightRevival.Mods
         static Image _allImg, _freeImg, _cancelImg;
         static TextMeshProUGUI _desc, _allLabel, _freeLabel, _cancelLabel;
         static int _hover = -2;
+        static int _hot = -1;                  // button under the mouse, for the hover sound (-1: none)
+
+        /// <summary>One of the game's sounds, like its own buttons (never breaks the window if the sound system isn't there).</summary>
+        static void Sfx(Action play) { try { play(); } catch { } }
 
         public static void Init(Harmony h)
         {
@@ -136,7 +140,7 @@ namespace CrimeSightRevival.Mods
             try
             {
                 try { _lang = Math.Max(0, Math.Min(10, (int)TextManager.Instance.GetLangType())); } catch { _lang = 1; }
-                _botId = botId; _current = FromName(name); _all = false; _hover = -2;
+                _botId = botId; _current = FromName(name); _all = false; _hover = -2; _hot = -1;
                 _sk = Skin.Get();
                 _gw = null;
                 _root = new GameObject("CSR_AiPicker");
@@ -155,6 +159,7 @@ namespace CrimeSightRevival.Mods
                 if (ShowNative(string.Format(Title[_lang], string.IsNullOrEmpty(who) ? "IA" : who)))
                 {
                     UpdateDesc(_current >= 0 ? _current : 1);
+                    Sfx(AudioManager.PlayOutGameWindowOpen);
                     Plugin.L.LogInfo("[IA] elegir dificultad de " + botId + " (ahora " + (_current >= 0 ? Keys[_current] : "?") + ")");
                     return;
                 }
@@ -177,6 +182,7 @@ namespace CrimeSightRevival.Mods
                 _cancelImg = _sk.MakeButton(panel, Cancel[_lang], false, new Vector2(330, -165), bs, 26, out _cancelRect, out _cancelLabel);
                 _allBase = _allImg.color; _freeBase = _freeImg.color; _cancelBase = _cancelImg.color;
                 UpdateDesc(_current >= 0 ? _current : 1);
+                Sfx(AudioManager.PlayOutGameWindowOpen);
                 Plugin.L.LogInfo("[IA] elegir dificultad de " + botId + " (ahora " + (_current >= 0 ? Keys[_current] : "?") + ")");
             }
             catch (Exception e)
@@ -253,17 +259,28 @@ namespace CrimeSightRevival.Mods
                 if (_freeImg != null) _freeImg.color = oFree ? Skin.Hover(_freeBase) : _freeBase;
                 if (_cancelImg != null) _cancelImg.color = oCancel ? Skin.Hover(_cancelBase) : _cancelBase;
             }
-            if (Input.GetKeyDown(KeyCode.Escape)) { Close(); return; }
+            // the game's hover sound when the mouse reaches a button
+            int hot = over >= 0 ? over : oAll ? 5 : oFree ? 6 : oCancel ? 7 : -1;
+            if (hot != _hot) { _hot = hot; if (hot != -1) Sfx(AudioManager.PlayOutGameMouseOverButton); }
+            if (Input.GetKeyDown(KeyCode.Escape)) { CancelClose(); return; }
             if (!Input.GetMouseButtonDown(0)) return;
             if (over >= 0) Send(Keys[over] + (_all ? "#all" : ""));
             else if (oAll) ToggleAll();
             else if (oFree) Send("free");
-            else if (oCancel) Close();
+            else if (oCancel) CancelClose();
+        }
+
+        static void CancelClose()
+        {
+            Sfx(AudioManager.PlayOutGameCancel);
+            Close();
         }
 
         static void ToggleAll()
         {
             _all = !_all;
+            bool on = _all;
+            Sfx(() => AudioManager.PlayToggleCheck(on));
             string lbl = Pad.Tag("y") + (_all ? AllAis[_lang] : OnlyThis[_lang]);
             if (_gw != null)
             {
@@ -280,7 +297,7 @@ namespace CrimeSightRevival.Mods
 
         // ---- gamepad (CrimeSightRevivalPadUi.cs): B close, Y "Only this AI / All", X "Leave the seat free"
         internal static bool IsOpen => _root != null;
-        internal static void PadCancel() { if (_root != null) Close(); }
+        internal static void PadCancel() { if (_root != null) CancelClose(); }
         internal static void PadAll() { if (_root != null) ToggleAll(); }
         internal static void PadFree() { if (_root != null) Send("free"); }
 
@@ -301,6 +318,7 @@ namespace CrimeSightRevival.Mods
         static void Send(string choice)
         {
             string id = _botId;
+            Sfx(AudioManager.PlayOutGameDecideClick);
             Close();
             try
             {

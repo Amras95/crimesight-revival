@@ -604,9 +604,11 @@ class Room:
         self.turn_attacks = {}     # uniqId attacked this turn -> player who gave the order
         self.turn_potions = set()  # players who gave a heal order this turn
         self.turn_spray_rooms = set()  # rooms gassed with the spray this turn (it also injures)
+        self.turn_potion_scored = set()  # heal orders that already scored when given (not written again at the end)
+        self.turn_attack_orders = {}   # uniqId attacked this turn -> the order (for the match log)
         self.candidates = {}       # character -> (can be the killer, can be the victim) the last time it was checked
         self.critical = {}         # character -> was in critical state (isBlind) the last time it was checked
-        self.pending_success = []  # actions that only count if they succeed: (player, action, type, leak/character, room/square, dark)
+        self.pending_success = []  # actions that only count if they succeed: (player, action, type, leak/character, room/square, dark, info for the match log)
         self.clashed = set()       # characters where Moriarty has already clashed with a Sherlock order
         self.searched = {}         # furniture (cottage id) -> item that came out
         self.searched_now = {}     # furniture -> (turn it was searched, memo data): same-turn searches share the item
@@ -1948,6 +1950,7 @@ class Room:
         self.turn_attacks = {}
         self.turn_potions = set()
         self.turn_spray_rooms = set()
+        self.turn_potion_scored, self.turn_attack_orders = set(), {}
         self.candidates = {}
         self.critical = {}
         self.pending_success = []
@@ -2400,11 +2403,13 @@ class Room:
             if c["isBatting"]:
                 log.info("Sala %s turno %s: Moriarty pisa la orden de Sherlock sobre %s", self.id, self.turn, k)
             commands.append(c)
+        # Characters nobody ordered act on their own; decided before the points so that a heal on a square only
+        # counts for whoever is really there (someone who wanders off isn't healed)
+        commands += self.npc_orders(by_pawn)
         try:
             self.score_actions(commands, owner)
         except Exception:  # noqa: BLE001 - action points must never stop the match
             log.exception("Sala %s turno %s: fallo mirando las acciones del turno", self.id, self.turn)
-        commands += self.npc_orders(by_pawn)
         self.remember(commands, set(from_detective))
         sides = {p: ("M" if o == GHOST_CRIMINAL or self.side(o) == "moriarty" else "S") for p, o in owner.items()}
         who = {p: ("criminal" if o == GHOST_CRIMINAL else ROLE_KEY.get(self.members.get(o, {}).get("role")), o)
@@ -2437,6 +2442,22 @@ class Room:
                 got.add(action)
                 self.log_call("action", self.turn, pid, action)
 
+    def tried(self, pid, action, result, **detail):
+        """Match log: an order that can give points and what came of it ("scored", "already had it" or why not), so a
+        point that doesn't come can be explained afterwards."""
+        if pid in self.members and not self.members[pid].get("bot"):
+            self.log_call("tried", self.turn, pid, action, result, detail)
+
+    def award(self, pid, action, **detail):
+        """note() for an order's action, writing in the match log that it scored (or was already earned this match)."""
+        had = action in self.events.get(pid, ())
+        self.note(pid, action)
+        self.tried(pid, action, "already had it" if had else "scored", **detail)
+
+    @staticmethod
+    def raw_order(c):
+        return {k: c.get(k) for k in ("pawnId", "type", "grid", "target", "targetId", "itemId", "isRun") if k in c}
+
     def score_actions(self, commands, owner):
         """Actions with points seen in this turn's orders (for whoever gave them)."""
         ref = self.turn_ref or {}
@@ -2446,6 +2467,7 @@ class Room:
             for g in r.get("gridList") or []:
                 room_of_grid[g.get("gridId")] = r.get("roomId")
         self.turn_attacks, self.turn_potions, self.turn_spray_rooms = {}, set(), set()
+        self.turn_potion_scored, self.turn_attack_orders = set(), {}
 
         def injured(x):
             try:
@@ -2465,13 +2487,15 @@ class Room:
                 continue
             kind, side = int(c.get("type", 0)), self.side(pid)
             item = c.get("itemId", -1)
+            info = {"order": self.raw_order(c), "black_count": ref.get("blackTurnCount")}
             if kind == INSTRUCT_BYWAY:          # counts if the character reaches the passage (to open it)
-                self.pending_success.append((pid, ACT_BYWAY, "byway", int(c["pawnId"]), c.get("grid"), dark0))
+                self.pending_success.append((pid, ACT_BYWAY, "byway", int(c["pawnId"]), c.get("grid"), dark0, info))
             elif kind == INSTRUCT_GASPIPE:      # counts if the leak has gone at the end of the turn
                 self.pending_success.append((pid, ACT_GAS_REPAIR, "gas", int(c.get("targetId", -1)),
-                                             room_of_grid.get(c.get("grid")), dark0))
+                                             room_of_grid.get(c.get("grid")), dark0, info))
             elif kind == INSTRUCT_ATTACK:
                 self.turn_attacks[int(c.get("targetId", -1))] = pid     # dogs: checked at the end of the turn
+                self.turn_attack_orders[int(c.get("targetId", -1))] = info["order"]
             elif kind == INSTRUCT_SEARCH and item in self.switch_items:
                 if side == "sherlock":
                     self.note(pid, ACT_FOUND_SWITCH)
@@ -2487,30 +2511,44 @@ class Room:
                 patients = [q for q, x in pawns.items() if injured(x)
                             and c.get("grid") is not None and dest.get(q, x.get("gridId")) == c.get("grid")]
                 if side == "moriarty" and self.killer in patients:
-                    self.note(pid, ACT_TREAT_KILLER)    # if the killer is one of them, the medicine is for them
+                    # if the killer is one of them, the medicine is for them
+                    self.award(pid, ACT_TREAT_KILLER, order=info["order"], patients=patients)
+                    self.turn_potion_scored.add(pid)
                 elif patients:
-                    self.note(pid, ACT_TREAT)
+                    self.award(pid, ACT_TREAT, order=info["order"], patients=patients)
+                    self.turn_potion_scored.add(pid)
                 self.turn_potions.add(pid)     # and just in case, at the end of the turn: if someone has healed
             if side == "sherlock":
                 if kind == INSTRUCT_REPAIR:     # counts if the light comes back (at the end of the turn or at the start of the next one)
-                    self.pending_success.append((pid, ACT_REPAIR, "light", None, None, dark0))
+                    self.pending_success.append((pid, ACT_REPAIR, "light", None, None, dark0, info))
                 elif kind == INSTRUCT_SEARCH and item in self.food_items:
                     self.note(pid, ACT_FOOD)
+            elif kind == INSTRUCT_REPAIR:       # only Sherlock's side scores it: written down, in case the game allows it
+                self.tried(pid, ACT_REPAIR, "no: only Sherlock's side scores fixing the fuse box", **info)
+            if side == "sherlock" and kind == INSTRUCT_BOARD:
+                self.tried(pid, ACT_BLACKOUT, "no: only Moriarty's side scores the blackout", **info)
             if kind == INSTRUCT_SPRAY:
                 room = room_of_grid.get(c.get("grid"))
                 if room is not None:
                     self.turn_spray_rooms.add(room)
                 inside = [q for q, x in pawns.items() if room is not None and x.get("roomId") == room]
-                if side == "sherlock" and self.killer in inside:
-                    self.note(pid, ACT_SPRAY_KILLER)
+                act = ACT_SPRAY_KILLER if side == "sherlock" else ACT_SPRAY_OTHER
+                if room is None:
+                    self.tried(pid, act, "no: the sprayed square isn't in any room", order=info["order"])
+                elif side == "sherlock" and self.killer in inside:
+                    self.award(pid, act, order=info["order"], room=room, inside=inside)
                 elif side == "moriarty" and any(q != self.killer for q in inside):
-                    self.note(pid, ACT_SPRAY_OTHER)
+                    self.award(pid, act, order=info["order"], room=room, inside=inside)
+                else:
+                    why = "no: the killer wasn't in that room" if side == "sherlock" else \
+                        "no: nobody but the killer was in that room"
+                    self.tried(pid, act, why, order=info["order"], room=room, inside=inside, killer=self.killer)
             if c.get("isBatting"):          # Moriarty order that clashes with Sherlock's (only their own are seen)
                 pawn = int(c["pawnId"])
                 self.note(pid, ACT_CLASH_AGAIN if pawn in self.clashed else ACT_FIRST_CLASH)
                 self.clashed.add(pawn)
             if side == "moriarty" and kind == INSTRUCT_BOARD:  # counts if the light goes out (at the end of the turn or at the start of the next one)
-                self.pending_success.append((pid, ACT_BLACKOUT, "dark", None, None, dark0))
+                self.pending_success.append((pid, ACT_BLACKOUT, "dark", None, None, dark0, info))
 
     def score_turn_end(self, end):
         """Actions with points that are only seen comparing the snapshot of the start of the turn with the end one
@@ -2541,21 +2579,36 @@ class Room:
         killer_healed = k0 is not None and k1 is not None and injuries(k1) < injuries(k0)
         other_healed = any(q != self.killer and q in s_pawns and injuries(p) < injuries(s_pawns[q])
                            for q, p in e_pawns.items())
+        healed = {"killer_healed": killer_healed, "other_healed": other_healed}
+
+        def heal(pid, action):          # (not written again if it already scored this match)
+            if action not in self.events.get(pid, ()):
+                self.award(pid, action, at="turn end", **healed)
         for pid in self.turn_potions:
             if self.side(pid) == "moriarty":
                 if killer_healed:
-                    self.note(pid, ACT_TREAT_KILLER)
+                    heal(pid, ACT_TREAT_KILLER)
                 if other_healed:
-                    self.note(pid, ACT_TREAT)
+                    heal(pid, ACT_TREAT)
             elif killer_healed or other_healed:
-                self.note(pid, ACT_TREAT)
+                heal(pid, ACT_TREAT)
+            if not (killer_healed or other_healed) and pid not in self.turn_potion_scored:
+                self.tried(pid, ACT_TREAT, "no: nobody injured on that square, and nobody's injuries went down",
+                           injured_at_start={q: [x.get("gridId"), injuries(x)] for q, x in s_pawns.items()
+                                             if injuries(x)})
         self.score_ruled_out(end)
         self.score_critical(end)
         self.score_success(start, end)
         # Dog (or traitor) that dies this turn: for whoever ordered to attack it
-        for uid, t in e_threats.items():
-            if flag(t, "isDie") and not flag(s_threats.get(uid, {}), "isDie") and uid in self.turn_attacks:
-                self.note(self.turn_attacks[uid], ACT_DOG_KILL)
+        for uid, pid in self.turn_attacks.items():
+            t = e_threats.get(uid)
+            order = self.turn_attack_orders.get(uid)
+            if t is not None and flag(t, "isDie") and not flag(s_threats.get(uid, {}), "isDie"):
+                self.award(pid, ACT_DOG_KILL, order=order)
+            else:
+                why = "no: the attacked target isn't a dog (or other threat)" if t is None and uid not in s_threats \
+                    else "no: the dog didn't die this turn"
+                self.tried(pid, ACT_DOG_KILL, why, order=order, threat_start=s_threats.get(uid), threat_end=t)
         # Injured without anyone attacking or gassing them with the spray: in the room of a live dog
         # or of a gas leak
         dog_rooms = {t.get("roomId") for t in list(s_threats.values()) + list(e_threats.values())
@@ -2593,7 +2646,9 @@ class Room:
 
         keep = []
         for item in self.pending_success:
-            pid, action, kind, tid, room, dark0 = item
+            pid, action, kind, tid, room, dark0, info = item
+            info = dict(info, black_count_now=(end or {}).get("blackTurnCount"))
+            info["at"] = "next turn start" if final else "turn end"
             if kind == "gas":
                 if final:
                     continue
@@ -2603,23 +2658,36 @@ class Room:
                 else:                                            # no id: there are fewer leaks in that room
                     fixed = room is not None and sum(g.get("roomId") == room for g in leaks(end)) < \
                         sum(g.get("roomId") == room for g in leaks(start))
+                leak_info = {"leaks_start": [[g.get("uniqId"), g.get("roomId")] for g in leaks(start)],
+                             "leaks_end": [[g.get("uniqId"), g.get("roomId")] for g in leaks(end)]}
                 if fixed:
-                    self.note(pid, action)
+                    self.award(pid, action, **info, **leak_info)
+                else:
+                    self.tried(pid, action, "no: that leak is still there at the end of the turn", **info, **leak_info)
             elif kind == "byway":
                 # The game sends no data about the passages: it counts if the character reached the passage's
                 # square (it goes there to open it)
                 at = {int(p["pawnId"]): p.get("gridId") for p in (end or {}).get("pawns") or []
                       if isinstance(p, dict) and "pawnId" in p}
                 if room is not None and at.get(tid) == room:
-                    self.note(pid, action)
+                    self.award(pid, action, **info)
                 elif not final:
                     keep.append(item)
+                else:
+                    self.tried(pid, action, "no: the character never reached the passage square", **info,
+                               passage_square=room, character_at=at.get(tid))
             elif kind == "dark" and dark(end) and not dark0:
-                self.note(pid, action)
+                self.award(pid, action, **info)
             elif kind == "light" and not dark(end) and dark0:
-                self.note(pid, action)
+                # black_count (at the order) and black_count_now tell a repair from a blackout that just ran out
+                self.award(pid, action, **info)
             elif not final:
                 keep.append(item)
+            elif kind == "dark":
+                self.tried(pid, action, "no: it was already dark" if dark0 else "no: the light didn't go out", **info)
+            elif kind == "light":
+                self.tried(pid, action, "no: it wasn't dark" if not dark0 else "no: the light didn't come back",
+                           **info)
         self.pending_success = keep
 
     def score_critical(self, ref):
@@ -2660,11 +2728,14 @@ class Room:
         self.candidates.update(now)
 
     def level(self):
-        """Level of the match for the points: against people "online"; otherwise, the AI's."""
-        if len([p for p, m in self.members.items() if not m.get("bot") or m.get("replaced")]) >= 2:
+        """Level of the match for the points: against people "online"; otherwise, the AI's.
+        A person the AI replaced or is covering (dropped out, may come back) still counts as a person."""
+        def person(m):
+            return not m.get("bot") or m.get("replaced") or m.get("covering")
+        if len([m for m in self.members.values() if person(m)]) >= 2:
             return "online"
         order = ai.RANK
-        diffs = [m.get("difficulty", "normal") for m in self.members.values() if m.get("bot") and not m.get("replaced")]
+        diffs = [m.get("difficulty", "normal") for m in self.members.values() if not person(m)]
         return max(diffs, key=lambda d: order.get(d, 1)) if diffs else "normal"
 
     def remember(self, commands, ordered_by_sherlock):
