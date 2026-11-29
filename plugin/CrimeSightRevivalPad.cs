@@ -310,6 +310,7 @@ namespace CrimeSightRevival.Mods
         // ------------------------------------------------------------ every frame
         public static void Frame()
         {
+            if (Rejoin.CatchingUp) return;          // no input while a rejoined match catches up (CrimeSightRevivalRejoin.cs)
             if (!Read(out var s))
             {
                 if (_connected) { Release(); _connected = false; HideHints(); }
