@@ -8,7 +8,7 @@ Rebuilt from the client (NetworkManager, Wamp*, GameManager):
 - The match simulation runs in the client; the server hands out roles, syncs
   the phases of each turn, gathers everyone's orders and decides the end.
 """
-import asyncio, json, logging, random, secrets, time
+import asyncio, json, logging, random, secrets, time, types
 
 import os
 
@@ -196,6 +196,18 @@ WATSON_SUSPECT_STAMPS, WATSON_CLEAR_STAMPS = {25}, {24}   # KILLER_SUSPICION / K
 # only "playing" was checked and, from the first turn, the AIs stopped paying attention to pings (Irene's
 # orders, Watson's suspicions, "I'm handling it") and stopped announcing their characters.
 IN_MATCH = ("playing", "command")
+# Calls a returning player's game makes while catching up: answered without touching the match (replay_call).
+REPLAY_CALLS = {"PrepareMatchData", "SetCommandPhase", "SetActionPhase", "SetTurnEnd", "SetSelectionPhase",
+                "SetAnswerPhase"}
+# The replay sends each phase start only once the game says it is ready for it, as the server does during a match:
+# sent too soon (turns played while they were away have no calls of theirs to wait for), the game ignores it and falls
+# behind. The orders and the final accusation need the player, whose input is blocked while catching up: those
+# phases get a moment instead (REPLAY_INPUT).
+REPLAY_PACE = {"RoleData": "PrepareMatchData", "StartCommandPhase": "SetCommandPhase",
+               "StartTransitionPhase": "SetTurnEnd", "StartSelectionPhase": "SetSelectionPhase"}
+REPLAY_INPUT = ("StartActionPhase", "StartAnswerPhase")
+KEPT_SECONDS = 15 * 60      # how long a dropped player's seat is kept for them to come back
+HANDOVER_GRACE = 10         # seconds a command phase waits for a rejoining player's game before starting without them
 GHOST_CRIMINAL = "csr-moriarty"   # Moriarty AI of the training rooms (it is not a player of the room)
 SELECTION_SECONDS = 60
 SELECTION_WAIT = 20             # seconds to wait for everyone to reach the final deduction
@@ -225,6 +237,7 @@ class Session:
         self.subs = {}       # sub_id -> topic
         self.room = None
         self.remote = ""
+        self.replay = None   # while catching up after rejoining a match (Room.replay_run)
 
     async def send(self, msg):
         if self.ws.closed:
@@ -276,6 +289,38 @@ class Hub:
                 return sess.room
         return None
 
+    def kept_info(self, pid):
+        """For the launcher that runs this server (Host / Play solo): the seat it keeps for that player, as
+        (room id, seconds left, an AI plays for them meanwhile), or None."""
+        rid = self.suspended_room(pid)
+        if not rid:
+            return None
+        m = self.rooms[rid].members.get(pid, {})
+        return rid, max(0, int(m.get("kept_until", 0) - time.time())), bool(m.get("covering"))
+
+    async def close_kept(self):
+        """The server is closing (the launcher ended the Host / Play solo session): kept seats can't be taken back
+        any more. A match keeping someone's seat ends as if they had left for good: their side loses and the other
+        one wins, and whoever is still playing gets the result (otherwise they would just be cut off, with an
+        abandon of their own). Returns how many matches it ended."""
+        ended = 0
+        for room in list(self.rooms.values()):
+            if room.phase in ("lobby", "ended") or room.recorded:
+                continue
+            kept = [p for p, m in room.members.items() if m.get("suspended")]
+            if kept:
+                await room.forfeit(kept[0], reason="no vuelve: el servidor se cierra", quitters=kept)
+                ended += 1
+        return ended
+
+    def suspended_room(self, pid):
+        for room in self.rooms.values():
+            m = room.members.get(pid, {})
+            if m.get("suspended") and room.phase not in ("lobby", "ended") and not room.recorded \
+                    and m.get("kept_until", 0) > time.time():
+                return room.id
+        return ""
+
     def match_state(self, pid, remote):
         """A player's ongoing match, only if they ask from the same place as their game (so nobody
         can look at someone else's role)."""
@@ -300,8 +345,13 @@ class Hub:
             return
         self.next_pub += 1
         details = {"var": var} if var is not None else {}
+        room = self.rooms.get(topic.rsplit(".", 1)[-1]) if topic.startswith("crimesight.room.") else None
+        if room is not None:
+            room.record_event(topic, kw, var, exclude, eligible)
         for s in list(self.sessions):
             if s is exclude or (eligible is not None and s.player_id not in eligible):
+                continue
+            if s.replay is not None:      # catching up: gets it from the recording
                 continue
             sid = s.sub_for(topic)
             if sid is not None:
@@ -417,6 +467,13 @@ class Hub:
         name = proc.replace("match.", "", 1)
         fn = getattr(self, "p_" + name, None)
         room = sess.room
+        if room is not None and name in REPLAY_CALLS:
+            res = await room.replay_call(sess, name, p)
+            if res is not None:
+                return res
+            res = await room.covered_call(sess, name, p)
+            if res is not None:
+                return res
         if fn is None and room is not None:
             fn = getattr(room, "p_" + name, None)
             if fn is not None:
@@ -430,7 +487,19 @@ class Hub:
         log.info("%-26s %s -> %s", proc, json.dumps(p, ensure_ascii=False)[:160], json.dumps(res, ensure_ascii=False)[:160])
         return res
 
+    async def give_up_kept(self, pid, keep=None):
+        """The player starts something else (creates or enters another room) instead of going back to
+        their kept match: that seat is given up, the same as leaving the match for good."""
+        for room in list(self.rooms.values()):
+            if room is keep or not room.members.get(pid, {}).get("suspended"):
+                continue
+            room.members[pid].pop("suspended", None)
+            log.info("Rejoin: %s no vuelve a la sala %s: deja la partida", pid, room.id)
+            gone = types.SimpleNamespace(player_id=pid, subs={}, room=None, sub_for=lambda topic: None)
+            await room.leave(gone)
+
     async def p_ReserveRoom(self, sess, p):
+        await self.give_up_kept(sess.player_id)
         if sess.room:
             await sess.room.leave(sess)
         rid = self._new_room_id()
@@ -443,6 +512,14 @@ class Hub:
         room = self.rooms.get(str(p.get("id", "")))
         if room is None:
             return rc({"not_found": True, "success": False})
+        comeback = bool(room.members.get(sess.player_id, {}).get("suspended"))
+        if comeback:
+            log.info("Rejoin: %s vuelve a la sala %s (fase %s, turno %s)", sess.player_id, room.id, room.phase,
+                     room.turn)
+            room.members[sess.player_id].pop("suspended", None)
+            room.members[sess.player_id].pop("kept_until", None)       # back in time: the seat isn't given up
+        else:
+            await self.give_up_kept(sess.player_id, keep=room)
         if room.members.get(sess.player_id, {}).get("replaced"):
             return rc({"full": True, "success": False})   # left mid-match: an AI plays their role until it ends
         if not room.has_space() and sess.player_id not in room.members:
@@ -452,6 +529,12 @@ class Hub:
         sid = room.join(sess)
         res = room.settings_result()
         res.update({"success": True, "subscribed": {room.topic: sid}})
+        if comeback and sess.player_id in room.replay_log:
+            sess.replay = {"i": 0, "wait": None, "early": []}
+            log.info("Rejoin: empieza la puesta al dia de %s: %s mensajes grabados", sess.player_id,
+                     len(room.replay_log[sess.player_id]))
+            asyncio.ensure_future(room.replay_run(sess))
+            return rc(res)
         await room.announce_enter(sess)
         return rc(res)
 
@@ -548,6 +631,9 @@ class Room:
         self.assault = False       # there was an Assault order this turn
         self.open_seats = 0        # seats the host keeps for humans (kicking an AI)
         self.bot_task = None
+        self.replay_log = {}       # player_id -> what they got this match, to replay it if they rejoin (record_event)
+        self.grace = {}            # phase -> wait for a rejoining player's game before it starts (waiting_handover)
+        self.acting = False        # between StartActionPhase and the turn's transition
         self.match_order = []      # player order frozen when the match starts (the game keeps its own list)
         self.taking_orders = False # between StartCommandPhase and StartActionPhase (AI orders for this turn are ready)
         self.vote = None           # surrender vote running: {"from", "waiting", "message", "task"}
@@ -981,6 +1067,45 @@ class Room:
         pid = sess.player_id
         if pid not in self.members:
             return
+        m = self.members[pid]
+        if m.get("covering") and self.phase not in ("lobby", "ended") and not self.recorded:
+            # the AI already covers them (they dropped, maybe came back and dropped again)
+            self.sessions.pop(pid, None)
+            self.hub.unsubscribe(sess, self.topic)
+            if sess.room is self:
+                sess.room = None
+            m.pop("handover", None)
+            if disconnected:
+                m["suspended"] = True
+                self.keep_seat(pid)
+                log.info("Sala %s: %s desconectado otra vez; la IA sigue con su papel", self.id, pid)
+                return
+            # they give the seat up for good: the AI keeps the role until the end, as when someone leaves
+            m.pop("covering", None)
+            m.pop("suspended", None)
+            m["replaced"] = True
+            self.record_quitter(pid)
+            log.info("Sala %s: %s no vuelve; la IA se queda con su papel", self.id, pid)
+            self.refresh_vars()
+            return
+        if disconnected and self.phase not in ("lobby", "ended") and not self.recorded \
+                and not m.get("bot"):
+            # keep the seat. With other people playing an AI covers the role meanwhile; alone, the
+            # match waits.
+            m["suspended"] = True
+            self.sessions.pop(pid, None)
+            self.hub.unsubscribe(sess, self.topic)
+            if sess.room is self:
+                sess.room = None
+            log.info("Sala %s: %s desconectado, asiento guardado (fase %s, turno %s)",
+                     self.id, pid, self.phase, self.turn)
+            # The loss is saved now, so it reaches their PC with the launcher's sync and survives a server restart;
+            # if they come back and finish the match, its real result replaces it
+            self.record_quitter(pid, provisional=True)
+            self.keep_seat(pid)
+            if self.humans():
+                await self.cover_with_ai(pid)
+            return
         if self.phase not in ("lobby", "ended") and not self.recorded and not self.members[pid].get("bot"):
             if any(h != pid for h in self.humans()):
                 # Leaves mid-match (quits, closes the game, loses the connection...) while other people are
@@ -1011,6 +1136,119 @@ class Room:
                                      "OwnerId": self.owner, "OwnerName": owner["name"]})
         if self.phase not in ("lobby", "ended"):
             await self.check_phase_complete()
+
+    # ---- record what each player gets during a match and replay it when they come back
+    def record_event(self, topic, kw, var, exclude, eligible):
+        ctl = kw.get("Control") if isinstance(kw, dict) else None
+        # the recording starts at the countdown, so a returning player's game goes through the same start as everyone
+        if isinstance(ctl, dict) and ("StartCountDown" in ctl or ("StartMatch" in ctl and not self.replay_log)):
+            self.replay_log = {pid: [] for pid, m in self.members.items() if not m.get("bot")}
+        rec = self.replay_log
+        if not rec or (isinstance(kw, dict) and kw.get("tag") == "cursor"):
+            return
+        kw_snap = json.loads(json.dumps(kw))
+        var_snap = json.loads(json.dumps(var)) if var is not None else None
+        for pid, entries in rec.items():
+            if eligible is not None and pid not in eligible:
+                continue
+            if exclude is not None and exclude.player_id == pid:
+                continue
+            entries.append(("ev", topic, kw_snap, var_snap))
+
+    async def replay_call(self, sess, name, p=None):
+        """A phase call from a player who is catching up: answered here without touching the match (it is an old
+        turn's). A ready call lets the phase start the replay was holding go (REPLAY_PACE). Returns the answer, or
+        None (not catching up) to go on as usual."""
+        rp = sess.replay
+        if rp is None:
+            return None
+        if name == "SetActionPhase":
+            # orders given in the last replayed command phase may be for the live one (the game's own timer or
+            # its idle penalty): kept, and passed on if the role is handed back in that same phase (replay_run)
+            rp["orders"] = p
+        if rp["wait"] == name:
+            rp["wait"] = None
+            rp["cleared"] = rp["i"]                         # the held phase start can go now
+            asyncio.ensure_future(self.replay_run(sess))
+        elif name in REPLAY_PACE.values():
+            rp["early"].append(name)                        # ready before the replay got there: kept for it
+        return rc({})
+
+    async def catch_up_signal(self, sess, on):
+        """Tells the returning player's plugin that catching up starts or ends (CrimeSightRevivalRejoin.cs: while it
+        runs, dialogue is skipped, the game runs faster and input is blocked). Sent only to them, outside the recording."""
+        sid = sess.sub_for(self.topic)
+        if sid is None or sess.ws.closed:
+            return
+        self.hub.next_pub += 1
+        data = {"On": "1" if on else "0"}
+        if on:
+            data["Turns"] = str(max(1, int(self.turn or 1)))    # how far the replay goes: the plugin speeds up later ones
+        await sess.send([EVENT, sid, self.hub.next_pub, {}, [], {"Control": {"CsrCatchUp": data}}])
+
+    async def replay_run(self, sess):
+        rp = sess.replay
+        await asyncio.sleep(0.3)        # after the RESULT of the call that let it go on
+        entries = self.replay_log.get(sess.player_id, [])
+        if not rp.get("entered") and entries:
+            # "Enter" first, with the room as it was when the match started: the game takes the stage layout's seed
+            # from it (NetworkManager.UpdateRandomSeed with the key it names) and it adds the player to the room
+            rp["entered"] = True
+            await self.catch_up_signal(sess, True)
+            var = next((e[3] for e in entries if e[0] == "ev"), None)
+            sid = sess.sub_for(self.topic)
+            if sid is not None:
+                self.hub.next_pub += 1
+                kw = {"Control": {"Enter": {"PlayerId": sess.player_id, "PlayerName": sess.name, "RandomSeed": "random_seed"}}}
+                await sess.send([EVENT, sid, self.hub.next_pub, {"var": var} if var else {}, [], kw])
+        while sess.replay is rp and rp["wait"] is None:
+            if sess.ws.closed:
+                sess.replay = None
+                return
+            if rp["i"] >= len(entries):
+                log.info("Rejoin: %s puesto al dia (%s mensajes)", sess.player_id, rp["i"])
+                sess.replay = None
+                m = self.members.get(sess.player_id, {})
+                if m.get("covering") and self.taking_orders and rp.get("last") == "StartCommandPhase":
+                    # caught up during a command phase: the role is theirs at once, and the orders the AI had
+                    # planned for it this turn are dropped (they give their own; the action phase waits for them)
+                    (self.bot_orders or {}).pop(sess.player_id, None)
+                    await self.hand_back(sess.player_id)
+                    if rp.get("orders") is not None:
+                        # their game already gave this phase's orders while the replay was finishing
+                        log.info("Rejoin: %s ya dio sus ordenes de este turno durante la puesta al dia: van a la partida",
+                                 sess.player_id)
+                        await self.p_SetActionPhase(sess, rp["orders"])
+                elif m.get("covering"):
+                    # in the middle of the actions or a transition: the AI keeps the role until their game is ready
+                    # for the next command phase (covered_call). Their game stays fast until then: at normal speed it
+                    # would finish this action phase well after the others and never be ready in time again.
+                    m["handover"] = True
+                    log.info("Rejoin: %s sigue rapido hasta la proxima fase de ordenes", sess.player_id)
+                else:
+                    await self.catch_up_signal(sess, False)
+                return
+            _, topic, kw, var = entries[rp["i"]]
+            what = list(kw["Control"])[0] if isinstance(kw.get("Control"), dict) else kw.get("tag")
+            need = REPLAY_PACE.get(what)
+            if need and rp.get("cleared") != rp["i"]:
+                if need in rp["early"]:
+                    rp["early"].remove(need)
+                else:
+                    rp["wait"] = need                       # held until the game says it is ready (replay_call)
+                    return
+            if what in REPLAY_INPUT:
+                await asyncio.sleep(1.0)    # the game is in that phase (orders, accusation) before what follows arrives
+            if what == "StartCommandPhase":
+                rp["orders"] = None         # orders given before this were for an earlier turn (cleared before sending:
+                                            # the game may answer while it is being sent)
+            if what in REPLAY_PACE or what in REPLAY_INPUT:
+                rp["last"] = what
+            sid = sess.sub_for(topic)
+            if sid is not None:
+                self.hub.next_pub += 1
+                await sess.send([EVENT, sid, self.hub.next_pub, {"var": var} if var is not None else {}, [], kw])
+            rp["i"] += 1
 
     async def replace_with_ai(self, sess):
         """A player leaves mid-match while other people are still playing. The loss is recorded for them now
@@ -1052,15 +1290,115 @@ class Room:
         await self.start_if_prepared()      # if they left while the match was loading
         await self.check_phase_complete()
 
-    def record_quitter(self, pid):
-        """Loss for a player who left a match that goes on without them (no points, no action bonuses)."""
+    def keep_seat(self, pid):
+        """A dropped player's seat is kept for KEPT_SECONDS; after that it is given up (_expire_kept)."""
+        until = time.time() + KEPT_SECONDS
+        self.members[pid]["kept_until"] = until
+        asyncio.ensure_future(self._expire_kept(pid, until))
+
+    async def _expire_kept(self, pid, until):
+        await asyncio.sleep(KEPT_SECONDS)
+        m = self.members.get(pid)
+        if (m is None or self.hub.rooms.get(self.id) is not self or not m.get("suspended")
+                or m.get("kept_until") != until or self.phase in ("lobby", "ended") or self.recorded):
+            return          # back, gone, given up or a newer drop (with its own time)
+        log.info("Sala %s: %s no ha vuelto en %s min: pierde el asiento", self.id, pid, KEPT_SECONDS // 60)
+        m.pop("suspended", None)
+        m.pop("kept_until", None)
+        if m.get("covering"):
+            # others are playing: the AI keeps the role until the end, as when someone leaves for good
+            m.pop("covering", None)
+            m.pop("handover", None)
+            m["replaced"] = True
+            self.record_quitter(pid)        # the provisional abandon becomes final
+            self.refresh_vars()
+            return
+        # alone (the match was waiting for them): it ends as a forfeit, as leaving a match alone always did
+        await self.leave(types.SimpleNamespace(player_id=pid, subs={}, room=None, sub_for=lambda topic: None))
+
+    async def cover_with_ai(self, pid):
+        """A player drops out mid-match while other people are playing. An AI plays their role, as when
+        someone leaves, but the seat stays theirs: if they come back they get the role again (hand_back)."""
+        m = self.members[pid]
+        log.info("Sala %s: %s se desconecta a mitad de partida; una IA lleva su papel hasta que vuelva", self.id, m["name"])
+        tag = ai.BOT_NAMES.get(str(self.owner_lang() or "").upper(), ai.BOT_NAMES["EN"])[0]
+        m["human_name"] = m["name"]
+        m["name"] = f"{m['human_name']} ({tag})"
+        m.update({"bot": True, "covering": True, "ready": True, "slot": None, "difficulty": self.support_level()})
+        self.reference.pop(pid, None)
+        for got in self.pending.values():
+            if isinstance(got, dict):
+                got.pop(pid, None)
+        if self.owner == pid and self.humans():
+            self.owner = self.humans()[0]
+        self.log_call("left", self.turn, pid)
+        # only to the others: it would also go into the recording the player gets when they come back
+        await self.control_to([p for p in self.sessions if p != pid], "CsrReplaced",
+                              {"PlayerId": pid, "PlayerName": m["human_name"], "NewName": m["name"]})
+        if self.vote:
+            if self.vote["from"] == pid:
+                await self.end_vote("cancel", pid)
+            elif pid in self.vote["waiting"]:
+                self.vote["waiting"].discard(pid)
+                if not self.vote["waiting"]:
+                    await self.team_forfeit()
+        if self.taking_orders and self.turn_ref:
+            self.plan_bots(self.turn_ref, only=pid)
+        if not self.bot_task or self.bot_task.done():
+            self.bot_task = asyncio.ensure_future(self._bot_heartbeat())
+        self.refresh_vars()
+        await self.start_if_prepared()
+        await self.check_phase_complete()
+
+    async def covered_call(self, sess, name, p=None):
+        """A phase call from a player who is back but whose role the AI still plays. Their game makes
+        its usual calls, but the match doesn't wait for them: stored, a late one would count for the next phase and
+        start it before everyone was ready. They are ignored, except the one that hands the role back: their game
+        says it is ready for a command phase that hasn't started yet. Returns the answer, or None to go on as usual."""
+        m = self.members.get(sess.player_id, {})
+        if not m.get("covering"):
+            return None
+        if name == "SetCommandPhase" and m.get("handover") and not self.taking_orders:
+            await self.hand_back(sess.player_id)
+            return None         # from here on it is an ordinary call: the command phase waits for them too
+        if name == "SetTurnEnd" and m.get("handover") and self.acting:
+            # their game finished this turn's actions: the transition waits for it too (waiting_handover), or it would
+            # reach their game before it is ready and be ignored
+            self.pending.setdefault("turnend", {})[sess.player_id] = p
+            await self.check_phase_complete()
+            return rc({})
+        log.info("Rejoin: %s de %s ignorada: la IA lleva su papel", name, sess.player_id)
+        return rc({})
+
+    async def hand_back(self, pid):
+        """A player the AI covered is back and caught up: from now on they play their role again. Called when their
+        game says it is ready for the next command phase, before it starts (covered_call), or at once if they caught
+        up during a command phase (replay_run)."""
+        m = self.members[pid]
+        for k in ("bot", "covering", "handover", "suspended", "slot", "difficulty"):
+            m.pop(k, None)
+        m["name"] = m.pop("human_name", m["name"])
+        log.info("Sala %s: %s vuelve a llevar su papel", self.id, m["name"])
+        self.log_call("rejoined", self.turn, pid)
+        self.refresh_vars()
+        others = [p for p in self.sessions if p != pid]
+        if others:
+            await self.control_to(others, "CsrRejoined", {"PlayerId": pid, "PlayerName": m["name"]})
+        sess = self.sessions.get(pid)
+        if sess is not None:
+            await self.catch_up_signal(sess, False)
+
+    def record_quitter(self, pid, provisional=False):
+        """Loss for a player who left a match that goes on without them (no points, no action bonuses).
+        provisional: they dropped out and may come back; the match's real result replaces it then (stats)."""
         m = self.members[pid]
         role = int(m["role"])
         u = self.hub.api.s.user(pid)
         pts = stats.record_match(u, role, "abandon", [], self.current_stage or self.settings.get("stage", ""),
-                                 match_id=getattr(self, "match_id", None), level=self.level(), finish="abandon")
-        log.info("Sala %s: %s (%s) ABANDONA, +%s puntos -> %s", self.id, m["name"], ROLE_KEY.get(role, role),
-                 pts, stats.summary(u))
+                                 match_id=getattr(self, "match_id", None), level=self.level(), finish="abandon",
+                                 provisional=provisional)
+        log.info("Sala %s: %s (%s) ABANDONA%s, +%s puntos -> %s", self.id, m["name"], ROLE_KEY.get(role, role),
+                 " (provisional: puede volver)" if provisional else "", pts, stats.summary(u))
         self.log_call("awarded", pid, "abandon", [], pts)
         self.hub.api.s.save()
 
@@ -1139,7 +1477,9 @@ class Room:
         await self.hub.emit(self.topic, {"Control": {cmd: data}}, var=self.vars, eligible=set(pids))
 
     def humans(self):
-        return [pid for pid in self.members if pid in self.sessions and not self.sessions[pid].ws.closed]
+        # a player the AI covers (back or not) or who is still catching up isn't waited for (rejoin)
+        return [pid for pid in self.members if pid in self.sessions and not self.sessions[pid].ws.closed
+                and not self.members[pid].get("bot") and self.sessions[pid].replay is None]
 
     def stage_wait(self, starting=False):
         """Players waited for before the match can start, because they don't have (yet) the chosen custom
@@ -1830,9 +2170,37 @@ class Room:
         await self.check_phase_complete()
         return rc({})
 
+    def waiting_handover(self, phase):
+        """Someone is back and caught up, waiting to get their role back, and their game hasn't said yet that it is
+        ready for this phase ("command": the next command phase; "turnend": the turn's actions are over), because
+        another game got there first. It gets up to HANDOVER_GRACE seconds: otherwise the phase would reach their game
+        before it is ready, or, if their game were always a bit behind, the AI would keep their role turn after turn."""
+        late = [p for p, mb in self.members.items() if mb.get("handover") and p in self.sessions
+                and not self.sessions[p].ws.closed and p not in self.pending.get(phase, {})]
+        g = self.grace.setdefault(phase, {"task": None, "over": False})
+        if not late or g["over"]:
+            return False
+        if g["task"] is None:
+            log.info("Sala %s: esperando hasta %s s a %s (%s) para devolverle su papel", self.id, HANDOVER_GRACE, late,
+                     phase)
+            g["task"] = asyncio.ensure_future(self._handover_grace(phase))
+        return True
+
+    async def _handover_grace(self, phase):
+        await asyncio.sleep(HANDOVER_GRACE)
+        self.grace.setdefault(phase, {"task": None, "over": False})["over"] = True
+        await self.check_phase_complete()
+
+    def _grace_done(self, phase):
+        g = self.grace.pop(phase, None)
+        task = g and g["task"]
+        if task is not None and task is not asyncio.current_task():     # not from inside itself
+            task.cancel()
+
     async def check_phase_complete(self):
-        if "command" in self.pending and self._complete("command"):
+        if "command" in self.pending and self._complete("command") and not self.waiting_handover("command"):
             self.pending.pop("command")
+            self._grace_done("command")
             ref = next(iter(self.reference.values()), {})
             self.turn = int(ref.get("turn", self.turn + 1)) if isinstance(ref, dict) else self.turn + 1
             self.vars["random_seed"] = random.randint(1, 2**31 - 1)
@@ -1857,9 +2225,12 @@ class Room:
             await self.control("StartCommandPhase", {"Turn": self.turn, "Data": data, "RandomSeed": "random_seed"})
         if "action" in self.pending and self._complete("action"):
             data = self.build_action_data(self.pending.pop("action"))
+            self.acting = True
             await self.control("StartActionPhase", {"Turn": self.turn, "Data": data})
-        if "turnend" in self.pending and self._complete("turnend"):
+        if "turnend" in self.pending and self._complete("turnend") and not self.waiting_handover("turnend"):
             self.pending.pop("turnend")
+            self._grace_done("turnend")
+            self.acting = False
             ref = next(iter(self.reference.values()), {})
             ref = ref if isinstance(ref, dict) else {}
             try:
@@ -2610,7 +2981,7 @@ class Room:
     def _record_players(self, winner, extra, quitter, reason, draws=frozenset()):
         quitters = {quitter} if isinstance(quitter, str) else set(quitter or ())
         for pid, m in self.members.items():
-            if m.get("bot"):
+            if m.get("bot") and not m.get("covering"):
                 continue
             role = int(m["role"])
             side = "sherlock" if role in (ROLE_DETECTIVE, ROLE_WATSON) else "moriarty"
@@ -2618,6 +2989,9 @@ class Room:
             if pid in draws:
                 outcome = "draw"
             if pid in quitters:
+                outcome = "abandon"
+            if m.get("covering") and (pid not in self.sessions or self.sessions[pid].ws.closed):
+                # dropped out and didn't come back: their provisional abandon becomes final
                 outcome = "abandon"
             acts = list(extra.get(role, [])) + list(extra.get(pid, [])) + sorted(self.events.get(pid, ()))
             u = self.hub.api.s.user(pid)

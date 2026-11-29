@@ -51,7 +51,9 @@ class Store:
         if os.path.isfile(path):
             with open(path, encoding="utf-8") as f:
                 self.db.update(json.load(f))
-        self.sessions = {}  # ssid -> player_id (in memory)
+        # ssid -> player_id. Saved with the rest: a game that stays open while its host's server restarts (End
+        # session, then Host again) still uses the login it got before, and is let in without signing in again
+        self.sessions = self.db.setdefault("logins", {})
         for k in [k for k in self.db["users"] if k.startswith("bot")]:   # leftovers from old versions
             self.db["users"].pop(k)
         self._migrate_ids()
@@ -91,6 +93,13 @@ class Store:
             with open(tmp, "w", encoding="utf-8") as f:
                 json.dump(self.db, f, indent=1, ensure_ascii=False)
             os.replace(tmp, self.path)
+
+    def add_login(self, ssid, player_id, keep=3):
+        """A new login for that player; only their newest few are kept (each time the game starts it signs in)."""
+        mine = [k for k, v in self.sessions.items() if v == player_id]
+        for k in mine[:max(0, len(mine) - keep + 1)]:
+            self.sessions.pop(k)
+        self.sessions[ssid] = player_id
 
     def account_by_platform(self, platform, pid):
         return self.db["accounts"].get(f"{platform}:{pid}")
@@ -145,12 +154,12 @@ class Api:
         if acc is None:
             raise ApiError("ACC-102", "Cuenta desconocida en este servidor.")
         new_ssid = secrets.token_hex(16)
-        self.s.sessions[new_ssid] = acc["player_id"]
+        self.s.add_login(new_ssid, acc["player_id"])
         u = self.s.user(acc["player_id"])
         if p.get("lang"):
             # game language: used by the launcher (to translate itself) and the AI names
             u["lang"], u["lang_time"] = str(p["lang"]).upper(), int(time.time())
-            self.s.save()
+        self.s.save()
         return {"ssid": new_ssid, "player_id": acc["player_id"],
                 "user_create": 0 if u["name"] else 1,
                 "suspended": "", "message": "",
@@ -162,7 +171,8 @@ class Api:
                 "campaign_entries": list(EVENT_CAMPAIGNS)}
 
     def account_SignOut(self, p, ssid):
-        self.s.sessions.pop(ssid, None)
+        if self.s.sessions.pop(ssid, None) is not None:
+            self.s.save()
         return {}
 
     def account_GetPlayerIdByPlatformId(self, p, ssid):
@@ -244,7 +254,14 @@ class Api:
     def match_ListRooms(self, p, ssid):
         hub = self.hub
         rooms = []
-        for r in (hub.public_rooms() if hub else [])[: int(p.get("limit", 50) or 50)]:
+        found = hub.public_rooms() if hub else []
+        # Going back to a match it dropped out of, the game first asks for that room by id (mid-match and maybe
+        # private): only the player whose seat it keeps gets it
+        pid = self.s.sessions.get(ssid)
+        if hub and p.get("id") and hub.rooms.get(str(p["id"])) is not None \
+                and hub.rooms[str(p["id"])].members.get(pid, {}).get("suspended"):
+            found = [hub.rooms[str(p["id"])]]
+        for r in found[: int(p.get("limit", 50) or 50)]:
             info = r.settings_result()
             info["capacity"] = int(r.settings.get("capacity", 1))
             info.update({"owner_name": r.members.get(r.owner, {}).get("name", ""), "available": r.has_space(),
@@ -345,14 +362,17 @@ async def handle_sync(request):
 
 
 async def handle_match(request):
-    """GET /revival/match?platform_id=... -> {"match": {"role", "match_id", "stage", "level"} or null}.
+    """GET /revival/match?platform_id=... -> {"match": {"role", "match_id", "stage", "level"} or null,
+    "kept": room id of a match they dropped out of and can rejoin, or null}.
     A guest's launcher checks it during the match: if the host disappears midway, it counts
     as a win for whoever stays (the server can't record it because it is gone)."""
     platform_id = str(request.query.get("platform_id", ""))
     if not platform_id.isdigit():
         return web.json_response({"error": "platform_id"}, status=400)
     pid, _ = derived_ids(3, platform_id)
-    return web.json_response({"match": request.app["hub"].match_state(pid, request.remote or "")})
+    hub = request.app["hub"]
+    return web.json_response({"match": hub.match_state(pid, request.remote or ""),
+                              "kept": hub.suspended_room(pid) or None})
 
 
 async def handle_roster(request):
@@ -677,6 +697,15 @@ class BackgroundServer:
         """The room's mods (the host's launcher changes them and answers the offers)."""
         return self.app["room"]
 
+    def kept(self, steam_id):
+        """The match seat this server keeps for that player after their game closed mid-match:
+        (room id, seconds left, an AI plays for them meanwhile), or None (match.Hub.kept_info)."""
+        try:
+            pid, _ = derived_ids(3, str(steam_id))
+            return self.app["hub"].kept_info(pid)
+        except Exception:  # noqa: BLE001
+            return None
+
     @property
     def models(self):
         """The room's 3D models and animations (same as the mods)."""
@@ -689,6 +718,13 @@ class BackgroundServer:
 
     def stop(self):
         if self.thread and self.thread.is_alive():
+            try:
+                if asyncio.run_coroutine_threadsafe(self.app["hub"].close_kept(), self.loop).result(10):
+                    # a guest's launcher counts a win for them if the server disappears mid-match (it checks every
+                    # 3 s): it gets to see the match is over first, so the result just recorded is the one that counts
+                    time.sleep(4)
+            except Exception:  # noqa: BLE001 - closing must never get stuck
+                log.exception("Fallo cerrando las partidas con asientos guardados")
             self.loop.call_soon_threadsafe(self.loop.stop)
             self.thread.join(10)
 
