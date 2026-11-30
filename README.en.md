@@ -109,8 +109,9 @@ With the launcher's **"Your progress"** button you can:
   you're missing, so nothing is ever duplicated.
 - Turn on **automatic backup** to a OneDrive, Google Drive or Dropbox folder: a copy is saved after every
   session and, on another PC, your progress comes back by itself when you choose the same folder.
-- **Reset profile…** deletes all your matches, wins and points and starts from zero. Servers and friends'
-  PCs drop your old profile the next time they sync with you, so it never comes back. It can't be undone.
+- **Reset profile…** deletes all your matches, wins, points and tutorial progress and starts from zero.
+  Servers and friends' PCs drop your old profile the next time they sync with you, so it never comes back.
+  It can't be undone.
 
 Steam Cloud isn't used, because each game's cloud storage is controlled by its publisher.
 
