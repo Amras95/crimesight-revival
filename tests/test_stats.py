@@ -132,5 +132,56 @@ class MergeProfiles(unittest.TestCase):
         self.assertEqual(len(self.a["history"]), before)
 
 
+def played_long_ago(user, seconds=1000):
+    """Moves every match of a profile back in time (record_match stamps them with the current time)."""
+    for h in user["history"]:
+        h["time"] -= seconds
+    return user
+
+
+class ResetProfile(unittest.TestCase):
+    def setUp(self):
+        self.old = {}
+        S.record_match(self.old, S.DETECTIVE, "win", [HEAL], match_id="m1", level="hard")
+        S.record_match(self.old, S.CRIMINAL, "lose", match_id="m2", level="normal")
+        played_long_ago(self.old)
+        self.old.update(name="Ashen", progress=3, tutorial_step=10, config={"a": 1}, config_time={"a": 1})
+        self.reset = S.reset_profile(dict(self.old))     # the same profile, reset
+
+    def assertBlank(self, user):
+        self.assertEqual(user["history"], [])
+        self.assertEqual(total(user, S.DETECTIVE) + total(user, S.CRIMINAL), 0)
+        self.assertEqual((user["progress"], user["tutorial_step"], user["name"], user["config"]), (0, 0, "", {}))
+
+    def test_reset_wipes_the_profile(self):
+        self.assertBlank(self.reset)
+        self.assertTrue(self.reset["reset"])
+
+    def test_an_old_copy_brings_nothing_back(self):
+        # a friend's PC, a backup or an old save file meets the reset profile
+        S.merge_into(self.reset, S.export_profile(self.old))
+        self.assertBlank(self.reset)
+
+    def test_a_server_holding_the_old_copy_wipes_it(self):
+        # the player syncs with a server that still has the old profile (/revival/sync uses prefer_other)
+        server_copy = dict(self.old)
+        S.merge_into(server_copy, S.export_profile(self.reset), prefer_other=True)
+        self.assertBlank(server_copy)
+        self.assertEqual(server_copy["reset"], self.reset["reset"])
+
+    def test_matches_after_the_reset_are_kept(self):
+        S.record_match(self.reset, S.WATSON, "win", match_id="new", level="easy")
+        S.merge_into(self.reset, S.export_profile(self.old))
+        self.assertEqual([h["mid"] for h in self.reset["history"]], ["new"])
+        self.assertEqual(total(self.reset, S.WATSON), 200)
+
+    def test_the_newest_reset_wins(self):
+        older = S.reset_profile({}, when=self.reset["reset"] - 500)
+        S.merge_into(older, S.export_profile(self.reset))
+        self.assertEqual(older["reset"], self.reset["reset"])
+        S.merge_into(self.reset, S.export_profile(older))
+        self.assertEqual(self.reset["reset"], older["reset"])
+
+
 if __name__ == "__main__":
     unittest.main()
