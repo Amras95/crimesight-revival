@@ -1,11 +1,11 @@
 """
 Creates dist/CrimeSightRevival.exe (Windows) or dist/CrimeSightRevival (Linux / Steam Deck) with
-PyInstaller (used by crear_exe.bat and GitHub Actions).
+PyInstaller (used by build_exe.bat and GitHub Actions).
 
   python tools/build_exe.py            -> "dev" version (doesn't update itself)
   python tools/build_exe.py 1.1.12     -> published version (updates from GitHub)
 
-The .exe contains no Konami file: keys and illustrations are read from each person's game.
+The .exe contains no Konami files: keys and illustrations are read from each person's game.
 """
 import os, sys
 
@@ -50,7 +50,7 @@ def crypto_binaries():
         if "SelfTest" not in f:
             out.append((f, os.path.relpath(os.path.dirname(f), os.path.dirname(base))))
     if not out:
-        sys.exit("No encuentro las librerias nativas de pycryptodome (pip install pycryptodome)")
+        sys.exit("Cannot find the pycryptodome native libraries (pip install pycryptodome)")
     return out
 
 
@@ -68,8 +68,8 @@ def check_exe(path):
     names = {n.replace("\\", "/") for n in CArchiveReader(path).toc}
     missing = [r for r in REQUIRED if not any(n.startswith(r) for n in names)]
     if missing:
-        sys.exit(f"ERROR: al ejecutable le faltan {missing}. No se publica.")
-    print("Comprobado: el ejecutable lleva las librerias de cifrado y de las ilustraciones.")
+        sys.exit(f"ERROR: the executable is missing {missing}. Not publishing.")
+    print("Checked: the executable carries the crypto and artwork libraries.")
 
 
 import PyInstaller.__main__  # noqa: E402
@@ -80,4 +80,4 @@ finally:
         open(vfile, "w", encoding="utf-8").write(src)   # don't leave the version written in the code
 exe = os.path.join("dist", "CrimeSightRevival.exe" if os.name == "nt" else "CrimeSightRevival")
 check_exe(exe)
-print(f"\nListo: {exe} (version {version})")
+print(f"\nDone: {exe} (version {version})")

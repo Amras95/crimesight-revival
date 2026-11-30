@@ -1,12 +1,12 @@
 """
 CRIMESIGHT Revival - prepares "messy" mod images.
 
-People don't always upload one clean sticker per file: sometimes it is a sheet with many
-stickers in a grid, with a coloured background, or a JPG without transparency. Here it:
+People don't always upload one clean stamp per file: sometimes it is a sheet with many
+stamps in a grid, with a coloured background, or a JPG without transparency. Here it:
 
   1. splits the sheet into pieces, cutting along the "empty" rows and columns (transparent or
      a single colour). It only cuts if the pieces come out a similar size, so as not to split a
-     sticker that has a loose ornament (some "zZZ", a star...);
+     stamp that has a loose ornament (some "zZZ", a star...);
   2. removes each piece's background if it has no transparency and its border is one or a few colours
      (flood-filling from the border, so the black of clothes or eyes, which is inside the
      outline, isn't touched). A photo or a drawing with a varied background is left as is;
@@ -114,7 +114,7 @@ def _border_palette(img):
 
 def _remove_background(img):
     """Removes the background of a piece without transparency. Two attempts:
-    1) die-cut sticker (with a white outline, the most common): everything that is NOT white is filled from the border,
+    1) die-cut stamp (with a white outline, the most common): everything that is NOT white is filled from the border,
        so the outline acts as a wall and the inside (black clothes, eyes) stays;
     2) plain background: what is connected to the border and has the border's dominant colour is removed."""
     out = _diecut(img)

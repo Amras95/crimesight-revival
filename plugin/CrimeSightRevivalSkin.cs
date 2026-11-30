@@ -69,11 +69,11 @@ namespace CrimeSightRevival.Mods
                     }
                     if (sk.Panel == null) continue;
                     if (sk.Font == null) sk.Font = ModOffer.GameFont();
-                    Plugin.L.LogInfo("[Ventanas] aspecto del juego: fondo " + sk.Panel.name + ", boton " + sk.BtnMain.name);
+                    Plugin.L.LogInfo("[Windows] game look: background " + sk.Panel.name + ", button " + sk.BtnMain.name);
                     return sk;
                 }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Ventanas] no pude copiar el aspecto del juego: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Windows] could not copy the game's look: " + e.Message); }
             return null;
         }
 
@@ -198,8 +198,8 @@ namespace CrimeSightRevival.Mods
                 copy.localScale = rt.localScale; copy.localRotation = rt.localRotation;
                 at = copy;
             }
-            Plugin.L.LogInfo($"[Ventanas] {chain.Count} contenedores copiados; escala del juego " +
-                             (gameScaler != null ? $"{gameScaler.referenceResolution.x:0}x{gameScaler.referenceResolution.y:0}" : "no encontrada"));
+            Plugin.L.LogInfo($"[Windows] {chain.Count} containers copied; game scale " +
+                             (gameScaler != null ? $"{gameScaler.referenceResolution.x:0}x{gameScaler.referenceResolution.y:0}" : "not found"));
             return at;
         }
 
@@ -231,9 +231,9 @@ namespace CrimeSightRevival.Mods
                 var delta = screen - mid;
                 delta.z = 0;
                 go.transform.position += delta;
-                Plugin.L.LogInfo($"[Ventanas] ventana centrada (movida {delta.x:0},{delta.y:0}; marco {frame.rect.width:0}x{frame.rect.height:0})");
+                Plugin.L.LogInfo($"[Windows] window centred (moved {delta.x:0},{delta.y:0}; frame {frame.rect.width:0}x{frame.rect.height:0})");
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Ventanas] no pude centrar la ventana: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Windows] could not centre the window: " + e.Message); }
         }
 
         public static GameWindow Create(Transform parent)
@@ -290,12 +290,12 @@ namespace CrimeSightRevival.Mods
                     w.BodyBox = w.Body.rectTransform.parent.GetComponent<RectTransform>();
                     w._light.SetActive(false); w._red.SetActive(false);
                     Center(go, parent);
-                    Plugin.L.LogInfo($"[Ventanas] ventana del juego clonada: boton {w.BtnSize.x:0}x{w.BtnSize.y:0}, " +
-                                     $"recuadro {w.BodyBox.rect.width:0}x{w.BodyBox.rect.height:0}");
+                    Plugin.L.LogInfo($"[Windows] game window cloned: button {w.BtnSize.x:0}x{w.BtnSize.y:0}, " +
+                                     $"box {w.BodyBox.rect.width:0}x{w.BodyBox.rect.height:0}");
                     return w;
                 }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Ventanas] no pude clonar la ventana del juego: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Windows] could not clone the game window: " + e.Message); }
             return null;
         }
 

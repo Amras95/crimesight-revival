@@ -35,7 +35,7 @@ namespace CrimeSightRevival.Mods
         {
             var c = LoadCustom(id);
             if (c == null) return null;
-            var root = new GameObject("CSR_Vista_" + id);
+            var root = new GameObject("CSR_Preview_" + id);
             root.layer = layer;
             var baseMat = HumanMaterial();
             foreach (var p in c.model.parts)
@@ -62,7 +62,7 @@ namespace CrimeSightRevival.Mods
                 if (p.nrm == null) mesh.RecalculateNormals();
                 mesh.RecalculateBounds();
                 made.Add(mesh);
-                var go = new GameObject("CSR_Vista_" + p.name);
+                var go = new GameObject("CSR_Preview_" + p.name);
                 go.layer = layer;
                 go.transform.SetParent(root.transform, false);
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
@@ -134,8 +134,8 @@ namespace CrimeSightRevival.Mods
             if (_fits.TryRemove(fk, out var done))
             {
                 c.fitted[key] = done.fit;
-                if (done.fit != null) Plugin.L.LogInfo($"[Modelos] {id} en {key}: {done.report}");
-                else Warn("fitc" + key + id, $"[Modelos] {id} en {key}: {done.report}");
+                if (done.fit != null) Plugin.L.LogInfo($"[Models] {id} on {key}: {done.report}");
+                else Warn("fitc" + key + id, $"[Models] {id} on {key}: {done.report}");
                 return true;
             }
             if (_fitting.ContainsKey(fk)) return false;
@@ -157,7 +157,7 @@ namespace CrimeSightRevival.Mods
             System.Threading.Tasks.Task.Run(() =>
             {
                 try { var f = Humanoid.Retarget(model, game, out var report); _fits[fk] = (f, report); }
-                catch (Exception e) { _fits[fk] = (null, "no pude adaptarlo: " + e.Message); }
+                catch (Exception e) { _fits[fk] = (null, "could not fit it: " + e.Message); }
                 finally { _fitting.TryRemove(fk, out _); }
             });
             return false;
@@ -204,7 +204,7 @@ namespace CrimeSightRevival.Mods
                     }
                 }
             }
-            catch (Exception e) { Warn("bakedr" + key, "[Modelos] reposo grabado de " + key + ": " + e.Message); b = null; }
+            catch (Exception e) { Warn("bakedr" + key, "[Models] recorded idle pose of " + key + ": " + e.Message); b = null; }
             if (b != null) _baked[key] = b;
             return b;
         }
@@ -245,10 +245,10 @@ namespace CrimeSightRevival.Mods
                     foreach (var x in data) w.Write(x);
                 }
                 _baked.Remove(key);
-                Plugin.L.LogInfo($"[Modelos] reposo de {key} grabado para el Selector ({clip.name}, {frames} fotogramas, {ts.Count} huesos)");
+                Plugin.L.LogInfo($"[Models] idle pose of {key} recorded for the Character Selection ({clip.name}, {frames} frames, {ts.Count} bones)");
                 return true;
             }
-            catch (Exception e) { Warn("bake" + key, "[Modelos] no pude grabar el reposo de " + key + ": " + e.Message); return false; }
+            catch (Exception e) { Warn("bake" + key, "[Models] could not record the idle pose of " + key + ": " + e.Message); return false; }
         }
 
         /// <summary>The idle animation among several (an Animator's); seen notes their names.</summary>
@@ -300,7 +300,7 @@ namespace CrimeSightRevival.Mods
             GameObject tpl;
             try { tpl = Template(baseKey); } catch { tpl = null; }
             if (tpl == null) return null;
-            var holder = new GameObject("CSR_Vista_" + baseKey + (model != null ? "_" + model : ""));
+            var holder = new GameObject("CSR_Preview_" + baseKey + (model != null ? "_" + model : ""));
             holder.SetActive(false);                                   // that way the copy doesn't start its scripts
             try
             {
@@ -333,7 +333,7 @@ namespace CrimeSightRevival.Mods
                                 if (pv.idle == null && c.name.ToLowerInvariant().Contains("_nml_i_idl")) pv.idle = c;
                             }
                     }
-                    catch (Exception e) { Warn("pvidle" + baseKey, "[Modelos] vista: animaciones de " + baseKey + ": " + e.Message); }
+                    catch (Exception e) { Warn("pvidle" + baseKey, "[Models] preview: animations of " + baseKey + ": " + e.Message); }
                     pv.idle ??= sa.m_Clip ?? first;
                 }
                 pv.baked = LoadBaked(baseKey);                             // recorded in a match: takes precedence over the rest
@@ -385,9 +385,9 @@ namespace CrimeSightRevival.Mods
                             r.enabled = true;
                             for (var t = r.transform; t != null && t != holder.transform; t = t.parent) t.gameObject.SetActive(true);
                             var mat = r.sharedMaterial;
-                            names.Add(r.name + " [" + (mat != null && mat.shader != null ? mat.shader.name : "sin material") + "]");
+                            names.Add(r.name + " [" + (mat != null && mat.shader != null ? mat.shader.name : "no material") + "]");
                         }
-                        if (_pvLogged.Add("hidden" + baseKey)) Plugin.L.LogInfo($"[Modelos] vista de {baseKey}: estaba oculto, ensenadas: {string.Join(", ", names)}");
+                        if (_pvLogged.Add("hidden" + baseKey)) Plugin.L.LogInfo($"[Models] preview of {baseKey}: it was hidden, shown: {string.Join(", ", names)}");
                     }
                 }
                 if (model != null)
@@ -406,13 +406,13 @@ namespace CrimeSightRevival.Mods
                 {
                     int all = 0, on = 0;
                     foreach (var r in holder.GetComponentsInChildren<Renderer>(true)) { all++; if (r.enabled && r.gameObject.activeInHierarchy) on++; }
-                    Plugin.L.LogInfo($"[Modelos] vista de {model ?? baseKey}: {on}/{all} mallas a la vista, reposo {(pv.baked != null ? "grabado" : pv.idle != null ? pv.idle.name : "ninguno (se graba en la primera partida)")}");
+                    Plugin.L.LogInfo($"[Models] preview of {model ?? baseKey}: {on}/{all} meshes visible, idle pose {(pv.baked != null ? "recorded" : pv.idle != null ? pv.idle.name : "none (recorded in the first match)")}");
                 }
                 return pv;
             }
             catch (Exception e)
             {
-                Warn("pv" + baseKey + model, "[Modelos] vista de " + (model ?? baseKey) + ": " + e.Message);
+                Warn("pv" + baseKey + model, "[Models] preview of " + (model ?? baseKey) + ": " + e.Message);
                 UnityEngine.Object.Destroy(holder);
                 return null;
             }
@@ -444,7 +444,7 @@ namespace CrimeSightRevival.Mods
                 float len = pv.idle.length;
                 pv.idle.SampleAnimation(pv.animGo, len > 0f ? t % len : 0f);
             }
-            catch (Exception e) { Warn("pvtick", "[Modelos] vista: " + e.Message); pv.idle = null; }
+            catch (Exception e) { Warn("pvtick", "[Models] vista: " + e.Message); pv.idle = null; }
         }
 
         internal static void PreviewDestroy(Preview pv)

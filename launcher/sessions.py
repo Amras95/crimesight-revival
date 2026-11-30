@@ -19,7 +19,7 @@ log = logging.getLogger("crimesight")
 def _mods(ctx, game_dir, rs):
     """Puts exactly those mods in the game (the files are only rewritten if something changes)."""
     def say(n_st, n_av):
-        ctx.log(t("mods_installing", stickers=n_st, avatars=n_av))
+        ctx.log(t("mods_installing", stamps=n_st, avatars=n_av))
     try:
         if core.install_mods(game_dir, rs, log=say) and not rs["hash"]:
             ctx.log(t("mods_removed"))
@@ -43,11 +43,11 @@ def _play(ctx, game_dir, url, rs=None, watch=None, every=3):
     try:
         core.install_cursor(game_dir)
     except OSError as e:
-        log.warning("No pude copiar el cursor: %s", e)
+        log.warning("Could not copy the cursor: %s", e)
     try:
         core.install_models(game_dir)
     except OSError as e:
-        log.warning("No pude guardar los modelos: %s", e)
+        log.warning("Could not save the models: %s", e)
     core.set_rejoin(game_dir, None)        # a kept match only counts on its own server: this session's watcher
                                            # (_rejoin_watcher) writes it again if this server keeps one
     ctx.log(t("pointing", url=url))
@@ -61,7 +61,7 @@ def _play(ctx, game_dir, url, rs=None, watch=None, every=3):
                 try:
                     watch()
                 except Exception:  # noqa: BLE001
-                    log.exception("Fallo vigilando los mods")
+                    log.exception("Failed watching the mods")
         threading.Thread(target=loop, daemon=True).start()
     try:
         core.wait_game(ctx.log, stop_flag=ctx.cancelled, game_dir=game_dir)
@@ -72,7 +72,7 @@ def _play(ctx, game_dir, url, rs=None, watch=None, every=3):
 def _own_watcher(ctx, cfg, rs, srv=None):
     """Hot reload of YOUR mods while you play solo (with the BepInEx plugin): if you change
     images or enable/disable a mod, the game receives it (and the server, so the AIs know
-    which game sticker each one is equivalent to)."""
+    which game stamp each one is equivalent to)."""
     gd = cfg["game_dir"]
     state = {"hash": rs["hash"]}
 
@@ -93,7 +93,7 @@ def _own_watcher(ctx, cfg, rs, srv=None):
 def _host_watcher(ctx, cfg, srv):
     """Host: your mod changes reach the room, and when a player brings mods it asks you whether
     to download them (if you accept, everyone sees them). Needs hot reload: without it, the
-    game of those already inside couldn't change its sticker list."""
+    game of those already inside couldn't change its stamp list."""
     gd = cfg["game_dir"]
     room = srv.room
     state = {"own": room.rs["hash"], "room": room.rs["hash"], "asked": set()}
@@ -192,7 +192,7 @@ def _stages(ctx, cfg, url, password, steam_id, srv=None, room=False):
 def _host_gone_watcher(ctx, url, steam_id, password=""):
     """In someone else's room: if the host disappears mid-match (closes the launcher, loses
     connection...), their server can no longer record the result. Then it counts as a win for you,
-    as long as you do have internet (if the one who dropped is you, no).
+    as long as you have internet (not if you are the one who dropped).
     When a match ends, its result comes to your profile right away (not only when your game closes: by then the
     host may have closed their server)."""
     state = {"match": None, "fails": 0}
@@ -205,7 +205,7 @@ def _host_gone_watcher(ctx, url, steam_id, password=""):
                 try:
                     ctx.log(t("record", **core.sync_profile(url, steam_id, password)))
                 except ValueError:
-                    log.exception("No pude traer el resultado de la partida (se traera al terminar la sesion)")
+                    log.exception("Could not fetch the match result (it will be fetched when the session ends)")
             return
         except ValueError:
             state["fails"] += 1
@@ -263,7 +263,7 @@ def _rejoin_watcher(game_dir, url, steam_id):
         if room != state["room"] or (room and not core.rejoin_pending(game_dir)):
             core.set_rejoin(game_dir, room)
             state["room"] = room
-            log.info("Partida guardada en el servidor: %s", room or "ninguna")
+            log.info("Match kept on the server: %s", room or "none")
     return check
 
 
@@ -273,7 +273,7 @@ def _both(*checks):
             try:
                 c()
             except Exception:  # noqa: BLE001
-                log.exception("Fallo vigilando la sala")
+                log.exception("Failed watching the room")
     return run
 
 
@@ -293,7 +293,7 @@ def _first(ctx, check):
     try:
         check()
     except Exception as e:  # noqa: BLE001
-        log.exception("No pude preparar los escenarios")
+        log.exception("Could not prepare the stages")
         ctx.log(t("stage_room_failed", err=e))
 
 
@@ -301,7 +301,7 @@ def solo(ctx, cfg):
     gd = cfg["game_dir"]
     port = int(cfg.get("port", core.DEFAULT_PORT))
     rs = core.my_room_set(cfg)
-    # the server also has your mods: the AIs check which game sticker each one is equivalent to
+    # the server also has your mods: the AIs check which game stamp each one is equivalent to
     srv = core.LocalServer(public=False, port=port, mods=[m["folder"] for m in rs["mods"]],
                            names={m["folder"]: m["name"] for m in rs["mods"]}).start()
     ctx.log(t("srv_local_on"))
@@ -411,7 +411,7 @@ def join(ctx, cfg, steam_id, address, password=""):
         try:                                           # your stages come back to the game's list
             core.stage_publish(gd, core.stage_own(cfg.get("stages_disabled", [])))
         except Exception:  # noqa: BLE001
-            log.exception("No pude restaurar tus escenarios")
+            log.exception("Could not restore your stages")
         if core.clear_temp_mods():
             ctx.log(t("mods_temp_cleared"))
         try:
@@ -436,17 +436,17 @@ def _room_mods(ctx, cfg, url, password, info, models=None):
         need = False
     if need or (models and models.get("hash")):
         ask = getattr(ctx, "confirm_mods", None)
-        shown = dict(info) if need else {"hash": "", "stickers": 0, "avatars": 0, "mods": []}
+        shown = dict(info) if need else {"hash": "", "stamps": 0, "avatars": 0, "mods": []}
         shown["mods"] = list(shown.get("mods") or [])
         if models and models.get("hash"):
-            shown["mods"].append({"name": t("models_room_entry"), "author": "", "stickers": 0, "avatars": 0,
+            shown["mods"].append({"name": t("models_room_entry"), "author": "", "stamps": 0, "avatars": 0,
                                   "text": t("models_room_count", models=models.get("models", 0),
                                             anims=models.get("anims", 0), mb=_mb(models.get("bytes", 0)))})
         if not ask or not ask(shown):
             raise ValueError(t("mods_declined"))
     if not need:
         return mine if info and info.get("hash") else modpack.room_set([])
-    ctx.log(t("mods_downloading", stickers=info.get("stickers", 0), avatars=info.get("avatars", 0)))
+    ctx.log(t("mods_downloading", stamps=info.get("stamps", 0), avatars=info.get("avatars", 0)))
     return core.download_mods(url, password, info["hash"])
 
 
@@ -577,7 +577,7 @@ def _models_room_end(gd):
     try:
         core.install_models(gd)
     except OSError as e:
-        log.warning("No pude volver a tus modelos: %s", e)
+        log.warning("Could not switch back to your models: %s", e)
 
 
 def _roster_watcher(ctx, cfg, url, steam_id, srv, password=""):
@@ -652,7 +652,7 @@ def _roster_watcher(ctx, cfg, url, steam_id, srv, password=""):
                 if state["owner"]:
                     send(a[1], True)
             except Exception:  # noqa: BLE001
-                log.exception("Fallo enviando el Selector de personajes")
+                log.exception("Failed sending the Character Selection")
 
     def check():
         if not checking.acquire(blocking=False):     # already being checked (every second and with the others)
@@ -694,7 +694,7 @@ def _roster_watcher(ctx, cfg, url, steam_id, srv, password=""):
             try:
                 pick_up()
             except Exception:  # noqa: BLE001
-                log.exception("Fallo leyendo el Selector de personajes")
+                log.exception("Failed reading the Character Selection")
 
     threading.Thread(target=quick if srv is None else host_quick, daemon=True).start()
     check.stop = stop.set
@@ -703,7 +703,7 @@ def _roster_watcher(ctx, cfg, url, steam_id, srv, password=""):
 
 def _host_models_watcher(ctx, cfg, srv):
     """Host: your model changes reach the room, and when a player brings models it asks you whether to
-    accept them (like with stickers). The host's game sees the room's (yours + the accepted ones)."""
+    accept them (like with stamps). The host's game sees the room's (yours + the accepted ones)."""
     gd = cfg["game_dir"]
     room = srv.models
     state = {"own": room.base.get("hash", ""), "room": room.ms["hash"], "asked": set()}
@@ -724,7 +724,7 @@ def _host_models_watcher(ctx, cfg, srv):
                 continue
             auto = bool(cfg.get("guest_mods_always"))
             ask = getattr(ctx, "confirm_offer", None)
-            entry = {"name": t("models_room_entry"), "author": "", "stickers": 0, "avatars": 0,
+            entry = {"name": t("models_room_entry"), "author": "", "stamps": 0, "avatars": 0,
                      "text": t("models_room_count", models=off["models"], anims=off["anims"], mb=_mb(off["bytes"]))}
             info = dict(off, mods=[entry], text=t("models_offer_text", player=off["player"], mb=_mb(off["bytes"])))
             ok = auto or bool(ask and ask(info))
@@ -745,7 +745,7 @@ def _offer_own(ctx, cfg, url, password, room, wait=60):
     the room is joined with.
 
     It waits for the host to answer BEFORE opening the game: if the game started with the room's mods
-    without yours, not finding your stickers it would remove them from your wheel (and save that), and
+    without yours, not finding your stamps it would remove them from your wheel (and save that), and
     when they arrived later they would no longer be set: you would only see the host's."""
     own = core.my_room_set(cfg)
     have = {m["uid"] for m in room.get("mods", [])}

@@ -6,7 +6,7 @@ rival who has already played against them would:
 
 As Moriarty (for the Nightmare Sherlock):
 - What gives their killer away: how their killer moved is compared to how the innocents moved in
-  their matches (running, searching, getting close to possible victims, overridden orders). Only what
+  their matches (running, searching, getting close to possible targets, overridden orders). Only what
   Sherlock's side sees counts: what the characters did without its order.
 - On which turns they usually attack.
 
@@ -41,11 +41,11 @@ def _dist(a, b):
 
 def visible_features(rec):
     """For each character, what Sherlock's side saw in that match: times it ran, searched or got
-    close to a possible victim without a Sherlock order, and overridden orders."""
+    close to a possible target without a Sherlock order, and overridden orders."""
     out = {}
     for t in rec.get("turns") or []:
         pos = {p[0]: p[1] for p in t.get("pawns") or [] if len(p) >= 2}
-        victims = {p[0] for p in t.get("pawns") or [] if len(p) >= 6 and p[5]}
+        targets = {p[0] for p in t.get("pawns") or [] if len(p) >= 6 and p[5]}
         for o in t.get("orders") or []:
             if len(o) < 7:
                 continue
@@ -60,7 +60,7 @@ def visible_features(rec):
             if kind == 3:
                 f["search"] += 1
             start = pos.get(pawn)
-            for v in victims:
+            for v in targets:
                 if v == pawn or v not in pos:
                     continue
                 if _dist(grid, pos[v]) <= 2 and _dist(grid, pos[v]) < _dist(start, pos[v]):

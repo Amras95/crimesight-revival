@@ -46,16 +46,13 @@ def cleanup_old():
 
 def notes(body, lang="en"):
     """The release notes in a release's text, in the launcher's language if it has them.
-    They go between <!-- changes --> and <!-- /changes --> (tools/release_notes.py writes them), with a
-    "### Español" block and an "### English" one; in old releases, after the "Cambios / Changes:" heading."""
+    They go between <!-- changes --> and <!-- /changes --> (tools/release_notes.py writes them), with an
+    "### English" block and an "### Español" one (in either order). Every published release has them."""
     body = (body or "").replace("\r\n", "\n")
     m = re.search(r"<!--\s*changes\s*-->(.*?)<!--\s*/changes\s*-->", body, re.S)
-    if m:
-        text = m.group(1)
-    elif "Cambios / Changes:" in body:
-        text = body.split("Cambios / Changes:", 1)[1]
-    else:
+    if not m:
         return ""
+    text = m.group(1)
     parts = re.split(r"^###[ \t]*(.+?)[ \t]*$", text, flags=re.M)
     if len(parts) > 2:
         secs = {parts[i].strip().lower(): parts[i + 1] for i in range(1, len(parts) - 1, 2)}

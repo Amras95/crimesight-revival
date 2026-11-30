@@ -5,7 +5,7 @@ CRIMESIGHT Revival - key extractor.
 The client encrypts all traffic with AES-256-CBC. The keys travel inside
 the game itself (Resources/Keys). This script reads them from YOUR install and
 saves them in server/keys.json so the local server can talk to
-the client. The project distributes no key or Konami file.
+the client. The project distributes no keys or Konami files.
 
 Requirements: pip install UnityPy pycryptodome
 Usage:        python extract_keys.py "<game folder>"
@@ -16,7 +16,14 @@ try:
     import UnityPy
     from Crypto.Cipher import AES
 except ImportError:
-    sys.exit("Faltan dependencias: pip install UnityPy pycryptodome")
+    sys.exit("Missing dependencies: pip install UnityPy pycryptodome")
+
+# Errors the launcher shows go out in the player's language (launcher/i18n.py; English when run on its own)
+try:
+    from i18n import t
+except ImportError:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "launcher"))
+    from i18n import t  # noqa: E402
 
 WANTED = {"upstream", "downstream"}
 META_REL = os.path.join("CrimeSight_Data", "il2cpp_data", "Metadata", "global-metadata.dat")
@@ -54,7 +61,7 @@ def extract(game_dir):
     """Reads the keys from the player's install. Returns {"upstream": hex, "downstream": hex}."""
     assets = os.path.join(game_dir, "CrimeSight_Data", "resources.assets")
     if not os.path.isfile(assets):
-        raise ValueError(f"No encuentro {assets}")
+        raise ValueError(t("err_game_file_missing", path=assets))
     blobs = {}
     env = UnityPy.load(assets)
     for obj in env.objects:
@@ -68,12 +75,12 @@ def extract(game_dir):
                 raw = raw.encode("utf-8", "surrogateescape")
             blobs[name] = bytes(raw)
     if set(blobs) != WANTED:
-        raise ValueError(f"Solo he encontrado {sorted(blobs)}; ¿version distinta del juego?")
+        raise ValueError(t("keys_err_read"))   # only found: sorted(blobs)
     for mask in _candidate_masks(game_dir):
         keys = {n: _unwrap(mask, b) for n, b in blobs.items()}
         if all(keys.values()):
             return {n: k.hex() for n, k in keys.items()}
-    raise ValueError("No he podido leer las claves de tu copia del juego. ¿Version distinta del juego?")
+    raise ValueError(t("keys_err_read"))
 
 
 def main():
@@ -86,7 +93,7 @@ def main():
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "server", "keys.json")
     with open(out, "w") as f:
         json.dump(keys, f, indent=1)
-    print(f"Claves guardadas en {os.path.normpath(out)}")
+    print(f"Keys saved to {os.path.normpath(out)}")
 
 
 if __name__ == "__main__":

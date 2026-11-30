@@ -1,45 +1,52 @@
 """
 CRIMESIGHT Revival - installs the appearance mods into the game's files.
 
-Mode without BepInEx: before opening the game, the files that store the stickers and avatars are rebuilt,
+Mode without BepInEx: before opening the game, the files that store the stamps and avatars are rebuilt,
 ALWAYS starting from the originals, adding new slots at the end of the
 lists (the game's own aren't touched). Changing mods needs the game to be reopened.
 
-  resources.assets      list of free stickers (set 0) + new stickers
+  resources.assets      list of free stamps (set 0) + new stamps
   sharedassets3.assets  avatar data + new avatars
   level3 / level4       icon lists of the menu and the match
 
-A copy of each original is kept (<file>.original) and "Restore the original game"
-undoes everything. The saved settings (sticker wheel, avatar) are never touched.
+A copy of each original is kept (<file>.original) and "Restore original game"
+undoes everything. The saved settings (stamp wheel, avatar) are never touched.
 """
-import copy, json, os, shutil, struct, sys
+import copy, json, logging, os, shutil, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (os.path.join(HERE, "..", "server"), os.path.join(getattr(sys, "_MEIPASS", HERE), "server")):
     if os.path.isdir(p) and p not in sys.path:
         sys.path.insert(0, p)
 import modpack  # noqa: E402
+from i18n import t  # noqa: E402
 
 DATA = "CrimeSight_Data"
 STATE = "csr_mods.json"
 FILES = ("resources.assets", "sharedassets3.assets", "level3", "level4")
 
 # Game objects (final version of CRIMESIGHT; checked before touching anything)
-STAMP_SET0 = 20998            # StampSet 0 (free stickers), resources.assets
+STAMP_SET0 = 20998            # StampSet 0 (free stamps), resources.assets
 STAMP_FIRST = "StampData_hello"
-QUAD_STICKER = 2681           # 128x128 4-vertex sprite ("batsu1_frame"): mesh template
-QUAD_STICKER_NAME = "batsu1_frame"
+QUAD_STAMP = 2681           # 128x128 4-vertex sprite ("batsu1_frame"): mesh template
+QUAD_STAMP_NAME = "batsu1_frame"
 AVATAR_TEMPLATE = "CursorAvatarDataIcon_WolfMan"
 QUAD_AVATAR_NAME = "CursorAvatarIcon_SecretSherlock"
 ICON_SETS = {"level3": (11627, "sharedassets3.assets"), "level4": (814, "sharedassets3.assets")}
 # Version of how the mods are inserted: when it changes, the files are rebuilt even if the mods are the same
-# (2: stickers without a message carry empty texts instead of the "Hello" ones)
+# (2: stamps without a message carry empty texts instead of the "Hello" ones)
 BUILD = 2
 TEXT_KEY = b"ctg_name_log_stamp_hello"   # the text file (TextAsset "ctg_name") that contains it
 
 
 class InjectError(RuntimeError):
     pass
+
+
+def _bad_version(what):
+    """The game's files aren't laid out as expected: the detail goes to the log, the player gets a short message."""
+    logging.getLogger("crimesight").warning("Mods: unsupported game version (%s)", what)
+    return InjectError(t("mods_err_version"))
 
 
 # ------------------------------------------------------------------ binary helpers
@@ -96,35 +103,35 @@ def _mb_name(obj):
 
 
 # ------------------------------------------------------------------ rebuild
-def _build_stickers(src, dst, stickers):
+def _build_stamps(src, dst, stamps):
     from PIL import Image
     env, sf = _load(src)
     objs = sf.objects
     setobj = objs.get(STAMP_SET0)
     if setobj is None:
-        raise InjectError("version del juego no compatible (sin lista de stickers)")
+        raise _bad_version("no stamp list")
     sraw = bytearray(setobj.get_raw_data())
     _, off = _str_at(sraw, 28)
     set_id, cnt = struct.unpack_from("<ii", sraw, off + 4)
     first = struct.unpack_from("<iq", sraw, off + 12)
     tmpl = objs.get(first[1])
     tname, traw = _mb_name(tmpl) if tmpl else (None, b"")
-    quad = objs.get(QUAD_STICKER)
-    if set_id != 0 or tname != STAMP_FIRST or quad is None or quad.peek_name() != QUAD_STICKER_NAME:
-        raise InjectError("version del juego no compatible (stickers)")
+    quad = objs.get(QUAD_STAMP)
+    if set_id != 0 or tname != STAMP_FIRST or quad is None or quad.peek_name() != QUAD_STAMP_NAME:
+        raise _bad_version("stamps")
     _, p = _str_at(traw, 28)
     q = p + 44
     log_id, q = _str_at(traw, q)
     doc_id, q = _str_at(traw, q)
-    custom = _add_texts(sf, stickers)
+    custom = _add_texts(sf, stamps)
     nid = max(objs) + 1
-    for s in stickers:
+    for s in stamps:
         tid, sid, bt, bs, mid = nid, nid + 1, nid + 2, nid + 3, nid + 4
         nid += 5
         import io
         fg = Image.open(io.BytesIO(s["png"])).convert("RGBA")
-        _add_image(sf, QUAD_STICKER, fg, s["name"], tid, sid)
-        _add_image(sf, QUAD_STICKER, modpack.sticker_background(s["png"]), s["name"] + "_bg", bt, bs)
+        _add_image(sf, QUAD_STAMP, fg, s["name"], tid, sid)
+        _add_image(sf, QUAD_STAMP, modpack.stamp_background(s["png"]), s["name"] + "_bg", bt, bs)
         raw = (traw[:28] + _pstr("StampData_" + s["name"]) + struct.pack("<ii", 0, s["type"])
                + struct.pack("<iq", 0, sid) + struct.pack("<iq", 0, bs) + struct.pack("<iq", 0, 0)
                + _pstr(custom.get(s["type"], (log_id, doc_id))[0]) + _pstr(custom.get(s["type"], (log_id, doc_id))[1])
@@ -137,13 +144,13 @@ def _build_stickers(src, dst, stickers):
     _write(dst, sf.save())
 
 
-def _add_texts(sf, stickers):
-    """Adds each sticker's message ("{player}: <text>") and its name to the game's text file,
+def _add_texts(sf, stamps):
+    """Adds each stamp's message ("{player}: <text>") and its name to the game's text file,
     in the 11 languages. Returns {type: (message id, name id)}.
-    A sticker without a message carries empty texts: otherwise, it would keep the ones of the copied sticker
+    A stamp without a message carries empty texts: otherwise, it would keep the ones of the copied stamp
     ("Hello"). Without the BepInEx plugin the log line can't be avoided, and it shows empty."""
     entries, ids = [], {}
-    for s in stickers:
+    for s in stamps:
         log_id, doc_id = f"ctg_name_log_stamp_csr_{s['type']}", f"ctg_name_stamp_csr_{s['type']}"
         if s.get("text"):
             g = modpack.text_for_game(s["text"])
@@ -186,7 +193,7 @@ def _build_avatars(data_dir, orig, avatars):
         elif o.type.name == "Sprite" and quad is None and o.peek_name() == QUAD_AVATAR_NAME:
             quad = o.path_id
     if tmpl is None or quad is None:
-        raise InjectError("version del juego no compatible (avatares)")
+        raise _bad_version("avatars")
     nid = max(objs) + 1
     new_ids = []
     for a in avatars:
@@ -203,14 +210,14 @@ def _build_avatars(data_dir, orig, avatars):
         env, lf = _load(orig(level))
         ext = [os.path.basename(e.path) for e in lf.externals]
         if target not in ext or set_id not in lf.objects:
-            raise InjectError("version del juego no compatible (lista de iconos)")
+            raise _bad_version("icon list")
         fid = ext.index(target) + 1
         o = lf.objects[set_id]
         r = bytearray(o.get_raw_data())
         _, off = _str_at(r, 28)
         cnt = struct.unpack_from("<i", r, off)[0]
         if len(r) != off + 4 + cnt * 12:
-            raise InjectError("version del juego no compatible (lista de iconos)")
+            raise _bad_version("icon list")
         struct.pack_into("<i", r, off, cnt + len(new_ids))
         for mid in new_ids:
             r += struct.pack("<iq", fid, mid)
@@ -249,7 +256,7 @@ def _ensure_originals(data_dir, files):
         path = os.path.join(data_dir, f)
         if not os.path.isfile(path + ".original"):
             if _state(data_dir).get("hash"):
-                raise InjectError(f"falta la copia original de {f}; verifica los archivos del juego en Steam")
+                raise InjectError(t("mods_err_original", file=f))
             shutil.copy2(path, path + ".original")
 
 
@@ -287,9 +294,9 @@ def apply(game_dir, rs, log=None):
         return os.path.join(dd, name + ".original")
     _ensure_originals(dd, FILES)
     if log:
-        log(len(rs["stickers"]), len(rs["avatars"]))
-    if rs["stickers"]:
-        _build_stickers(orig("resources.assets"), os.path.join(dd, "resources.assets"), rs["stickers"])
+        log(len(rs["stamps"]), len(rs["avatars"]))
+    if rs["stamps"]:
+        _build_stamps(orig("resources.assets"), os.path.join(dd, "resources.assets"), rs["stamps"])
     else:
         shutil.copy2(orig("resources.assets"), os.path.join(dd, "resources.assets"))
     if rs["avatars"]:
@@ -299,7 +306,7 @@ def apply(game_dir, rs, log=None):
             if os.path.isfile(orig(f)):
                 shutil.copy2(orig(f), os.path.join(dd, f))
     _save_state(dd, {"hash": want, "build": BUILD, "sizes": {f: os.path.getsize(os.path.join(dd, f)) for f in FILES},
-                     "stickers": [s["type"] for s in rs["stickers"]],
+                     "stamps": [s["type"] for s in rs["stamps"]],
                      "avatars": [a["data_id"] for a in rs["avatars"]]})
     return True
 

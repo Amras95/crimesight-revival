@@ -51,13 +51,13 @@ def result_points(outcome, level=None):
 
 # Actions the server detects -> (id, points). The texts are the game's own.
 ACTIONS = {
-    # Bando de Sherlock
+    # Sherlock's side
     "ctg_name_result_repair_switchboard": (104, 50),                    # fix the fuse box
     "ctg_name_result_action_treated_pawnForInjuries": (105, 50),        # heal someone
     "ctg_name_result_apply_tearSpray_to_killer": (107, 100),            # tear gas on the killer
     "ctg_name_result_identified_killer_by_deduction": (108, 100),       # accuse the right killer
     "ctg_name_result_discover_switchboard_before_moriarty": (123, 50),  # fuse box plan before Moriarty
-    # Bando de Moriarty
+    # Moriarty's side
     "ctg_name_result_action_targetKilledByAssail": (101, 50),           # win by killing with the Assault
     "ctg_name_result_blackOut_by_switchboard": (109, 50),               # break the fuse box (blackout)
     "ctg_name_result_action_blockedSherlockWithSpray": (110, 50),       # gas someone
@@ -70,7 +70,7 @@ ACTIONS = {
     "ctg_name_result_action_foundSwitchboard": (115, 50),             # find a fuse box plan
     "ctg_name_result_action_obtainFoodFromFoodPoint": (116, 50),      # find food
     "ctg_name_result_action_proven_pawnNotKiller": (117, 50),         # rule someone out as the killer
-    "ctg_name_result_action_proven_pawnNotTarget": (118, 50),         # rule someone out as the victim
+    "ctg_name_result_action_proven_pawnNotTarget": (118, 50),         # rule someone out as the target
     "ctg_name_result_action_foundSwitchboardBeforeSherlock": (119, 50),   # fuse box plan before Sherlock
     "ctg_name_result_action_treated_killerForInjuries": (120, 50),    # heal the killer
     "ctg_name_result_action_wildDogAttackedEveryoneButKiller": (121, 50),  # a dog injures someone who isn't the killer
@@ -263,7 +263,7 @@ def summary(user):
     w = sum(int(c.get(str(ids["win"]), 0)) for ids in COUNT_IDS.values())
     l = sum(int(c.get(str(ids["lose"]), 0)) for ids in COUNT_IDS.values())
     d = sum(int(c.get(str(ids["draw"]), 0)) for ids in COUNT_IDS.values())
-    return f"{w}V {d}E {l}D, {sum(rec['points'].values())} puntos"
+    return f"{w}W {d}D {l}L, {sum(rec['points'].values())} points"
 
 
 # ------------------------------------------------------------------ portable profiles

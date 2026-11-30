@@ -73,7 +73,7 @@ class Store:
                         self.db["users"][pid] = data
                 acc["player_id"] = pid
                 changed = True
-                log.info("Cuenta %s: id %s -> %s", acc.get("platform_id"), old, pid)
+                log.info("Account %s: id %s -> %s", acc.get("platform_id"), old, pid)
             if acc.get("token") != token:
                 acc.setdefault("legacy_tokens", []).append(acc.get("token"))   # the game may still use the old one
                 acc["token"] = token
@@ -114,6 +114,29 @@ class Store:
 EVENT_CAMPAIGNS = [1]
 EVENT_OPEN_SECONDS = 10 * 365 * 24 * 3600
 
+# Messages the server sends to the game, in the game's language (the codes it sends when signing in).
+# (unknown account, session expired, no Konami support)
+GAME_TEXTS = {
+    "EN": ("Unknown account on this server.", "Session expired.", "Community server: there is no Konami support."),
+    "ES": ("Cuenta desconocida en este servidor.", "Sesión caducada.", "Servidor comunitario: no hay soporte de Konami."),
+    "FR": ("Compte inconnu sur ce serveur.", "Session expirée.", "Serveur communautaire : pas d'assistance Konami."),
+    "IT": ("Account sconosciuto su questo server.", "Sessione scaduta.", "Server della community: nessuna assistenza Konami."),
+    "DE": ("Unbekanntes Konto auf diesem Server.", "Sitzung abgelaufen.", "Community-Server: kein Konami-Support."),
+    "PT": ("Conta desconhecida neste servidor.", "Sessão expirada.", "Servidor da comunidade: não há suporte da Konami."),
+    "RU": ("Неизвестная учётная запись на этом сервере.", "Сеанс истёк.", "Сервер сообщества: поддержки Konami нет."),
+    "JP": ("このサーバーでは不明なアカウントです。", "セッションの有効期限が切れました。", "コミュニティサーバーです。コナミのサポートはありません。"),
+    "KO": ("이 서버에서 알 수 없는 계정입니다.", "세션이 만료되었습니다.", "커뮤니티 서버입니다. 코나미 지원은 없습니다."),
+    "CN": ("此服务器上没有该账号。", "会话已过期。", "社区服务器：没有 Konami 的支持。"),
+    "TW": ("此伺服器上沒有該帳號。", "工作階段已過期。", "社群伺服器：沒有 Konami 的支援。"),
+}
+_GAME_LANG_ALIASES = {"JA": "JP", "KR": "KO"}
+
+
+def game_text(lang, i):
+    """Text number i of GAME_TEXTS in the game language `lang` (English if unknown)."""
+    code = str(lang or "").upper()
+    return GAME_TEXTS.get(_GAME_LANG_ALIASES.get(code, code), GAME_TEXTS["EN"])[i]
+
 
 # ---------------------------------------------------------------- HTTP commands
 class Api:
@@ -152,7 +175,7 @@ class Api:
         token = p.get("token") or p.get("account_token")
         acc = self.s.account_by_token(token)
         if acc is None:
-            raise ApiError("ACC-102", "Cuenta desconocida en este servidor.")
+            raise ApiError("ACC-102", game_text(p.get("lang"), 0))
         new_ssid = secrets.token_hex(16)
         self.s.add_login(new_ssid, acc["player_id"])
         u = self.s.user(acc["player_id"])
@@ -186,13 +209,15 @@ class Api:
         return {}
 
     def account_IssueInquiryCode(self, p, ssid):
-        return {"code": "LOCAL", "confirm_message": "Servidor comunitario: no hay soporte de Konami."}
+        pid = self.player(ssid)
+        lang = p.get("lang") or (self.s.user(pid).get("lang") if pid else None)
+        return {"code": "LOCAL", "confirm_message": game_text(lang, 2)}
 
     # --- user.*
     def _me(self, ssid):
         pid = self.player(ssid)
         if not pid:
-            raise ApiError("ACC-120", "Sesion caducada.")
+            raise ApiError("ACC-120", game_text(None, 1))   # no session: no language to go by
         return self.s.user(pid)
 
     def user_Register(self, p, ssid):
@@ -304,7 +329,7 @@ async def handle_api(request: web.Request):
     try:
         req = json.loads(cscrypto.decrypt(raw, "upstream"))
     except Exception as e:  # noqa: BLE001
-        log.warning("Peticion ilegible (%s bytes): %s", len(raw), e)
+        log.warning("Unreadable request (%s bytes): %s", len(raw), e)
         return web.Response(status=400)
     cmd = req.get("command_name", "")
     params = req.get("params") or {}
@@ -313,7 +338,7 @@ async def handle_api(request: web.Request):
     api.request_base = f"http://{request.host}"   # the host comes in through 127.0.0.1 and their friend through the public IP
     fn = getattr(api, cmd.replace(".", "_"), None)
     if fn is None:
-        log.warning("COMANDO SIN IMPLEMENTAR %s %s", cmd, json.dumps(params, ensure_ascii=False)[:500])
+        log.warning("COMMAND NOT IMPLEMENTED %s %s", cmd, json.dumps(params, ensure_ascii=False)[:500])
         return reply({})
     try:
         res = fn(params, ssid)
@@ -329,7 +354,7 @@ async def handle_api(request: web.Request):
 async def handle_ws(request: web.Request):
     ws = web.WebSocketResponse(heartbeat=20, max_msg_size=8 * 1024 * 1024)
     await ws.prepare(request)
-    log.info("WS conectado desde %s", request.remote)
+    log.info("WS connected from %s", request.remote)
     await request.app["hub"].run(ws, remote=request.remote or "")
     return ws
 
@@ -357,7 +382,7 @@ async def handle_sync(request):
     user = api.s.user(pid)
     stats.merge_into(user, body.get("profile") or {}, prefer_other=True)   # their copy of their matches rules
     api.s.save()
-    log.info("Perfil sincronizado: %s (%s)", user.get("name") or platform_id, stats.summary(user))
+    log.info("Profile synced: %s (%s)", user.get("name") or platform_id, stats.summary(user))
     return web.json_response({"player_id": pid, "profile": stats.export_profile(user)})
 
 
@@ -515,11 +540,11 @@ async def handle_models_upload(request):
             async for chunk in request.content.iter_chunked(1 << 16):
                 n += len(chunk)
                 if n > size:
-                    raise modelpack.ModelError("archivo mas grande de lo anunciado")
+                    raise modelpack.ModelError("file larger than announced")
                 h.update(chunk)
                 f.write(chunk)
         if n != size or h.hexdigest() != sha:
-            raise modelpack.ModelError("el archivo no coincide")
+            raise modelpack.ModelError("the file does not match")
         with open(path + ".part", "rb") as f:
             data = f.read()
         await asyncio.get_running_loop().run_in_executor(None, modelpack.check_file, data, kind)
@@ -565,7 +590,7 @@ async def _stage_watch(app):
             try:
                 await app["hub"].stage_poll()
             except Exception:  # noqa: BLE001
-                log.exception("Fallo vigilando los escenarios de las salas")
+                log.exception("Failed watching the rooms' stages")
     task = asyncio.ensure_future(loop())
     yield
     task.cancel()
@@ -638,7 +663,7 @@ def build_app(password="", public_url=None, ai_difficulty="normal", data_dir=Non
     app["room"] = modroom.ModRoom(mods, mods_dir, owner=owner,
                                   offers_dir=None if player_mods == "ignore" else os.path.join(data_dir, "mods_offers"),
                                   auto_accept=player_mods == "accept", names=mod_names)
-    api.hub.mod_room = app["room"]      # the AIs check which game sticker each mod sticker is equivalent to
+    api.hub.mod_room = app["room"]      # the AIs check which game stamp each mod stamp is equivalent to
     app["models"] = modelroom.ModelRoom(
         offers_dir=None if player_mods == "ignore" else os.path.join(data_dir, "models_offers"),
         auto_accept=player_mods == "accept")
@@ -675,7 +700,7 @@ class BackgroundServer:
             self.runner = web.AppRunner(app, access_log=None)
             self.loop.run_until_complete(self.runner.setup())
             self.loop.run_until_complete(web.TCPSite(self.runner, self.host, self.port).start())
-            log.info("CRIMESIGHT Revival escuchando en http://%s:%d", self.host, self.port)
+            log.info("CRIMESIGHT Revival listening on http://%s:%d", self.host, self.port)
         except BaseException as e:  # noqa: BLE001
             self.error = e
             self._ready.set()
@@ -724,7 +749,7 @@ class BackgroundServer:
                     # 3 s): it gets to see the match is over first, so the result just recorded is the one that counts
                     time.sleep(4)
             except Exception:  # noqa: BLE001 - closing must never get stuck
-                log.exception("Fallo cerrando las partidas con asientos guardados")
+                log.exception("Failed closing the matches with kept seats")
             self.loop.call_soon_threadsafe(self.loop.stop)
             self.thread.join(10)
 
@@ -733,27 +758,27 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=18080)
-    ap.add_argument("--debug", action="store_true", help="registra cada mensaje WebSocket")
+    ap.add_argument("--debug", action="store_true", help="log every WebSocket message")
     ap.add_argument("--ai-difficulty", choices=["easy", "normal", "hard", "expert", "nightmare"], default="normal",
-                    help="dificultad inicial de los jugadores IA")
+                    help="starting difficulty of the AI players")
     ap.add_argument("--public-url", default=None,
-                    help="URL fija con la que los clientes ven este servidor (por defecto, la que use cada uno)")
+                    help="fixed URL clients see this server at (by default, whichever each one uses)")
     ap.add_argument("--password", default=os.environ.get("CSR_PASSWORD", ""),
-                    help="contrasena para sincronizar perfiles (servidores abiertos a internet)")
-    ap.add_argument("--data-dir", default=None, help="carpeta de datos (por defecto server/data)")
+                    help="password for syncing profiles (servers open to the internet)")
+    ap.add_argument("--data-dir", default=None, help="data folder (server/data by default)")
     ap.add_argument("--mods-dir", default=None,
-                    help="carpeta con mods de apariencia (stamps/ y avatars/, como la carpeta de mods del lanzador) que se ofrecen a los jugadores")
+                    help="folder with appearance mods (stamps/ and avatars/, like the launcher's mods folder) offered to players")
     ap.add_argument("--accept-player-mods", action="store_true",
-                    help="usar en las salas los mods que traigan los jugadores (sin esto se ignoran)")
+                    help="use the mods players bring in rooms (ignored without this)")
     ap.add_argument("--stages-dir", default=None,
-                    help="carpeta con escenarios del creador de escenarios (.json) que se ofrecen a los jugadores")
+                    help="folder with Stage Creator stages (.json) offered to players")
     a = ap.parse_args()
     data_dir = a.data_dir or DATA_DIR
     setup_logging(data_dir, a.debug)
     app = build_app(a.password, a.public_url, a.ai_difficulty, data_dir, mods_dir=a.mods_dir,
                     player_mods="accept" if a.accept_player_mods else "ignore", stages_dir=a.stages_dir,
                     idle_reset=True)
-    log.info("CRIMESIGHT Revival escuchando en http://%s:%d", a.host, a.port)
+    log.info("CRIMESIGHT Revival listening on http://%s:%d", a.host, a.port)
     web.run_app(app, host=a.host, port=a.port, print=None, access_log=None)
 
 

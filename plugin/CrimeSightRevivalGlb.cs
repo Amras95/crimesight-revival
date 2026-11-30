@@ -167,7 +167,7 @@ namespace CrimeSightRevival.Mods
             if (root.TryGetProperty("nodes", out var jn))
                 foreach (var n in jn.EnumerateArray())
                 {
-                    var node = new Node { name = Str(n, "name") ?? "nodo" + nodes.Count };
+                    var node = new Node { name = Str(n, "name") ?? "node" + nodes.Count };
                     if (n.TryGetProperty("mesh", out var m)) node.mesh = m.GetInt32();
                     if (n.TryGetProperty("skin", out var s)) node.skin = s.GetInt32();
                     if (n.TryGetProperty("matrix", out var mx)) node.local = Floats(mx, 16);
@@ -218,7 +218,7 @@ namespace CrimeSightRevival.Mods
                 foreach (var prim in mesh.GetProperty("primitives").EnumerateArray())
                 {
                     int mode = prim.TryGetProperty("mode", out var md) ? md.GetInt32() : 4;
-                    if (mode != 4) { model.notes.Add($"{meshName}: solo se leen triangulos (modo {mode})"); continue; }
+                    if (mode != 4) { model.notes.Add($"{meshName}: only triangles are read (mode {mode})"); continue; }
                     var part = g.Primitive(prim, meshName + (pi > 0 ? "_" + pi : ""), out var joints0, out var weights0, out var joints1, out var weights1);
                     pi++;
                     if (part == null) continue;
@@ -278,7 +278,7 @@ namespace CrimeSightRevival.Mods
                     }
                     if (anim.channels.Count > 0) model.anims.Add(anim);
                 }
-            if (model.parts.Count == 0 && model.anims.Count == 0) model.notes.Add("no hay mallas");
+            if (model.parts.Count == 0 && model.anims.Count == 0) model.notes.Add("no meshes");
             return model;
         }
 
@@ -489,11 +489,11 @@ namespace CrimeSightRevival.Mods
                             mime = uri.Substring(5, Math.Max(0, uri.IndexOf(';') - 5));
                             data = Convert.FromBase64String(uri.Substring(comma + 1));
                         }
-                        else model.notes.Add("una textura esta fuera del .glb: exporta como glTF Binary con las texturas dentro");
+                        else model.notes.Add("a texture is outside the .glb: export as glTF Binary with the textures inside");
                         if (data != null) { model.images.Add(new Image { data = data, mime = mime }); result = model.images.Count - 1; }
                     }
                 }
-                catch (Exception e) { model.notes.Add("textura: " + e.Message); }
+                catch (Exception e) { model.notes.Add("texture: " + e.Message); }
                 imageOfTexture[tex] = result;
                 return result;
             }
@@ -553,7 +553,7 @@ namespace CrimeSightRevival.Mods
 
         static (string json, byte[] bin) Chunks(byte[] f)
         {
-            if (f.Length < 20 || BitConverter.ToUInt32(f, 0) != 0x46546C67) throw new InvalidDataException("no es un .glb (glTF binario)");
+            if (f.Length < 20 || BitConverter.ToUInt32(f, 0) != 0x46546C67) throw new InvalidDataException("not a .glb (binary glTF)");
             string json = null; byte[] bin = Array.Empty<byte>();
             int p = 12;
             while (p + 8 <= f.Length)
@@ -563,7 +563,7 @@ namespace CrimeSightRevival.Mods
                 else if (type == 0x004E4942) { bin = new byte[len]; Buffer.BlockCopy(f, p + 8, bin, 0, len); }
                 p += 8 + len;
             }
-            if (json == null) throw new InvalidDataException("el .glb no tiene JSON");
+            if (json == null) throw new InvalidDataException("the .glb has no JSON");
             return (json, bin);
         }
 
@@ -637,12 +637,12 @@ namespace CrimeSightRevival.Mods
                 if (children[i].Count > 0) sb.Append(",\"children\":[" + string.Join(",", children[i]) + "]");
                 sb.Append("}");
             }
-            sb.Append(",{\"name\":\"CSR_borra_esta_malla\",\"mesh\":0,\"skin\":0}]");
+            sb.Append(",{\"name\":\"CSR_delete_this_mesh\",\"mesh\":0,\"skin\":0}]");
             var joints = new int[bones.Count]; for (int i = 0; i < bones.Count; i++) joints[i] = i + 1;
             sb.Append(",\"skins\":[{\"name\":" + J(rootName) + ",\"joints\":[" + string.Join(",", joints) + "],\"inverseBindMatrices\":3,\"skeleton\":1}]");
             float minX = Math.Min(tri[0], Math.Min(tri[3], tri[6])), minY = Math.Min(tri[1], Math.Min(tri[4], tri[7])), minZ = Math.Min(tri[2], Math.Min(tri[5], tri[8]));
             float maxX = Math.Max(tri[0], Math.Max(tri[3], tri[6])), maxY = Math.Max(tri[1], Math.Max(tri[4], tri[7])), maxZ = Math.Max(tri[2], Math.Max(tri[5], tri[8]));
-            sb.Append(",\"meshes\":[{\"name\":\"CSR_borra_esta_malla\",\"primitives\":[{\"attributes\":{\"POSITION\":0,\"JOINTS_0\":1,\"WEIGHTS_0\":2}}]}]");
+            sb.Append(",\"meshes\":[{\"name\":\"CSR_delete_this_mesh\",\"primitives\":[{\"attributes\":{\"POSITION\":0,\"JOINTS_0\":1,\"WEIGHTS_0\":2}}]}]");
             sb.Append(",\"accessors\":[");
             sb.Append("{\"bufferView\":0,\"componentType\":5126,\"count\":3,\"type\":\"VEC3\",\"min\":" + Arr(new[] { minX, minY, minZ }) + ",\"max\":" + Arr(new[] { maxX, maxY, maxZ }) + "}");
             sb.Append(",{\"bufferView\":1,\"componentType\":5121,\"count\":3,\"type\":\"VEC4\"}");

@@ -22,7 +22,7 @@ def _keys():
     if _KEYS is None:
         path = os.environ.get("CSR_KEYS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "keys.json")
         if not os.path.isfile(path):
-            raise SystemExit("Falta server/keys.json. Ejecuta antes tools/extract_keys.py con la carpeta del juego.")
+            raise SystemExit("server/keys.json is missing. Run tools/extract_keys.py with the game folder first.")
         with open(path) as f:
             _KEYS = {k: bytes.fromhex(v) for k, v in json.load(f).items()}
     return _KEYS

@@ -3,7 +3,7 @@
 // Adds to the game's stage list:
 //   - one stage per layout saved in the creator (Stage_CSR_<id>, with the name the
 //     player gave it; BepInEx\csr_live\stages.json says which there are and which file each one is in);
-//   - "Test stage (CSR)" (Stage_Yokn_CSRTest), to test without saving (layout_test.json).
+//   - "Test Stage (CSR)" (Stage_Yokn_CSRTest), to test without saving (layout_test.json).
 // The game's stages are never touched: the changes only apply when playing one of
 // ours. Every player in the room needs the plugin.
 //
@@ -12,7 +12,7 @@
 //   - rooms: moved and rotated (with everything inside); the extra ones are hidden and
 //     the repeated ones duplicated;
 //   - doors, furniture covering gaps, windows and main door: the same, piece by piece;
-//   - wolf, gas and passage points, and the characters' starting squares;
+//   - wild dog, gas and passage points, and the characters' starting squares;
 //   - navigation (NavMesh) is rebuilt with the game's own NAV_* meshes.
 // The launcher decides where each piece goes (launcher/stagelayout.py); here it is only applied.
 // The title shown when the match starts is the layout's name.
@@ -64,7 +64,7 @@ namespace CrimeSightRevival.Mods
         public LPose[] pieces { get; set; }
         public LPose[] hide { get; set; }
         public LByway[] byways { get; set; }
-        public LWolf[] wolves { get; set; }
+        public LWolf[] wolves { get; set; }          // wild dog entrances ("wolves", as the game's code calls them)
         public LPoint[] gas { get; set; }
         public int[] spawns { get; set; }
         public float[] bounds { get; set; }
@@ -104,8 +104,8 @@ namespace CrimeSightRevival.Mods
 
         static string TestFile => Path.Combine(LiveMods.LiveDir, "layout_test.json");
         static string NavFile => Path.Combine(LiveMods.LiveDir, "navsrc.json");
-        static void Log(string s) => Plugin.L.LogInfo("[Escenario] " + s);
-        static void Warn(string s) => Plugin.L.LogWarning("[Escenario] " + s);
+        static void Log(string s) => Plugin.L.LogInfo("[Stage] " + s);
+        static void Warn(string s) => Plugin.L.LogWarning("[Stage] " + s);
 
         public static void Init(Harmony h)
         {
@@ -116,7 +116,7 @@ namespace CrimeSightRevival.Mods
                 try
                 {
                     var m = AccessTools.DeclaredMethod(t, method);
-                    if (m == null) { Log($"{t.Name}.{method}: no existe"); return; }
+                    if (m == null) { Log($"{t.Name}.{method}: does not exist"); return; }
                     h.Patch(m, prefix: M(prefix));
                 }
                 catch (Exception e) { Warn($"{t.Name}.{method}: {e.Message}"); }
@@ -129,7 +129,7 @@ namespace CrimeSightRevival.Mods
                 Patch(t, "Awake", nameof(BeforeAwake));
             Patch(typeof(Stage), "Start", nameof(BeforeStageStart));
             Patch(typeof(NonPlayerCharacterTraitor), "PostProgress", nameof(BeforeWalkEnd));
-            Log("escenario de pruebas disponible: " + TEST_STAGE);
+            Log("test stage available: " + TEST_STAGE);
         }
 
         // ---------------------------------------------------------------- test stage
@@ -159,9 +159,9 @@ namespace CrimeSightRevival.Mods
                     foreach (var e in JsonSerializer.Deserialize<StageIndex>(File.ReadAllText(IndexFile))?.stages ?? Array.Empty<StageEntry>())
                         if (e?.id != null && e.id.StartsWith(CUSTOM_PREFIX) && !string.IsNullOrEmpty(e.file)) list.Add(e);
                 _index = list.ToArray();
-                Log($"escenarios guardados: {_index.Length}");
+                Log($"saved stages: {_index.Length}");
             }
-            catch (Exception e) { Warn("stages.json no valido: " + e.Message); _index = Array.Empty<StageEntry>(); }
+            catch (Exception e) { Warn("stages.json not valid: " + e.Message); _index = Array.Empty<StageEntry>(); }
             return _index;
         }
 
@@ -222,7 +222,7 @@ namespace CrimeSightRevival.Mods
             }
             else if (!string.IsNullOrEmpty(stageName) && stageName.StartsWith("Stage_"))
             {
-                if (_armed) Log("escenario normal: sin cambios");
+                if (_armed) Log("normal stage: no changes");
                 _armed = false;
             }
         }
@@ -253,13 +253,13 @@ namespace CrimeSightRevival.Mods
                         _cfg = c; _base = c.baseStage;
                         if (!string.IsNullOrWhiteSpace(c.name)) _title = c.name;
                     }
-                    else Warn(Path.GetFileName(file) + " no es una distribucion del creador de escenarios: se ignora");
+                    else Warn(Path.GetFileName(file) + " is not a Stage Creator layout: ignored");
                 }
-                catch (Exception e) { Warn(Path.GetFileName(file) + " no valido: " + e.Message); }
+                catch (Exception e) { Warn(Path.GetFileName(file) + " not valid: " + e.Message); }
             }
-            else if (file != TestFile) Warn("no encuentro la distribucion de ese escenario: se carga el 01 tal cual");
-            Log(_cfg == null ? $"'{_title}': copia exacta de {_base}"
-                : $"'{_title}' sobre {_base} ({_cfg.rooms.Length} habitaciones, {(_cfg.pieces ?? Array.Empty<LPose>()).Length} piezas)");
+            else if (file != TestFile) Warn("cannot find that stage's layout: loading 01 as it is");
+            Log(_cfg == null ? $"'{_title}': exact copy of {_base}"
+                : $"'{_title}' on {_base} ({_cfg.rooms.Length} rooms, {(_cfg.pieces ?? Array.Empty<LPose>()).Length} pieces)");
         }
 
         // ---------------------------------------------------------------- rearrange before Awake
@@ -276,7 +276,7 @@ namespace CrimeSightRevival.Mods
                 if (sc.handle != _doneHandle)
                 {
                     _doneHandle = sc.handle;
-                    DropNav("otro escenario personalizado");
+                    DropNav("another custom stage");
                     _root = __instance.transform.root; _scene = sc;
                     _started = _ready = false; _pending = _cfg != null; _frames = 0; _skipped = 0;
                     _jobs.Clear(); _placed = Array.Empty<GameObject>();
@@ -285,7 +285,7 @@ namespace CrimeSightRevival.Mods
                         var st = _root.GetComponentInChildren<Stage>(true);
                         if (st != null && !string.IsNullOrEmpty(_title)) { EnsureTexts(); st.stageNamelangId = TITLE_KEY; }
                     }
-                    catch (Exception e) { Warn("titulo: " + e.Message); }
+                    catch (Exception e) { Warn("title: " + e.Message); }
                     if (_cfg != null) Apply(_root, _cfg);
                 }
                 if (_cfg != null && !go.activeInHierarchy) { _skipped++; return false; }
@@ -327,7 +327,7 @@ namespace CrimeSightRevival.Mods
             foreach (var r in cfg.rooms)
             {
                 var s = Find(r);
-                if (s == null) { missing++; Warn($"no encuentro la habitacion '{r.name}' en ({r.sx},{r.sz})"); continue; }
+                if (s == null) { missing++; Warn($"cannot find room '{r.name}' at ({r.sx},{r.sz})"); continue; }
                 if (used.Add(s.t.GetInstanceID())) { s.t.position = Pos(s, r); s.t.rotation = Rot(s, r); moved++; }
                 else
                 {
@@ -343,7 +343,7 @@ namespace CrimeSightRevival.Mods
                 s.t.gameObject.SetActive(false); hidden++;
             }
             Physics.SyncTransforms();
-            Log($"habitaciones: {moved} colocadas, {cloned} duplicadas, {hidden} escondidas" + (missing > 0 ? $", {missing} NO ENCONTRADAS" : ""));
+            Log($"rooms: {moved} placed, {cloned} duplicated, {hidden} hidden" + (missing > 0 ? $", {missing} NOT FOUND" : ""));
 
             // gap pieces. The repeated ones are duplicated later (Stage.Start), with everything initialised.
             var pieces = cfg.pieces ?? Array.Empty<LPose>();
@@ -353,7 +353,7 @@ namespace CrimeSightRevival.Mods
             {
                 var p = pieces[k];
                 var s = Find(p);
-                if (s == null) { missing++; Warn($"no encuentro la pieza '{p.name}' en ({p.sx},{p.sz})"); continue; }
+                if (s == null) { missing++; Warn($"cannot find piece '{p.name}' at ({p.sx},{p.sz})"); continue; }
                 if (used.Add(s.t.GetInstanceID())) { s.t.position = Pos(s, p); s.t.rotation = Rot(s, p); _placed[k] = s.t.gameObject; moved++; }
                 else _jobs.Add((k, s.t.gameObject, Pos(s, p), Rot(s, p)));
             }
@@ -364,7 +364,7 @@ namespace CrimeSightRevival.Mods
                 s.t.gameObject.SetActive(false); hidden++;
             }
             Physics.SyncTransforms();
-            Log($"piezas: {moved} colocadas, {_jobs.Count} por duplicar, {hidden} escondidas" + (missing > 0 ? $", {missing} NO ENCONTRADAS" : ""));
+            Log($"pieces: {moved} placed, {_jobs.Count} to duplicate, {hidden} hidden" + (missing > 0 ? $", {missing} NOT FOUND" : ""));
 
             try
             {
@@ -372,12 +372,12 @@ namespace CrimeSightRevival.Mods
                 if (stage != null && cfg.spawns != null && cfg.spawns.Length > 0)
                 {
                     stage.pawnSpawnGridIds = new Il2CppStructArray<int>(cfg.spawns);
-                    Log("salidas: " + string.Join(", ", cfg.spawns));
+                    Log("spawns: " + string.Join(", ", cfg.spawns));
                 }
             }
-            catch (Exception e) { Warn("salidas: " + e.Message); }
-            try { FitExtras(root, cfg); } catch (Exception e) { Warn("camara/paneles: " + e.Message); }
-            Log($"distribucion aplicada en {sw.ElapsedMilliseconds} ms");
+            catch (Exception e) { Warn("spawns: " + e.Message); }
+            try { FitExtras(root, cfg); } catch (Exception e) { Warn("camera/panels: " + e.Message); }
+            Log($"layout applied in {sw.ElapsedMilliseconds} ms");
         }
 
         // camera limits and digital floor panels, at the new house's size
@@ -431,14 +431,14 @@ namespace CrimeSightRevival.Mods
                         c.name = j.src.name + " (csr)";
                         _placed[j.k] = c; n++;
                     }
-                    catch (Exception e) { Warn($"no pude duplicar '{j.src.name}': {e.Message}"); }
+                    catch (Exception e) { Warn($"could not duplicate '{j.src.name}': {e.Message}"); }
                 }
                 _jobs.Clear();
                 Physics.SyncTransforms();
-                if (n > 0) Log($"piezas duplicadas: {n}");
-                if (_skipped > 0) Log($"piezas escondidas sin inicializar: {_skipped}");
+                if (n > 0) Log($"duplicated pieces: {n}");
+                if (_skipped > 0) Log($"hidden pieces not initialised: {_skipped}");
                 Locators(__instance, _cfg);
-                try { FogMask(_root, _cfg); } catch (Exception e) { Warn("niebla: " + e.Message); }
+                try { FogMask(_root, _cfg); } catch (Exception e) { Warn("fog: " + e.Message); }
             }
             catch (Exception e) { Plugin.L.LogError(e); }
             finally { _ready = true; }
@@ -541,7 +541,7 @@ namespace CrimeSightRevival.Mods
                 r.material.SetTexture("_Main_Texture", _fogTex);
                 n++;
             }
-            Log($"niebla: hueco de la casa repintado en {n} capas");
+            Log($"fog: house gap repainted in {n} layers");
         }
 
         static GameObject Placed(int k) => k >= 0 && k < _placed.Length ? _placed[k] : null;
@@ -579,7 +579,7 @@ namespace CrimeSightRevival.Mods
                     arr[i] = d;
                 }
                 stage.threatLocateDatas = arr;
-                Log($"lobos: {arr.Length} entradas" + (bad > 0 ? $" ({bad} SIN VENTANA)" : ""));
+                Log($"wild dog entrances: {arr.Length}" + (bad > 0 ? $" ({bad} WITHOUT A WINDOW)" : ""));
             }
             var g0 = stage.gaspipeLocateDatas;
             if (cfg.gas != null && g0 != null && g0.Length > 0)
@@ -593,7 +593,7 @@ namespace CrimeSightRevival.Mods
                     arr[i] = d;
                 }
                 stage.gaspipeLocateDatas = arr;
-                Log($"gas: {arr.Length} puntos");
+                Log($"gas: {arr.Length} points");
             }
             var b0 = stage.bywayLocateDatas;
             if (cfg.byways != null && b0 != null && b0.Length > 0)
@@ -618,7 +618,7 @@ namespace CrimeSightRevival.Mods
                     arr[i] = d;
                 }
                 stage.bywayLocateDatas = arr;
-                Log($"pasadizos: {arr.Length}" + (bad > 0 ? $" ({bad} SIN SUS DOS MUEBLES)" : ""));
+                Log($"passages: {arr.Length}" + (bad > 0 ? $" ({bad} WITHOUT THEIR TWO PIECES OF FURNITURE)" : ""));
             }
         }
 
@@ -631,7 +631,7 @@ namespace CrimeSightRevival.Mods
             {
                 bool gone = true;
                 try { gone = !_scene.IsValid() || !_scene.isLoaded; } catch { }
-                if (gone) DropNav("fin del escenario");
+                if (gone) DropNav("end of the stage");
             }
             if (!_pending || !_armed || _cfg == null) return;
             try
@@ -640,9 +640,9 @@ namespace CrimeSightRevival.Mods
                 if (!_scene.isLoaded) return;
                 if (!_ready && ++_frames < 600) return;          // waits for Stage.Start (duplicates)
                 _pending = false;
-                if (!_ready) Warn("Stage.Start no ha llegado: sigo sin las piezas duplicadas");
-                if (_cfg.navmesh == "keep") Log("navmesh: sin tocar");
-                else if (!NavRebuild()) Warn("no pude reconstruir la navegacion: los personajes pueden no moverse bien");
+                if (!_ready) Warn("Stage.Start has not arrived: carrying on without the duplicated pieces");
+                if (_cfg.navmesh == "keep") Log("navmesh: untouched");
+                else if (!NavRebuild()) Warn("could not rebuild the navigation: characters may not move properly");
                 Probe();
             }
             catch (Exception e) { Plugin.L.LogError(e); }
@@ -651,10 +651,10 @@ namespace CrimeSightRevival.Mods
         static bool NavRebuild()
         {
             var sw = Stopwatch.StartNew();
-            if (!File.Exists(NavFile)) { Warn("falta navsrc.json"); return false; }
+            if (!File.Exists(NavFile)) { Warn("navsrc.json is missing"); return false; }
             NavSrcFile src;
             try { src = JsonSerializer.Deserialize<NavSrcFile>(File.ReadAllText(NavFile)); }
-            catch (Exception e) { Warn("navsrc.json no valido: " + e.Message); return false; }
+            catch (Exception e) { Warn("navsrc.json not valid: " + e.Message); return false; }
 
             var sources = new List<RawNav.Source>();
             bool any = false; Bounds all = default;
@@ -669,7 +669,7 @@ namespace CrimeSightRevival.Mods
                 var orig = mf.sharedMesh;
                 if (orig == null) continue;
                 var mesh = Readable(orig, src);
-                if (mesh == null) { missing++; Warn("sin datos: " + orig.name); continue; }
+                if (mesh == null) { missing++; Warn("no data: " + orig.name); continue; }
                 // Everything like in the original NavMesh: walkable. Furniture doesn't produce useful floor (its
                 // top stays isolated), and the gaps in the walls are covered by the obstacles.
                 var m = mf.transform.localToWorldMatrix;
@@ -683,17 +683,17 @@ namespace CrimeSightRevival.Mods
             // invisible floor is left (it doesn't connect to the house unless it touches it).
             var park = new Bounds(new Vector3(1f, -0.1f, 0f), new Vector3(8f, 0.2f, 6f));
             sources.Add(new RawNav.Source { transform = Matrix4x4.TRS(park.center, Quaternion.identity, Vector3.one), size = park.size, shape = 2, area = 0 });
-            if (!any || floors == 0) { Warn("no hay suelos para la navegacion"); return false; }
+            if (!any || floors == 0) { Warn("no floors for the navigation"); return false; }
             all.Encapsulate(park);
             all.Expand(2f);
-            Log($"fuentes: {floors} suelos, {blocks} bloqueos, {missing} sin datos; limites {all.center}/{all.size}");
+            Log($"sources: {floors} floors, {blocks} blockers, {missing} with no data; bounds {all.center}/{all.size}");
             var settings = RawNav.Settings.Default();
             IntPtr data = RawNav.Build(settings, sources, all, out bool ok);
             if (!ok || data == IntPtr.Zero) return false;
             RawNav.RemoveAll();
             int h = RawNav.Add(data, Vector3.zero);
             _navHandle = h;
-            Log($"navmesh: reconstruida en {sw.ElapsedMilliseconds} ms (instancia {h})");
+            Log($"navmesh: rebuilt in {sw.ElapsedMilliseconds} ms (instance {h})");
             return h != 0;
         }
 
@@ -701,8 +701,8 @@ namespace CrimeSightRevival.Mods
         {
             if (_navHandle == 0) return;
             int h = _navHandle; _navHandle = 0;
-            try { RawNav.Remove(h); Log($"navmesh: retirada la del escenario personalizado ({why})"); }
-            catch (Exception e) { Warn("no pude retirar la navegacion del escenario personalizado: " + e.Message); }
+            try { RawNav.Remove(h); Log($"navmesh: custom stage navmesh removed ({why})"); }
+            catch (Exception e) { Warn("could not remove the custom stage's navigation: " + e.Message); }
         }
 
         // The game's own bug: if the killer runs out of path while walking, it switches to "finish walking"
@@ -733,10 +733,10 @@ namespace CrimeSightRevival.Mods
             {
                 for (int i = 0; i < verts.Length; i++) verts[i].x = -verts[i].x;
                 nb = BoundsOf(verts);
-                Log($"{orig.name}: X invertida corregida");
+                Log($"{orig.name}: inverted X fixed");
             }
             if ((nb.center - ob.center).magnitude > 0.05f || (nb.size - ob.size).magnitude > 0.05f)
-                Warn($"{orig.name}: limites distintos orig={ob.center}/{ob.size} copia={nb.center}/{nb.size}");
+                Warn($"{orig.name}: different bounds orig={ob.center}/{ob.size} copy={nb.center}/{nb.size}");
             // floors facing up (the slope is worked out with the normal)
             var tris = (int[])d.t.Clone();
             for (int i = 0; i + 2 < tris.Length; i += 3)
@@ -786,18 +786,18 @@ namespace CrimeSightRevival.Mods
                     int id = ids[i];
                     var p = GridManager.IdToPosition(ref id);
                     bool hit = NavMesh.SamplePosition(p, out var h, 2f, -1);
-                    if (!hit || h.distance > 0.5f) Warn($"salida {i}: casilla {ids[i]} pos {p} -> {(hit ? $"suelo a {h.distance:0.00}" : "SIN NAVMESH")}");
+                    if (!hit || h.distance > 0.5f) Warn($"exit {i}: tile {ids[i]} pos {p} -> {(hit ? $"floor at {h.distance:0.00}" : "NO NAVMESH")}");
                 }
             }
             int bad = 0;
             foreach (var r in _root.GetComponentsInChildren<Room>(false))
             {
-                if (!NavMesh.SamplePosition(r.transform.position, out _, 3f, -1)) { bad++; Warn($"{r.gameObject.name}: SIN NAVMESH"); }
+                if (!NavMesh.SamplePosition(r.transform.position, out _, 3f, -1)) { bad++; Warn($"{r.gameObject.name}: NO NAVMESH"); }
             }
             int off = 0;
             foreach (var a in UnityEngine.Object.FindObjectsOfType<NavMeshAgent>())
                 if (a.enabled && !a.Warp(a.transform.position)) off++;
-            Log($"navegacion comprobada: {bad} habitaciones sin suelo, {off} personajes fuera");
+            Log($"navigation checked: {bad} rooms without a floor, {off} characters outside");
         }
     }
 
@@ -879,7 +879,7 @@ namespace CrimeSightRevival.Mods
 
             // List<NavMeshBuildSource>: any list with _items pointing to an array with the sources
             int stride = Marshal.SizeOf<Source>();
-            if (stride != 92) Plugin.L.LogWarning($"[Escenario] NavMeshBuildSource mide {stride} bytes (esperado 92)");
+            if (stride != 92) Plugin.L.LogWarning($"[Stage] NavMeshBuildSource is {stride} bytes (expected 92)");
             var arr = new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte>(stride * sources.Count);
             IntPtr start = arr.Pointer + 4 * IntPtr.Size;        // header of an IL2CPP array
             for (int i = 0; i < sources.Count; i++) Marshal.StructureToPtr(sources[i], start + i * stride, false);

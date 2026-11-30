@@ -5,7 +5,7 @@ Four ways to play:
   - Play solo: server on this PC, matches against the AI.
   - Host: server on this PC open to your friends (it tries to open the port by itself).
   - Join a friend: you connect to the PC of a friend acting as host.
-  - Own server: you connect to a server set up by someone (for example, on a VPS).
+  - Custom server: you connect to a server set up by someone (for example, on a VPS).
 
 This project only offers the tool; it doesn't run or host servers.
 """
@@ -16,6 +16,7 @@ from tkinter import filedialog, messagebox, ttk
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core  # noqa: E402
 import sessions  # noqa: E402
+import i18n  # noqa: E402
 from i18n import t  # noqa: E402
 
 TITLE = "CRIMESIGHT Revival"
@@ -30,6 +31,10 @@ class App:
         self.cancel = False
         self.steam_id, self.steam_name = core.steam_account()
         imported = core.import_old_data()
+        if not self.cfg.get("game_dir") or not core.is_game_dir(self.cfg.get("game_dir")):
+            self.cfg["game_dir"] = core.find_game()
+            core.save_config(self.cfg)
+        i18n.set_lang(core.game_language(self.cfg.get("game_dir"), self.steam_id))   # before any text is shown
 
         root.title(TITLE)
         ico = os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))), "icon.ico")
@@ -51,7 +56,7 @@ class App:
         row.pack(fill="x")
         self.lbl_game = ttk.Label(row, text="")
         self.lbl_game.pack(side="left", fill="x", expand=True)
-        ttk.Button(row, text="Cambiar ejecutable…", command=self.pick_game).pack(side="right")
+        ttk.Button(row, text=t("change_folder") + "…", command=self.pick_game).pack(side="right")
 
         nb = ttk.Notebook(root)
         nb.pack(fill="x", **pad)
@@ -62,9 +67,9 @@ class App:
 
         bottom = ttk.Frame(root)
         bottom.pack(fill="x", **pad)
-        self.btn_stop = ttk.Button(bottom, text="Terminar sesión", command=self.stop, state="disabled")
+        self.btn_stop = ttk.Button(bottom, text=t("stop_session"), command=self.stop, state="disabled")
         self.btn_stop.pack(side="left")
-        ttk.Button(bottom, text="Dejar el juego original", command=self.restore).pack(side="right")
+        ttk.Button(bottom, text=t("restore_game"), command=self.restore).pack(side="right")
         ttk.Button(bottom, text=t("mods_open"), command=lambda: core.open_folder(core.mods_dir())).pack(side="right",
                                                                                                   padx=4)
         ttk.Button(bottom, text=t("import_btn") + "…", command=self.import_progress).pack(side="right", padx=4)
@@ -73,9 +78,6 @@ class App:
         self.log_box = tk.Text(root, height=12, wrap="word", state="disabled")
         self.log_box.pack(fill="both", expand=True, **pad)
 
-        if not self.cfg.get("game_dir") or not core.is_game_dir(self.cfg.get("game_dir")):
-            self.cfg["game_dir"] = core.find_game()
-            core.save_config(self.cfg)
         self.auto_backup()
         try:
             core.mods_dir()
@@ -83,75 +85,68 @@ class App:
             pass
         self.refresh_header()
         if imported:
-            self.log(f"He traído tus partidas de la versión anterior ({imported}).")
-        self.log("Este proyecto solo ofrece la herramienta para revivir el juego a quien ya lo tiene. "
-                 "No incluye archivos de Konami ni gestiona servidores.")
+            self.log(t("notice_imported"))
+        self.log(t("tagline"))
         root.protocol("WM_DELETE_WINDOW", self.on_close)
         root.after(200, self.pump)
 
     # ---------------------------------------------------------------- tabs
     def tab_solo(self, nb):
         f = ttk.Frame(nb, padding=10)
-        nb.add(f, text="Jugar solo")
-        ttk.Label(f, text="Servidor en este PC. Crea una sala y rellena los huecos con IA.\n"
-                          "Expulsa a una IA para cambiar su dificultad.", justify="left").pack(anchor="w")
-        ttk.Button(f, text="Jugar", command=lambda: self.run(self.do_solo)).pack(anchor="w", pady=8)
+        nb.add(f, text=t("solo_title"))
+        ttk.Label(f, text=t("solo_hint"), justify="left", wraplength=560).pack(anchor="w")
+        ttk.Button(f, text=t("play_btn"), command=lambda: self.run(self.do_solo)).pack(anchor="w", pady=8)
 
     def tab_host(self, nb):
         f = ttk.Frame(nb, padding=10)
-        nb.add(f, text="Ser anfitrión")
-        ttk.Label(f, text="Tus amigos se conectan a tu PC. Intentaré abrir el puerto del router solo;\n"
-                          "si no se puede, ábrelo a mano o usad Tailscale / ZeroTier / Radmin VPN.",
-                  justify="left").pack(anchor="w")
+        nb.add(f, text=t("host_title"))
+        ttk.Label(f, text=t("host_hint"), justify="left", wraplength=560).pack(anchor="w")
         row = ttk.Frame(f)
         row.pack(anchor="w", pady=4)
-        ttk.Label(row, text="Puerto:").pack(side="left")
+        ttk.Label(row, text=t("port") + ":").pack(side="left")
         self.port_var = tk.StringVar(value=str(self.cfg.get("port", core.DEFAULT_PORT)))
         ttk.Entry(row, textvariable=self.port_var, width=7).pack(side="left", padx=4)
-        ttk.Button(f, text="Abrir partida para amigos", command=lambda: self.run(self.do_host)).pack(anchor="w", pady=4)
+        ttk.Button(f, text=t("host_btn"), command=lambda: self.run(self.do_host)).pack(anchor="w", pady=4)
         self.addr_var = tk.StringVar(value="")
         row = ttk.Frame(f)
         row.pack(fill="x")
         ttk.Entry(row, textvariable=self.addr_var, state="readonly").pack(side="left", fill="x", expand=True)
-        ttk.Button(row, text="Copiar", command=self.copy_addr).pack(side="right", padx=4)
+        ttk.Button(row, text=t("copy"), command=self.copy_addr).pack(side="right", padx=4)
 
     def tab_friend(self, nb):
         f = ttk.Frame(nb, padding=10)
-        nb.add(f, text="Unirme a un amigo")
-        ttk.Label(f, text="Escribe la dirección que te ha pasado tu amigo (por ejemplo 83.45.120.7:18080).\n"
-                          "Tu progreso se junta con el suyo al entrar y vuelve a tu PC al salir.",
-                  justify="left").pack(anchor="w")
+        nb.add(f, text=t("join_title"))
+        ttk.Label(f, text=t("join_desc") + "\n" + t("friend_addr") + ":", justify="left", wraplength=560).pack(anchor="w")
         self.friend_var = tk.StringVar(value=self.cfg.get("last_friend", ""))
         ttk.Entry(f, textvariable=self.friend_var).pack(fill="x", pady=6)
-        ttk.Button(f, text="Unirme", command=lambda: self.run(self.do_join, self.friend_var.get(), "")).pack(anchor="w")
+        ttk.Button(f, text=t("join_btn"), command=lambda: self.run(self.do_join, self.friend_var.get(), "")).pack(anchor="w")
 
     def tab_server(self, nb):
         f = ttk.Frame(nb, padding=10)
-        nb.add(f, text="Servidor propio")
-        ttk.Label(f, text="Conéctate a un servidor que haya montado alguien (por ejemplo en un VPS).",
-                  justify="left").pack(anchor="w")
+        nb.add(f, text=t("server_title"))
+        ttk.Label(f, text=t("server_desc"), justify="left", wraplength=560).pack(anchor="w")
         grid = ttk.Frame(f)
         grid.pack(fill="x", pady=4)
-        ttk.Label(grid, text="Guardados:").grid(row=0, column=0, sticky="w")
+        ttk.Label(grid, text=t("saved") + ":").grid(row=0, column=0, sticky="w")
         self.srv_combo = ttk.Combobox(grid, values=[s["name"] for s in self.cfg["servers"]], state="readonly")
         self.srv_combo.grid(row=0, column=1, sticky="ew", padx=4)
         self.srv_combo.bind("<<ComboboxSelected>>", self.pick_server)
-        ttk.Label(grid, text="Nombre:").grid(row=1, column=0, sticky="w")
+        ttk.Label(grid, text=t("name") + ":").grid(row=1, column=0, sticky="w")
         self.srv_name = tk.StringVar()
         ttk.Entry(grid, textvariable=self.srv_name).grid(row=1, column=1, sticky="ew", padx=4)
-        ttk.Label(grid, text="Dirección:").grid(row=2, column=0, sticky="w")
+        ttk.Label(grid, text=t("address") + ":").grid(row=2, column=0, sticky="w")
         self.srv_addr = tk.StringVar()
         ttk.Entry(grid, textvariable=self.srv_addr).grid(row=2, column=1, sticky="ew", padx=4)
-        ttk.Label(grid, text="Contraseña:").grid(row=3, column=0, sticky="w")
+        ttk.Label(grid, text=t("password") + ":").grid(row=3, column=0, sticky="w")
         self.srv_pw = tk.StringVar()
         ttk.Entry(grid, textvariable=self.srv_pw, show="•").grid(row=3, column=1, sticky="ew", padx=4)
         grid.columnconfigure(1, weight=1)
         row = ttk.Frame(f)
         row.pack(anchor="w", pady=4)
-        ttk.Button(row, text="Conectar", command=lambda: self.run(self.do_join, self.srv_addr.get(),
+        ttk.Button(row, text=t("connect_btn"), command=lambda: self.run(self.do_join, self.srv_addr.get(),
                                                                    self.srv_pw.get())).pack(side="left")
-        ttk.Button(row, text="Guardar", command=self.save_server).pack(side="left", padx=4)
-        ttk.Button(row, text="Borrar", command=self.delete_server).pack(side="left")
+        ttk.Button(row, text=t("save"), command=self.save_server).pack(side="left", padx=4)
+        ttk.Button(row, text=t("delete"), command=self.delete_server).pack(side="left")
 
     # ---------------------------------------------------------------- interface helpers
     def log(self, text):
@@ -176,7 +171,7 @@ class App:
                     messagebox.showerror(TITLE, val)
                 elif kind == "offer":
                     info, box, ev = val
-                    names = "\n".join(f"· {m['name']} — " + (m.get("text") or t("mods_count", stickers=m["stickers"],
+                    names = "\n".join(f"· {m['name']} — " + (m.get("text") or t("mods_count", stamps=m["stamps"],
                                                                                      avatars=m["avatars"]))
                                       for m in info.get("mods", []))
                     box.append(messagebox.askyesno(t("mods_offer_title", player=info["player"]),
@@ -185,7 +180,7 @@ class App:
                     ev.set()
                 elif kind == "confirm":
                     info, box, ev = val
-                    names = "\n".join(f"· {m['name']} — " + (m.get("text") or t("mods_count", stickers=m["stickers"],
+                    names = "\n".join(f"· {m['name']} — " + (m.get("text") or t("mods_count", stamps=m["stamps"],
                                                                                      avatars=m["avatars"]))
                                       for m in info.get("mods", []))
                     box.append(messagebox.askyesno(t("mods_confirm_title"),
@@ -197,23 +192,22 @@ class App:
         self.root.after(200, self.pump)
 
     def refresh_header(self):
-        acc = f"Cuenta de Steam: {self.steam_name or '?'}" if self.steam_id else \
-            "No detecto tu cuenta de Steam: abre Steam e inicia sesión."
+        acc = f"{t('steam_account')}: {self.steam_name or '?'}" if self.steam_id else t("err_no_steam")
         if self.steam_id:
-            acc += f"   ·   Tu registro: {core.local_summary(self.steam_id)}"
+            acc += "   ·   " + t("record", **core.local_record(self.steam_id))
         self.lbl_account.configure(text=acc)
         gd = self.cfg.get("game_dir")
-        self.lbl_game.configure(text=f"Juego: {core.game_exe_path() or gd}" if gd else "No encuentro CrimeSight: elige CrimeSight.exe.")
+        self.lbl_game.configure(text=t("game_path", path=core.game_exe_path() or gd) if gd else t("no_game"))
 
     def pick_game(self):
         exe = filedialog.askopenfilename(
-            title="Ejecutable de CrimeSight (CrimeSight.exe)",
-            filetypes=[("Ejecutable", "*.exe"), ("Todos", "*.*")])
+            title=t("change_folder"),
+            filetypes=[("CrimeSight.exe", "*.exe"), ("*", "*.*")])
         if not exe:
             return
         d = os.path.dirname(exe)
         if not core.is_game_dir(d):
-            messagebox.showerror(TITLE, "Ese ejecutable no parece el del juego.")
+            messagebox.showerror(TITLE, t("err_bad_folder"))
             return
         self.cfg["game_dir"] = os.path.normpath(d)
         self.cfg["game_exe"] = os.path.normpath(exe)
@@ -255,9 +249,9 @@ class App:
         if self.busy or not gd:
             return
         if core.restore_game(gd):
-            self.log("Juego devuelto a su estado original (apunta otra vez a los servidores de Konami).")
+            self.log(t("restored"))
         else:
-            self.log("El juego ya estaba en su estado original.")
+            self.log(t("already_original"))
 
     # ---------------------------------------------------------------- progress
     def auto_backup(self):
@@ -300,10 +294,10 @@ class App:
 
     def stop(self):
         self.cancel = True
-        self.log("Terminando la sesión…")
+        self.log(t("stopping"))
 
     def on_close(self):
-        if self.busy and not messagebox.askyesno(TITLE, "Hay una sesión en marcha. ¿Cerrar de todas formas?"):
+        if self.busy and not messagebox.askyesno(TITLE, t("close_running")):
             return
         self.cancel = True
         self.root.after(300, self.root.destroy)
@@ -314,12 +308,12 @@ class App:
             return
         gd = self.cfg.get("game_dir")
         if not gd:
-            messagebox.showerror(TITLE, "Primero elige el ejecutable del juego.")
+            messagebox.showerror(TITLE, t("err_no_game"))
             return
         if not self.steam_id:
             self.steam_id, self.steam_name = core.steam_account()
             if not self.steam_id:
-                messagebox.showerror(TITLE, "Abre Steam e inicia sesión con la cuenta que tiene CRIMESIGHT.")
+                messagebox.showerror(TITLE, t("err_no_steam"))
                 return
         self.busy, self.cancel = True, False
         self.btn_stop.configure(state="normal")
@@ -332,8 +326,8 @@ class App:
                 self.log(f"✗ {e}")
                 self.q.put(("error", str(e)))
             except Exception as e:  # noqa: BLE001
-                self.log("✗ Error inesperado:\n" + traceback.format_exc())
-                self.q.put(("error", f"Error inesperado: {e}"))
+                self.log("✗ " + t("err_unexpected", err="\n" + traceback.format_exc()))
+                self.q.put(("error", t("err_unexpected", err=e)))
             finally:
                 self.auto_backup()
                 self.q.put(("idle", None))
@@ -373,18 +367,16 @@ class App:
 
 
 class GuiLogHandler(__import__("logging").Handler):
-    """Brings to the launcher the important server lines (matches, results, sync)."""
-    KEYS = ("empieza la partida", "GANA", "PIERDE", "EMPATA", "ABANDONA", "Perfil sincronizado",
-            "la victima ha muerto", "turno final", "aparece")
+    """Brings to the launcher, translated, the server lines the player cares about (matches, results, sync)."""
 
     def __init__(self, app):
         super().__init__()
         self.app = app
 
     def emit(self, record):
-        msg = record.getMessage()
-        if any(k in msg for k in self.KEYS):
-            self.app.log("· " + msg)
+        text = i18n.server_event(record.getMessage())
+        if text:
+            self.app.log("· " + text)
 
 
 def main():

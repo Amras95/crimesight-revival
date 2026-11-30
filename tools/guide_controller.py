@@ -1,8 +1,8 @@
 """CRIMESIGHT Revival - gamepad drawing for the "Gamepad" page of the Revival Guide.
 
 It starts from the gamepad template (tools/guide_controller_template.png, 1024x768, free from itch.io) and removes
-the letters of the triggers, the face buttons and the sticks: the plugin puts on top the icons of the gamepad
-in use (Xbox, PlayStation or Switch) and, at the end of each line, what each button does (see CrimeSightRevivalGuide.cs,
+the letters of the triggers, the face buttons and the sticks: the plugin puts the icons of the gamepad in use
+(Xbox, PlayStation or Switch) on top and, at the end of each line, what each button does (see CrimeSightRevivalGuide.cs,
 PadButtons and PadLines). It also crops 48 px on each side (what is left over outside the gamepad): that way the drawing
 comes out bigger on the page. Generates plugin/guide_controller.png (928x768), which is embedded in the DLL.
 Usage: python tools/guide_controller.py

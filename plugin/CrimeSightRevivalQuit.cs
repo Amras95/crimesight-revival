@@ -26,12 +26,12 @@ namespace CrimeSightRevival.Mods
         {
             try
             {
-                if (m == null) { Plugin.L.LogWarning("[Salir] metodo no encontrado"); return; }
+                if (m == null) { Plugin.L.LogWarning("[Quit] method not found"); return; }
                 HarmonyMethod Hm(string n) => n == null ? null : new HarmonyMethod(typeof(Quit).GetMethod(n,
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic));
                 h.Patch(m, prefix: Hm(prefix), postfix: Hm(postfix), finalizer: Hm(finalizer));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Salir] " + m?.Name + ": " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Quit] " + m?.Name + ": " + e.Message); }
         }
 
         // The only person in the room (the server's AIs have ids "bot0001"...)
@@ -77,7 +77,7 @@ namespace CrimeSightRevival.Mods
                 __instance.stateType = _state.Value;
                 _state = null;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Salir] cartel: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Quit] banner: " + e.Message); }
         }
         static bool _iSurrendered;
         static float _winnerUntil;
@@ -92,12 +92,12 @@ namespace CrimeSightRevival.Mods
                     _winner = dict["csr_winner"]?.ToString();
                     _winnerUntil = UnityEngine.Time.unscaledTime + 30f;
                 }
-                Plugin.L.LogInfo("[Salir] fin por abandono, gana: " + (_winner ?? "(el servidor no lo dice)"));
+                Plugin.L.LogInfo("[Quit] ended by quitting, winner: " + (_winner ?? "(the server does not say)"));
                 string role = dict != null && dict.ContainsKey("csr_quitter_role") ? dict["csr_quitter_role"]?.ToString() : null;
                 string reason = dict != null && dict.ContainsKey("csr_reason") ? dict["csr_reason"]?.ToString() : "surrender";
                 SetNotice(role, reason);
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Salir] " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Quit] " + e.Message); }
         }
 
         // The game's notice on forfeiting ("Moriarty has abandoned his devious plan.") is swapped for one
@@ -120,8 +120,8 @@ namespace CrimeSightRevival.Mods
         {
             "{0}がゲームから抜けました。", "{0} has left the match.", "{0} a quitté la partie.",
             "{0} ha lasciato la partita.", "{0} hat das Spiel verlassen.", "{0} ha abandonado la partida.",
-            "{0} saiu da partida.", "{0} покинул матч.", "{0}이(가) 게임을 나갔습니다.", "{0} 离开了对局。",
-            "{0} 離開了對局。",
+            "{0} saiu da partida.", "{0} покинул партию.", "{0}이(가) 게임을 나갔습니다.", "{0} 离开了对战。",
+            "{0} 離開了對戰。",
         };
 
         static void SetNotice(string role, string reason)
@@ -158,10 +158,10 @@ namespace CrimeSightRevival.Mods
                 // and the banner of who wins ("Sherlock achieves victory" / Moriarty's), which the game sets
                 // next assuming Sherlock won
                 _state = moriartyWins ? ResultInfo.StateType.KILL_SUCCESS : ResultInfo.StateType.ARREST_SUCCESS;
-                Plugin.L.LogInfo("[Salir] resultado: " + (won ? "victoria" : "derrota") + ", gana " + (moriartyWins ? "Moriarty" : "Sherlock"));
+                Plugin.L.LogInfo("[Quit] result: " + (won ? "win" : "loss") + ", winner " + (moriartyWins ? "Moriarty" : "Sherlock"));
                 _iSurrendered = false; _winner = null;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Salir] resultado: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Quit] result: " + e.Message); }
         }
 
         // The game's "Forfeit": it only allows Moriarty, from turn 4 and outside training. Here the server
@@ -179,13 +179,13 @@ namespace CrimeSightRevival.Mods
                 if (_iSurrendered) _winnerUntil = UnityEngine.Time.unscaledTime + 60f;
                 nm.Abandon(msg,
                     Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(new Action(() =>
-                        Plugin.L.LogInfo("[Salir] te has rendido"))),
+                        Plugin.L.LogInfo("[Quit] you surrendered"))),
                     Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<Il2CppSystem.Action<string, NetworkManager.ErrorCode>>(
-                        new Action<string, NetworkManager.ErrorCode>((m, c) => Plugin.L.LogWarning("[Salir] el servidor no acepto la rendicion: " + m))));
-                Plugin.L.LogInfo("[Salir] rendirse para salir de la partida");
+                        new Action<string, NetworkManager.ErrorCode>((m, c) => Plugin.L.LogWarning("[Quit] the server did not accept the surrender: " + m))));
+                Plugin.L.LogInfo("[Quit] surrendering to leave the match");
                 return false;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Salir] " + e.Message); return true; }
+            catch (Exception e) { Plugin.L.LogWarning("[Quit] " + e.Message); return true; }
         }
     }
 }

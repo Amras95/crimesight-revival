@@ -1,5 +1,5 @@
 """
-CRIMESIGHT Revival - appearance mod packs (new stickers and avatars).
+CRIMESIGHT Revival - appearance mod packs (new stamps and avatars).
 
 A mod is a normal folder with images (nothing needs zipping):
 
@@ -9,9 +9,9 @@ A mod is a normal folder with images (nothing needs zipping):
         avatars/    me.png ...
         mod.json    (optional) {"name": "My pack", "author": "Amras"}
 
-The images adjust themselves: stickers to 128x128 with the game's white border, and
+The images adjust themselves: stamps to 128x128 with the game's white border, and
 avatars to 256x256 with the drawing centred like the original icons. Mods only ADD
-new slots; they never touch the game's stickers or avatars (not the paid ones either).
+new slots; they never touch the game's stamps or avatars (not the paid ones either).
 
 When someone joins a room with mods, the launcher downloads the host's pack as
 temporary mods ("<id>+temp") and deletes them when the session closes. An internal zip travels over the network,
@@ -19,24 +19,19 @@ but the player never has to zip or unzip anything.
 """
 import hashlib, io, json, os, re, shutil, zipfile
 
-STICKER_SIZE = 128
-STICKER_MARGIN = 7
+STAMP_SIZE = 128
+STAMP_MARGIN = 7
 AVATAR_SIZE = 256
 AVATAR_BOX = (40, 33, 176)          # x, y and side of the area where the original icons draw (the visible one)
-KINDS = ("stickers", "avatars")
-# Folder of each kind on disk. Stickers are called "stamps" like in the game, but the kind keeps its old
-# name inside the program and in the zip sent over the network, so older launchers and servers still
-# understand the packs. The old "stickers" folder is not read any more (nothing is moved for the player).
-DIRS = {"stickers": "stamps", "avatars": "avatars"}
-OLD_DIRS = ("stickers",)
+KINDS = ("stamps", "avatars")      # each kind is also its folder, on disk and inside the packs
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif")
-MAX_STICKERS = 60                   # per room
+MAX_STAMPS = 60                   # per room
 MAX_AVATARS = 30
-MAX_INPUT_BYTES = 20 * 1024 * 1024  # per original image (it can be a sheet with many stickers)
+MAX_INPUT_BYTES = 20 * 1024 * 1024  # per original image (it can be a sheet with many stamps)
 MAX_PIECES = 64                     # pieces per sheet
 MAX_PACK_BYTES = 24 * 1024 * 1024
 TEMP_SUFFIX = "+temp"
-FIRST_TYPE, LAST_TYPE = 1000, 4095  # free sticker types (the game uses 0-38)
+FIRST_TYPE, LAST_TYPE = 1000, 4095  # free stamp types (the game uses 0-38)
 AVATAR_PREFIX = "Icon_CSR_"
 
 
@@ -52,7 +47,7 @@ def _open(data):
         img = Image.open(io.BytesIO(data))
         img.load()
     except Exception:  # noqa: BLE001
-        raise ModError("imagen no valida")
+        raise ModError("invalid image")
     if getattr(img, "is_animated", False):
         img.seek(0)
     return img.convert("RGBA")
@@ -77,11 +72,11 @@ def _png(img):
 
 
 def normalize_many(kind, data):
-    """Any image -> list of final PNGs. If it is a sheet with several stickers it is
+    """Any image -> list of final PNGs. If it is a sheet with several stamps it is
     split automatically, and if it has no transparency its background is removed (see modimage)."""
     import modimage
     if len(data) > MAX_INPUT_BYTES:
-        raise ModError("imagen demasiado grande (maximo 20 MB)")
+        raise ModError("image too large (20 MB at most)")
     img = _open(data)
     if kind == "avatars" and not modimage._has_alpha(img) and not _plain_border(img):
         # a photo or a drawing that reaches the edges: it is used whole. Removing its "background" would open
@@ -109,10 +104,10 @@ def _plain_border(img, tol=18, share=0.9):
 
 def _normalize_img(kind, img):
     from PIL import Image
-    if kind == "stickers":
-        canvas = Image.new("RGBA", (STICKER_SIZE, STICKER_SIZE), (0, 0, 0, 0))
-        inner = _fit(img, STICKER_SIZE - 2 * STICKER_MARGIN)
-        canvas.alpha_composite(inner, (STICKER_MARGIN, STICKER_MARGIN))
+    if kind == "stamps":
+        canvas = Image.new("RGBA", (STAMP_SIZE, STAMP_SIZE), (0, 0, 0, 0))
+        inner = _fit(img, STAMP_SIZE - 2 * STAMP_MARGIN)
+        canvas.alpha_composite(inner, (STAMP_MARGIN, STAMP_MARGIN))
         return _png(canvas)
     if _cut_off(img):
         return _png(_frame_fill(img))
@@ -250,8 +245,8 @@ def _extend(canvas, strip=4):
     return out
 
 
-def sticker_background(png):
-    """White silhouette a bit bigger than the drawing: the border the game's stickers have."""
+def stamp_background(png):
+    """White silhouette a bit bigger than the drawing: the border the game's stamps have."""
     from PIL import Image, ImageFilter
     fg = _open(png)
     a = fg.getchannel("A").point(lambda v: 255 if v > 24 else 0)
@@ -263,9 +258,9 @@ def sticker_background(png):
 
 def check_normalized(kind, png):
     img = _open(png)
-    side = STICKER_SIZE if kind == "stickers" else AVATAR_SIZE
+    side = STAMP_SIZE if kind == "stamps" else AVATAR_SIZE
     if img.size != (side, side):
-        raise ModError("imagen con un tamano inesperado")
+        raise ModError("image with an unexpected size")
 
 
 # ------------------------------------------------------------------ mod folders
@@ -286,8 +281,8 @@ def _read_meta(folder):
     return {}
 
 
-# ------------------------------------------------------------------ sticker texts
-# What shows in the match log when sending a sticker ("Amras: <text>") and its name in
+# ------------------------------------------------------------------ stamp texts
+# What shows in the match log when sending a stamp ("Amras: <text>") and its name in
 # the menu. By default it is the file name ("01_good night.png" -> "Good night"); in
 # mod.json another one can be set, or one per language: "texts": {"01_greeting": {"es": "Hola", "en": "Hi"}}
 LANGS = {"ja": "Japanese", "en": "English", "fr": "French", "it": "Italian", "de": "German", "es": "Spanish",
@@ -295,8 +290,8 @@ LANGS = {"ja": "Japanese", "en": "English", "fr": "French", "it": "Italian", "de
 MAX_TEXT = 40
 
 
-# Which game sticker each mod sticker is equivalent to (optional): the AIs reply to it as to that one.
-# In mod.json: "means": {"01_greeting": "hello"}. Name -> game sticker type (Stamp.Type).
+# Which game stamp each mod stamp is equivalent to (optional): the AIs reply to it as to that one.
+# In mod.json: "means": {"01_greeting": "hello"}. Name -> game stamp type (Stamp.Type).
 MEANS = {"hello": 28, "good": 8, "roger": 0, "why": 1, "no_way": 2, "relieved": 4, "frightened": 5,
          "scream": 32, "worried": 31, "please": 34, "hold_on": 37, "smirk": 29, "suspicious": 30,
          "killer_no_suspicion": 24, "killer_suspicion": 25, "target_no_suspicion": 26, "target_suspicion": 27}
@@ -330,7 +325,7 @@ def text_for_game(text):
 
 
 def _images(folder, kind):
-    d = os.path.join(folder, DIRS[kind])
+    d = os.path.join(folder, kind)
     if not os.path.isdir(d):
         return []
     return sorted(f for f in os.listdir(d) if f.lower().endswith(IMAGE_EXT) and os.path.isfile(os.path.join(d, f)))
@@ -363,7 +358,7 @@ def load_mod(folder, owner=""):
     temp = os.path.basename(folder.rstrip("/\\")).endswith(TEMP_SUFFIX)
     for kind in KINDS:
         for fname in _images(folder, kind):
-            path = os.path.join(folder, DIRS[kind], fname)
+            path = os.path.join(folder, kind, fname)
             try:
                 with open(path, "rb") as f:
                     data = f.read()
@@ -386,14 +381,14 @@ def load_mod(folder, owner=""):
                 else:
                     piece = stem if len(pngs) == 1 else f"{stem}_{n:02d}"
                 it = {"file": piece + ".png", "png": png}
-                if kind == "stickers":
+                if kind == "stamps":
                     it["key"] = piece
                     t = None
                     for key in (piece, orig_stem if len(pngs) == 1 else None, fname):
                         if key and key in texts:
                             t = text_value(texts[key])
                             break
-                    it["text"] = t               # without a message set, the sticker shows none
+                    it["text"] = t               # without a message set, the stamp shows none
                     keys = [k for k in (piece, orig_stem if len(pngs) == 1 else None, fname) if k and k in means]
                     it["means"] = means_value(means[keys[0]]) if keys else None
                 items[kind].append(it)
@@ -402,15 +397,15 @@ def load_mod(folder, owner=""):
         uid = base[:-len(TEMP_SUFFIX)]
     else:
         # The id depends ONLY on the folder, not the content: that way, adding images, changing a
-        # message or updating the launcher doesn't change the ids of the stickers/avatars you already
+        # message or updating the launcher doesn't change the ids of the stamps/avatars you already
         # had set (if they changed, the game would remove them from the wheel and the chosen avatar).
         uid = f"{_slug(base)}-{hashlib.sha1((str(owner) + '/' + base.lower()).encode()).hexdigest()[:6]}"
     return {"uid": uid, "name": name, "author": author, "folder": folder, "temp": temp,
-            "stickers": items["stickers"], "avatars": items["avatars"], "errors": errors}
+            "stamps": items["stamps"], "avatars": items["avatars"], "errors": errors}
 
 
 def set_text(folder, key, text):
-    """Saves a sticker's message in its folder's mod.json (empty = no
+    """Saves a stamp's message in its folder's mod.json (empty = no
     message). From the launcher you can use characters Windows doesn't allow in names (? : " *)."""
     path = os.path.join(folder, "mod.json")
     meta = _read_meta(folder)
@@ -431,7 +426,7 @@ def set_text(folder, key, text):
 
 
 def set_means(folder, key, value):
-    """Saves which game sticker a sticker is equivalent to (empty = none: the AIs don't reply to it)."""
+    """Saves which game stamp a stamp is equivalent to (empty = none: the AIs don't reply to it)."""
     path = os.path.join(folder, "mod.json")
     meta = _read_meta(folder)
     means = meta.get("means") if isinstance(meta.get("means"), dict) else {}
@@ -451,14 +446,14 @@ def set_means(folder, key, value):
 
 
 def list_folders(mods_dir):
-    """Mod folders. If someone puts stickers/ or avatars/ directly in the mods folder
+    """Mod folders. If someone puts stamps/ or avatars/ directly in the mods folder
     (the most natural thing), the folder itself counts as one more mod."""
     if not mods_dir or not os.path.isdir(mods_dir):
         return []
-    out = [mods_dir] if any(os.path.isdir(os.path.join(mods_dir, DIRS[k])) for k in KINDS) else []
+    out = [mods_dir] if any(os.path.isdir(os.path.join(mods_dir, k)) for k in KINDS) else []
     out += sorted(os.path.join(mods_dir, d) for d in os.listdir(mods_dir)
                   if os.path.isdir(os.path.join(mods_dir, d)) and not d.startswith((".", "_"))
-                  and d.lower() not in set(DIRS.values()) | set(OLD_DIRS))
+                  and d.lower() not in KINDS)
     return out
 
 
@@ -466,26 +461,26 @@ def list_folders(mods_dir):
 def room_set(mods):
     """Sorts the mods and gives each image a stable id (the same on every PC in the room).
 
-    Stickers: type = 1000.. according to the hash of "<uid>/<file>" (if it clashes, the next free one).
+    Stamps: type = 1000.. according to the hash of "<uid>/<file>" (if it clashes, the next free one).
     Avatars: data id "Icon_CSR_<hash>". Meets the per-room limits."""
-    mods = sorted((m for m in mods if m["stickers"] or m["avatars"]), key=lambda m: m["uid"])
+    mods = sorted((m for m in mods if m["stamps"] or m["avatars"]), key=lambda m: m["uid"])
     seen, uniq = set(), []
     for m in mods:
         if m["uid"] not in seen:
             seen.add(m["uid"])
             uniq.append(m)
-    used, stickers, avatars = set(), [], []
+    used, stamps, avatars = set(), [], []
     span = LAST_TYPE - FIRST_TYPE + 1
     for m in uniq:
-        for it in m["stickers"]:
-            if len(stickers) >= MAX_STICKERS:
+        for it in m["stamps"]:
+            if len(stamps) >= MAX_STAMPS:
                 break
             key = f"{m['uid']}/{it['file']}"
             t = FIRST_TYPE + int(hashlib.sha1(key.encode()).hexdigest(), 16) % span
             while t in used:
                 t = FIRST_TYPE + (t - FIRST_TYPE + 1) % span
             used.add(t)
-            stickers.append({"mod": m["uid"], "file": it["file"], "type": t, "png": it["png"],
+            stamps.append({"mod": m["uid"], "file": it["file"], "type": t, "png": it["png"],
                              "text": it.get("text"), "means": it.get("means"),
                              "name": f"CSR_{m['uid']}_{it['file'][:-4]}"})
         for it in m["avatars"]:
@@ -496,21 +491,21 @@ def room_set(mods):
                             "data_id": AVATAR_PREFIX + hashlib.sha1(key.encode()).hexdigest()[:12],
                             "name": f"CSR_{m['uid']}_{it['file'][:-4]}"})
     digest = hashlib.sha1()
-    for s in stickers:
+    for s in stamps:
         digest.update(f"s{s['type']}:".encode() + hashlib.sha1(s["png"]).digest() +
                       json.dumps(s.get("text"), ensure_ascii=False, sort_keys=True).encode() +
                       (b"=" + s["means"].encode() if s.get("means") else b""))
     for a in avatars:
         digest.update(f"a{a['data_id']}:".encode() + hashlib.sha1(a["png"]).digest())
-    return {"mods": uniq, "stickers": stickers, "avatars": avatars,
-            "hash": digest.hexdigest()[:16] if (stickers or avatars) else ""}
+    return {"mods": uniq, "stamps": stamps, "avatars": avatars,
+            "hash": digest.hexdigest()[:16] if (stamps or avatars) else ""}
 
 
 def summary(rs):
     """What is shown before joining a room with mods."""
-    return {"hash": rs["hash"], "stickers": len(rs["stickers"]), "avatars": len(rs["avatars"]),
+    return {"hash": rs["hash"], "stamps": len(rs["stamps"]), "avatars": len(rs["avatars"]),
             "mods": [{"uid": m["uid"], "name": m["name"], "author": m["author"],
-                      "stickers": len(m["stickers"]), "avatars": len(m["avatars"])} for m in rs["mods"]]}
+                      "stamps": len(m["stamps"]), "avatars": len(m["avatars"])} for m in rs["mods"]]}
 
 
 # ------------------------------------------------------------------ sending over the network
@@ -520,9 +515,9 @@ def pack(rs):
     manifest = {"format": "crimesight-revival-mods", "version": 1, "hash": rs["hash"], "mods": []}
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
         for m in rs["mods"]:
-            entry = {"uid": m["uid"], "name": m["name"], "author": m["author"], "stickers": [], "avatars": [],
-                     "texts": {it["file"][:-4]: it["text"] for it in m["stickers"] if it.get("text")},
-                     "means": {it["file"][:-4]: it["means"] for it in m["stickers"] if it.get("means")}}
+            entry = {"uid": m["uid"], "name": m["name"], "author": m["author"], "stamps": [], "avatars": [],
+                     "texts": {it["file"][:-4]: it["text"] for it in m["stamps"] if it.get("text")},
+                     "means": {it["file"][:-4]: it["means"] for it in m["stamps"] if it.get("means")}}
             for kind in KINDS:
                 for it in m[kind]:
                     z.writestr(f"{m['uid']}/{kind}/{it['file']}", it["png"])
@@ -540,39 +535,39 @@ def unpack(data, dest_dir):
     """Saves a downloaded pack as temporary mod folders ("<id>+temp").
     Validates everything: names, sizes and images. Returns the created folders."""
     if len(data) > MAX_PACK_BYTES:
-        raise ModError("paquete de mods demasiado grande")
+        raise ModError("mod pack too large")
     try:
         z = zipfile.ZipFile(io.BytesIO(data))
         manifest = json.loads(z.read("manifest.json"))
     except Exception as e:  # noqa: BLE001
-        raise ModError(f"paquete de mods ilegible ({e})")
+        raise ModError(f"unreadable mod pack ({e})")
     if manifest.get("format") != "crimesight-revival-mods":
-        raise ModError("paquete de mods desconocido")
+        raise ModError("unknown mod pack")
     os.makedirs(dest_dir, exist_ok=True)
     made = []
     for m in manifest.get("mods", [])[:64]:
         uid = str(m.get("uid", ""))
         if not _SAFE.match(uid):
-            raise ModError("id de mod no valido")
+            raise ModError("invalid mod id")
         folder = os.path.join(dest_dir, uid + TEMP_SUFFIX)
         shutil.rmtree(folder, ignore_errors=True)
         for kind in KINDS:
-            files = m.get(kind, [])[:MAX_STICKERS if kind == "stickers" else MAX_AVATARS]
+            files = m.get(kind, [])[:MAX_STAMPS if kind == "stamps" else MAX_AVATARS]
             if files:
-                os.makedirs(os.path.join(folder, DIRS[kind]), exist_ok=True)
+                os.makedirs(os.path.join(folder, kind), exist_ok=True)
             for fname in files:
                 if not _SAFE_FILE.match(str(fname)):
-                    raise ModError("nombre de imagen no valido")
+                    raise ModError("invalid image name")
                 png = z.read(f"{uid}/{kind}/{fname}")
                 check_normalized(kind, png)
-                with open(os.path.join(folder, DIRS[kind], fname), "wb") as f:
+                with open(os.path.join(folder, kind, fname), "wb") as f:
                     f.write(png)
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, "mod.json"), "w", encoding="utf-8") as f:
             texts = m.get("texts") if isinstance(m.get("texts"), dict) else {}
-            texts = {str(k)[:40]: text_value(v) for k, v in list(texts.items())[:MAX_STICKERS] if text_value(v)}
+            texts = {str(k)[:40]: text_value(v) for k, v in list(texts.items())[:MAX_STAMPS] if text_value(v)}
             means = m.get("means") if isinstance(m.get("means"), dict) else {}
-            means = {str(k)[:40]: means_value(v) for k, v in list(means.items())[:MAX_STICKERS] if means_value(v)}
+            means = {str(k)[:40]: means_value(v) for k, v in list(means.items())[:MAX_STAMPS] if means_value(v)}
             json.dump({"name": str(m.get("name", uid))[:60], "author": str(m.get("author", ""))[:40],
                        "texts": texts, "means": means}, f,
                       ensure_ascii=False)

@@ -6,6 +6,8 @@ the player already has and saves them in its data folder (%APPDATA%\\CrimeSightR
 """
 import base64, json, os
 
+from i18n import t
+
 ART_VERSION = 2
 # name in the game -> (file, maximum size)
 WANTED = {
@@ -69,7 +71,7 @@ def extract(game_dir, base, log=lambda m: None):
     with open(os.path.join(d, "version.json"), "w") as f:
         json.dump({"v": ART_VERSION, "missing": sorted(pending)}, f)
     if pending:
-        log("No he encontrado algunas ilustraciones del juego; el lanzador funciona igual.")
+        log(t("art_missing"))
     return not pending
 
 

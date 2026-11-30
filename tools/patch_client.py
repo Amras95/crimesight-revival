@@ -13,6 +13,13 @@ Usage:
 """
 import argparse, os, shutil, struct, sys
 
+# Errors the launcher shows go out in the player's language (launcher/i18n.py; English when run on its own)
+try:
+    from i18n import t
+except ImportError:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "launcher"))
+    from i18n import t  # noqa: E402
+
 ORIGINAL = "https://cott-game.cs.konami.net"
 META_REL = os.path.join("CrimeSight_Data", "il2cpp_data", "Metadata", "global-metadata.dat")
 SANITY = 0xFAB11BAF
@@ -21,7 +28,7 @@ SANITY = 0xFAB11BAF
 def literal_table(buf):
     sanity, version = struct.unpack_from("<Ii", buf, 0)
     if sanity != SANITY:
-        sys.exit("global-metadata.dat no tiene el formato esperado (cabecera desconocida).")
+        raise ValueError(t("err_game_version"))   # global-metadata.dat with an unknown header
     lit_off, lit_size, data_off, data_size = struct.unpack_from("<iiii", buf, 8)
     return version, lit_off, lit_size // 8, data_off
 
@@ -41,17 +48,17 @@ def patch(game_dir, url="http://127.0.0.1:18080"):
     meta = os.path.join(game_dir, META_REL)
     backup = meta + ".original"
     if not os.path.isfile(meta):
-        raise ValueError(f"No encuentro {meta}. ¿Es la carpeta de CrimeSight?")
+        raise ValueError(t("err_game_file_missing", path=meta))
     url = url.rstrip("/")
     if not url.startswith(("http://", "https://")):
-        raise ValueError("La URL debe empezar por http:// o https://")
+        raise ValueError(t("err_url_scheme"))
     if not os.path.isfile(backup):
         shutil.copy2(meta, backup)
     # We always start from the original: the server can be changed as many times as wanted.
     buf = bytearray(open(backup, "rb").read())
     hit = find_server_literal(buf, {ORIGINAL.encode()})
     if not hit:
-        raise ValueError("No encuentro la direccion del servidor en el archivo. ¿Version distinta del juego?")
+        raise ValueError(t("err_game_version"))   # the official server address isn't in the file
     entry_pos, data_pos, old_len, old = hit
     new = url.encode()
     if len(new) <= old_len:
@@ -86,10 +93,10 @@ def main():
     ap.add_argument("--restore", action="store_true")
     a = ap.parse_args()
     if a.restore:
-        print("Restaurado el archivo original." if restore(a.game_dir) else "El juego no parece parcheado.")
+        print("Original file restored." if restore(a.game_dir) else "The game does not look patched.")
         return
     try:
-        print("Parcheado:", patch(a.game_dir, a.url))
+        print("Patched:", patch(a.game_dir, a.url))
     except ValueError as e:
         sys.exit(str(e))
 

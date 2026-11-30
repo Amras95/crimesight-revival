@@ -1,22 +1,29 @@
-# Cambios / Changelog
-
-El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
-actualización. Antes de subir una versión con novedades, añade arriba un bloque nuevo con sus dos
-apartados, `### Español` y `### English`. Si subes un arreglo sin tocar este archivo, el lanzador enseña el
-mensaje del commit.
+# Changelog / Cambios
 
 The first block (from the first `## ` to the next one) is what the launcher shows when it offers an update.
+Before pushing a version with news, add a new block at the top with its two sections, `### English` and
+`### Español`. If you push a fix without touching this file, the launcher shows the commit message.
 
-## 1.3 (actualización) · Reiniciar perfil y menú de Mods / Reset profile and Mods menu
+El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
+actualización.
+
+## 1.3 (update / actualización) · Messages in your language / Mensajes en tu idioma
+
+### English
+
+- **Messages in your language**: some errors and notices only appeared in Spanish. They now appear in your language, like the rest of the launcher. This covers the game not starting, the Scenario Creator, installing mods and setting up the game.
+- **Server messages in the game**: "Unknown account" and the message when you contact support from the game also appear in your language.
+- **Skeletons for Blender**: the small mesh you delete after importing a skeleton is now called "CSR_delete_this_mesh". The skeletons in your models folder are made again the next time you open the game.
+- **Same words as the game**: the launcher and the Revival Guide now use the game's own words in every language: for the villain and the target (the match log said "The victim has been killed"), the Traitor, matches and the host.
 
 ### Español
 
-- **Reiniciar perfil** (en «Tu progreso»): empieza de cero, sin partidas, victorias ni puntos. Los servidores y los PC de tus amigos descartan tu perfil antiguo la próxima vez que se sincronizan contigo, así que no vuelve nunca. No se puede deshacer.
-- **El menú de Mods, más ordenado**: sus pestañas ahora son Ajustes, Stickers y avatares, y Modelos. El cursor propio está en Ajustes, y los stickers y los avatares tienen cada uno su interruptor.
-- **Puntos en solitario**: jugando como Irene o Watson, tu compañero IA juega en Difícil para ayudarte, pero ya no hace que la victoria cuente como de Difícil. Cuenta el nivel de las IA del otro bando.
-- **Modelos 3D transparentes**: el cristal, las lentes y otras partes transparentes de los modelos `.fbx` se ven transparentes en el juego.
-- **Selección de personajes**: los modelos sin esqueleto ya se ven bien en la vista previa (antes la cámara quedaba dentro del modelo).
-- **Perfil**: los puntos totales de Watson quedan alineados como los de los demás papeles.
+- **Mensajes en tu idioma**: algunos errores y avisos solo salían en español. Ahora salen en el idioma de cada jugador, como el resto del lanzador. Son los de cuando el juego no arranca, el Creador de escenarios, la instalación de mods y la preparación del juego.
+- **Mensajes del servidor en el juego**: «Cuenta desconocida» y el mensaje al contactar con soporte desde el juego también salen en el idioma de cada jugador.
+- **Esqueletos para Blender**: la malla pequeña que borras después de importar un esqueleto ahora se llama «CSR_delete_this_mesh». Los esqueletos de tu carpeta de modelos se vuelven a crear la próxima vez que abras el juego.
+- **Las mismas palabras que el juego**: el lanzador y la Guía de Revival usan las palabras del propio juego en todos los idiomas: para el asesino y el objetivo (el registro de la partida decía «La víctima ha muerto»), el Traidor, las partidas y el anfitrión.
+
+## 1.3 (update / actualización) · Reset profile and Mods menu / Reiniciar perfil y menú de Mods
 
 ### English
 
@@ -27,18 +34,16 @@ The first block (from the first `## ` to the next one) is what the launcher show
 - **Character Selection**: models without a skeleton now show properly in the preview (the camera used to end up inside the model).
 - **Profile**: Watson's points total lines up like the other roles'.
 
-## 1.3 (actualización) · Personajes nuevos y Selector de personajes / New characters and Character selector
-
 ### Español
 
-- **Cada modelo puede ser un personaje nuevo** (Mods > Modelos > Personajes nuevos), en vez de sustituir siempre a uno:
-  - Entra en el sorteo de cada partida con la misma probabilidad que los originales: cada partida salen 6 de los personajes activados, en cualquier combinación. Así varios mods ya no se pisan entre ellos.
-  - Le pones nombre, imagen (para los retratos, dentro de la forma de los del juego; sin imagen, una silueta), frases para cada situación y de qué personaje del juego toma las animaciones («Animaciones de»), o las tuyas propias. Juega como el personaje cuyo sitio ocupa.
-  - Para que un modelo sustituya siempre a un personaje (una skin), sigue estando la lista de siempre.
-- **Selector de personajes**: botón nuevo en la sala de espera del juego. Ves a todos los personajes de la sala con su imagen, su nombre y su modelo 3D girando, y marcas quién puede salir (mínimo 6). Lo decide el anfitrión para su sala y se guarda para la próxima vez; los demás lo ven sin poder cambiarlo.
-- **Personajes nuevos en la sala**: se comparten con la sala igual que los modelos.
-- **Imágenes en los diálogos**: sus diálogos llevan su imagen, entera y ajustada al recuadro. Puedes poner una imagen para cuando está preocupado y otra para cuando le atacan (las caras que pone el juego en esas frases), o una para cualquier frase.
-- **Saltar diálogos**: al omitir un diálogo de una escena (como las del final de la partida), el resto de la escena pasa al momento en vez de quedarse unos segundos en negro.
+- **Reiniciar perfil** (en «Tu progreso»): empieza de cero, sin partidas, victorias ni puntos. Los servidores y los PC de tus amigos descartan tu perfil antiguo la próxima vez que se sincronizan contigo, así que no vuelve nunca. No se puede deshacer.
+- **El menú de Mods, más ordenado**: sus pestañas ahora son Ajustes, Stickers y avatares, y Modelos. El cursor propio está en Ajustes, y los stickers y los avatares tienen cada uno su interruptor.
+- **Puntos en solitario**: jugando como Irene o Watson, tu compañero IA juega en Difícil para ayudarte, pero ya no hace que la victoria cuente como de Difícil. Cuenta el nivel de las IA del otro bando.
+- **Modelos 3D transparentes**: el cristal, las lentes y otras partes transparentes de los modelos `.fbx` se ven transparentes en el juego.
+- **Selección de personajes**: los modelos sin esqueleto ya se ven bien en la vista previa (antes la cámara quedaba dentro del modelo).
+- **Perfil**: los puntos totales de Watson quedan alineados como los de los demás papeles.
+
+## 1.3 (update / actualización) · New characters and Character selector / Personajes nuevos y Selector de personajes
 
 ### English
 
@@ -51,15 +56,18 @@ The first block (from the first `## ` to the next one) is what the launcher show
 - **Images in dialogues**: their dialogues show their image, whole and fitted to the frame. You can set one image for when they're worried and another for when they're attacked (the faces the game uses in those lines), or one for any single line.
 - **Skipping dialogue**: skipping a dialogue in a scene (like the end-of-match ones) now plays the rest of the scene at once instead of sitting a few seconds on a black screen.
 
-## 1.3 (actualización) · Modelos 3D compartidos en la sala / Shared 3D models in the room
-
 ### Español
 
-- **Los modelos 3D y las animaciones se comparten con la sala, como los stickers**:
-  - **Anfitrión**: lo que tengas puesto en Mods > Modelos lo ve todo el mundo en tu sala, y los cambios llegan en caliente a quien ya esté dentro.
-  - **Invitados**: al unirte se descargan los modelos de la sala (solo los archivos que no tengas) y tus propios modelos se apartan mientras dure; al salir vuelven los tuyos y lo descargado se borra.
-  - **Modelos del invitado**: se ofrecen al anfitrión, al que le sale el aviso dentro del juego (con «Aceptar siempre»). Si acepta, se le envían y los ve toda la sala en los personajes que el anfitrión no haya cambiado (si chocan, manda el anfitrión). Si contesta tarde, aparecen solos con el juego ya abierto.
-  - **Archivos seguros**: cada archivo se comprueba entero antes de usarlo (que sea un modelo de verdad, con todo dentro y sin pasarse de tamaño), así que nadie puede colar un archivo roto o gigante.
+- **Cada modelo puede ser un personaje nuevo** (Mods > Modelos > Personajes nuevos), en vez de sustituir siempre a uno:
+  - Entra en el sorteo de cada partida con la misma probabilidad que los originales: cada partida salen 6 de los personajes activados, en cualquier combinación. Así varios mods ya no se pisan entre ellos.
+  - Le pones nombre, imagen (para los retratos, dentro de la forma de los del juego; sin imagen, una silueta), frases para cada situación y de qué personaje del juego toma las animaciones («Animaciones de»), o las tuyas propias. Juega como el personaje cuyo sitio ocupa.
+  - Para que un modelo sustituya siempre a un personaje (una skin), sigue estando la lista de siempre.
+- **Selector de personajes**: botón nuevo en la sala de espera del juego. Ves a todos los personajes de la sala con su imagen, su nombre y su modelo 3D girando, y marcas quién puede salir (mínimo 6). Lo decide el anfitrión para su sala y se guarda para la próxima vez; los demás lo ven sin poder cambiarlo.
+- **Personajes nuevos en la sala**: se comparten con la sala igual que los modelos.
+- **Imágenes en los diálogos**: sus diálogos llevan su imagen, entera y ajustada al recuadro. Puedes poner una imagen para cuando está preocupado y otra para cuando le atacan (las caras que pone el juego en esas frases), o una para cualquier frase.
+- **Saltar diálogos**: al omitir un diálogo de una escena (como las del final de la partida), el resto de la escena pasa al momento en vez de quedarse unos segundos en negro.
+
+## 1.3 (update / actualización) · Shared 3D models in the room / Modelos 3D compartidos en la sala
 
 ### English
 
@@ -69,18 +77,15 @@ The first block (from the first `## ` to the next one) is what the launcher show
   - **Guest models**: they're offered to the host, who gets the prompt inside the game (with "Always accept"). If they accept, the files are sent and the whole room sees them on the characters the host hasn't changed (if they clash, the host wins). If the host answers late, they show up by themselves with the game already open.
   - **Safe files**: every file is fully checked before use (a real model, everything embedded, within size limits), so nobody can slip in a broken or huge file.
 
-## 1.3 · Modelos 3D y animaciones propios / Your own 3D models and animations
-
 ### Español
 
-- **Pon tus propios modelos 3D a los personajes** (Mods > Modelos, con la recarga en caliente de BepInEx). Mete un archivo `.fbx` o `.glb` en la carpeta de modelos (o una subcarpeta con el modelo y sus texturas) y elígelo en la lista del personaje. Solo lo ves tú.
-  - **Vale casi cualquier humanoide**: Mixamo, Ready Player Me, VRoid/VRM, VRChat/Unity, Blender, Biped de 3ds Max, DAZ, Unreal o MMD. Sus huesos se reconocen por el nombre y el modelo se pone de pie, a la altura del personaje y en su postura, aunque venga en otra escala, con otros ejes o en postura A.
-  - **Conserva sus proporciones**: lleva su propio esqueleto, que copia en cada fotograma las animaciones del personaje, así que no se deforma aunque tenga los brazos o las piernas más largos. Los hombros acompañan a los brazos para que no queden cuadrados.
-  - **Texturas**: la de color de cada material, dentro del `.fbx` o junto a él (PNG, JPG, TGA, BMP, PSD…).
-  - **Formatos**: lee FBX binarios y de texto, también los antiguos 6.1 que da Mixamo con «FBX for Unity».
-  - **Esqueletos de referencia**: para que encaje perfecto, el juego deja en la carpeta `esqueletos` el esqueleto de cada personaje (solo los huesos) para hacer el modelo encima en Blender. El `README.txt` de la carpeta lo explica.
-  - **Límites**: los animales, los bustos y los modelos sin esqueleto no se pueden poner (a una malla sin esqueleto se le puede poner gratis en Mixamo). El pelo y las faldas van rígidos.
-- **Animaciones propias**: en la misma pestaña, cambia el reposo, el andar o el correr de cada personaje por una animación tuya (`.fbx` o `.glb`, por ejemplo de Mixamo con «Without Skin» e «In Place») de la carpeta `animaciones`. Se adapta sola a su esqueleto y funciona con los modelos del juego y con los tuyos.
+- **Los modelos 3D y las animaciones se comparten con la sala, como los stickers**:
+  - **Anfitrión**: lo que tengas puesto en Mods > Modelos lo ve todo el mundo en tu sala, y los cambios llegan en caliente a quien ya esté dentro.
+  - **Invitados**: al unirte se descargan los modelos de la sala (solo los archivos que no tengas) y tus propios modelos se apartan mientras dure; al salir vuelven los tuyos y lo descargado se borra.
+  - **Modelos del invitado**: se ofrecen al anfitrión, al que le sale el aviso dentro del juego (con «Aceptar siempre»). Si acepta, se le envían y los ve toda la sala en los personajes que el anfitrión no haya cambiado (si chocan, manda el anfitrión). Si contesta tarde, aparecen solos con el juego ya abierto.
+  - **Archivos seguros**: cada archivo se comprueba entero antes de usarlo (que sea un modelo de verdad, con todo dentro y sin pasarse de tamaño), así que nadie puede colar un archivo roto o gigante.
+
+## 1.3 · Your own 3D models and animations / Modelos 3D y animaciones propios
 
 ### English
 
@@ -93,24 +98,18 @@ The first block (from the first `## ` to the next one) is what the launcher show
   - **Limits**: animals, busts and models without a skeleton can't be used (Mixamo rigs a mesh for free). Hair and skirts are rigid.
 - **Your own animations**: in the same tab, replace each character's idle, walk or run with your own animation (`.fbx` or `.glb`, e.g. from Mixamo with "Without Skin" and "In Place") from the `animaciones` folder. It fits itself to the skeleton and works with the game's models and with yours.
 
-## 1.2 · IA Experto y Pesadilla / Expert and Nightmare AI
-
 ### Español
 
-- **Nueva dificultad de la IA: Experto** (por encima de Difícil; se elige en la sala, con la ventana de abajo o expulsando a la IA). Juega con lo mismo que vería una persona, sin trampas, pero piensa más:
-  - **Sherlock / Watson**: sospechan con más criterio (correr sin que lo mande Sherlock delata, porque quien va por su cuenta nunca corre; también las órdenes pisadas, acercarse a las posibles víctimas y llevar arma). Alejan primero al sospechoso claro de todas las víctimas, nunca lo acercan al grupo, y en los últimos turnos lo dan todo por proteger.
-  - **Moriarty**: prevé lo que va a ordenar Sherlock y no le da a su asesino órdenes que chocarían y le delatarían. Si su asesino ya es el principal sospechoso, se esconde y hace correr a un inocente hacia otra posible víctima para que parezca el culpable. En los últimos turnos busca el asesinato con lo previsto, y en el último se la juega.
-  - **Irene**: aparta testigos hacia los peligros y, si no hay nada mejor, hace parecer culpable a un inocente.
-  - Ganar contra la IA Experta da 1000 puntos. En solitario con Irene o Watson, si los rivales son Expertos, tu compañero IA también lo es.
-- **Nueva dificultad: Pesadilla** (después de Experto en el ciclo). Es la Experta, pero aprende de tus partidas anteriores en ese servidor, como haría un rival que ya ha jugado contra ti:
-  - **Contra tu Moriarty**: aprende qué delata a tu asesino (si suele correr, registrar, acercarse a las víctimas…) comparándolo con cómo se mueven los inocentes, y en qué turnos sueles atacar; en esos turnos lo da todo por proteger.
-  - **Contra tu Sherlock o Watson**: aprende si te tragas los señuelos (si acusas al inocente que corrió) y si vigilas al asesino con tus órdenes. Si te los tragas, Moriarty usa señuelos casi siempre; si no, casi nunca, y esconde antes a su asesino si le vigilas. Además busca el asesinato desde cuatro turnos antes del final.
-  - Necesita al menos 3 partidas tuyas en ese papel; hasta entonces juega como Experta, algo más agresiva. Ganarle da 1200 puntos.
-- **Elegir la dificultad de la IA con una ventana** (con el plugin de BepInEx): en la sala, al pulsar «Expulsar» sobre una IA sale una ventana con las cinco dificultades a la vista (al pasar el ratón explica qué hace cada una), la opción de aplicarla a todas las IA de la sala y la de dejar el hueco libre. Funciona con ratón, mando y Esc para cancelar. Sin el plugin, expulsar sigue cambiando la dificultad en ciclo como antes.
-- **Stickers cruzados en la sala al unirse otro jugador con mods**: cuando llegaban sus stickers, tu rueda de la sala (que suele estar cerrada) se quedaba con las posiciones de antes y al usar «tu» sticker salía el de otro hasta empezar la partida. Ahora se recalculan también las ruedas cerradas y, por si acaso, cada rueda al abrirse.
-- **Las ventanas del plugin** (aviso de mods de los invitados y dificultad de la IA) son una copia de las ventanas del propio juego (banda verde con el título, papel, recuadro y botones en chevrón, que se iluminan igual al pasar el ratón); solo cambian sus textos y botones. La opción elegida va en ámbar, como «Iniciar partida».
-- **Registro de partidas**: el servidor guarda lo que pasa en cada partida (quién llevaba cada papel, las órdenes de cada turno, el asesinato y las acusaciones) en la carpeta de datos, en `match_logs`. Solo se queda en el PC de quien hace de servidor y es de donde aprende la dificultad Pesadilla.
-- **El servidor ya no se cierra solo al acabar una partida**: el lanzador comprobaba si el juego seguía abierto y, si Windows tardaba en responder (pasa con el PC cargado), lo daba por cerrado y terminaba la sesión. Ahora vuelve a mirar antes de cerrar nada.
+- **Pon tus propios modelos 3D a los personajes** (Mods > Modelos, con la recarga en caliente de BepInEx). Mete un archivo `.fbx` o `.glb` en la carpeta de modelos (o una subcarpeta con el modelo y sus texturas) y elígelo en la lista del personaje. Solo lo ves tú.
+  - **Vale casi cualquier humanoide**: Mixamo, Ready Player Me, VRoid/VRM, VRChat/Unity, Blender, Biped de 3ds Max, DAZ, Unreal o MMD. Sus huesos se reconocen por el nombre y el modelo se pone de pie, a la altura del personaje y en su postura, aunque venga en otra escala, con otros ejes o en postura A.
+  - **Conserva sus proporciones**: lleva su propio esqueleto, que copia en cada fotograma las animaciones del personaje, así que no se deforma aunque tenga los brazos o las piernas más largos. Los hombros acompañan a los brazos para que no queden cuadrados.
+  - **Texturas**: la de color de cada material, dentro del `.fbx` o junto a él (PNG, JPG, TGA, BMP, PSD…).
+  - **Formatos**: lee FBX binarios y de texto, también los antiguos 6.1 que da Mixamo con «FBX for Unity».
+  - **Esqueletos de referencia**: para que encaje perfecto, el juego deja en la carpeta `esqueletos` el esqueleto de cada personaje (solo los huesos) para hacer el modelo encima en Blender. El `README.txt` de la carpeta lo explica.
+  - **Límites**: los animales, los bustos y los modelos sin esqueleto no se pueden poner (a una malla sin esqueleto se le puede poner gratis en Mixamo). El pelo y las faldas van rígidos.
+- **Animaciones propias**: en la misma pestaña, cambia el reposo, el andar o el correr de cada personaje por una animación tuya (`.fbx` o `.glb`, por ejemplo de Mixamo con «Without Skin» e «In Place») de la carpeta `animaciones`. Se adapta sola a su esqueleto y funciona con los modelos del juego y con los tuyos.
+
+## 1.2 · Expert and Nightmare AI / IA Experto y Pesadilla
 
 ### English
 
@@ -129,43 +128,24 @@ The first block (from the first `## ` to the next one) is what the launcher show
 - **Match records**: the server saves what happens in each match (who played each role, every turn's orders, the murder and the accusations) in its data folder, under `match_logs`. It stays on the host's PC and it's what the Nightmare difficulty learns from.
 - **The server no longer closes on its own after a match**: the launcher checked whether the game was still open and, if Windows was slow to answer (it happens with a busy PC), assumed it was closed and ended the session. Now it checks again before closing anything.
 
-## 1.1 (actualización) · Irene, entrenamiento y salir de partidas / Irene, training and leaving matches
-
 ### Español
 
-- **Irene ya puede dirigir a Moriarty IA de verdad** (en solitario: tú eres Irene y Moriarty es la IA). Antes no funcionaba: el servidor dejaba de hacer caso a tus avisos después de la primera orden de la partida y no reconocía el sticker de Irene. Cómo se hace:
-  1. Pon el sticker de Irene **«¡Aquí tienes a tu asesino!»** sobre un personaje. Moriarty IA lo mueve este turno y te contesta «Entendido». Si el sticker no cae justo encima, cuenta el personaje más cercano.
-  2. Justo después, pon el ping de Irene **«Moverse»** en el suelo, donde quieras que vaya. Si no pones ninguno, Moriarty lo mueve a su manera.
-  3. Puedes hacerlo con **dos personajes por turno**: sticker y «Moverse» para el primero, y luego lo mismo para el segundo.
-  4. **Para matar**: sticker sobre el asesino y «Moverse» en la casilla de la víctima. Si el asesino lleva arma y llega este turno, ataca. Asegúrate de que no hay testigos: Moriarty hace lo que le pides aunque los haya.
-  5. Si no le das órdenes, Moriarty juega solo y ataca cuando puede hacerlo sin que le vean (antes, si le pedías dos personajes, ya no atacaba nunca).
-  6. **«Yo controlaré a…»** sobre un personaje = Moriarty no lo toca este turno.
-- **Respuestas de tu compañero**: cuando lo diriges, solo contesta él (antes contestaba cualquier IA con un sticker al azar).
-- **Tu compañero IA, «(Difícil)»**: en solitario con Irene o Watson se llama así en la partida, que es como juega. En la sala vuelve a su dificultad.
-- **Pings de las IA**: ya vuelven a avisarte de qué personajes van a mover y a hacer caso de tus «Yo controlaré a…» durante toda la partida (dejaban de hacerlo tras la primera orden).
-- **Stickers de respuesta**: las IA contestan a tu sticker con el mismo («Hola» → «Hola»). Si es uno de pago o de un mod, con uno gratuito al azar.
-- **Entrenamiento en solitario** (menú del juego): ya no se cierra el juego al empezarlo, y Moriarty mueve al asesino y mata, como en el original (antes no pasaba nada en toda la partida).
-- **Salir de una partida**: si eres la única persona de la sala (contra IAs o en el entrenamiento), en los ajustes de la partida (la llave inglesa) está siempre el botón **«Rendirse»**, con cualquier papel y desde el primer turno. Te lleva a los resultados y de vuelta a la sala (cuenta como derrota). Con más personas en la sala sigue como en el juego original: solo Moriarty y desde el turno 4.
-- **Avatares**: ya no quedan huecos en ningún marco. Si la imagen se corta por un lado (como la ropa de un busto), se continúa hasta el borde del marco sin deformar la cara. Las imágenes ya no se agujerean al quitar el «fondo». No hace falta volver a añadir los avatares.
-- **Stickers de los invitados**: al unirte a una sala con tus propios stickers, el lanzador espera a que el anfitrión los acepte antes de abrir el juego. Además, los stickers sacados de una lámina con nombre largo recibían en la sala otros ids que en tu PC y no salían. Antes solo veías los del anfitrión.
-- **Salir a mitad de partida cuenta como derrota**: si alguien cierra el juego, se desconecta o se rinde, pierde su bando y gana el otro; a los demás el juego les enseña el final. Si el que desaparece es el anfitrión (cierra el lanzador o se queda sin conexión), los invitados se apuntan la victoria en su PC, siempre que ellos sí tengan internet.
-- **Máximo de turnos**: en los ajustes de la sala vuelve a estar el ajuste escondido del juego original, ahora de 1 a 99 turnos (por defecto 10). Útil con escenarios propios y en mapas grandes, donde hace falta más tiempo para explorar.
-- **Tiempo por turno**: ahora va de **60 a 999 segundos** en cualquier sala (antes, en las públicas, el máximo era 180), por si quieres jugar con calma.
-- **Cursor propio**: en el lanzador, Mods → «Cursor propio»: eliges una imagen y será el cursor del juego (se ajusta sola a 32×32 y se le quita el fondo si no tiene transparencia). Puedes elegir dónde hace clic (punta o centro), activarlo o desactivarlo, y ver cuál tienes puesto. Solo lo ves tú y necesita el plugin de BepInEx.
-- **Mando: cursor más suave**: el stick izquierdo ya no mueve el cursor «a cuadros». La dirección es exactamente la del dedo (se pueden hacer círculos y diagonales finas), con una zona muerta redonda, y la aceleración del ratón de Windows ya no lo tuerce.
-- **Mando: cámara más suave**: el stick derecho mueve la cámara sin tirones, en la dirección exacta del stick y más rápido cuanto más lo inclinas, igual que el cursor. Arranca y frena con suavidad, y la velocidad (R3) se sigue pudiendo cambiar.
-- **Mods de los invitados en el juego**: cuando alguien entra en tu sala con sus stickers o avatares, el aviso para descargarlos sale también dentro del juego (antes solo en el lanzador y pasaba desapercibido). Puedes contestar en cualquiera de los dos.
-- **«Aceptar siempre» los mods de los invitados**: en el aviso o en Mods → «Mods de los invitados». Así se añaden sin preguntar cada vez.
-- **Aviso de actualización con el lanzador abierto**: cada media hora mira si hay versión nueva y, si la hay, aparece una campana arriba. Al pulsarla ves las novedades y puedes actualizar al momento; si el juego, una sesión u otro lanzador están abiertos, te avisa y los cierra antes de actualizar.
-- **El servidor ya no se cierra al empezar si el juego estaba abierto**: ahora te dice que cierres el juego (el lanzador lo abre ya conectado). La línea de créditos de la pantalla de título tampoco puede tumbar la sesión si Windows no deja tocar el archivo.
-- **«Acceso denegado» al empezar una sesión**: si los archivos del juego estaban marcados como de solo lectura (pasa al copiar o restaurar la carpeta del juego), el lanzador les quita esa marca antes de tocarlos. Si Windows sigue sin dejar, te explica qué revisar en vez de cerrar el servidor sin más.
-- **Votación final**: el juego ya no se cierra cuando le llega dos veces la respuesta de un jugador (pasaba con Sherlock IA y Watson o Irene humanos).
-- **Avisos de actualización**: ahora enseñan solo lo nuevo de cada versión, no todo el registro de cambios.
-- **Mando**:
-  - La barra de ayuda enseña los iconos del mando (antes seguía enseñando las teclas), sin iconos repetidos ni colores raros.
-  - Con Steam Input, los mandos de PlayStation y Switch salen con sus propios iconos: Revival le pregunta a Steam qué mando es de verdad.
-  - Start (Options / +) pulsa «Finalizar turno» de verdad.
-  - El stick derecho desplaza las listas en los menús, en los ajustes de la sala y en el Registro.
+- **Nueva dificultad de la IA: Experto** (por encima de Difícil; se elige en la sala, con la ventana de abajo o expulsando a la IA). Juega con lo mismo que vería una persona, sin trampas, pero piensa más:
+  - **Sherlock / Watson**: sospechan con más criterio (correr sin que lo mande Sherlock delata, porque quien va por su cuenta nunca corre; también las órdenes pisadas, acercarse a las posibles víctimas y llevar arma). Alejan primero al sospechoso claro de todas las víctimas, nunca lo acercan al grupo, y en los últimos turnos lo dan todo por proteger.
+  - **Moriarty**: prevé lo que va a ordenar Sherlock y no le da a su asesino órdenes que chocarían y le delatarían. Si su asesino ya es el principal sospechoso, se esconde y hace correr a un inocente hacia otra posible víctima para que parezca el culpable. En los últimos turnos busca el asesinato con lo previsto, y en el último se la juega.
+  - **Irene**: aparta testigos hacia los peligros y, si no hay nada mejor, hace parecer culpable a un inocente.
+  - Ganar contra la IA Experta da 1000 puntos. En solitario con Irene o Watson, si los rivales son Expertos, tu compañero IA también lo es.
+- **Nueva dificultad: Pesadilla** (después de Experto en el ciclo). Es la Experta, pero aprende de tus partidas anteriores en ese servidor, como haría un rival que ya ha jugado contra ti:
+  - **Contra tu Moriarty**: aprende qué delata a tu asesino (si suele correr, registrar, acercarse a las víctimas…) comparándolo con cómo se mueven los inocentes, y en qué turnos sueles atacar; en esos turnos lo da todo por proteger.
+  - **Contra tu Sherlock o Watson**: aprende si te tragas los señuelos (si acusas al inocente que corrió) y si vigilas al asesino con tus órdenes. Si te los tragas, Moriarty usa señuelos casi siempre; si no, casi nunca, y esconde antes a su asesino si le vigilas. Además busca el asesinato desde cuatro turnos antes del final.
+  - Necesita al menos 3 partidas tuyas en ese papel; hasta entonces juega como Experta, algo más agresiva. Ganarle da 1200 puntos.
+- **Elegir la dificultad de la IA con una ventana** (con el plugin de BepInEx): en la sala, al pulsar «Expulsar» sobre una IA sale una ventana con las cinco dificultades a la vista (al pasar el ratón explica qué hace cada una), la opción de aplicarla a todas las IA de la sala y la de dejar el hueco libre. Funciona con ratón, mando y Esc para cancelar. Sin el plugin, expulsar sigue cambiando la dificultad en ciclo como antes.
+- **Stickers cruzados en la sala al unirse otro jugador con mods**: cuando llegaban sus stickers, tu rueda de la sala (que suele estar cerrada) se quedaba con las posiciones de antes y al usar «tu» sticker salía el de otro hasta empezar la partida. Ahora se recalculan también las ruedas cerradas y, por si acaso, cada rueda al abrirse.
+- **Las ventanas del plugin** (aviso de mods de los invitados y dificultad de la IA) son una copia de las ventanas del propio juego (banda verde con el título, papel, recuadro y botones en chevrón, que se iluminan igual al pasar el ratón); solo cambian sus textos y botones. La opción elegida va en ámbar, como «Iniciar partida».
+- **Registro de partidas**: el servidor guarda lo que pasa en cada partida (quién llevaba cada papel, las órdenes de cada turno, el asesinato y las acusaciones) en la carpeta de datos, en `match_logs`. Solo se queda en el PC de quien hace de servidor y es de donde aprende la dificultad Pesadilla.
+- **El servidor ya no se cierra solo al acabar una partida**: el lanzador comprobaba si el juego seguía abierto y, si Windows tardaba en responder (pasa con el PC cargado), lo daba por cerrado y terminaba la sesión. Ahora vuelve a mirar antes de cerrar nada.
+
+## 1.1 (update / actualización) · Irene, training and leaving matches / Irene, entrenamiento y salir de partidas
 
 ### English
 
@@ -203,26 +183,43 @@ The first block (from the first `## ` to the next one) is what the launcher show
   - Start (Options / +) really presses "Commit Command".
   - The right stick scrolls lists in menus, in the room settings and in the Log.
 
-## 1.1 · Creador de escenarios / Scenario creator
-
 ### Español
 
-- **Creador de escenarios** (Mods → Creador de escenarios): recoloca las habitaciones de un escenario del juego y guárdalo como uno nuevo. Aparece en la lista de escenarios del juego con su nombre; los originales no se tocan. Necesita la recarga en caliente.
-- **Compartir escenarios**: exporta e importa escenarios como archivos `.csrstage`, y activa o desactiva los que quieras (hasta 20 a la vez).
-- **Escenarios en la sala**: todos reciben los escenarios del anfitrión. La partida no empieza hasta que todos tienen el escenario elegido.
-- **Respuestas de la IA**: las IA contestan a tus stickers con otro al azar.
-- **Se puede jugar con mando** (Xbox, DualSense, DualShock, Switch, Steam Deck…): stick izquierdo para el cursor, A/B para hacer clic, stick derecho, gatillos y bumpers para la cámara, y Start para finalizar el turno. La barra de ayuda muestra los botones de tu mando (Xbox, PlayStation o Switch). Con vibración: al elegir un personaje y darle una orden, un latido cuando el asesino y otro personaje se quedan a solas (hasta que hablan, o hasta el golpe si hay ejecución) y cuando Sherlock hace su deducción. Necesita la recarga en caliente.
-- **Avatares personalizados**: ya no se recortan en un círculo; llenan el cuadro y toman la forma del marco que elijas en el juego. Los que ya tenías importados hay que volver a añadirlos.
-- **Watson**: ya descubre cada turno un mueble con comida, como en el juego original.
-- **«Yo controlaré a…»**: si avisas con un ping de que llevas un personaje, la IA de tu bando lo deja y te contesta «Entendido». Irene ya puede jugar con un Moriarty IA sin que le pise las órdenes.
-- **Pings de tus compañeros IA**: te avisan con un ping de qué personajes van a mover cada turno.
-- **Irene**: ve dónde está toda la comida desde el principio, como dice ella al empezar.
-- **En solitario con Irene o Watson** (tú contra IAs): tu compañero IA juega en «Difícil» y puedes dirigirlo:
-  - Irene: «¡Aquí tienes a tu asesino!» sobre un personaje y luego un ping en el suelo («Moverse») = Moriarty lleva a ese personaje allí (hasta dos por turno). Si es el asesino armado y lo mandas a la casilla de la víctima, ataca.
-  - Watson: «Sospecho que es el asesino» sobre alguien = Sherlock aparta de él a quien esté en su habitación; «No creo que sea el asesino» = lo olvida.
-- **Andar por el vacío**: tras jugar un escenario personalizado, en el siguiente los personajes ya no pueden andar por el vacío.
-- **Turno colgado**: arreglado un fallo del propio juego que a veces dejaba al asesino andando sin parar y colgaba el turno.
-- **Actualizaciones**: el lanzador ya no se actualiza solo; te enseña las novedades y tú decides cuándo.
+- **Irene ya puede dirigir a Moriarty IA de verdad** (en solitario: tú eres Irene y Moriarty es la IA). Antes no funcionaba: el servidor dejaba de hacer caso a tus avisos después de la primera orden de la partida y no reconocía el sticker de Irene. Cómo se hace:
+  1. Pon el sticker de Irene **«¡Aquí tienes a tu asesino!»** sobre un personaje. Moriarty IA lo mueve este turno y te contesta «Entendido». Si el sticker no cae justo encima, cuenta el personaje más cercano.
+  2. Justo después, pon el ping de Irene **«Moverse»** en el suelo, donde quieras que vaya. Si no pones ninguno, Moriarty lo mueve a su manera.
+  3. Puedes hacerlo con **dos personajes por turno**: sticker y «Moverse» para el primero, y luego lo mismo para el segundo.
+  4. **Para matar**: sticker sobre el asesino y «Moverse» en la casilla de la víctima. Si el asesino lleva arma y llega este turno, ataca. Asegúrate de que no hay testigos: Moriarty hace lo que le pides aunque los haya.
+  5. Si no le das órdenes, Moriarty juega solo y ataca cuando puede hacerlo sin que le vean (antes, si le pedías dos personajes, ya no atacaba nunca).
+  6. **«Yo controlaré a…»** sobre un personaje = Moriarty no lo toca este turno.
+- **Respuestas de tu compañero**: cuando lo diriges, solo contesta él (antes contestaba cualquier IA con un sticker al azar).
+- **Tu compañero IA, «(Difícil)»**: en solitario con Irene o Watson se llama así en la partida, que es como juega. En la sala vuelve a su dificultad.
+- **Pings de las IA**: ya vuelven a avisarte de qué personajes van a mover y a hacer caso de tus «Yo controlaré a…» durante toda la partida (dejaban de hacerlo tras la primera orden).
+- **Stickers de respuesta**: las IA contestan a tu sticker con el mismo («Hola» → «Hola»). Si es uno de pago o de un mod, con uno gratuito al azar.
+- **Entrenamiento en solitario** (menú del juego): ya no se cierra el juego al empezarlo, y Moriarty mueve al asesino y mata, como en el original (antes no pasaba nada en toda la partida).
+- **Salir de una partida**: si eres la única persona de la sala (contra IAs o en el entrenamiento), en los ajustes de la partida (la llave inglesa) está siempre el botón **«Rendirse»**, con cualquier papel y desde el primer turno. Te lleva a los resultados y de vuelta a la sala (cuenta como derrota). Con más personas en la sala sigue como en el juego original: solo Moriarty y desde el turno 4.
+- **Avatares**: ya no quedan huecos en ningún marco. Si la imagen se corta por un lado (como la ropa de un busto), se continúa hasta el borde del marco sin deformar la cara. Las imágenes ya no se agujerean al quitar el «fondo». No hace falta volver a añadir los avatares.
+- **Stickers de los invitados**: al unirte a una sala con tus propios stickers, el lanzador espera a que el anfitrión los acepte antes de abrir el juego. Además, los stickers sacados de una lámina con nombre largo recibían en la sala otros ids que en tu PC y no salían. Antes solo veías los del anfitrión.
+- **Salir a mitad de partida cuenta como derrota**: si alguien cierra el juego, se desconecta o se rinde, pierde su bando y gana el otro; a los demás el juego les enseña el final. Si el que desaparece es el anfitrión (cierra el lanzador o se queda sin conexión), los invitados se apuntan la victoria en su PC, siempre que ellos sí tengan internet.
+- **Máximo de turnos**: en los ajustes de la sala vuelve a estar el ajuste escondido del juego original, ahora de 1 a 99 turnos (por defecto 10). Útil con escenarios propios y en mapas grandes, donde hace falta más tiempo para explorar.
+- **Tiempo por turno**: ahora va de **60 a 999 segundos** en cualquier sala (antes, en las públicas, el máximo era 180), por si quieres jugar con calma.
+- **Cursor propio**: en el lanzador, Mods → «Cursor propio»: eliges una imagen y será el cursor del juego (se ajusta sola a 32×32 y se le quita el fondo si no tiene transparencia). Puedes elegir dónde hace clic (punta o centro), activarlo o desactivarlo, y ver cuál tienes puesto. Solo lo ves tú y necesita el plugin de BepInEx.
+- **Mando: cursor más suave**: el stick izquierdo ya no mueve el cursor «a cuadros». La dirección es exactamente la del dedo (se pueden hacer círculos y diagonales finas), con una zona muerta redonda, y la aceleración del ratón de Windows ya no lo tuerce.
+- **Mando: cámara más suave**: el stick derecho mueve la cámara sin tirones, en la dirección exacta del stick y más rápido cuanto más lo inclinas, igual que el cursor. Arranca y frena con suavidad, y la velocidad (R3) se sigue pudiendo cambiar.
+- **Mods de los invitados en el juego**: cuando alguien entra en tu sala con sus stickers o avatares, el aviso para descargarlos sale también dentro del juego (antes solo en el lanzador y pasaba desapercibido). Puedes contestar en cualquiera de los dos.
+- **«Aceptar siempre» los mods de los invitados**: en el aviso o en Mods → «Mods de los invitados». Así se añaden sin preguntar cada vez.
+- **Aviso de actualización con el lanzador abierto**: cada media hora mira si hay versión nueva y, si la hay, aparece una campana arriba. Al pulsarla ves las novedades y puedes actualizar al momento; si el juego, una sesión u otro lanzador están abiertos, te avisa y los cierra antes de actualizar.
+- **El servidor ya no se cierra al empezar si el juego estaba abierto**: ahora te dice que cierres el juego (el lanzador lo abre ya conectado). La línea de créditos de la pantalla de título tampoco puede tumbar la sesión si Windows no deja tocar el archivo.
+- **«Acceso denegado» al empezar una sesión**: si los archivos del juego estaban marcados como de solo lectura (pasa al copiar o restaurar la carpeta del juego), el lanzador les quita esa marca antes de tocarlos. Si Windows sigue sin dejar, te explica qué revisar en vez de cerrar el servidor sin más.
+- **Votación final**: el juego ya no se cierra cuando le llega dos veces la respuesta de un jugador (pasaba con Sherlock IA y Watson o Irene humanos).
+- **Avisos de actualización**: ahora enseñan solo lo nuevo de cada versión, no todo el registro de cambios.
+- **Mando**:
+  - La barra de ayuda enseña los iconos del mando (antes seguía enseñando las teclas), sin iconos repetidos ni colores raros.
+  - Con Steam Input, los mandos de PlayStation y Switch salen con sus propios iconos: Revival le pregunta a Steam qué mando es de verdad.
+  - Start (Options / +) pulsa «Finalizar turno» de verdad.
+  - El stick derecho desplaza las listas en los menús, en los ajustes de la sala y en el Registro.
+
+## 1.1 · Scenario creator / Creador de escenarios
 
 ### English
 
@@ -243,12 +240,31 @@ The first block (from the first `## ` to the next one) is what the launcher show
 - **Frozen turn**: fixed a bug in the game itself that sometimes left the killer walking endlessly and froze the turn.
 - **Updates**: the launcher no longer updates by itself; it shows you what's new and you decide when.
 
-## 1.0 · Primera versión pública / First public version
-
 ### Español
 
-- **Primera versión pública**: partidas en solitario y con amigos, IA para los cuatro papeles, progreso local y mods de stickers y avatares.
+- **Creador de escenarios** (Mods → Creador de escenarios): recoloca las habitaciones de un escenario del juego y guárdalo como uno nuevo. Aparece en la lista de escenarios del juego con su nombre; los originales no se tocan. Necesita la recarga en caliente.
+- **Compartir escenarios**: exporta e importa escenarios como archivos `.csrstage`, y activa o desactiva los que quieras (hasta 20 a la vez).
+- **Escenarios en la sala**: todos reciben los escenarios del anfitrión. La partida no empieza hasta que todos tienen el escenario elegido.
+- **Respuestas de la IA**: las IA contestan a tus stickers con otro al azar.
+- **Se puede jugar con mando** (Xbox, DualSense, DualShock, Switch, Steam Deck…): stick izquierdo para el cursor, A/B para hacer clic, stick derecho, gatillos y bumpers para la cámara, y Start para finalizar el turno. La barra de ayuda muestra los botones de tu mando (Xbox, PlayStation o Switch). Con vibración: al elegir un personaje y darle una orden, un latido cuando el asesino y otro personaje se quedan a solas (hasta que hablan, o hasta el golpe si hay ejecución) y cuando Sherlock hace su deducción. Necesita la recarga en caliente.
+- **Avatares personalizados**: ya no se recortan en un círculo; llenan el cuadro y toman la forma del marco que elijas en el juego. Los que ya tenías importados hay que volver a añadirlos.
+- **Watson**: ya descubre cada turno un mueble con comida, como en el juego original.
+- **«Yo controlaré a…»**: si avisas con un ping de que llevas un personaje, la IA de tu bando lo deja y te contesta «Entendido». Irene ya puede jugar con un Moriarty IA sin que le pise las órdenes.
+- **Pings de tus compañeros IA**: te avisan con un ping de qué personajes van a mover cada turno.
+- **Irene**: ve dónde está toda la comida desde el principio, como dice ella al empezar.
+- **En solitario con Irene o Watson** (tú contra IAs): tu compañero IA juega en «Difícil» y puedes dirigirlo:
+  - Irene: «¡Aquí tienes a tu asesino!» sobre un personaje y luego un ping en el suelo («Moverse») = Moriarty lleva a ese personaje allí (hasta dos por turno). Si es el asesino armado y lo mandas a la casilla de la víctima, ataca.
+  - Watson: «Sospecho que es el asesino» sobre alguien = Sherlock aparta de él a quien esté en su habitación; «No creo que sea el asesino» = lo olvida.
+- **Andar por el vacío**: tras jugar un escenario personalizado, en el siguiente los personajes ya no pueden andar por el vacío.
+- **Turno colgado**: arreglado un fallo del propio juego que a veces dejaba al asesino andando sin parar y colgaba el turno.
+- **Actualizaciones**: el lanzador ya no se actualiza solo; te enseña las novedades y tú decides cuándo.
+
+## 1.0 · First public version / Primera versión pública
 
 ### English
 
 - **First public version**: matches solo or with friends, AI for all four roles, local progress, and stamp and avatar mods.
+
+### Español
+
+- **Primera versión pública**: partidas en solitario y con amigos, IA para los cuatro papeles, progreso local y mods de stickers y avatares.

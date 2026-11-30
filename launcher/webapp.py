@@ -80,7 +80,7 @@ class Api:
             try:
                 art.extract(gd, core.app_dir())
             except Exception:  # noqa: BLE001
-                logging.getLogger("crimesight").exception("No pude sacar las ilustraciones")
+                logging.getLogger("crimesight").exception("Could not extract the artwork")
         notice = t("notice_imported") if imported else None
         try:
             added = core.backup_now(self._cfg, self._steam[0])
@@ -89,7 +89,7 @@ class Api:
         except ValueError as e:
             notice = str(e)
         except Exception:  # noqa: BLE001
-            logging.getLogger("crimesight").exception("Fallo la copia automatica al arrancar")
+            logging.getLogger("crimesight").exception("Automatic backup at startup failed")
         state = self._state()
         if notice:
             state["notice"] = notice
@@ -169,7 +169,7 @@ class Api:
             try:
                 updater.apply(upd, progress=lambda pct: js("loading", t("updating", v=upd["version"]) + f"  {pct}%"))
             except Exception as e:  # noqa: BLE001
-                logging.getLogger("crimesight").warning("Actualizacion fallida: %s", e)
+                logging.getLogger("crimesight").warning("Update failed: %s", e)
                 js("loading", None)
                 js("error", t("update_failed", err=e))
         threading.Thread(target=run, daemon=True).start()
@@ -232,7 +232,7 @@ class Api:
             js("error", str(e))
         except Exception as e:  # noqa: BLE001
             self.log("✗ " + t("err_unexpected", err="".join(traceback.format_exception_only(type(e), e)).strip()), "err")
-            logging.getLogger("crimesight").exception("Error en la sesion")
+            logging.getLogger("crimesight").exception("Error in the session")
         finally:
             self._busy = False
             self._mode = None
@@ -376,7 +376,7 @@ class Api:
         msg = t("reset_done")
         if res["failed"]:
             msg += " " + t("reset_sync_failed", servers=", ".join(res["failed"]))
-        logging.getLogger("crimesight").warning("Perfil reiniciado (servidores avisados: %s)", res["synced"])
+        logging.getLogger("crimesight").warning("Profile reset (servers notified: %s)", res["synced"])
         return {"msg": msg, "state": self._state(with_art=False)}
 
     def pick_backup(self):
@@ -408,26 +408,26 @@ class Api:
             def thumbs(items, n):
                 return ["data:image/png;base64," + base64.b64encode(it["png"]).decode() for it in items[:n]]
             out.append({"folder": os.path.basename(m["folder"]), "name": m["name"], "author": m["author"],
-                        "stickers": len(m["stickers"]), "avatars": len(m["avatars"]),
-                        "stickers_on": m["stickers_on"], "avatars_on": m["avatars_on"],
+                        "stamps": len(m["stamps"]), "avatars": len(m["avatars"]),
+                        "stamps_on": m["stamps_on"], "avatars_on": m["avatars_on"],
                         "errors": len(m["errors"]),
-                        "thumbs": thumbs(m["stickers"] + m["avatars"], 5),
-                        "sticker_thumbs": thumbs(m["stickers"], 12),     # tabs of the mods window
+                        "thumbs": thumbs(m["stamps"] + m["avatars"], 5),
+                        "stamp_thumbs": thumbs(m["stamps"], 12),     # tabs of the mods window
                         "avatar_thumbs": thumbs(m["avatars"], 12)})
         return {"dir": core.mods_dir(), "mods": out}
 
-    def mods_stickers(self, folder):
-        """A mod's stickers with their message, to edit them from the launcher."""
+    def mods_stamps(self, folder):
+        """A mod's stamps with their message, to edit them from the launcher."""
         import base64, modpack
         m = modpack.load_mod(core.mod_folder(folder))
         out = []
-        for it in m["stickers"]:
+        for it in m["stamps"]:
             cur = it.get("text") or ""
             if isinstance(cur, dict):            # per-language texts set by hand in mod.json
                 cur = cur.get(i18n.get_lang()) or next(iter(cur.values()), "")
             out.append({"key": it["key"], "text": cur, "means": it.get("means") or "",
                         "thumb": "data:image/png;base64," + base64.b64encode(it["png"]).decode()})
-        return {"name": m["name"], "stickers": out}
+        return {"name": m["name"], "stamps": out}
 
     def mods_set_text(self, folder, key, text):
         import modpack
@@ -437,7 +437,7 @@ class Api:
             return {"error": str(e)}
 
     def mods_set_means(self, folder, key, value):
-        """Which game sticker a sticker is equivalent to (so the AIs reply to it)."""
+        """Which game stamp a stamp is equivalent to (so the AIs reply to it)."""
         import modpack
         try:
             return {"ok": True, "means": modpack.set_means(core.mod_folder(folder), key, value) or ""}
@@ -524,7 +524,7 @@ class Api:
                 self.log(t("bep_failed_log", err=e), "err")
                 js("bepDone", str(e), True)
             except Exception as e:  # noqa: BLE001
-                logging.getLogger("crimesight").exception("No pude instalar BepInEx")
+                logging.getLogger("crimesight").exception("Could not install BepInEx")
                 self.log(t("bep_failed_log", err=t("err_unexpected", err=e)), "err")
                 js("bepDone", t("err_unexpected", err=e), True)
 
@@ -686,7 +686,7 @@ class Api:
                     except ValueError as e:
                         js("stageReady", str(e))
                     except Exception as e:  # noqa: BLE001
-                        logging.getLogger("crimesight").exception("No pude leer los escenarios")
+                        logging.getLogger("crimesight").exception("Could not read the stages")
                         js("stageReady", t("err_unexpected", err=e))
                     finally:
                         self._stage_loading = False
@@ -764,7 +764,7 @@ class Api:
         try:
             core.stage_publish(gd, core.stage_own(self._cfg.get("stages_disabled", [])), self._stage_cat())
         except OSError:
-            logging.getLogger("crimesight").exception("No pude publicar los escenarios")
+            logging.getLogger("crimesight").exception("Could not publish the stages")
         return True
 
     def _stage_layouts(self):
@@ -889,12 +889,12 @@ class Api:
                 body = info["text"] + "\n\n" + "\n".join(m.get("text", "") for m in info.get("mods", []))
             else:
                 body = t("mods_offer_text", player=info.get("player", "?")) + "\n\n" + \
-                    t("mods_count", stickers=info.get("stickers", 0), avatars=info.get("avatars", 0))
+                    t("mods_count", stamps=info.get("stamps", 0), avatars=info.get("avatars", 0))
             shown = bool(gd) and core.offer_prompt(gd, oid, t("mods_offer_title", player=info.get("player", "?")),
                                                    body, t("mods_offer_yes"), t("mods_offer_no"),
                                                    t("mods_offer_always"))
         except (OSError, ValueError, KeyError):
-            logging.getLogger("crimesight").warning("No pude llevar el aviso de mods al juego", exc_info=True)
+            logging.getLogger("crimesight").warning("Could not send the mods notice to the game", exc_info=True)
         try:
             got = self._ask("confirmOffer", info, poll=(lambda: core.offer_answer(gd, oid)) if shown else None)
             if got == "always":                 # "Always accept" from the game
@@ -928,7 +928,7 @@ class _GuiLog(logging.Handler):
         msg = record.getMessage()
         text = i18n.server_event(msg)
         if text:
-            js("log", "· " + text, "ok" if " GANA," in msg else None)
+            js("log", "· " + text, "ok" if " WINS," in msg else None)
 
 
 def main():
@@ -938,7 +938,7 @@ def main():
         core.setup_launcher_log()
     except OSError:
         pass
-    logging.getLogger("crimesight").warning("Lanzador %s iniciado", VERSION)
+    logging.getLogger("crimesight").warning("Launcher %s started", VERSION)
     if not core.IS_WINDOWS or os.environ.get("CSR_BROWSER"):
         import browserui
         _browser = True

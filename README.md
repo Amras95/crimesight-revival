@@ -2,381 +2,376 @@
 
 <h1 align="center">CRIMESIGHT Revival</h1>
 
-<p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 
 <p align="center">
-Vuelve a jugar a CRIMESIGHT (Konami, 2022) después del cierre de sus servidores oficiales.<br>
 Play CRIMESIGHT (Konami, 2022) again after its official servers shut down.
 </p>
 
 <p align="center">
-<a href="https://github.com/Amras95/crimesight-revival/releases/latest"><b>⬇ Descargar / Download</b></a> ·
+<a href="https://github.com/Amras95/crimesight-revival/releases/latest"><b>⬇ Download</b></a> ·
 <a href="https://ko-fi.com/amrasmithandir95">☕ Ko-fi</a>
 </p>
 
 
 <p align="center">
-<img src="assets/screenshots/launcher.jpg" width="820" alt="Lanzador">
+<img src="assets/screenshots/launcher.jpg" width="820" alt="Launcher">
 </p>
 
 <p align="center">
-<img src="assets/screenshots/title.jpg" width="32%" alt="Pantalla de título">
-<img src="assets/screenshots/lobby.jpg" width="32%" alt="Sala con IA">
-<img src="assets/screenshots/gameplay.jpg" width="32%" alt="Partida">
+<img src="assets/screenshots/title.jpg" width="32%" alt="Title screen">
+<img src="assets/screenshots/lobby.jpg" width="32%" alt="Room with AI">
+<img src="assets/screenshots/gameplay.jpg" width="32%" alt="Match">
 </p>
 
 ---
 
 > [!NOTE]
-> **Probado y funcionando:** partidas en solitario contra la IA, y partidas entre personas en todos los
-> papeles (también Watson e Irene), a través de Radmin VPN o en tu propio servidor en un VPS. Compartir con
-> la sala los mods de stickers y avatares, los escenarios, los modelos 3D, los personajes nuevos y la
-> Selección de personajes también está probado entre personas.
+> **Tested and working:** solo matches against the AI, and matches between people in every role (Watson and
+> Irene included), over Radmin VPN or on your own server on a VPS. Sharing stamp and avatar mods,
+> scenarios, 3D models, new characters and Character Selection with the room is tested between people too.
 >
-> **Linux / Steam Deck:** versión nueva, aún en pruebas.
+> **Linux / Steam Deck:** new build, still being tested.
 >
-> Si encontráis cualquier problema, contádmelo en
-> [Issues](https://github.com/Amras95/crimesight-revival/issues) y lo arreglo.
+> If you run into any problem, please report it in
+> [Issues](https://github.com/Amras95/crimesight-revival/issues) and I'll fix it.
 
-- Proyecto de la comunidad, no oficial y sin ánimo de lucro. No está relacionado con Konami.
-- **Necesitas tener CRIMESIGHT en tu biblioteca de Steam.** Aquí no se incluye ningún archivo, clave ni
-  imagen del juego: todo se lee de tu propia instalación.
-- **Este proyecto solo publica la herramienta.** No gestiona ni aloja servidores: cada jugador o grupo de
-  amigos monta el suyo. Si alguien monta uno, que no cobre por entrar.
-- Todo se puede deshacer con el botón «Dejar el juego original».
+- Community project, unofficial and non-profit. Not affiliated with Konami.
+- **You need to own CRIMESIGHT in your Steam library.** No game files, keys or images are included
+  here: everything is read from your own installation.
+- **This project only publishes the tool.** It does not run or host any servers: each player or group
+  of friends runs their own. If someone runs one, they should not charge for access.
+- Everything can be undone with the "Restore original game" button.
 
-## Cómo jugar (paso a paso)
+## How to play (step by step)
 
-1. Ten **CRIMESIGHT instalado** desde Steam y **Steam abierto** con tu cuenta.
-2. Descarga **`CrimeSightRevival.exe`** desde [la última versión](https://github.com/Amras95/crimesight-revival/releases/latest).
-3. Ábrelo. La primera vez tarda unos segundos en preparar las claves y las ilustraciones a partir de tu
-   copia del juego. Si Windows SmartScreen avisa ("Windows protegió su PC"), pulsa *Más información* →
-   *Ejecutar de todas formas*: pasa con cualquier programa nuevo sin firma de pago.
-4. Elige cómo jugar:
+1. Have **CRIMESIGHT installed** from Steam and **Steam running** with your account.
+2. Download **`CrimeSightRevival.exe`** from [the latest release](https://github.com/Amras95/crimesight-revival/releases/latest).
+3. Open it. The first time, it takes a few seconds to prepare the keys and artwork from your copy of the
+   game. If Windows SmartScreen warns you ("Windows protected your PC"), click *More info* →
+   *Run anyway*: this happens with any new program that doesn't have a paid signature.
+4. Choose how to play:
 
-   | Opción | Para qué |
+   | Option | What it does |
    |---|---|
-   | **Jugar solo** | Partidas contra la IA en tu PC. |
-   | **Ser anfitrión** | Tus amigos se conectan a tu PC. El lanzador intenta abrir el puerto del router y te da la dirección para pasársela. |
-   | **Unirme a un amigo** | Escribes la dirección que te pase tu amigo anfitrión. |
-   | **Servidor propio** | Entras en un servidor que haya montado alguien, con contraseña si la tiene. |
+   | **Play solo** | Matches against the AI on your PC. |
+   | **Host a game** | Your friends connect to your PC. The launcher tries to open your router's port and gives you the address to share. |
+   | **Join a friend** | Enter the address your host friend gives you. |
+   | **Custom server** | Join a server someone has set up, with a password if it has one. |
 
-5. Pulsa el botón y el juego se abre solo. Al cerrar el juego, termina la sesión.
+5. Press the button and the game opens by itself. When you close the game, the session ends.
 
-Cuando se publica una versión nueva, el lanzador **te avisa al abrirlo**, te enseña las novedades y tú
-decides si actualizas en ese momento o más tarde (queda un aviso junto al número de versión). Para jugar
-con otras personas, lo mejor es que todos tengáis la misma versión. El lanzador se muestra en el idioma en
-que tienes el juego (los 11 idiomas del juego).
+When a new version is released, the launcher **tells you on launch**, shows what's new and lets you
+decide whether to update right then or later (a notice stays next to the version number). To play with
+other people, it's best if everyone has the same version. The launcher shows up in the language your
+game is set to (all 11 of the game's languages).
 
-### En la sala
+### In the room
 
-- Los huecos libres se llenan con **IA** (`IA_1 (Normal)`…). **Expulsa a una IA** para abrir una ventana
-  en la que eliges su dificultad (Fácil, Normal, Difícil, Experto o Pesadilla), la aplicas a todas las IA a
-  la vez o dejas el hueco libre para un amigo. Sin la recarga en caliente, cada expulsión la pasa a la
-  siguiente dificultad.
-- Cuando entra un amigo, ocupa el sitio de una IA.
-- El botón **Selección de personajes** (junto a «Manual online») elige qué personajes pueden salir en la
-  partida: mira [Personajes nuevos y Selección de personajes](#personajes-nuevos-y-selección-de-personajes).
+- Empty seats are filled with **AI** (`AI_1 (Normal)`…). **Kick an AI** to open a window where you choose
+  its difficulty (Easy, Normal, Hard, Expert or Nightmare), apply it to every AI at once, or free the seat
+  for a friend. Without hot reload, each kick moves it to the next difficulty instead.
+- When a friend joins, they take an AI's seat.
+- The **Character Selection** button (next to "Online Manual") chooses which characters can appear in the
+  match: see [New characters and Character Selection](#new-characters-and-character-selection).
 
-### Si tu amigo no puede entrar
+### If your friend can't get in
 
-Cuando eres anfitrión, tu router tiene que dejar pasar el puerto **18080 (TCP)**. El lanzador lo intenta
-solo (UPnP); si tu router no lo permite:
+When you host, your router has to let port **18080 (TCP)** through. The launcher tries to do this by
+itself (UPnP); if your router doesn't allow it:
 
-- Ábrelo a mano en la configuración del router (reenviar el puerto 18080 TCP a la IP de tu PC), **o**
-- Usad una red privada gratuita como **Radmin VPN** (la más sencilla), **Tailscale** o **ZeroTier**, y pásale a tu amigo la
-  IP que te dé esa red (por ejemplo `100.64.1.2:18080`).
+- Open it manually in your router settings (forward port 18080 TCP to your PC's IP), **or**
+- Use a free private network such as **Radmin VPN** (the simplest), **Tailscale** or **ZeroTier**, and give your friend
+  the IP that network assigns you (for example `100.64.1.2:18080`).
 
-### Si te caes de una partida
+### If you drop out of a match
 
-Si el juego se cierra, se cuelga o pierde la conexión en mitad de una partida, tu sitio se guarda **15
-minutos** (necesita la recarga en caliente):
+If your game closes, crashes or loses its connection mid-match, your seat is kept for **15 minutes** (needs
+hot reload):
 
-- **Si eres anfitrión o juegas en solitario:** la sesión sigue abierta y el lanzador enseña **Reabrir el
-  juego**. Si hay más personas jugando, una IA juega tu papel mientras tanto; en solitario, la partida te
-  espera.
-- **En la sala de un amigo:** vuelve a unirte a su sesión.
-- Pulsa **Jugar** en el juego: una ventana te pregunta si quieres **volver** a la partida o abandonarla. La
-  partida se reproduce rápido hasta donde va y recuperas tu papel.
-- Pasados 15 minutos, la IA se queda con tu papel hasta el final (en solitario, la partida termina) y cuenta
-  como derrota.
+- **Hosting or playing solo:** the session stays open and the launcher shows **Reopen game**. If other
+  people are playing, an AI plays your role meanwhile; solo, the match waits for you.
+- **In a friend's room:** join their session again.
+- Press **Play** in the game: a window asks whether to **rejoin** the match or abandon it. The match plays
+  back quickly up to where it is now, and you take your role back.
+- After 15 minutes, the AI keeps your role until the end (solo, the match ends) and it counts as a loss.
 
-### Tu progreso
+### Your progress
 
-Tus partidas, victorias y puntos se guardan **en tu PC** (`%APPDATA%\CrimeSightRevival`), no en la carpeta
-del juego: aunque lo desinstales o reinstales, no pierdes nada. Cuando juegas en el servidor de un amigo,
-tu progreso se junta con el suyo al entrar y vuelve a tu PC al salir: nunca se duplica ni se pierde nada.
+Your matches, wins and points are saved **on your PC** (`%APPDATA%\CrimeSightRevival`), not in the game
+folder: even if you uninstall or reinstall the game, you lose nothing. When you play on a friend's server,
+your progress is merged with theirs when you join and comes back to your PC when you leave: nothing is
+ever duplicated or lost.
 
-Con el botón **«Tu progreso»** del lanzador puedes:
+With the launcher's **"Your progress"** button you can:
 
-- **Exportarlo / importarlo** en un archivo `.csrsave` para llevarlo a otro PC. Importar solo suma las
-  partidas que falten, así que nunca duplica nada.
-- Activar la **copia automática** en una carpeta de OneDrive, Google Drive o Dropbox: se guarda una copia
-  al terminar cada sesión y, en otro PC, tu progreso vuelve solo al elegir la misma carpeta.
-- **Reiniciar perfil…** borra todas tus partidas, victorias, puntos y el progreso del tutorial, y empieza
-  de cero. Los servidores y los PC de tus amigos descartan tu perfil antiguo la próxima vez que se
-  sincronizan contigo, así que no vuelve nunca. No se puede deshacer.
+- **Export / import** it as a `.csrsave` file to take it to another PC. Importing only adds the matches
+  you're missing, so nothing is ever duplicated.
+- Turn on **automatic backup** to a OneDrive, Google Drive or Dropbox folder: a copy is saved after every
+  session and, on another PC, your progress comes back by itself when you choose the same folder.
+- **Reset profile…** deletes all your matches, wins, points and tutorial progress and starts from zero.
+  Servers and friends' PCs drop your old profile the next time they sync with you, so it never comes back.
+  It can't be undone.
 
-Steam Cloud no se usa porque el espacio en la nube de cada juego lo controla su editora.
+Steam Cloud isn't used, because each game's cloud storage is controlled by its publisher.
 
-## Mods: tus propios stickers y avatares
+## Mods: your own stamps and avatars
 
-Añade stickers y avatares tuyos. **Son huecos nuevos**: los del juego (también los de pago, que siguen
-dependiendo de tenerlos en Steam) no se tocan nunca.
+Add your own stamps and avatars. **They're new slots**: the game's own ones (including the paid ones, which
+still depend on owning them on Steam) are never changed.
 
-1. En el lanzador, pulsa **Mods → Abrir carpeta de mods** (`%APPDATA%\CrimeSightRevival\mods`). Viene
-   preparada con sus carpetas y un `README.txt`.
-2. Mete tus imágenes (PNG, JPG, WEBP…) en `stamps\` y/o `avatars\`. Las de varios packs pueden ir en
-   las mismas carpetas.
-3. Juega. El lanzador las mete en el juego antes de abrirlo.
+1. In the launcher, click **Mods → Open mods folder** (`%APPDATA%\CrimeSightRevival\mods`). It comes ready
+   with its folders and a `README.txt`.
+2. Put your images (PNG, JPG, WEBP…) in `stamps\` and/or `avatars\`. Images from several packs can go
+   in the same folders.
+3. Play. The launcher adds them to the game before opening it.
 
 ```
 mods\
-  stamps\          01_saludo.png, ¡Buenas noches!.png…
-  avatars\         yo.png
-  mod.json         el nombre y el autor que se muestran para tus mods, y los mensajes de tus stickers
-  models\          tus modelos 3D, esqueletos, animaciones e imágenes
-  cursor\          tu cursor propio
-  stages\          los escenarios que guardas en el Creador de escenarios
+  stamps\          01_hello.png, Good night!.png…
+  avatars\         me.png
+  mod.json         the name and author shown for your mods, and your stamp messages
+  models\          your 3D models, skeletons, animations and images
+  cursor\          your custom cursor
+  stages\          the scenarios you save in the Scenario Creator
 ```
 
-- **Cualquier imagen sirve.** Se ajustan solas al tamaño del juego (stickers de 128×128 con su borde blanco;
-  avatares de 256×256 colocados como los originales). Una **lámina con muchos stickers** en cuadrícula se
-  separa sola, y si la imagen no tiene transparencia se le quita el fondo. Los avatares que llegan hasta los
-  bordes (un busto cortado, una foto) van en un círculo para que encajen en todos los marcos.
-- **El mensaje del sticker** (lo que sale en el registro: «Amras: ¡Buenas noches!») es el nombre del archivo;
-  un número delante (`01_`) solo sirve para ordenar. Para usar signos que Windows no deja en los nombres
-  (`? : " *`), escríbelo en **Mods → Stickers y avatares → Mensajes**. Se guarda en `mod.json`.
-- **Equivale a…:** elige para cada sticker a qué sticker del juego equivale, para que las IA puedan
-  contestarle. Si lo dejas vacío, no contestan.
-- **Activa o desactiva tus stickers o tus avatares** con su interruptor en **Mods → Stickers y avatares**.
-- **En la sala de otro jugador**, antes de entrar sale un aviso con sus mods: **Descargar y unirme** o
-  **No unirme**. Se descargan como temporales (`<id>+temp`), tus mods quedan en pausa durante la partida y
-  al salir se borran los temporales y vuelven los tuyos. Si la sala no tiene mods, se entra sin ninguno:
-  todos los jugadores tienen que tener exactamente la misma lista. Si entras con mods tuyos, se le ofrecen
-  al anfitrión, que puede aceptarlos (o elegir **Aceptar siempre**); entonces los ve toda la sala.
-- Lo que tengas puesto en la rueda de stickers y el avatar elegido **se conservan** aunque añadas imágenes,
-  cambies mensajes o se actualice el lanzador. Solo se quita un sticker si borras o renombras su imagen (el
-  juego pone «Hola» en su hueco).
+- **Any image works.** They're adjusted to the game's size automatically (128×128 stamps with their white
+  border; 256×256 avatars placed like the original ones). A **sheet with many stamps** in a grid is split
+  automatically, and images without transparency get their background removed. Avatars that reach the edges
+  (a cropped bust or portrait) go inside a circle so they fit every frame.
+- **The stamp's message** (what shows in the log: "Amras: Good night!") is the file name; a number at the
+  start (`01_`) only sets the order. To use characters Windows doesn't allow in file names (`? : " *`), type
+  it in **Mods → Stamps & avatars → Messages**. It's saved in `mod.json`.
+- **Counts as…:** for each stamp, choose which of the game's stamps it counts as, so the AI players can
+  reply to it. If you leave it empty, they don't reply.
+- **Turn your stamps or avatars on or off** with their switch in **Mods → Stamps & avatars**.
+- **In another player's room**, before joining you get a notice with their mods: **Download and join** or
+  **Don't join**. They're downloaded as temporary mods (`<id>+temp`), your own mods are paused during the
+  match, and when you leave the temporary ones are deleted and yours come back. If the room has no mods, you
+  join without any: every player must have exactly the same list. If you join with mods of your own,
+  they're offered to the host, who can accept them (or choose **Always accept**); then everyone in the room
+  sees them.
+- Whatever you have on your stamp wheel and your chosen avatar **are kept** when you add images, change
+  messages or the launcher updates. A stamp is only removed if you delete or rename its image (the game
+  puts "Hello!" in its slot).
 
-### Recarga en caliente (con BepInEx, activada por defecto)
+### Hot reload (with BepInEx, on by default)
 
-Los cambios de mods aparecen **con el juego abierto**, sin reiniciarlo. BepInEx es también lo que hace
-funcionar el cursor propio, los modelos 3D, los personajes nuevos, los escenarios personalizados, el mando y
-los extras dentro del juego (Selección de personajes, Guía Revival, Créditos Revival):
+Mod changes appear **while the game is open**, without restarting it. BepInEx is also what makes the
+custom cursor, 3D models, new characters, custom scenarios, controller support and the in-game extras
+(Character Selection, Revival Guide, Revival Credits) work:
 
-- Al abrirse, el lanzador descarga [BepInEx](https://github.com/BepInEx/BepInEx) (un cargador de mods para
-  juegos de Unity, 34 MB) **de su GitHub**: no viene incluido. Lo instala en la carpeta del juego junto
-  al plugin del proyecto. El primer arranque tarda un minuto mientras BepInEx se prepara. Si la descarga
-  falla, puedes jugar igualmente sin él y el lanzador lo vuelve a intentar la próxima vez.
-- Mientras juegas, el lanzador vigila tu carpeta de mods: si añades una imagen, cambias un mensaje o
-  activas/desactivas un mod, aparece en el juego en unos segundos. Si eres anfitrión, también le llega a tu
-  sala; si estás en la sala de otro, recibes sus cambios.
-- Los cambios nunca se aplican a mitad de partida (se esperan al menú), para que todos tengan la misma lista.
-- **Mods → Ajustes → Quitar BepInEx** (o «Dejar el juego original») lo borra todo y el juego vuelve
-  a estar como siempre. Si lo quitas, el lanzador no lo vuelve a instalar hasta que pulses **Activar**.
+- When it opens, the launcher downloads [BepInEx](https://github.com/BepInEx/BepInEx) (a mod loader for
+  Unity games, 34 MB) **from its GitHub**: it's not bundled. It installs it in the game folder
+  together with the project's plugin. The first game start takes about a minute while BepInEx sets up. If
+  the download fails, you can still play without it and the launcher tries again next time.
+- While you play, the launcher watches your mods folder: if you add an image, change a message or turn a mod
+  on/off, it shows up in the game within seconds. If you're the host, your room gets it too; if you're in
+  someone else's room, you get their changes.
+- Changes are never applied mid-match (they wait for the menu), so everyone keeps the same list.
+- **Mods → Settings → Remove BepInEx** (or "Restore original game") deletes everything and the game is back
+  to normal. After removing it, the launcher doesn't reinstall it until you click **Turn on**.
 
-## Modelos 3D
+## 3D models
 
-Pon a los personajes tus propios modelos 3D y animaciones, desde **Mods → Modelos**. Necesitan la recarga
-en caliente.
+Give the characters your own 3D models and animations, from **Mods → Models**. They need hot reload.
 
-- Mete archivos `.fbx` o `.glb` (o una subcarpeta con un modelo y sus texturas) en `mods\models\` y elige a
-  qué personaje sustituye cada uno. Los modelos humanoides (Mixamo, VRChat/Unity, VRoid, Blender, DAZ,
-  MMD…) se ajustan solos al personaje, y en ellos se ven las animaciones del juego.
-- **Tus propias animaciones:** sustituye el reposo, el andar o el correr de cualquier personaje por una
-  animación `.fbx` o `.glb` (por ejemplo de Mixamo). Funciona con los modelos del juego y con los tuyos.
-- Los materiales transparentes (cristal, lentes…) mantienen su transparencia, también en los modelos `.fbx`.
-- Para un ajuste perfecto, el lanzador saca un esqueleto por personaje de tu copia del juego. El
-  `README.txt` de la carpeta de modelos explica cómo usarlo en Blender.
-- **Se comparten con la sala:** en tu sala todos ven tus modelos. Si entras en la sala de otro con los
-  tuyos, se le ofrecen al anfitrión; si acepta, todos los ven en los personajes que el anfitrión no haya
-  cambiado. Los modelos descargados son temporales y se borran al cerrarse la sala.
+- Put `.fbx` or `.glb` files (or a subfolder with a model and its textures) in `mods\models\`, then choose
+  which character each one replaces. Humanoid models (Mixamo, VRChat/Unity, VRoid, Blender, DAZ, MMD…) are
+  fitted to the character automatically, and the game's animations play on them.
+- **Your own animations:** replace any character's idle, walk or run with an `.fbx` or `.glb` animation
+  (for example from Mixamo). It works on the game's models and on yours.
+- Transparent materials (glass, lenses…) stay see-through, in `.fbx` models too.
+- For a perfect fit, the launcher makes one skeleton per character from your copy of the game. The
+  `README.txt` in the models folder explains how to use it in Blender.
+- **Shared with the room:** in your room everyone sees your models. If you join someone else's room with
+  your own, they're offered to the host; if they accept, everyone sees them on the characters the host
+  hasn't changed. Downloaded models are temporary and are deleted when the room closes.
 
-## Personajes nuevos y Selección de personajes
+## New characters and Character Selection
 
-Un modelo también puede ser un **personaje nuevo** (**Mods → Modelos → Personajes nuevos**) en vez de
-sustituir a uno:
+A model can also be a **new character** (**Mods → Models → New characters**) instead of replacing one:
 
-- Entra en el sorteo de cada partida: en cada partida salen 6 de los personajes activados, y los
-  originales y los nuevos tienen la misma probabilidad.
-- Ponle un nombre, una imagen para los retratos, sus propias frases para cada situación, y las animaciones
-  de cualquier personaje del juego (**Animaciones de**) o las tuyas. Sin nombre o sin frases, usa los del
-  personaje cuyo sitio ocupa; sin imagen, se hace un retrato a partir de su modelo. Siempre juega como el
-  personaje cuyo sitio ocupa.
-- En la sala de espera del juego, el botón **Selección de personajes** enseña a todos los personajes con
-  su retrato, su nombre y su modelo 3D girando, y el anfitrión marca quién puede salir (mínimo 6). Se
-  guarda para la próxima vez; los demás jugadores pueden verlo, pero no cambiarlo.
-- Los personajes nuevos se comparten con la sala igual que los modelos.
-- Los personajes de tipo **Traidor** todavía no salen en las partidas.
+- It joins the draw of every match: each match picks 6 of the enabled characters, and original and new
+  ones have the same chance.
+- Give it a name, a portrait image, its own lines for each situation, and the animations of any game
+  character (**Animations of**) or your own. Without a name or lines, it uses those of the character whose
+  slot it takes; without an image, a portrait is made from its model. It always plays like the character
+  whose slot it takes.
+- In the game's waiting room, the **Character Selection** button shows every character with their
+  portrait, name and spinning 3D model, and the host ticks who can appear (at least 6). It's saved for next
+  time; the other players can look but can't change it.
+- New characters are shared with the room like models.
+- Characters of the **Traitor** type don't appear in matches yet.
 
-## Cursor propio
+## Custom cursor
 
-**Mods → Ajustes → Cursor → Elegir imagen…** convierte cualquier imagen en el cursor del ratón del juego;
-luego eliges su punto de clic (punta o centro). Solo lo ves tú, y necesita la recarga en caliente.
+**Mods → Settings → Cursor → Choose image…** turns any image into the game's mouse cursor; then pick its
+click point (tip or centre). Only you see it, and it needs hot reload.
 
-## Creador de escenarios
+## Scenario Creator
 
-**Mods → Creador de escenarios** te deja recolocar las habitaciones de un escenario del juego y guardarlo
-como uno nuevo. Los escenarios originales no se tocan. Para jugarlos hace falta la recarga en caliente.
+**Mods → Scenario Creator** lets you rearrange the rooms of one of the game's scenarios and save it as a
+new one. The original scenarios are never changed. Playing them needs hot reload.
 
-- Mueve, gira, quita o repite habitaciones; cambia puertas por muebles o pasadizos; elige por qué ventanas
-  entran los perros salvajes, dónde hay gas y dónde empiezan los personajes. El creador avisa de lo que
-  impediría jugar el escenario, y «Prueba rápida» te deja verlo en el juego sin guardarlo.
-- Cada escenario guardado aparece en la lista de escenarios del juego con su nombre. Puedes guardar los que
-  quieras y tener hasta 20 activados a la vez; los desactivados conservan su diseño.
-- **Exportar / Importar** los comparte como archivos `.csrstage`. Solo llevan la distribución de las
-  habitaciones: nada del juego.
-- En una sala, todos se bajan los escenarios del anfitrión al unirse. Con un escenario personalizado elegido,
-  la partida no puede empezar hasta que todos lo tienen: el nombre de quien falta lo indica («cargando
-  escenario…», o «sin el escenario» si no tiene la recarga en caliente).
-- El creador lee las habitaciones de **tu** copia del juego; el proyecto no incluye ninguna.
+- Move, rotate, remove or repeat rooms; swap doors for furniture or secret passages; choose which windows
+  the wild dogs come in through, where the gas is and where the characters start. The creator warns you
+  about anything that would stop the scenario from being playable, and "Quick test" shows it in the game
+  without saving.
+- Each saved scenario shows up in the game's scenario list with its name. You can save as many as you like
+  and have up to 20 turned on at once; the ones turned off keep their design.
+- **Export / Import** shares them as `.csrstage` files. They only hold the room layout: nothing from the game.
+- In a room, everyone downloads the host's scenarios when joining. With a custom scenario selected, the
+  match can't start until everyone has it: the name of whoever is missing it says so ("loading stage…", or
+  "stage missing" if they don't have hot reload).
+- The creator reads the rooms from **your** copy of the game; the project ships none.
 
-## Qué funciona
+## What works
 
-- Inicio de sesión, perfil, tutorial, ajustes y nivel.
-- Salas de 2 a 4 jugadores mezclando personas e IA (probado con personas en todos los papeles). IA para los
-  cuatro papeles (Sherlock, Moriarty, Watson e Irene), con cinco dificultades, de Fácil a Pesadilla.
-- **Partida rápida:** con «Sin preferencias», se elige al azar uno de los modos del juego y las IA llenan
-  los huecos libres.
-- **Volver a una partida** de la que te has caído (si hay más personas jugando, una IA cubre tu papel
-  mientras tanto): mira [Si te caes de una partida](#si-te-caes-de-una-partida).
-- Partidas completas: objetos, perros salvajes, escapes de gas, la orden Atacar, turno final, asesinato,
-  detención y deducción final, con la cinemática correcta para cada bando.
-- Victorias, empates, derrotas y puntos. Ganar da 200 contra la IA Fácil, 400 en Normal, 800 en Difícil,
-  1000 en Experto, 1200 en Pesadilla y 1000 contra otras personas; empatar o perder, la mitad; abandonar, 0.
-  Contra la IA, cuenta el nivel de las IA del otro bando.
-- Extras por acciones, cada uno una vez por partida:
-  - **Bando de Sherlock:** acertar quién es el asesino (+100, con Sherlock o con Watson), gas lacrimógeno al
-    asesino (+100), arreglar la caja de fusibles (+50), encontrar una caja de fusibles (+50, y +50 más si es
-    antes que Moriarty), encontrar comida (+50) y descartar a alguien como asesino o como objetivo (+50
-    cada uno).
-  - **Bando de Moriarty:** dejar en estado crítico a alguien que no es el asesino (+100), matar con la orden
-    Atacar (+50), provocar el apagón (+50), gasear a alguien (+50), imponerse a una orden de Sherlock (+50, y
-    +50 más por volver a hacerlo sobre el mismo personaje), encontrar una caja de fusibles antes que
-    Sherlock (+50), curar al asesino (+50), y que un perro salvaje o un escape de gas hiera a alguien que no
-    es el asesino (+50 cada uno).
-  - **Cualquier bando:** curar a alguien (+50), usar un pasadizo secreto (+50), arreglar un escape de gas
-    (+50) y acabar con un perro salvaje o un traidor (+50).
-- Recompensas por puntos y nivel como en el original. El evento Project Winter queda abierto con su
-  avatar desbloqueado. El contenido Deluxe sigue dependiendo de tenerlo en Steam.
-- Los logros de Steam se siguen consiguiendo (los gestiona el propio juego con Steam).
-- Mods de stickers y avatares nuevos, compartidos con la sala, con recarga en caliente.
-- Modelos 3D, animaciones propias, personajes nuevos y Selección de personajes, compartidos con la sala.
-- Cursor propio.
-- Creador de escenarios, con escenarios compartidos con la sala.
-- Las IA a menudo contestan a tus stickers; con los tuyos propios, se guían por lo que elijas en
-  **Equivale a…**.
-- Nuevo ajuste de sala, **Revelar compañero (equipo detective)** (desactivado, como en el juego original): si
-  el anfitrión lo activa, Sherlock y Watson ven el icono del otro en la lista de jugadores.
-- Watson IA señala cada sitio nuevo con comida que descubre.
-- Dentro del juego: una **Guía Revival** (en el menú Jugar) que explica lo que añade Revival, y los
-  **Créditos Revival** (en la ventana de Opciones).
-- Controles con mando (Xbox, PlayStation, Switch, Steam Deck), con la recarga en caliente activada. Los
-  botones están en la [wiki](https://github.com/Amras95/crimesight-revival/wiki/Mando).
+- Sign-in, profile, tutorial, settings and level.
+- Rooms for 2 to 4 players mixing people and AI (tested with people in every role). AI for all four roles
+  (Sherlock, Moriarty, Watson and Irene), with five difficulty levels, from Easy to Nightmare.
+- **Quick Match:** with "No preference", one of the game's modes is picked at random and AIs fill the
+  free seats.
+- **Rejoining a match** you dropped out of (if others are playing, an AI covers your role meanwhile): see
+  [If you drop out of a match](#if-you-drop-out-of-a-match).
+- Full matches: items, wild dogs, gas leaks, the Assail, final turn, murder, arrest and final deduction,
+  with the right cutscene for each side.
+- Wins, draws, losses and points. A win gives 200 against Easy AI, 400 on Normal, 800 on Hard, 1000 on
+  Expert, 1200 on Nightmare and 1000 against other people; a draw or loss gives half; quitting gives 0.
+  Against the AI, what counts is the level of the AIs on the other side.
+- Action bonuses, each counted once per match:
+  - **Sherlock's side:** naming the villain (+100, as Sherlock or Watson), tear gas on the villain (+100),
+    repairing the fuse box (+50), finding a fuse box (+50, and +50 more if before Moriarty), finding food
+    (+50), and ruling someone out as the villain or as the target (+50 each).
+  - **Moriarty's side:** leaving someone other than the villain in critical condition (+100), killing with
+    the Assail (+50), causing the blackout (+50), gassing someone (+50), overriding one of Sherlock's orders
+    (+50, and +50 more for doing it again on the same character), finding a fuse box before Sherlock (+50),
+    healing the villain (+50), and a wild dog or a gas leak hurting someone other than the villain (+50 each).
+  - **Either side:** healing someone (+50), using a secret passage (+50), repairing a gas leak (+50), and
+    defeating a wild dog or a traitor (+50).
+- Point and level rewards as in the original. The Project Winter event stays open with its avatar
+  unlocked. Deluxe content still depends on owning it on Steam.
+- Steam achievements can still be earned (the game itself handles them with Steam).
+- New stamp and avatar mods, shared with the room, with hot reload.
+- 3D models, custom animations, new characters and Character Selection, shared with the room.
+- Custom cursor.
+- Scenario Creator, with scenarios shared with the room.
+- The AI players often reply to your stamps; for your own stamps, they go by each one's **Counts as…**
+  setting.
+- New room setting, **Reveal Partner (Detective Team)** (off, as in the original game): if the host turns it
+  on, Sherlock and Watson see each other's icon in the player list.
+- An AI Watson pings each new food spot it finds.
+- In the game: a **Revival Guide** (in the Play menu) that explains what Revival adds, and **Revival
+  Credits** (in the Options window).
+- Controller support (Xbox, PlayStation, Switch, Steam Deck) with hot reload turned on. The button layout
+  is in the [wiki](https://github.com/Amras95/crimesight-revival/wiki/Controller).
 
-## Plataformas
+## Platforms
 
-CRIMESIGHT solo salió para **Windows 10/11 (64 bits)**. En Mac no hay versión del juego.
+CRIMESIGHT was only released for **Windows 10/11 (64-bit)**. There is no Mac version of the game.
 
-### Linux / Steam Deck (en pruebas)
+### Linux / Steam Deck (testing)
 
-El juego funciona con **Proton**, y hay versión del lanzador para Linux: **`CrimeSightRevival-linux`** en
-[la última versión](https://github.com/Amras95/crimesight-revival/releases/latest).
+The game runs through **Proton**, and there's a Linux build of the launcher: **`CrimeSightRevival-linux`**
+in [the latest release](https://github.com/Amras95/crimesight-revival/releases/latest).
 
-1. Descárgalo, dale permiso de ejecución (clic derecho → Propiedades → «Es ejecutable», o
-   `chmod +x CrimeSightRevival-linux`) y ábrelo. En Steam Deck, desde el **modo escritorio**.
-2. La interfaz se abre en tu **navegador** (es la misma que en Windows). Mientras la pestaña esté abierta,
-   el lanzador sigue funcionando; si la cierras sin ninguna partida en marcha, se cierra solo.
-3. Encuentra Steam y el juego solo (Steam normal, Flatpak o Snap) y abre el juego por Steam con Proton.
+1. Download it, make it executable (right click → Properties → "Is executable", or
+   `chmod +x CrimeSightRevival-linux`) and open it. On Steam Deck, from **Desktop Mode**.
+2. The interface opens in your **web browser** (it's the same one as on Windows). The launcher keeps
+   running while the tab is open; if you close it with no match running, it closes by itself.
+3. It finds Steam and the game on its own (regular Steam, Flatpak or Snap) and starts the game through
+   Steam with Proton.
 
-Los mods funcionan igual. Para la **recarga en caliente** (BepInEx), además hay que poner esto en las
-**opciones de lanzamiento** de CRIMESIGHT en Steam (Propiedades → General); el lanzador te avisa si falta:
+Mods work the same. For **hot reload** (BepInEx) you also need to add this to CRIMESIGHT's **launch
+options** in Steam (Properties → General); the launcher tells you if it's missing:
 
 ```
 WINEDLLOVERRIDES="winhttp=n,b" %command%
 ```
 
-## Montar un servidor (por ejemplo, en un VPS)
+## Running a server (for example, on a VPS)
 
-1. En tu PC, con el juego instalado: `python tools/extract_keys.py "<carpeta del juego>"`. Crea
-   `server/keys.json` con las claves de **tu** copia. Súbelo al servidor junto con la carpeta `server/`.
-2. En el servidor (Python 3.10+): `pip install aiohttp pycryptodome` y
-   `python server.py --password UNA_CONTRASEÑA` (puerto 18080; ábrelo en el cortafuegos).
-3. Los jugadores usan «Servidor propio» con `IP_O_DOMINIO:18080` y la contraseña.
-4. Opcional: `--mods-dir CARPETA` ofrece a los jugadores los mods de esa carpeta (misma estructura que la
-   carpeta de mods del lanzador; necesita `pip install pillow`).
-5. Opcional: `--stages-dir CARPETA` ofrece a los jugadores los escenarios del creador que haya en esa
-   carpeta (los `.json` de `%APPDATA%\CrimeSightRevival\mods\stages`).
+1. On your PC, with the game installed: `python tools/extract_keys.py "<game folder>"`. This creates
+   `server/keys.json` with the keys from **your** copy. Upload it to the server together with the
+   `server/` folder.
+2. On the server (Python 3.10+): `pip install aiohttp pycryptodome` and
+   `python server.py --password A_PASSWORD` (port 18080; open it in the firewall).
+3. Players use "Custom server" with `IP_OR_DOMAIN:18080` and the password.
+4. Optional: `--mods-dir FOLDER` offers players the mods in that folder (same layout as the launcher's mods
+   folder; needs `pip install pillow`).
+5. Optional: `--stages-dir FOLDER` offers players the Scenario Creator scenarios in that folder (the `.json`
+   files from `%APPDATA%\CrimeSightRevival\mods\stages`).
 
-La contraseña protege la sincronización de perfiles: el juego solo se identifica con su ID de Steam,
-así que un servidor sin contraseña permitiría a cualquiera hacerse pasar por otro jugador.
+The password protects profile sync: the game only identifies itself with its Steam ID, so a server
+without a password would let anyone pretend to be another player.
 
-## Para desarrolladores
+## For developers
 
-- `4_lanzador.bat`: abre el lanzador con Python, sin compilar.
-- `crear_exe.bat`: crea `dist\CrimeSightRevival.exe` (versión de desarrollo, no se actualiza sola).
-- `CHANGELOG.md`: novedades de cada versión. Su primer bloque es lo que el lanzador enseña al ofrecer una
-  actualización, si el archivo cambia en la subida; si no, enseña el mensaje del commit.
-- `plugin/`: código del plugin opcional de BepInEx y su `.dll` ya compilado. Se compila contra los ensamblados
-  que genera BepInEx 6 (IL2CPP) en `BepInEx\interop` al arrancar el juego por primera vez; no se incluye
-  ningún archivo del juego.
-- Cada vez que se sube algo a `main`, GitHub Actions compila el `.exe` en Windows y publica una release
-  (`.github/workflows/release.yml`). Los lanzadores instalados la descargan, comprueban su huella
-  SHA-256 y se sustituyen solos.
-- `tests/`: pruebas automáticas (puntos, fusión de perfiles, los textos del lanzador en todos los idiomas).
-  Cada pull request las pasa y comprueba que todo el código Python compila
-  (`.github/workflows/checks.yml`). Para pasarlas tú: `python -m unittest discover -s tests -v`.
-- Scripts sin lanzador: `1_preparar.bat` (dependencias, claves y redirección), `2_servidor.bat` y
-  `3_restaurar_juego_original.bat`.
+- Code, comments, logs and console messages are in English (players' texts are translated in
+  `launcher/i18n.py` and in the plugin).
+- `4_launcher.bat`: opens the launcher with Python, without building.
+- `plugin/`: source of the optional BepInEx plugin and its compiled `.dll`. It's built against the assemblies
+  BepInEx 6 (IL2CPP) generates in `BepInEx\interop` on the first game start; no game files are included.
+- `build_exe.bat`: builds `dist\CrimeSightRevival.exe` (development build, does not update itself).
+- `CHANGELOG.md`: what's new in each version. Its first block is what the launcher shows when it offers an
+  update, if the file changes in the push; otherwise it shows the commit message.
+- Every push to `main` makes GitHub Actions build the `.exe` on Windows and publish a release
+  (`.github/workflows/release.yml`). Installed launchers download it, check its SHA-256 hash and
+  replace themselves.
+- `tests/`: automated tests (points, profile merging, the launcher's texts in every language). Every pull
+  request runs them, and checks that all the Python code compiles (`.github/workflows/checks.yml`). To run
+  them yourself: `python -m unittest discover -s tests -v`.
+- Scripts without the launcher: `1_setup.bat` (dependencies, keys and redirect), `2_server.bat` and
+  `3_restore_original_game.bat`.
 
-### Cómo funciona por dentro
+### How it works inside
 
-Unity 2020.3 con IL2CPP. La dirección del servidor (`https://cott-game.cs.konami.net`) se cambia en
-`global-metadata.dat`. El tráfico va cifrado con AES-256-CBC; las claves están en `resources.assets` del
-propio juego. La API es `POST /cott/api/index.php` y las partidas van por WebSocket con WAMP v2: el
-servidor marca las fases del turno, reparte objetos y decide peligros y asesinatos; la simulación visual
-va en el cliente. Extras del servidor comunitario: `POST /revival/sync` (perfiles), `GET /revival/info` y
-`GET /revival/mods` (paquete de mods de la sala).
+Unity 2020.3 with IL2CPP. The server address (`https://cott-game.cs.konami.net`) is changed in
+`global-metadata.dat`. Traffic is encrypted with AES-256-CBC; the keys are in the game's own
+`resources.assets`. The API is `POST /cott/api/index.php` and matches run over WebSocket with WAMP v2:
+the server drives the turn phases, hands out items and decides hazards and murders; the visual
+simulation runs on the client. Community server extras: `POST /revival/sync` (profiles), `GET /revival/info`
+and `GET /revival/mods` (the room's mod pack).
 
 **Mods (`server/modpack.py`, `server/modimage.py`, `launcher/modinject.py`):**
 
-- Los stickers son `StampData` en `resources.assets`; los gratuitos están en el `StampSet` 0. El juego los
-  identifica por `tipo | cara` y en red manda la **posición** en la lista (`setIndex`, `dataIndex`), así que
-  todos los jugadores de la sala necesitan la misma lista en el mismo orden. Cada sticker nuevo recibe un tipo
-  de 1000 a 4095 (el juego usa 0-38) calculado a partir de la carpeta del mod y el nombre del archivo, de modo
-  que es estable y el orden (el juego ordena por tipo) sale igual en todos los PCs.
-- Los avatares son `CursorAvatarData` en `sharedassets3.assets`, listados por los `CursorAvatarSet` de las
-  escenas `level3` (menú) y `level4` (partida); en red viajan por su nombre (`Icon_CSR_<hash>`).
-- **Sin BepInEx**, `modinject.py` reconstruye esos archivos con UnityPy partiendo siempre de los originales
-  (`*.original`): clona un `StampData`/`CursorAvatarData` de plantilla, añade textura RGBA32 incrustada y
-  sprite de 4 vértices, y los añade al final de las listas. Los mensajes se añaden al texto del juego
-  (`ctg_name`, en los 11 idiomas). Si la rueda o el avatar guardados (PlayerPrefs) apuntan a un mod que ya no
-  está, se cambian por uno del juego.
-- **Con BepInEx**, los archivos del juego se quedan originales: el lanzador escribe el conjunto de la sala en
-  `BepInEx\csr_live\live.json` (en la carpeta del juego) y el plugin (`plugin/CrimeSightRevivalMods.cs`) crea los
-  objetos en memoria (`Texture2D` + `Sprite.Create` + `ScriptableObject.CreateInstance`), los mete en las
-  listas del juego y añade los textos a `TextManager.LangText`. Comprueba cada segundo y lo reaplica tras cada
-  cambio de escena.
-- Por la red viaja un zip interno con las imágenes ya ajustadas y validadas (tamaño, nombres, formato): el
-  jugador nunca comprime nada.
+- Stamps are `StampData` objects in `resources.assets`; the free ones are in `StampSet` 0. The game
+  identifies them by `type | face` and sends their **position** in the list over the network (`setIndex`,
+  `dataIndex`), so every player in the room needs the same list in the same order. Each new stamp gets a
+  type from 1000 to 4095 (the game uses 0-38) computed from the mod folder and the file name, so it's stable
+  and the order (the game sorts by type) comes out the same on every PC.
+- Avatars are `CursorAvatarData` objects in `sharedassets3.assets`, listed by the `CursorAvatarSet`s of the
+  `level3` (menu) and `level4` (match) scenes; over the network they travel by name (`Icon_CSR_<hash>`).
+- **Without BepInEx**, `modinject.py` rebuilds those files with UnityPy, always starting from the originals
+  (`*.original`): it clones a template `StampData`/`CursorAvatarData`, adds an embedded RGBA32 texture and a
+  4-vertex sprite, and appends them to the lists. Messages are added to the game's text (`ctg_name`, in all
+  11 languages). If the saved wheel or avatar (PlayerPrefs) points to a mod that's gone, they're replaced with
+  one of the game's.
+- **With BepInEx**, the game files stay original: the launcher writes the room's set to
+  `BepInEx\csr_live\live.json` (in the game folder) and the plugin (`plugin/CrimeSightRevivalMods.cs`) creates
+  the objects in memory (`Texture2D` + `Sprite.Create` + `ScriptableObject.CreateInstance`), adds them to the
+  game's lists and adds the texts to `TextManager.LangText`. It checks every second and reapplies after every
+  scene change.
+- Over the network, an internal zip carries the already adjusted and validated images (size, names, format):
+  players never have to compress anything.
 
-## Licencia
+## License
 
-[GPL-3.0](LICENSE) con [términos adicionales](ADDITIONAL_TERMS.md) (sección 7): hay que mantener la
-atribución al autor y las versiones modificadas deben indicar que lo son y no hacerse pasar por la
-original.
+[GPL-3.0](LICENSE) with [additional terms](ADDITIONAL_TERMS.md) (section 7): attribution to the author
+must be kept, and modified versions must say so and must not pass themselves off as the original.
 
-## Créditos
+## Credits
 
-CRIMESIGHT Revival por **Amras95** · [GitHub](https://github.com/Amras95) · [X](https://x.com/AmrasMithandir) ·
+CRIMESIGHT Revival by **Amras95** · [GitHub](https://github.com/Amras95) · [X](https://x.com/AmrasMithandir) ·
 [Ko-fi](https://ko-fi.com/amrasmithandir95)
 
-Contribuciones de **Ashen** · [GitHub](https://github.com/AshenAF92)
+Contributions by **Ashen** · [GitHub](https://github.com/AshenAF92)
 
-El icono del lanzador es un diseño propio del proyecto. CRIMESIGHT es una marca de Konami Digital
-Entertainment; este proyecto no está afiliado ni avalado por Konami.
+The launcher icon is an original design made for this project. CRIMESIGHT is a trademark of Konami
+Digital Entertainment; this project is not affiliated with or endorsed by Konami.
 
-## Aviso
+## Notice
 
-Proyecto de preservación para quienes compraron el juego. Si Konami pide retirarlo, se retirará.
+Preservation project for people who bought the game. If Konami asks for it to be taken down, it will be.

@@ -3,7 +3,7 @@ CRIMESIGHT Revival - stage creator: reads the pieces of the game's stages.
 
 From the player's copy of the game (nothing from Konami is ever distributed) it takes, for each stage:
 the rooms (position, rotation, size and gaps in their walls), the pieces covering those
-gaps (doors, shelves, windows, main door), the points of interest (wolves, gas,
+gaps (doors, shelves, windows, main door), the points of interest (wild dogs, gas,
 passages) and the starting squares. Also the navigation meshes (NAV_*), which the plugin
 needs in a readable version to rebuild navigation.
 
@@ -15,6 +15,8 @@ x from -6 to 6 and z from 0 to 9. Rooms take 1, 2, 3, 4 or 6 squares.
   load(game_dir)       -> catalogue, cached in the launcher's data folder
 """
 import base64, json, math, os, struct
+
+from i18n import t
 
 GRID = 6.0
 MIN_X, MAX_X, MIN_Z, MAX_Z = -6, 6, 0, 9          # limits of the game's grid (13 x 10)
@@ -137,7 +139,7 @@ def read_game(game_dir, progress=None):
             levels[scene] = lv
         say(5 + 35 * (k + 1) // len(files))
     if not levels:
-        raise StageDataError("No encuentro los escenarios en esta copia del juego.")
+        raise StageDataError(t("stage_err_not_found"))
     # navigation meshes: name and geometry
     need = {}
     for lv in levels.values():
@@ -215,7 +217,7 @@ class Level:
                     self.by_comp[e["id"]] = gid
         roots = [gid for gid, g in self.gos.items() if "MB:Stage" in g["c"]]
         if not roots:
-            raise StageDataError("Escenario sin componente Stage.")
+            raise StageDataError(t("stage_err_broken"))   # it has no Stage component
         self.root = roots[0]
         self._w = {}
 
@@ -288,7 +290,7 @@ class _Reader:
 
 
 def _stage_fields(L):
-    """Fields of the Stage component: wolf, gas and passage locators, and starting squares."""
+    """Fields of the Stage component: wild dog, gas and passage locators, and starting squares."""
     r = _Reader(base64.b64decode(L.gos[L.root]["c"]["MB:Stage"][0]["raw"]))
     r.header()
     r.string()                  # stageNamelangId

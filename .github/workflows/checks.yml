@@ -1,7 +1,7 @@
 # Every pull request (and every new push to one): checks the code before it can reach main, where each push
 # publishes a release (release.yml). It publishes nothing; the pull request shows a green check or a red cross.
 # Locally: python -m compileall -q launcher server tools && python -m unittest discover -s tests -v
-name: Comprobar
+name: Checks
 
 on:
   pull_request:
@@ -22,12 +22,12 @@ jobs:
           python-version: "3.12"      # the same one the releases are built with
           cache: pip
 
-      - name: Dependencias
+      - name: Dependencies
         run: python -m pip install -r requirements.txt
 
       # Every Python file must compile (syntax errors, broken indentation...), also the ones the build doesn't load
-      - name: Compilar
+      - name: Compile
         run: python -m compileall -q launcher server tools
 
-      - name: Pruebas
+      - name: Tests
         run: python -m unittest discover -s tests -v

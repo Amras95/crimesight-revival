@@ -108,17 +108,17 @@ def clean_text(v, n):
 def clean(meta):
     """Validates a model set that comes from another PC (without the files). Raises ModelError if something is invalid."""
     if not isinstance(meta, dict):
-        raise ModelError("juego de modelos no valido")
+        raise ModelError("invalid model set")
     files = {}
     for s, f in list((meta.get("files") or {}).items())[:MAX_FILES + 1]:
         if not _SHA.match(str(s)) or not isinstance(f, dict) or f.get("kind") not in KINDS:
-            raise ModelError("archivo de modelo no valido")
+            raise ModelError("invalid model file")
         size = int(f.get("size", 0))
         if size <= 0 or size > (MAX_IMAGE_BYTES if f["kind"] == "image" else MAX_FILE_BYTES):
-            raise ModelError("modelo demasiado grande")
+            raise ModelError("model too large")
         files[s] = {"kind": f["kind"], "size": size, "name": re.sub(r"[\x00-\x1f]", "", str(f.get("name", "")))[:60]}
     if len(files) > MAX_FILES or sum(f["size"] for f in files.values()) > MAX_ROOM_BYTES:
-        raise ModelError("demasiados modelos")
+        raise ModelError("too many models")
 
     def target_ok(v, kind):
         if isinstance(v, str) and v.startswith(FILE_PREFIX):
@@ -128,32 +128,32 @@ def clean(meta):
     swaps = {}
     for slot, v in (meta.get("swaps") or {}).items():
         if slot not in SLOTS or not target_ok(v, "model"):
-            raise ModelError("cambio de modelo no valido")
+            raise ModelError("invalid model swap")
         if v != slot:
             swaps[slot] = v
     anims = {}
     for slot, kinds in (meta.get("anims") or {}).items():
         if slot not in SLOTS or not isinstance(kinds, dict):
-            raise ModelError("animacion no valida")
+            raise ModelError("invalid animation")
         k = {}
         for kind, v in kinds.items():
             if kind not in ANIM_KINDS or not target_ok(v, "anim"):
-                raise ModelError("animacion no valida")
+                raise ModelError("invalid animation")
             k[kind] = v
         if k:
             anims[slot] = k
     chars = {}
     for cid, c in list((meta.get("chars") or {}).items())[:MAX_CHARS + 1]:
         if not _CHAR.match(str(cid)) or not isinstance(c, dict) or c.get("role", "pawn") not in ROLES:
-            raise ModelError("personaje no valido")
+            raise ModelError("invalid character")
         if not target_ok(c.get("model"), "model") or not str(c.get("model", "")).startswith(FILE_PREFIX):
-            raise ModelError("personaje sin modelo")
+            raise ModelError("character without a model")
         if c.get("image") and not target_ok(c["image"], "image"):
-            raise ModelError("imagen de personaje no valida")
+            raise ModelError("invalid character image")
         an = {}
         for kind, v in (c.get("anims") or {}).items():
             if kind not in ANIM_KINDS or not target_ok(v, "anim"):
-                raise ModelError("animacion de personaje no valida")
+                raise ModelError("invalid character animation")
             an[kind] = v
         talk = {}
         for k, v in list((c.get("talk") or {}).items())[:MAX_TALK]:
@@ -166,13 +166,13 @@ def clean(meta):
         timg = {}
         for k, v in list((c.get("talk_img") or {}).items())[:MAX_TALK]:
             if not (_TALK_KEY.match(str(k)) or str(k) in ("@worried", "@attacked")) or not target_ok(v, "image"):
-                raise ModelError("imagen de frase no valida")
+                raise ModelError("invalid line image")
             timg[str(k)] = v
         if timg:
             out_c["talk_img"] = timg
         chars[str(cid)] = out_c
     if len(chars) > MAX_CHARS:
-        raise ModelError("demasiados personajes")
+        raise ModelError("too many characters")
     out = {"swaps": swaps, "anims": anims, "chars": chars, "files": files}
     used = _used(out)
     out["files"] = {s: f for s, f in files.items() if s in used}
@@ -272,7 +272,7 @@ def check_file(data, kind):
     """Checks a room file according to its type (model, animation or character image)."""
     if kind == "image":
         if len(data) > MAX_IMAGE_BYTES:
-            raise ModelError("imagen demasiado grande")
+            raise ModelError("image too large")
         _check_image(data)
         return
     check_glb(data, kind)
@@ -281,63 +281,63 @@ def check_file(data, kind):
 def check_glb(data, kind):
     """Raises ModelError if the file isn't a .glb that can be used safely (and of the expected type)."""
     if len(data) > MAX_FILE_BYTES:
-        raise ModelError("modelo demasiado grande")
+        raise ModelError("model too large")
     if len(data) < 20 or data[:4] != b"glTF":
-        raise ModelError("no es un .glb")
+        raise ModelError("not a .glb")
     version, length = struct.unpack_from("<II", data, 4)
     if version != 2 or length != len(data):
-        raise ModelError(".glb danado")
+        raise ModelError("damaged .glb")
     jlen, jtype = struct.unpack_from("<II", data, 12)
     if jtype != 0x4E4F534A or 20 + jlen > len(data):
-        raise ModelError(".glb danado")
+        raise ModelError("damaged .glb")
     try:
         gltf = json.loads(data[20:20 + jlen].decode("utf-8"))
     except (UnicodeDecodeError, ValueError):
-        raise ModelError(".glb danado")
+        raise ModelError("damaged .glb")
     off = 20 + ((jlen + 3) & ~3)
     bin_len = 0
     if off + 8 <= len(data):
         bin_len, btype = struct.unpack_from("<II", data, off)
         if btype != 0x004E4942 or off + 8 + bin_len > len(data):
-            raise ModelError(".glb danado")
+            raise ModelError("damaged .glb")
     bin_start = off + 8
     if not isinstance(gltf, dict):
-        raise ModelError(".glb danado")
+        raise ModelError("damaged .glb")
     for k in gltf.get("extensionsRequired", []) or []:
-        raise ModelError("el .glb necesita la extension %s" % str(k)[:40])
+        raise ModelError("the .glb needs the extension %s" % str(k)[:40])
     buffers = gltf.get("buffers", []) or []
     if len(buffers) > 1 or any("uri" in b for b in buffers):
-        raise ModelError("el .glb tiene archivos fuera")          # everything must be inside
+        raise ModelError("the .glb has external files")          # everything must be inside
     if buffers and int(buffers[0].get("byteLength", 0)) > bin_len:
-        raise ModelError(".glb danado")
+        raise ModelError("damaged .glb")
     views = gltf.get("bufferViews", []) or []
     for v in views:
         o, n = int(v.get("byteOffset", 0)), int(v.get("byteLength", 0))
         if o < 0 or n < 0 or o + n > bin_len or v.get("buffer", 0) != 0:
-            raise ModelError(".glb danado")
+            raise ModelError("damaged .glb")
     sizes = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT2": 4, "MAT3": 9, "MAT4": 16}
     comp = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
     accessors = gltf.get("accessors", []) or []
     for a in accessors:
         cnt = int(a.get("count", 0))
         if cnt < 0 or a.get("type") not in sizes or a.get("componentType") not in comp:
-            raise ModelError(".glb con datos no admitidos")
+            raise ModelError(".glb with unsupported data")
         sp = a.get("sparse")
         if sp:                                   # used by VRM expressions (not used, but not rejected)
             if not isinstance(sp, dict) or int(sp.get("count", 0)) > cnt:
-                raise ModelError(".glb danado")
+                raise ModelError("damaged .glb")
             for part in ("indices", "values"):
                 bv = int((sp.get(part) or {}).get("bufferView", -1))
                 if not 0 <= bv < len(views):
-                    raise ModelError(".glb danado")
+                    raise ModelError("damaged .glb")
         if "bufferView" in a:
             v = views[int(a["bufferView"])] if 0 <= int(a["bufferView"]) < len(views) else None
             if v is None:
-                raise ModelError(".glb danado")
+                raise ModelError("damaged .glb")
             elem = sizes[a["type"]] * comp[a["componentType"]]
             stride = int(v.get("byteStride", 0)) or elem
             if cnt and int(a.get("byteOffset", 0)) + stride * (cnt - 1) + elem > int(v.get("byteLength", 0)):
-                raise ModelError(".glb danado")
+                raise ModelError("damaged .glb")
     verts = idx = 0
     for m in gltf.get("meshes", []) or []:
         for p in m.get("primitives", []) or []:
@@ -348,9 +348,9 @@ def check_glb(data, kind):
             if isinstance(pi, int) and 0 <= pi < len(accessors):
                 idx += int(accessors[pi].get("count", 0))
     if verts > MAX_VERTICES or idx > MAX_INDICES:
-        raise ModelError("modelo con demasiados vertices")
+        raise ModelError("model with too many vertices")
     if len(gltf.get("nodes", []) or []) > MAX_NODES:
-        raise ModelError("modelo con demasiados huesos")
+        raise ModelError("model with too many bones")
     values = 0
     for an in gltf.get("animations", []) or []:
         for s in an.get("samplers", []) or []:
@@ -360,25 +360,25 @@ def check_glb(data, kind):
                     a = accessors[i]
                     values += int(a.get("count", 0)) * sizes.get(a.get("type"), 1)
     if values > MAX_ANIM_VALUES:
-        raise ModelError("animacion demasiado larga")
+        raise ModelError("animation too long")
     images = gltf.get("images", []) or []
     if len(images) > MAX_IMAGES:
-        raise ModelError("demasiadas texturas")
+        raise ModelError("too many textures")
     for im in images:
         if "uri" in im or "bufferView" not in im:
-            raise ModelError("el .glb tiene texturas fuera")
+            raise ModelError("the .glb has external textures")
         v = views[int(im["bufferView"])]
         raw = data[bin_start + int(v.get("byteOffset", 0)): bin_start + int(v.get("byteOffset", 0)) + int(v.get("byteLength", 0))]
         _check_image(raw)
     if kind == "model" and not (gltf.get("meshes") and gltf.get("skins")):
-        raise ModelError("el .glb no tiene un modelo con esqueleto")
+        raise ModelError("the .glb has no model with a skeleton")
     if kind == "anim" and not gltf.get("animations"):
-        raise ModelError("el .glb no tiene animaciones")
+        raise ModelError("the .glb has no animations")
 
 
 def _check_image(raw):
     if not (raw[:8] == b"\x89PNG\r\n\x1a\n" or raw[:3] == b"\xff\xd8\xff"):
-        raise ModelError("textura que no es PNG ni JPG")
+        raise ModelError("texture that is neither PNG nor JPG")
     try:
         from PIL import Image
         Image.MAX_IMAGE_PIXELS = MAX_IMAGE_SIDE * MAX_IMAGE_SIDE
@@ -386,6 +386,6 @@ def _check_image(raw):
         w, h = im.size
         im.verify()
     except Exception:  # noqa: BLE001
-        raise ModelError("textura danada")
+        raise ModelError("damaged texture")
     if w > MAX_IMAGE_SIDE or h > MAX_IMAGE_SIDE:
-        raise ModelError("textura demasiado grande")
+        raise ModelError("texture too large")
