@@ -28,22 +28,14 @@ Play CRIMESIGHT (Konami, 2022) again after its official servers shut down.
 ---
 
 > [!NOTE]
-> **Probado y funcionando:** partidas en solitario contra la IA y partidas entre dos personas (anfitrión y
-> amigo), también a través de Radmin VPN.
->
-> **Mods de stickers y avatares:** probados en solitario, con y sin recarga en caliente. La descarga de los
-> mods del anfitrión al unirse a su sala está probada en local, aún no entre dos personas.
->
-> **Creador de escenarios:** probado en solitario. Compartir escenarios con la sala aún no está probado
-> entre dos personas.
->
-> **Modelos 3D, personajes nuevos y Selección de personajes:** probados en solitario. Compartirlos con la
-> sala aún no está probado entre dos personas.
+> **Probado y funcionando:** partidas en solitario contra la IA, y partidas entre personas en todos los
+> papeles (también Watson e Irene), a través de Radmin VPN o en tu propio servidor en un VPS. Compartir con
+> la sala los mods de stickers y avatares, los escenarios, los modelos 3D, los personajes nuevos y la
+> Selección de personajes también está probado entre personas.
 >
 > **Linux / Steam Deck:** versión nueva, aún en pruebas.
 >
-> **Aún sin probar con personas:** partidas con **Watson** o **Irene** (3 o 4 jugadores) y el servidor propio
-> en un VPS. Deberían funcionar, pero si encontráis cualquier problema, contádmelo en
+> Si encontráis cualquier problema, contádmelo en
 > [Issues](https://github.com/Amras95/crimesight-revival/issues) y lo arreglo.
 
 - Proyecto de la comunidad, no oficial y sin ánimo de lucro. No está relacionado con Konami.
@@ -95,6 +87,20 @@ solo (UPnP); si tu router no lo permite:
 - Usad una red privada gratuita como **Radmin VPN** (la más sencilla), **Tailscale** o **ZeroTier**, y pásale a tu amigo la
   IP que te dé esa red (por ejemplo `100.64.1.2:18080`).
 
+### Si te caes de una partida
+
+Si el juego se cierra, se cuelga o pierde la conexión en mitad de una partida, tu sitio se guarda **15
+minutos** (necesita la recarga en caliente):
+
+- **Si eres anfitrión o juegas en solitario:** la sesión sigue abierta y el lanzador enseña **Reabrir el
+  juego**. Si hay más personas jugando, una IA juega tu papel mientras tanto; en solitario, la partida te
+  espera.
+- **En la sala de un amigo:** vuelve a unirte a su sesión.
+- Pulsa **Jugar** en el juego: una ventana te pregunta si quieres **volver** a la partida o abandonarla. La
+  partida se reproduce rápido hasta donde va y recuperas tu papel.
+- Pasados 15 minutos, la IA se queda con tu papel hasta el final (en solitario, la partida termina) y cuenta
+  como derrota.
+
 ### Tu progreso
 
 Tus partidas, victorias y puntos se guardan **en tu PC** (`%APPDATA%\CrimeSightRevival`), no en la carpeta
@@ -107,6 +113,9 @@ Con el botón **«Tu progreso»** del lanzador puedes:
   partidas que falten, así que nunca duplica nada.
 - Activar la **copia automática** en una carpeta de OneDrive, Google Drive o Dropbox: se guarda una copia
   al terminar cada sesión y, en otro PC, tu progreso vuelve solo al elegir la misma carpeta.
+- **Reiniciar perfil…** borra todas tus partidas, victorias y puntos y empieza de cero. Los servidores y
+  los PC de tus amigos descartan tu perfil antiguo la próxima vez que se sincronizan contigo, así que no
+  vuelve nunca. No se puede deshacer.
 
 Steam Cloud no se usa porque el espacio en la nube de cada juego lo controla su editora.
 
@@ -137,10 +146,10 @@ mods\
   bordes (un busto cortado, una foto) van en un círculo para que encajen en todos los marcos.
 - **El mensaje del sticker** (lo que sale en el registro: «Amras: ¡Buenas noches!») es el nombre del archivo;
   un número delante (`01_`) solo sirve para ordenar. Para usar signos que Windows no deja en los nombres
-  (`? : " *`), escríbelo en **Mods → Mensajes**. Se guarda en `mod.json`.
+  (`? : " *`), escríbelo en **Mods → Stickers y avatares → Mensajes**. Se guarda en `mod.json`.
 - **Equivale a…:** elige para cada sticker a qué sticker del juego equivale, para que las IA puedan
   contestarle. Si lo dejas vacío, no contestan.
-- **Activa o desactiva tus mods** desde la ventana de Mods.
+- **Activa o desactiva tus stickers o tus avatares** con su interruptor en **Mods → Stickers y avatares**.
 - **En la sala de otro jugador**, antes de entrar sale un aviso con sus mods: **Descargar y unirme** o
   **No unirme**. Se descargan como temporales (`<id>+temp`), tus mods quedan en pausa durante la partida y
   al salir se borran los temporales y vuelven los tuyos. Si la sala no tiene mods, se entra sin ninguno:
@@ -164,7 +173,7 @@ los extras dentro del juego (Selección de personajes, Guía Revival, Créditos 
   activas/desactivas un mod, aparece en el juego en unos segundos. Si eres anfitrión, también le llega a tu
   sala; si estás en la sala de otro, recibes sus cambios.
 - Los cambios nunca se aplican a mitad de partida (se esperan al menú), para que todos tengan la misma lista.
-- **Mods → General → Quitar BepInEx** (o «Dejar el juego original») lo borra todo y el juego vuelve
+- **Mods → Ajustes → Quitar BepInEx** (o «Dejar el juego original») lo borra todo y el juego vuelve
   a estar como siempre. Si lo quitas, el lanzador no lo vuelve a instalar hasta que pulses **Activar**.
 
 ## Modelos 3D
@@ -177,6 +186,7 @@ en caliente.
   MMD…) se ajustan solos al personaje, y en ellos se ven las animaciones del juego.
 - **Tus propias animaciones:** sustituye el reposo, el andar o el correr de cualquier personaje por una
   animación `.fbx` o `.glb` (por ejemplo de Mixamo). Funciona con los modelos del juego y con los tuyos.
+- Los materiales transparentes (cristal, lentes…) mantienen su transparencia, también en los modelos `.fbx`.
 - Para un ajuste perfecto, el lanzador saca un esqueleto por personaje de tu copia del juego. El
   `README.txt` de la carpeta de modelos explica cómo usarlo en Blender.
 - **Se comparten con la sala:** en tu sala todos ven tus modelos. Si entras en la sala de otro con los
@@ -202,7 +212,7 @@ sustituir a uno:
 
 ## Cursor propio
 
-**Mods → Cursor propio → Elegir imagen…** convierte cualquier imagen en el cursor del ratón del juego;
+**Mods → Ajustes → Cursor → Elegir imagen…** convierte cualquier imagen en el cursor del ratón del juego;
 luego eliges su punto de clic (punta o centro). Solo lo ves tú, y necesita la recarga en caliente.
 
 ## Creador de escenarios
@@ -225,13 +235,17 @@ como uno nuevo. Los escenarios originales no se tocan. Para jugarlos hace falta 
 ## Qué funciona
 
 - Inicio de sesión, perfil, tutorial, ajustes y nivel.
-- Salas de 2 a 4 jugadores mezclando personas e IA (probado con 2 personas; con Watson/Irene humanos,
-  **pendiente de probar**). IA para los cuatro papeles (Sherlock, Moriarty, Watson e Irene), con cinco
-  dificultades, de Fácil a Pesadilla.
+- Salas de 2 a 4 jugadores mezclando personas e IA (probado con personas en todos los papeles). IA para los
+  cuatro papeles (Sherlock, Moriarty, Watson e Irene), con cinco dificultades, de Fácil a Pesadilla.
+- **Partida rápida:** con «Sin preferencias», se elige al azar uno de los modos del juego y las IA llenan
+  los huecos libres.
+- **Volver a una partida** de la que te has caído (si hay más personas jugando, una IA cubre tu papel
+  mientras tanto): mira [Si te caes de una partida](#si-te-caes-de-una-partida).
 - Partidas completas: objetos, perros salvajes, escapes de gas, la orden Atacar, turno final, asesinato,
   detención y deducción final, con la cinemática correcta para cada bando.
 - Victorias, empates, derrotas y puntos. Ganar da 200 contra la IA Fácil, 400 en Normal, 800 en Difícil,
   1000 en Experto, 1200 en Pesadilla y 1000 contra otras personas; empatar o perder, la mitad; abandonar, 0.
+  Contra la IA, cuenta el nivel de las IA del otro bando.
 - Extras por acciones, cada uno una vez por partida:
   - **Bando de Sherlock:** acertar quién es el asesino (+100, con Sherlock o con Watson), gas lacrimógeno al
     asesino (+100), arreglar la caja de fusibles (+50), encontrar una caja de fusibles (+50, y +50 más si es
