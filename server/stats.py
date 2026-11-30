@@ -268,7 +268,7 @@ def summary(user):
 
 # ------------------------------------------------------------------ portable profiles
 PROFILE_KEYS = ("name", "progress", "tutorial_step", "config", "config_time", "history", "last_result", "updated",
-                "lang", "lang_time")
+                "lang", "lang_time", "reset")
 
 
 def _mid(h):
@@ -282,35 +282,64 @@ def export_profile(user):
     return out
 
 
+def _reset_at(profile):
+    try:
+        return int(profile.get("reset", 0) or 0)
+    except (TypeError, ValueError, AttributeError):
+        return 0
+
+
+def reset_profile(user, when=None):
+    """Wipes a profile so it is the same as a brand-new one: every match, the stats, tutorial progress, the game
+    settings, the name and the language (the game sends those two again when it signs in). The reset date goes with
+    the profile when it syncs: any copy older than it (another server, a friend's PC, a backup) has everything from
+    before that date dropped when it meets this one (merge_into), so nothing of the old profile comes back."""
+    when = int(when or time.time())
+    user.clear()
+    user.update({"name": "", "progress": 0, "tutorial_step": 0, "config": {}, "config_time": {}, "stats": [],
+                 "created": when, "history": [], "match_count": 0, "reset": when, "updated": when})
+    _record(user)
+    return user
+
+
 def merge_into(user, other, prefer_other=False):
     """Merges 'other' (exported profile) into 'user'. It only adds: matches by unique id,
     tutorial/progress the most advanced, settings and name the most recent change.
     If a match is in both, 'user''s stays; with prefer_other, 'other''s (the server uses it
     when a player syncs: their copy of their own matches rules, so a correction reaches everywhere).
-    Either way a real result beats a provisional abandon of the same match (someone who dropped out and came back)."""
+    Either way a real result beats a provisional abandon of the same match (someone who dropped out and came back).
+    A reset (reset_profile) wins over all that: the newest reset date of the two is kept, a copy older than it is
+    wiped first, and matches from before it are dropped from both sides."""
     if not isinstance(other, dict):
         return user
+    reset = max(_reset_at(user), _reset_at(other))
+    if _reset_at(user) < reset:
+        reset_profile(user, reset)          # this copy hadn't seen the reset yet
+    current = _reset_at(other) >= reset     # the other copy knows about the latest reset (or there is none)
     seen = {}
     mine, theirs = user.get("history") or [], other.get("history") or []
     for h in (theirs + mine) if prefer_other else (mine + theirs):
-        if isinstance(h, dict):
+        if isinstance(h, dict) and (not reset or int(h.get("time", 0) or 0) >= reset):
             k = _mid(h)
             if k not in seen or (seen[k].get("provisional") and not h.get("provisional")):
                 seen[k] = dict(h, mid=k)
     user["history"] = sorted(seen.values(), key=lambda h: (h.get("time", 0), h["mid"]))[-HISTORY_MAX:]
-    for k in ("progress", "tutorial_step"):
-        user[k] = max(int(user.get(k, 0) or 0), int(other.get(k, 0) or 0))
-    cfg, ct = dict(user.get("config") or {}), dict(user.get("config_time") or {})
-    for key, val in (other.get("config") or {}).items():
-        t = (other.get("config_time") or {}).get(key, 0)
-        if key not in cfg or t > ct.get(key, 0):
-            cfg[key], ct[key] = val, t
-    user["config"], user["config_time"] = cfg, ct
-    if other.get("name") and (not user.get("name") or other.get("updated", 0) > user.get("updated", 0)):
+    if current:                             # an older copy's progress and settings are from before the reset
+        for k in ("progress", "tutorial_step"):
+            user[k] = max(int(user.get(k, 0) or 0), int(other.get(k, 0) or 0))
+        cfg, ct = dict(user.get("config") or {}), dict(user.get("config_time") or {})
+        for key, val in (other.get("config") or {}).items():
+            t = (other.get("config_time") or {}).get(key, 0)
+            if key not in cfg or t > ct.get(key, 0):
+                cfg[key], ct[key] = val, t
+        user["config"], user["config_time"] = cfg, ct
+    if current and other.get("name") and (not user.get("name") or other.get("updated", 0) > user.get("updated", 0)):
         user["name"] = other["name"]
-    if other.get("last_result") and other.get("updated", 0) > user.get("updated", 0):
+    if current and other.get("last_result") and other.get("updated", 0) > user.get("updated", 0):
         user["last_result"] = other["last_result"]
-    if other.get("lang") and other.get("lang_time", 0) > user.get("lang_time", 0):
+    if reset:
+        user["reset"] = reset
+    if current and other.get("lang") and other.get("lang_time", 0) > user.get("lang_time", 0):
         user["lang"], user["lang_time"] = other["lang"], other["lang_time"]
     user["updated"] = max(user.get("updated", 0), other.get("updated", 0))
     user["match_count"] = len(user["history"])

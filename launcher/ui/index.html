@@ -79,6 +79,8 @@ input:focus,select:focus{border-color:var(--c,var(--accent))}
 .btn:hover{filter:brightness(1.15)}.btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--dim);font-weight:600;padding:9px 14px;letter-spacing:.02em}
 .btn.ghost:hover{color:var(--text);border-color:rgba(255,255,255,.35)}
+.btn.ghost.danger{color:#ff8f8f;border-color:rgba(255,110,110,.4)}
+.btn.ghost.danger:hover{color:#ffb3b3;border-color:rgba(255,110,110,.75)}
 .btn.small{padding:9px 14px;font-size:13px}
 .btn:disabled{opacity:.45;cursor:default;filter:none}
 
@@ -283,7 +285,22 @@ footer .updpill.on{display:inline-block}
       <button class="btn ghost small" id="backupclear" onclick="clearBackup()" data-t="backup_remove"></button>
     </div>
     <p data-t="backup_hint"></p>
+    <div class="sub" data-t="reset_label"></div>
+    <p data-t="reset_hint"></p>
+    <div class="row">
+      <button class="btn ghost small danger" onclick="askReset()" data-t="reset_btn"></button>
+    </div>
     <div class="close"><button class="btn ghost small" onclick="closeProgress()" data-t="close"></button></div>
+  </div>
+</div>
+<div class="modal" id="resetask" onclick="if(event.target===this)closeReset()">
+  <div class="box">
+    <h3 data-t="reset_title"></h3>
+    <p data-t="reset_text"></p>
+    <div class="actions">
+      <button class="btn ghost small" onclick="closeReset()" data-t="reset_no"></button>
+      <button class="btn small" style="--c:#d9434f" onclick="doReset()" data-t="reset_yes"></button>
+    </div>
   </div>
 </div>
 <div class="modal" id="mods" onclick="if(event.target===this)closeMods()">
@@ -576,6 +593,9 @@ async function deleteServer(){const s=await api('delete_server',$('#saved').valu
 
 function renderBackup(){const d=STATE&&STATE.backup_dir;const e=$('#backupdir');
   e.textContent=d||T('backup_off');e.classList.toggle('off',!d);$('#backupclear').style.display=d?'':'none'}
+function askReset(){$('#resetask').classList.add('on')}
+function closeReset(){$('#resetask').classList.remove('on')}
+async function doReset(){closeReset();done(await api('reset_profile'))}
 function openProgress(){renderBackup();$('#progress').classList.add('on')}
 function closeProgress(){$('#progress').classList.remove('on')}
 function done(r){if(!r)return;if(r.state)render(r.state);renderBackup();if(r.msg)toast(r.msg)}

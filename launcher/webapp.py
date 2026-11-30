@@ -361,6 +361,24 @@ class Api:
         msg = t("imported", n=added) if added else t("import_nothing")
         return {"msg": msg, "state": self._state(with_art=False)}
 
+    def reset_profile(self):
+        """The "Reset profile" button (after its confirmation window): see core.reset_profile."""
+        err = self._need_account()
+        if err:
+            return {"msg": err}
+        # a running server or game would write the old profile back (it keeps its own copy in memory)
+        if self._busy or core.game_running() or core.other_launchers():
+            return {"msg": t("err_reset_busy")}
+        try:
+            res = core.reset_profile(self._cfg, self._steam[0])
+        except (OSError, ValueError) as e:
+            return {"msg": str(e)}
+        msg = t("reset_done")
+        if res["failed"]:
+            msg += " " + t("reset_sync_failed", servers=", ".join(res["failed"]))
+        logging.getLogger("crimesight").warning("Perfil reiniciado (servidores avisados: %s)", res["synced"])
+        return {"msg": msg, "state": self._state(with_art=False)}
+
     def pick_backup(self):
         err = self._need_account()
         if err:

@@ -2743,6 +2743,57 @@ def import_save(steam_id, path):
     return len(user.get("history") or []) - before
 
 
+def reset_profile(cfg, steam_id):
+    """The "Reset profile" button: wipes that account's profile on this PC (every match, the stats, tutorial progress
+    and settings; reset_profile in stats) and every trace of it on this PC: all the match logs, the server's text
+    logs and the profile backups in the data folder. The automatic backup is rewritten with the empty profile and the
+    community servers get the reset straight away; any other copy (friends' PCs, a server that can't be reached now)
+    drops the old profile the next time it syncs with this one (the reset date travels with the profile).
+    Returns {"synced": n servers, "failed": [server names]}."""
+    import stats
+    if not steam_id:
+        raise ValueError(t("err_no_steam"))
+    st = _store()
+    user = _local_user(st, steam_id)
+    stats.reset_profile(user)
+    st.save()
+    d = data_dir()
+    # Match logs: all of them (every match hosted on this PC; the Nightmare AI starts learning from zero)
+    shutil.rmtree(os.path.join(d, "match_logs"), ignore_errors=True)
+    # The server's text logs mention the player on almost every line; the profile backups hold the old profile
+    for name in os.listdir(d):
+        path = os.path.join(d, name)
+        if name in ("server.log", "ws_full.log") or (name.startswith("db.") and name != "db.json"):
+            try:
+                os.remove(path)
+            except OSError:              # still open (a server ran in this launcher): emptied instead
+                try:
+                    open(path, "w").close()
+                except OSError:
+                    logging.getLogger("crimesight").warning("No pude borrar %s", path)
+    try:
+        backup_now(cfg, steam_id)        # the automatic backup gets the empty profile (and its old copy is dropped)
+    except ValueError:
+        logging.getLogger("crimesight").warning("No pude reescribir la copia automatica tras reiniciar el perfil")
+    synced, failed = 0, []
+    for s in [s for s in server_list(cfg) if s.get("official")]:
+        try:
+            sync_profile(normalize_address(s.get("address", "")), steam_id, s.get("password", ""))
+            synced += 1
+        except (ValueError, OSError):
+            failed.append(s.get("name") or s.get("address"))
+    return {"synced": synced, "failed": failed}
+
+
+    return added
+
+
+def public_ip():
+    try:
+        with urllib.request.urlopen("https://api.ipify.org", timeout=5) as r:
+            return r.read().decode().strip()
+    except OSError:
+        return None
 def backup_path(folder, steam_id):
     return os.path.join(folder, f"CrimeSightRevival_{steam_id}{SAVE_EXT}")
 
@@ -2764,12 +2815,3 @@ def backup_now(cfg, steam_id):
         except ValueError:
             logging.getLogger("crimesight").warning("Copia de seguridad ilegible, se sobrescribe: %s", path)
     export_save(steam_id, path)
-    return added
-
-
-def public_ip():
-    try:
-        with urllib.request.urlopen("https://api.ipify.org", timeout=5) as r:
-            return r.read().decode().strip()
-    except OSError:
-        return None
