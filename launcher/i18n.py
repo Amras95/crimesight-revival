@@ -69,7 +69,7 @@ _add("en",
      err_password="Wrong password for that server.", err_sync_rejected="The server rejected the sync ({code}).",
      err_sync_failed="Couldn't sync with {url} ({reason}).",
      ev_start="Match started", ev_win="{name} wins (+{pts} points)", ev_lose="{name} loses (+{pts} points)",
-     ev_draw="{name} draws (+{pts} points)", ev_quit="{name} left the match", ev_kill="The victim has been killed",
+     ev_draw="{name} draws (+{pts} points)", ev_quit="{name} left the match", ev_kill="The target has been killed",
      ev_arrest="Final turn over: the villain has been arrested", ev_threat="A threat appears",
      ev_gas="A gas leak appears", ev_synced="Profile synced")
 
@@ -120,12 +120,12 @@ _add("es",
      err_password="Contraseña incorrecta para ese servidor.", err_sync_rejected="El servidor rechazó la sincronización ({code}).",
      err_sync_failed="No pude sincronizar con {url} ({reason}).",
      ev_start="Empieza la partida", ev_win="{name} gana (+{pts} puntos)", ev_lose="{name} pierde (+{pts} puntos)",
-     ev_draw="{name} empata (+{pts} puntos)", ev_quit="{name} abandona la partida", ev_kill="La víctima ha muerto",
+     ev_draw="{name} empata (+{pts} puntos)", ev_quit="{name} abandona la partida", ev_kill="El objetivo ha muerto",
      ev_arrest="Fin del turno final: el asesino ha sido detenido", ev_threat="Aparece una amenaza",
      ev_gas="Aparece un escape de gas", ev_synced="Perfil sincronizado")
 
 _add("fr",
-     progress_btn='Ta progression', progress_title='Ta progression', progress_desc='Tes parties, victoires et points sont enregistrés sur ce PC. Tu peux les emporter sur un autre PC ou garder une copie pour ne jamais les perdre.', export_btn='Exporter dans un fichier', import_btn='Importer un fichier', backup_label='Sauvegarde automatique', backup_off='Désactivée', backup_pick='Choisir un dossier', backup_remove='Désactiver', backup_hint='Astuce : choisis ton dossier OneDrive, Google Drive ou Dropbox. Une copie est faite après chaque session, et sur un autre PC ta progression revient toute seule en choisissant le même dossier.', close='Fermer', exported='Progression enregistrée dans {path}', imported='Terminé : {n} nouvelles parties ajoutées à ta progression.', import_nothing="Ce fichier ne contenait aucune partie que tu n'avais pas déjà.", err_save_bad="Ce fichier n'est pas une progression CRIMESIGHT Revival.", err_save_other='Ce fichier appartient à un autre compte Steam.', err_save_write="Impossible d'enregistrer le fichier ({err}).", backup_set='Sauvegarde automatique activée.', backup_removed='Sauvegarde automatique désactivée.', backup_restored='Progression récupérée depuis ta sauvegarde : {n} nouvelles parties.', backup_saved='Progression sauvegardée.', backup_failed='Impossible de faire la sauvegarde ({err}).', err_backup_missing='Dossier de sauvegarde introuvable : {path}', reset_label='Réinitialiser le profil', reset_btn='Réinitialiser le profil…', reset_hint='Repartir de zéro : supprime toutes tes parties, statistiques et ta progression du tutoriel, ici et partout où ton profil se synchronise.', reset_title='Réinitialiser ton profil ?', reset_text="Tout sera supprimé : toutes tes parties, victoires, points, points d'action et ta progression du tutoriel, ainsi que tes journaux de parties, les journaux du serveur et les copies du profil sur ce PC. Les serveurs et les PC de tes amis abandonnent ton ancien profil la prochaine fois qu'ils se synchronisent avec toi. Les fichiers de progression que tu as exportés toi-même ne sont pas supprimés, mais les importer ne ramène rien. C'est irréversible.", reset_yes='Tout réinitialiser', reset_no='Annuler', reset_done='Profil réinitialisé : tout repart de zéro.', reset_sync_failed='Impossible de joindre {servers} pour le moment : il recevra la réinitialisation à ta prochaine connexion.', err_reset_busy='Ferme le jeu et termine la session avant de réinitialiser ton profil.',
+     progress_btn="Votre progression", progress_title="Votre progression", progress_desc="Vos parties, victoires et points sont enregistrés sur ce PC. Vous pouvez les emporter sur un autre PC ou garder une copie pour ne jamais les perdre.", export_btn='Exporter dans un fichier', import_btn='Importer un fichier', backup_label='Sauvegarde automatique', backup_off='Désactivée', backup_pick='Choisir un dossier', backup_remove='Désactiver', backup_hint="Astuce : choisissez votre dossier OneDrive, Google Drive ou Dropbox. Une copie est faite après chaque session, et sur un autre PC votre progression revient toute seule en choisissant le même dossier.", close='Fermer', exported='Progression enregistrée dans {path}', imported="Terminé : {n} nouvelles parties ajoutées à votre progression.", import_nothing="Ce fichier ne contenait aucune partie que vous n'aviez pas déjà.", err_save_bad="Ce fichier n'est pas une progression CRIMESIGHT Revival.", err_save_other='Ce fichier appartient à un autre compte Steam.', err_save_write="Impossible d'enregistrer le fichier ({err}).", backup_set='Sauvegarde automatique activée.', backup_removed='Sauvegarde automatique désactivée.', backup_restored="Progression récupérée depuis votre sauvegarde : {n} nouvelles parties.", backup_saved='Progression sauvegardée.', backup_failed='Impossible de faire la sauvegarde ({err}).', err_backup_missing='Dossier de sauvegarde introuvable : {path}', reset_label='Réinitialiser le profil', reset_btn='Réinitialiser le profil…', reset_hint="Repartir de zéro : supprime toutes vos parties, statistiques et votre progression du tutoriel, ici et partout où votre profil se synchronise.", reset_title="Réinitialiser votre profil ?", reset_text="Tout sera supprimé : toutes vos parties, victoires, points, points d'action et votre progression du tutoriel, ainsi que vos journaux de parties, les journaux du serveur et les copies du profil sur ce PC. Les serveurs et les PC de vos amis abandonnent votre ancien profil la prochaine fois qu'ils se synchronisent avec vous. Les fichiers de progression que vous avez exportés vous-même ne sont pas supprimés, mais les importer ne ramène rien. C'est irréversible.", reset_yes='Tout réinitialiser', reset_no='Annuler', reset_done='Profil réinitialisé : tout repart de zéro.', reset_sync_failed="Impossible de joindre {servers} pour le moment : il recevra la réinitialisation à votre prochaine connexion.", err_reset_busy="Fermez le jeu et terminez la session avant de réinitialiser votre profil.",
      updating='Mise à jour du lanceur vers la version {v}…', update_failed='Mise à jour impossible ({err}) ; la version actuelle est conservée.', kofi='Soutenez-moi sur Ko-fi',
      loading="Préparation du lanceur…",
      tagline="Serveur communautaire pour ceux qui possèdent déjà le jeu · aucun fichier de Konami",
@@ -171,8 +171,8 @@ _add("fr",
      err_password="Mot de passe incorrect pour ce serveur.", err_sync_rejected="Le serveur a refusé la synchronisation ({code}).",
      err_sync_failed="Impossible de synchroniser avec {url} ({reason}).",
      ev_start="La partie commence", ev_win="{name} gagne (+{pts} points)", ev_lose="{name} perd (+{pts} points)",
-     ev_draw="{name} fait égalité (+{pts} points)", ev_quit="{name} a quitté la partie", ev_kill="La victime a été tuée",
-     ev_arrest="Fin du dernier tour : le criminel a été arrêté", ev_threat="Une menace apparaît",
+     ev_draw="{name} fait égalité (+{pts} points)", ev_quit="{name} a quitté la partie", ev_kill="La cible a été tuée",
+     ev_arrest="Fin du dernier tour : l'assassin a été arrêté", ev_threat="Une menace apparaît",
      ev_gas="Une fuite de gaz apparaît", ev_synced="Profil synchronisé")
 
 _add("it",
@@ -222,18 +222,18 @@ _add("it",
      err_password="Password errata per quel server.", err_sync_rejected="Il server ha rifiutato la sincronizzazione ({code}).",
      err_sync_failed="Impossibile sincronizzarsi con {url} ({reason}).",
      ev_start="La partita inizia", ev_win="{name} vince (+{pts} punti)", ev_lose="{name} perde (+{pts} punti)",
-     ev_draw="{name} pareggia (+{pts} punti)", ev_quit="{name} ha abbandonato la partita", ev_kill="La vittima è stata uccisa",
-     ev_arrest="Fine dell'ultimo turno: il colpevole è stato arrestato", ev_threat="Appare una minaccia",
+     ev_draw="{name} pareggia (+{pts} punti)", ev_quit="{name} ha abbandonato la partita", ev_kill="Il bersaglio è stato ucciso",
+     ev_arrest="Fine dell'ultimo turno: l'aggressore è stato arrestato", ev_threat="Appare una minaccia",
      ev_gas="Appare una fuga di gas", ev_synced="Profilo sincronizzato")
 
 _add("de",
-     progress_btn='Dein Fortschritt', progress_title='Dein Fortschritt', progress_desc='Deine Partien, Siege und Punkte werden auf diesem PC gespeichert. Du kannst sie auf einen anderen PC mitnehmen oder eine Kopie behalten, damit nichts verloren geht.', export_btn='In Datei exportieren', import_btn='Datei importieren', backup_label='Automatische Sicherung', backup_off='Aus', backup_pick='Ordner wählen', backup_remove='Ausschalten', backup_hint='Tipp: Wähle deinen OneDrive-, Google-Drive- oder Dropbox-Ordner. Nach jeder Sitzung wird eine Kopie gespeichert, und auf einem anderen PC kommt dein Fortschritt von selbst zurück, wenn du denselben Ordner wählst.', close='Schließen', exported='Fortschritt gespeichert unter {path}', imported='Fertig: {n} neue Partien zu deinem Fortschritt hinzugefügt.', import_nothing='Diese Datei enthielt keine Partien, die du nicht schon hattest.', err_save_bad='Diese Datei ist kein CRIMESIGHT-Revival-Fortschritt.', err_save_other='Diese Datei gehört zu einem anderen Steam-Konto.', err_save_write='Datei konnte nicht gespeichert werden ({err}).', backup_set='Automatische Sicherung eingeschaltet.', backup_removed='Automatische Sicherung ausgeschaltet.', backup_restored='Fortschritt aus deiner Sicherung wiederhergestellt: {n} neue Partien.', backup_saved='Fortschritt gesichert.', backup_failed='Sicherung fehlgeschlagen ({err}).', err_backup_missing='Sicherungsordner nicht gefunden: {path}', reset_label='Profil zurücksetzen', reset_btn='Profil zurücksetzen…', reset_hint='Von vorn beginnen: löscht alle deine Partien, Statistiken und deinen Tutorial-Fortschritt, hier und überall, wo dein Profil synchronisiert wird.', reset_title='Dein Profil zurücksetzen?', reset_text='Damit wird alles gelöscht: alle deine Partien, Siege, Punkte, Aktionspunkte und dein Tutorial-Fortschritt, dazu deine Partieprotokolle, die Serverprotokolle und die Profilsicherungen auf diesem PC. Server und die PCs deiner Freunde verwerfen dein altes Profil, sobald sie sich das nächste Mal mit dir synchronisieren. Fortschrittsdateien, die du selbst exportiert hast, werden nicht gelöscht, aber ein Import bringt nichts zurück. Das kann nicht rückgängig gemacht werden.', reset_yes='Alles zurücksetzen', reset_no='Abbrechen', reset_done='Profil zurückgesetzt: alles beginnt bei null.', reset_sync_failed='{servers} ist gerade nicht erreichbar: das Zurücksetzen kommt dort an, wenn du dich das nächste Mal verbindest.', err_reset_busy='Schließe das Spiel und beende die Sitzung, bevor du dein Profil zurücksetzt.',
+     progress_btn='Dein Fortschritt', progress_title='Dein Fortschritt', progress_desc='Deine Spiele, Siege und Punkte werden auf diesem PC gespeichert. Du kannst sie auf einen anderen PC mitnehmen oder eine Kopie behalten, damit nichts verloren geht.', export_btn='In Datei exportieren', import_btn='Datei importieren', backup_label='Automatische Sicherung', backup_off='Aus', backup_pick='Ordner wählen', backup_remove='Ausschalten', backup_hint='Tipp: Wähle deinen OneDrive-, Google-Drive- oder Dropbox-Ordner. Nach jeder Sitzung wird eine Kopie gespeichert, und auf einem anderen PC kommt dein Fortschritt von selbst zurück, wenn du denselben Ordner wählst.', close='Schließen', exported='Fortschritt gespeichert unter {path}', imported='Fertig: {n} neue Spiele zu deinem Fortschritt hinzugefügt.', import_nothing='Diese Datei enthielt keine Spiele, die du nicht schon hattest.', err_save_bad='Diese Datei ist kein CRIMESIGHT-Revival-Fortschritt.', err_save_other='Diese Datei gehört zu einem anderen Steam-Konto.', err_save_write='Datei konnte nicht gespeichert werden ({err}).', backup_set='Automatische Sicherung eingeschaltet.', backup_removed='Automatische Sicherung ausgeschaltet.', backup_restored='Fortschritt aus deiner Sicherung wiederhergestellt: {n} neue Spiele.', backup_saved='Fortschritt gesichert.', backup_failed='Sicherung fehlgeschlagen ({err}).', err_backup_missing='Sicherungsordner nicht gefunden: {path}', reset_label='Profil zurücksetzen', reset_btn='Profil zurücksetzen…', reset_hint='Von vorn beginnen: löscht alle deine Spiele, Statistiken und deinen Tutorial-Fortschritt, hier und überall, wo dein Profil synchronisiert wird.', reset_title='Dein Profil zurücksetzen?', reset_text='Damit wird alles gelöscht: alle deine Spiele, Siege, Punkte, Aktionspunkte und dein Tutorial-Fortschritt, dazu deine Spielprotokolle, die Serverprotokolle und die Profilsicherungen auf diesem PC. Server und die PCs deiner Freunde verwerfen dein altes Profil, sobald sie sich das nächste Mal mit dir synchronisieren. Fortschrittsdateien, die du selbst exportiert hast, werden nicht gelöscht, aber ein Import bringt nichts zurück. Das kann nicht rückgängig gemacht werden.', reset_yes='Alles zurücksetzen', reset_no='Abbrechen', reset_done='Profil zurückgesetzt: alles beginnt bei null.', reset_sync_failed='{servers} ist gerade nicht erreichbar: das Zurücksetzen kommt dort an, wenn du dich das nächste Mal verbindest.', err_reset_busy='Schließe das Spiel und beende die Sitzung, bevor du dein Profil zurücksetzt.',
      updating='Launcher wird auf Version {v} aktualisiert…', update_failed='Aktualisierung fehlgeschlagen ({err}); die aktuelle Version wird weiter verwendet.', kofi='Unterstütze mich auf Ko-fi',
      loading="Launcher wird vorbereitet…",
      tagline="Community-Server für alle, die das Spiel bereits besitzen · ohne Dateien von Konami",
      steam_account="Steam-Konto", no_steam="Öffne Steam und melde dich an",
      wins="Siege", draws="Unentschieden", losses="Niederlagen", points="Punkte",
-     solo_title="Allein spielen", solo_desc="Partien gegen die KI auf deinem PC. Wirf eine KI aus dem Raum, um ihren Schwierigkeitsgrad zu ändern.",
+     solo_title="Allein spielen", solo_desc="Spiele gegen die KI auf deinem PC. Wirf eine KI aus dem Raum, um ihren Schwierigkeitsgrad zu ändern.",
      host_title="Hosten", host_desc="Öffne dein Spiel für Freunde. Ich gebe dir die Adresse, damit sie beitreten können.",
      join_title="Freund beitreten", join_desc="Verbinde dich mit dem Spiel eines Freundes. Dein Fortschritt kommt mit.",
      server_title="Eigener Server", server_desc="Tritt einem Server bei, den jemand eingerichtet hat – mit Passwort, falls nötig.",
@@ -256,7 +256,7 @@ _add("de",
      err_finish_first="Beende zuerst die Sitzung.", restored="Spiel in den Originalzustand zurückversetzt.",
      already_original="Das Spiel war bereits im Originalzustand.", err_need_address="Gib mindestens die Adresse ein.",
      loading_art="Bilder werden aus deiner Spielkopie vorbereitet (nur beim ersten Mal)…",
-     notice_imported="Deine Partien aus der vorherigen Version wurden übernommen.",
+     notice_imported="Deine Spiele aus der vorherigen Version wurden übernommen.",
      srv_local_on="Lokaler Server läuft.", pointing="Spiel wird auf {url} umgeleitet",
      opening="CRIMESIGHT wird gestartet…", srv_stopped="Server gestoppt. Bis zum nächsten Mal!",
      host_upnp="Server offen. Versuche, den Router-Port zu öffnen (UPnP)…", port_opened="Port {port} am Router geöffnet.",
@@ -264,7 +264,7 @@ _add("de",
      give_address="Gib deinem Freund diese Adresse: {addr}   (im selben Heimnetz: {lan})",
      host_closed="Spiel für Freunde geschlossen und Server gestoppt.", checking="Prüfe {url}…",
      need_password="Dieser Server verlangt ein Passwort: nutze „Eigener Server“.", syncing="Dein Fortschritt wird mit dem Server synchronisiert…",
-     record="Deine Bilanz: {w}S {d}U {l}N · {p} Punkte", fetching="Deine neuen Partien werden übernommen…",
+     record="Deine Bilanz: {w}S {d}U {l}N · {p} Punkte", fetching="Deine neuen Spiele werden übernommen…",
      sync_later="Konnte sie gerade nicht übernehmen ({err}). Sie werden bei der nächsten Verbindung zusammengeführt.",
      game_not_seen="Ich habe das Spiel nicht starten sehen; du kannst es auch selbst über Steam starten.",
      game_open="Das Spiel läuft. Schließe es, um die Sitzung zu beenden.",
@@ -272,20 +272,20 @@ _add("de",
      err_unreachable="{url} ist nicht erreichbar ({reason}). Läuft der Server und ist der Port offen?",
      err_password="Falsches Passwort für diesen Server.", err_sync_rejected="Der Server hat die Synchronisierung abgelehnt ({code}).",
      err_sync_failed="Synchronisierung mit {url} fehlgeschlagen ({reason}).",
-     ev_start="Die Partie beginnt", ev_win="{name} gewinnt (+{pts} Punkte)", ev_lose="{name} verliert (+{pts} Punkte)",
-     ev_draw="{name} spielt unentschieden (+{pts} Punkte)", ev_quit="{name} hat die Partie verlassen", ev_kill="Das Opfer wurde getötet",
-     ev_arrest="Letzter Zug vorbei: Der Täter wurde verhaftet", ev_threat="Eine Bedrohung taucht auf",
+     ev_start="Das Spiel beginnt", ev_win="{name} gewinnt (+{pts} Punkte)", ev_lose="{name} verliert (+{pts} Punkte)",
+     ev_draw="{name} spielt unentschieden (+{pts} Punkte)", ev_quit="{name} hat das Spiel verlassen", ev_kill="Das Ziel wurde getötet",
+     ev_arrest="Letzter Zug vorbei: Der Schurke wurde verhaftet", ev_threat="Eine Bedrohung taucht auf",
      ev_gas="Ein Gasleck tritt auf", ev_synced="Profil synchronisiert")
 
 _add("pt",
      progress_btn='Seu progresso', progress_title='Seu progresso', progress_desc='Suas partidas, vitórias e pontos ficam salvos neste PC. Você pode levá-los para outro PC ou guardar uma cópia para nunca perdê-los.', export_btn='Exportar para um arquivo', import_btn='Importar um arquivo', backup_label='Cópia automática', backup_off='Desativada', backup_pick='Escolher pasta', backup_remove='Desativar', backup_hint='Dica: escolha sua pasta do OneDrive, Google Drive ou Dropbox. Uma cópia é salva ao fim de cada sessão e, em outro PC, seu progresso volta sozinho ao escolher a mesma pasta.', close='Fechar', exported='Progresso salvo em {path}', imported='Pronto: {n} partidas novas adicionadas ao seu progresso.', import_nothing='Esse arquivo não tinha partidas que você já não tivesse.', err_save_bad='Esse arquivo não é um progresso do CRIMESIGHT Revival.', err_save_other='Esse arquivo é de outra conta Steam.', err_save_write='Não foi possível salvar o arquivo ({err}).', backup_set='Cópia automática ativada.', backup_removed='Cópia automática desativada.', backup_restored='Progresso recuperado da sua cópia: {n} partidas novas.', backup_saved='Cópia do progresso salva.', backup_failed='Não foi possível fazer a cópia ({err}).', err_backup_missing='Pasta de cópia não encontrada: {path}', reset_label='Redefinir perfil', reset_btn='Redefinir perfil…', reset_hint='Recomece do zero: apaga todas as suas partidas, estatísticas e o progresso do tutorial, aqui e em todo lugar onde seu perfil é sincronizado.', reset_title='Redefinir seu perfil?', reset_text='Isso apaga tudo: todas as suas partidas, vitórias, pontos, pontos de ação e o progresso do tutorial, além dos registros de partidas, dos registros do servidor e das cópias do perfil neste PC. Os servidores e os PCs dos seus amigos descartam seu perfil antigo na próxima vez que sincronizarem com você. Os arquivos de progresso que você mesmo exportou não são apagados, mas importá-los não traz nada de volta. Isso não pode ser desfeito.', reset_yes='Redefinir tudo', reset_no='Cancelar', reset_done='Perfil redefinido: tudo recomeça do zero.', reset_sync_failed='Não foi possível alcançar {servers} agora: ele receberá a redefinição na próxima vez que você se conectar.', err_reset_busy='Feche o jogo e encerre a sessão antes de redefinir seu perfil.',
-     updating='Atualizando o inicializador para a versão {v}…', update_failed='Não foi possível atualizar ({err}); continuo com a versão atual.', kofi='Me apoie no Ko-fi',
-     loading="Preparando o inicializador…",
+     updating="Atualizando o launcher para a versão {v}…", update_failed='Não foi possível atualizar ({err}); continuo com a versão atual.', kofi='Me apoie no Ko-fi',
+     loading="Preparando o launcher…",
      tagline="Servidor da comunidade para quem já tem o jogo · sem arquivos da Konami",
      steam_account="Conta Steam", no_steam="Abra a Steam e faça login",
      wins="Vitórias", draws="Empates", losses="Derrotas", points="Pontos",
      solo_title="Jogar sozinho", solo_desc="Partidas contra a IA no seu PC. Expulse uma IA da sala para mudar a dificuldade dela.",
-     host_title="Ser anfitrião", host_desc="Abra sua partida para os amigos. Eu te passo o endereço para eles entrarem.",
+     host_title="Ser o host", host_desc="Abra sua partida para os amigos. Eu te passo o endereço para eles entrarem.",
      join_title="Entrar com um amigo", join_desc="Conecte-se à partida de um amigo. Seu progresso vai junto.",
      server_title="Servidor próprio", server_desc="Entre em um servidor montado por alguém, com senha se tiver.",
      solo_hint="Um servidor é iniciado no seu PC e o jogo abre. Crie uma sala: as vagas livres são ocupadas por IAs. Expulse uma IA para mudar a dificuldade dela.",
@@ -324,19 +324,19 @@ _add("pt",
      err_password="Senha incorreta para esse servidor.", err_sync_rejected="O servidor recusou a sincronização ({code}).",
      err_sync_failed="Não foi possível sincronizar com {url} ({reason}).",
      ev_start="A partida começa", ev_win="{name} vence (+{pts} pontos)", ev_lose="{name} perde (+{pts} pontos)",
-     ev_draw="{name} empata (+{pts} pontos)", ev_quit="{name} abandonou a partida", ev_kill="A vítima foi morta",
-     ev_arrest="Fim do último turno: o criminoso foi preso", ev_threat="Surge uma ameaça",
+     ev_draw="{name} empata (+{pts} pontos)", ev_quit="{name} abandonou a partida", ev_kill="O alvo foi morto",
+     ev_arrest="Fim do último turno: o assassino foi preso", ev_threat="Surge uma ameaça",
      ev_gas="Surge um vazamento de gás", ev_synced="Perfil sincronizado")
 
 _add("ru",
-     progress_btn='Ваш прогресс', progress_title='Ваш прогресс', progress_desc='Ваши матчи, победы и очки хранятся на этом ПК. Их можно перенести на другой ПК или сохранить копию, чтобы ничего не потерять.', export_btn='Экспорт в файл', import_btn='Импорт файла', backup_label='Автоматическая копия', backup_off='Выключена', backup_pick='Выбрать папку', backup_remove='Выключить', backup_hint='Совет: выберите папку OneDrive, Google Drive или Dropbox. Копия сохраняется после каждой сессии, а на другом ПК прогресс вернётся сам, если выбрать ту же папку.', close='Закрыть', exported='Прогресс сохранён в {path}', imported='Готово: добавлено новых матчей: {n}.', import_nothing='В этом файле нет матчей, которых у вас ещё нет.', err_save_bad='Это не файл прогресса CRIMESIGHT Revival.', err_save_other='Этот файл принадлежит другому аккаунту Steam.', err_save_write='Не удалось сохранить файл ({err}).', backup_set='Автоматическая копия включена.', backup_removed='Автоматическая копия выключена.', backup_restored='Прогресс восстановлен из копии: новых матчей: {n}.', backup_saved='Копия прогресса сохранена.', backup_failed='Не удалось сделать копию ({err}).', err_backup_missing='Папка для копии не найдена: {path}', reset_label='Сбросить профиль', reset_btn='Сбросить профиль…', reset_hint='Начать с нуля: удаляет все ваши матчи, статистику и прогресс обучения — здесь и везде, где синхронизируется ваш профиль.', reset_title='Сбросить ваш профиль?', reset_text='Будет удалено всё: все ваши матчи, победы, очки, очки действий и прогресс обучения, а также журналы матчей, журналы сервера и резервные копии профиля на этом ПК. Серверы и ПК ваших друзей удалят ваш старый профиль при следующей синхронизации с вами. Файлы прогресса, которые вы экспортировали сами, не удаляются, но их импорт ничего не вернёт. Это нельзя отменить.', reset_yes='Сбросить всё', reset_no='Отмена', reset_done='Профиль сброшен: всё начинается с нуля.', reset_sync_failed='Сейчас не удалось связаться с {servers}: сброс дойдёт туда при следующем подключении.', err_reset_busy='Закройте игру и завершите сеанс перед сбросом профиля.',
+     progress_btn='Ваш прогресс', progress_title='Ваш прогресс', progress_desc='Ваши партии, победы и очки хранятся на этом ПК. Их можно перенести на другой ПК или сохранить копию, чтобы ничего не потерять.', export_btn='Экспорт в файл', import_btn='Импорт файла', backup_label='Автоматическая копия', backup_off='Выключена', backup_pick='Выбрать папку', backup_remove='Выключить', backup_hint='Совет: выберите папку OneDrive, Google Drive или Dropbox. Копия сохраняется после каждой сессии, а на другом ПК прогресс вернётся сам, если выбрать ту же папку.', close='Закрыть', exported='Прогресс сохранён в {path}', imported='Готово: добавлено новых партий: {n}.', import_nothing='В этом файле нет партий, которых у вас ещё нет.', err_save_bad='Это не файл прогресса CRIMESIGHT Revival.', err_save_other='Этот файл принадлежит другому аккаунту Steam.', err_save_write='Не удалось сохранить файл ({err}).', backup_set='Автоматическая копия включена.', backup_removed='Автоматическая копия выключена.', backup_restored='Прогресс восстановлен из копии: новых партий: {n}.', backup_saved='Копия прогресса сохранена.', backup_failed='Не удалось сделать копию ({err}).', err_backup_missing='Папка для копии не найдена: {path}', reset_label='Сбросить профиль', reset_btn='Сбросить профиль…', reset_hint='Начать с нуля: удаляет все ваши партии, статистику и прогресс обучения — здесь и везде, где синхронизируется ваш профиль.', reset_title='Сбросить ваш профиль?', reset_text='Будет удалено всё: все ваши партии, победы, очки, очки действий и прогресс обучения, а также журналы партий, журналы сервера и резервные копии профиля на этом ПК. Серверы и ПК ваших друзей удалят ваш старый профиль при следующей синхронизации с вами. Файлы прогресса, которые вы экспортировали сами, не удаляются, но их импорт ничего не вернёт. Это нельзя отменить.', reset_yes='Сбросить всё', reset_no='Отмена', reset_done='Профиль сброшен: всё начинается с нуля.', reset_sync_failed='Сейчас не удалось связаться с {servers}: сброс дойдёт туда при следующем подключении.', err_reset_busy='Закройте игру и завершите сеанс перед сбросом профиля.',
      updating='Обновление лаунчера до версии {v}…', update_failed='Не удалось обновить ({err}); используется текущая версия.', kofi='Поддержать меня на Ko-fi',
      loading="Подготовка лаунчера…",
      tagline="Сервер сообщества для тех, у кого уже есть игра · без файлов Konami",
      steam_account="Аккаунт Steam", no_steam="Откройте Steam и войдите",
      wins="Победы", draws="Ничьи", losses="Поражения", points="Очки",
-     solo_title="Играть одному", solo_desc="Матчи против ИИ на вашем ПК. Выгоните ИИ из комнаты, чтобы сменить его сложность.",
-     host_title="Стать хостом", host_desc="Откройте игру для друзей. Я дам адрес, по которому они подключатся.",
+     solo_title="Играть одному", solo_desc="Партии против ИИ на вашем ПК. Выгоните ИИ из комнаты, чтобы сменить его сложность.",
+     host_title="Стать организатором", host_desc="Откройте игру для друзей. Я дам адрес, по которому они подключатся.",
      join_title="К другу", join_desc="Подключитесь к игре друга. Ваш прогресс останется с вами.",
      server_title="Свой сервер", server_desc="Зайдите на сервер, который кто-то поднял, — с паролем, если он есть.",
      solo_hint="На вашем ПК запускается сервер и открывается игра. Создайте комнату: свободные места займут ИИ. Выгоните ИИ, чтобы сменить его сложность.",
@@ -358,7 +358,7 @@ _add("ru",
      err_finish_first="Сначала завершите сеанс.", restored="Игра возвращена в исходное состояние.",
      already_original="Игра уже была в исходном состоянии.", err_need_address="Укажите хотя бы адрес.",
      loading_art="Подготовка иллюстраций из вашей копии игры (только в первый раз)…",
-     notice_imported="Ваши матчи из прошлой версии перенесены.",
+     notice_imported="Ваши партии из прошлой версии перенесены.",
      srv_local_on="Локальный сервер запущен.", pointing="Игра направляется на {url}",
      opening="Запуск CRIMESIGHT…", srv_stopped="Сервер остановлен. До встречи!",
      host_upnp="Сервер открыт. Пробую открыть порт на роутере (UPnP)…", port_opened="Порт {port} открыт на роутере.",
@@ -366,7 +366,7 @@ _add("ru",
      give_address="Передайте другу этот адрес: {addr}   (в той же домашней сети: {lan})",
      host_closed="Игра закрыта для друзей, сервер остановлен.", checking="Проверка {url}…",
      need_password="Этот сервер требует пароль: используйте «Свой сервер».", syncing="Синхронизация прогресса с сервером…",
-     record="Ваша статистика: {w} побед, {d} ничьих, {l} поражений · {p} очков", fetching="Забираю ваши новые матчи…",
+     record="Ваша статистика: {w} побед, {d} ничьих, {l} поражений · {p} очков", fetching="Забираю ваши новые партии…",
      sync_later="Сейчас забрать не удалось ({err}). Они объединятся при следующем подключении.",
      game_not_seen="Я не увидел запуска игры; можно запустить её самому из Steam.",
      game_open="Игра запущена. Закройте её, чтобы завершить сеанс.",
@@ -374,20 +374,20 @@ _add("ru",
      err_unreachable="Не удаётся подключиться к {url} ({reason}). Сервер включён и порт открыт?",
      err_password="Неверный пароль для этого сервера.", err_sync_rejected="Сервер отклонил синхронизацию ({code}).",
      err_sync_failed="Не удалось синхронизироваться с {url} ({reason}).",
-     ev_start="Матч начался", ev_win="{name} побеждает (+{pts} очков)", ev_lose="{name} проигрывает (+{pts} очков)",
-     ev_draw="{name}: ничья (+{pts} очков)", ev_quit="{name} покинул матч", ev_kill="Жертва убита",
-     ev_arrest="Последний ход окончен: злодей арестован", ev_threat="Появляется угроза",
+     ev_start="Партия началась", ev_win="{name} побеждает (+{pts} очков)", ev_lose="{name} проигрывает (+{pts} очков)",
+     ev_draw="{name}: ничья (+{pts} очков)", ev_quit="{name} покинул партию", ev_kill="Жертва убита",
+     ev_arrest="Последний ход окончен: убийца арестован", ev_threat="Появляется угроза",
      ev_gas="Появляется утечка газа", ev_synced="Профиль синхронизирован")
 
 _add("ja",
-     progress_btn='進行状況', progress_title='進行状況', progress_desc='試合・勝利・ポイントはこのPCに保存されています。別のPCに移したり、失わないようにコピーを残したりできます。', export_btn='ファイルに書き出す', import_btn='ファイルを読み込む', backup_label='自動バックアップ', backup_off='オフ', backup_pick='フォルダを選ぶ', backup_remove='オフにする', backup_hint='ヒント：OneDrive、Google ドライブ、Dropbox のフォルダを選んでください。セッション終了ごとにコピーが保存され、別のPCでも同じフォルダを選べば進行状況が自動で戻ります。', close='閉じる', exported='進行状況を保存しました：{path}', imported='完了：新しい試合を {n} 件追加しました。', import_nothing='このファイルには新しい試合がありませんでした。', err_save_bad='CRIMESIGHT Revival の進行状況ファイルではありません。', err_save_other='このファイルは別の Steam アカウントのものです。', err_save_write='ファイルを保存できませんでした（{err}）。', backup_set='自動バックアップをオンにしました。', backup_removed='自動バックアップをオフにしました。', backup_restored='バックアップから進行状況を復元しました：新しい試合 {n} 件。', backup_saved='進行状況をバックアップしました。', backup_failed='バックアップできませんでした（{err}）。', err_backup_missing='バックアップ先のフォルダが見つかりません：{path}', reset_label='プロフィールをリセット', reset_btn='プロフィールをリセット…', reset_hint='ゼロからやり直す：すべての対戦、戦績、チュートリアルの進行を、このPCとプロフィールが同期されるすべての場所から削除します。', reset_title='プロフィールをリセットしますか？', reset_text='すべて削除されます：すべての対戦、勝利、ポイント、アクションポイント、チュートリアルの進行に加え、このPC上の対戦ログ、サーバーログ、プロフィールのバックアップも削除されます。サーバーやフレンドのPCは、次にあなたと同期したときに古いプロフィールを破棄します。自分でエクスポートした進行ファイルは削除されませんが、インポートしても何も戻りません。この操作は元に戻せません。', reset_yes='すべてリセット', reset_no='キャンセル', reset_done='プロフィールをリセットしました：すべてゼロからです。', reset_sync_failed='{servers} に今は接続できません：次に接続したときにリセットが反映されます。', err_reset_busy='プロフィールをリセットする前に、ゲームを閉じてセッションを終了してください。',
+     progress_btn='進行状況', progress_title='進行状況', progress_desc='対戦・勝利・ポイントはこのPCに保存されています。別のPCに移したり、失わないようにコピーを残したりできます。', export_btn='ファイルに書き出す', import_btn='ファイルを読み込む', backup_label='自動バックアップ', backup_off='オフ', backup_pick='フォルダを選ぶ', backup_remove='オフにする', backup_hint='ヒント：OneDrive、Google ドライブ、Dropbox のフォルダを選んでください。セッション終了ごとにコピーが保存され、別のPCでも同じフォルダを選べば進行状況が自動で戻ります。', close='閉じる', exported='進行状況を保存しました：{path}', imported='完了：新しい対戦を {n} 件追加しました。', import_nothing='このファイルには新しい対戦がありませんでした。', err_save_bad='CRIMESIGHT Revival の進行状況ファイルではありません。', err_save_other='このファイルは別の Steam アカウントのものです。', err_save_write='ファイルを保存できませんでした（{err}）。', backup_set='自動バックアップをオンにしました。', backup_removed='自動バックアップをオフにしました。', backup_restored='バックアップから進行状況を復元しました：新しい対戦 {n} 件。', backup_saved='進行状況をバックアップしました。', backup_failed='バックアップできませんでした（{err}）。', err_backup_missing='バックアップ先のフォルダが見つかりません：{path}', reset_label='プロフィールをリセット', reset_btn='プロフィールをリセット…', reset_hint='ゼロからやり直す：すべての対戦、戦績、チュートリアルの進行を、このPCとプロフィールが同期されるすべての場所から削除します。', reset_title='プロフィールをリセットしますか？', reset_text='すべて削除されます：すべての対戦、勝利、ポイント、アクションポイント、チュートリアルの進行に加え、このPC上の対戦ログ、サーバーログ、プロフィールのバックアップも削除されます。サーバーやフレンドのPCは、次にあなたと同期したときに古いプロフィールを破棄します。自分でエクスポートした進行ファイルは削除されませんが、インポートしても何も戻りません。この操作は元に戻せません。', reset_yes='すべてリセット', reset_no='キャンセル', reset_done='プロフィールをリセットしました：すべてゼロからです。', reset_sync_failed='{servers} に今は接続できません：次に接続したときにリセットが反映されます。', err_reset_busy='プロフィールをリセットする前に、ゲームを閉じてセッションを終了してください。',
      updating='ランチャーをバージョン {v} に更新しています…', update_failed='更新できませんでした（{err}）。現在のバージョンを使います。', kofi='Ko-fiで応援する',
      loading="ランチャーを準備しています…",
      tagline="ゲームを持っている人のためのコミュニティサーバー · KONAMIのファイルは含みません",
      steam_account="Steamアカウント", no_steam="Steamを起動してログインしてください",
      wins="勝利", draws="引き分け", losses="敗北", points="ポイント",
      solo_title="ひとりで遊ぶ", solo_desc="PCでAIと対戦します。ルームからAIをキックすると難易度を変えられます。",
-     host_title="ホストになる", host_desc="友達にゲームを公開します。参加用のアドレスをお知らせします。",
+     host_title="ルームのオーナーになる", host_desc="友達にゲームを公開します。参加用のアドレスをお知らせします。",
      join_title="友達に参加", join_desc="友達のゲームに接続します。進行状況も一緒に引き継がれます。",
      server_title="独自サーバー", server_desc="誰かが立てたサーバーに接続します。パスワードがあれば入力してください。",
      solo_hint="PCでサーバーが起動し、ゲームが開きます。ルームを作成すると空き枠はAIが埋めます。AIをキックすると難易度を変えられます。",
@@ -426,18 +426,18 @@ _add("ja",
      err_sync_failed="{url} と同期できませんでした（{reason}）。",
      ev_start="対戦開始", ev_win="{name} の勝利（+{pts}ポイント）", ev_lose="{name} の敗北（+{pts}ポイント）",
      ev_draw="{name} は引き分け（+{pts}ポイント）", ev_quit="{name} が対戦から離脱しました", ev_kill="ターゲットが殺害されました",
-     ev_arrest="最終ターン終了: 犯人を逮捕しました", ev_threat="脅威が現れました",
+     ev_arrest="最終ターン終了: キラーを逮捕しました", ev_threat="脅威が現れました",
      ev_gas="ガス漏れが発生しました", ev_synced="プロフィールを同期しました")
 
 _add("ko",
-     progress_btn='내 진행 상황', progress_title='내 진행 상황', progress_desc='경기, 승리, 포인트는 이 PC에 저장됩니다. 다른 PC로 옮기거나 잃어버리지 않도록 사본을 보관할 수 있습니다.', export_btn='파일로 내보내기', import_btn='파일 가져오기', backup_label='자동 백업', backup_off='꺼짐', backup_pick='폴더 선택', backup_remove='끄기', backup_hint='팁: OneDrive, Google Drive 또는 Dropbox 폴더를 선택하세요. 세션이 끝날 때마다 사본이 저장되고, 다른 PC에서 같은 폴더를 선택하면 진행 상황이 자동으로 돌아옵니다.', close='닫기', exported='진행 상황을 저장했습니다: {path}', imported='완료: 새 경기 {n}개를 추가했습니다.', import_nothing='이 파일에는 새로운 경기가 없습니다.', err_save_bad='CRIMESIGHT Revival 진행 상황 파일이 아닙니다.', err_save_other='이 파일은 다른 Steam 계정의 것입니다.', err_save_write='파일을 저장할 수 없습니다 ({err}).', backup_set='자동 백업을 켰습니다.', backup_removed='자동 백업을 껐습니다.', backup_restored='백업에서 진행 상황을 복구했습니다: 새 경기 {n}개.', backup_saved='진행 상황을 백업했습니다.', backup_failed='백업할 수 없습니다 ({err}).', err_backup_missing='백업 폴더를 찾을 수 없습니다: {path}', reset_label='프로필 초기화', reset_btn='프로필 초기화…', reset_hint='처음부터 다시: 모든 대전, 전적, 튜토리얼 진행을 이 PC와 프로필이 동기화되는 모든 곳에서 삭제합니다.', reset_title='프로필을 초기화할까요?', reset_text='모든 것이 삭제됩니다: 모든 대전, 승리, 포인트, 액션 포인트, 튜토리얼 진행과 함께 이 PC의 대전 기록, 서버 로그, 프로필 백업도 삭제됩니다. 서버와 친구의 PC는 다음에 당신과 동기화할 때 이전 프로필을 버립니다. 직접 내보낸 진행 파일은 삭제되지 않지만, 가져와도 아무것도 복원되지 않습니다. 되돌릴 수 없습니다.', reset_yes='모두 초기화', reset_no='취소', reset_done='프로필이 초기화되었습니다: 모든 것이 처음부터 시작됩니다.', reset_sync_failed='지금은 {servers}에 연결할 수 없습니다: 다음에 접속할 때 초기화가 반영됩니다.', err_reset_busy='프로필을 초기화하기 전에 게임을 닫고 세션을 종료하세요.',
+     progress_btn='내 진행 상황', progress_title='내 진행 상황', progress_desc='대전, 승리, 포인트는 이 PC에 저장됩니다. 다른 PC로 옮기거나 잃어버리지 않도록 사본을 보관할 수 있습니다.', export_btn='파일로 내보내기', import_btn='파일 가져오기', backup_label='자동 백업', backup_off='꺼짐', backup_pick='폴더 선택', backup_remove='끄기', backup_hint='팁: OneDrive, Google Drive 또는 Dropbox 폴더를 선택하세요. 세션이 끝날 때마다 사본이 저장되고, 다른 PC에서 같은 폴더를 선택하면 진행 상황이 자동으로 돌아옵니다.', close='닫기', exported='진행 상황을 저장했습니다: {path}', imported='완료: 새 대전 {n}개를 추가했습니다.', import_nothing='이 파일에는 새로운 대전이 없습니다.', err_save_bad='CRIMESIGHT Revival 진행 상황 파일이 아닙니다.', err_save_other='이 파일은 다른 Steam 계정의 것입니다.', err_save_write='파일을 저장할 수 없습니다 ({err}).', backup_set='자동 백업을 켰습니다.', backup_removed='자동 백업을 껐습니다.', backup_restored='백업에서 진행 상황을 복구했습니다: 새 대전 {n}개.', backup_saved='진행 상황을 백업했습니다.', backup_failed='백업할 수 없습니다 ({err}).', err_backup_missing='백업 폴더를 찾을 수 없습니다: {path}', reset_label='프로필 초기화', reset_btn='프로필 초기화…', reset_hint='처음부터 다시: 모든 대전, 전적, 튜토리얼 진행을 이 PC와 프로필이 동기화되는 모든 곳에서 삭제합니다.', reset_title='프로필을 초기화할까요?', reset_text='모든 것이 삭제됩니다: 모든 대전, 승리, 포인트, 액션 포인트, 튜토리얼 진행과 함께 이 PC의 대전 기록, 서버 로그, 프로필 백업도 삭제됩니다. 서버와 친구의 PC는 다음에 당신과 동기화할 때 이전 프로필을 버립니다. 직접 내보낸 진행 파일은 삭제되지 않지만, 가져와도 아무것도 복원되지 않습니다. 되돌릴 수 없습니다.', reset_yes='모두 초기화', reset_no='취소', reset_done='프로필이 초기화되었습니다: 모든 것이 처음부터 시작됩니다.', reset_sync_failed='지금은 {servers}에 연결할 수 없습니다: 다음에 접속할 때 초기화가 반영됩니다.', err_reset_busy='프로필을 초기화하기 전에 게임을 닫고 세션을 종료하세요.',
      updating='런처를 {v} 버전으로 업데이트하는 중…', update_failed='업데이트하지 못했습니다({err}). 현재 버전을 계속 사용합니다.', kofi='Ko-fi에서 후원하기',
      loading="런처를 준비하는 중…",
      tagline="게임을 이미 가진 사람을 위한 커뮤니티 서버 · Konami 파일 미포함",
      steam_account="Steam 계정", no_steam="Steam을 열고 로그인하세요",
      wins="승리", draws="무승부", losses="패배", points="포인트",
      solo_title="혼자 플레이", solo_desc="PC에서 AI와 대전합니다. 방에서 AI를 강퇴하면 난이도가 바뀝니다.",
-     host_title="호스트하기", host_desc="친구에게 게임을 엽니다. 참가할 주소를 알려 드립니다.",
+     host_title="방장 되기", host_desc="친구에게 게임을 엽니다. 참가할 주소를 알려 드립니다.",
      join_title="친구에게 참가", join_desc="친구의 게임에 접속합니다. 진행 상황도 함께 따라갑니다.",
      server_title="개인 서버", server_desc="누군가 운영하는 서버에 접속합니다. 비밀번호가 있으면 입력하세요.",
      solo_hint="PC에서 서버가 시작되고 게임이 열립니다. 방을 만들면 빈자리는 AI가 채웁니다. AI를 강퇴하면 난이도가 바뀝니다.",
@@ -476,31 +476,31 @@ _add("ko",
      err_sync_failed="{url}와(과) 동기화하지 못했습니다({reason}).",
      ev_start="대전 시작", ev_win="{name} 승리(+{pts}포인트)", ev_lose="{name} 패배(+{pts}포인트)",
      ev_draw="{name} 무승부(+{pts}포인트)", ev_quit="{name}이(가) 대전을 떠났습니다", ev_kill="타깃이 살해되었습니다",
-     ev_arrest="마지막 턴 종료: 범인이 체포되었습니다", ev_threat="위협이 나타났습니다",
+     ev_arrest="마지막 턴 종료: 킬러가 체포되었습니다", ev_threat="위협이 나타났습니다",
      ev_gas="가스 누출이 발생했습니다", ev_synced="프로필을 동기화했습니다")
 
 _add("zh-CN",
-     progress_btn='我的进度', progress_title='我的进度', progress_desc='你的对局、胜场和积分保存在这台电脑上。你可以把它们带到另一台电脑，或保留一份副本以免丢失。', export_btn='导出到文件', import_btn='导入文件', backup_label='自动备份', backup_off='已关闭', backup_pick='选择文件夹', backup_remove='关闭', backup_hint='提示：选择你的 OneDrive、Google 云端硬盘或 Dropbox 文件夹。每次会话结束都会保存一份副本，在另一台电脑上选择同一个文件夹，进度会自动恢复。', close='关闭', exported='进度已保存到 {path}', imported='完成：已添加 {n} 场新对局。', import_nothing='该文件中没有你尚未拥有的对局。', err_save_bad='该文件不是 CRIMESIGHT Revival 进度文件。', err_save_other='该文件属于另一个 Steam 账号。', err_save_write='无法保存文件（{err}）。', backup_set='已开启自动备份。', backup_removed='已关闭自动备份。', backup_restored='已从备份恢复进度：{n} 场新对局。', backup_saved='进度已备份。', backup_failed='无法备份（{err}）。', err_backup_missing='找不到备份文件夹：{path}', reset_label='重置档案', reset_btn='重置档案…', reset_hint='从零开始：删除你的所有对局、战绩和教程进度，包括本机以及档案同步到的所有地方。', reset_title='要重置你的档案吗？', reset_text='这将删除一切：你的所有对局、胜场、积分、行动积分和教程进度，以及本机上的对局日志、服务器日志和档案备份。服务器和好友的电脑会在下次与你同步时丢弃你的旧档案。你自己导出的进度文件不会被删除，但导入它们也不会恢复任何内容。此操作无法撤销。', reset_yes='全部重置', reset_no='取消', reset_done='档案已重置：一切从零开始。', reset_sync_failed='暂时无法连接 {servers}：下次连接时会收到重置。', err_reset_busy='重置档案前，请先关闭游戏并结束会话。',
+     progress_btn='我的进度', progress_title='我的进度', progress_desc='你的对战、胜场和积分保存在这台电脑上。你可以把它们带到另一台电脑，或保留一份副本以免丢失。', export_btn='导出到文件', import_btn='导入文件', backup_label='自动备份', backup_off='已关闭', backup_pick='选择文件夹', backup_remove='关闭', backup_hint='提示：选择你的 OneDrive、Google 云端硬盘或 Dropbox 文件夹。每次会话结束都会保存一份副本，在另一台电脑上选择同一个文件夹，进度会自动恢复。', close='关闭', exported='进度已保存到 {path}', imported='完成：已添加 {n} 场新对战。', import_nothing='该文件中没有你尚未拥有的对战。', err_save_bad='该文件不是 CRIMESIGHT Revival 进度文件。', err_save_other='该文件属于另一个 Steam 账号。', err_save_write='无法保存文件（{err}）。', backup_set='已开启自动备份。', backup_removed='已关闭自动备份。', backup_restored='已从备份恢复进度：{n} 场新对战。', backup_saved='进度已备份。', backup_failed='无法备份（{err}）。', err_backup_missing='找不到备份文件夹：{path}', reset_label='重置档案', reset_btn='重置档案…', reset_hint='从零开始：删除你的所有对战、战绩和教程进度，包括本机以及档案同步到的所有地方。', reset_title='要重置你的档案吗？', reset_text='这将删除一切：你的所有对战、胜场、积分、行动积分和教程进度，以及本机上的对战日志、服务器日志和档案备份。服务器和好友的电脑会在下次与你同步时丢弃你的旧档案。你自己导出的进度文件不会被删除，但导入它们也不会恢复任何内容。此操作无法撤销。', reset_yes='全部重置', reset_no='取消', reset_done='档案已重置：一切从零开始。', reset_sync_failed='暂时无法连接 {servers}：下次连接时会收到重置。', err_reset_busy='重置档案前，请先关闭游戏并结束会话。',
      updating='正在将启动器更新到 {v} 版…', update_failed='无法更新（{err}），继续使用当前版本。', kofi='在 Ko-fi 上支持我',
      loading="正在准备启动器…",
      tagline="面向已拥有游戏玩家的社区服务器 · 不含任何 Konami 文件",
      steam_account="Steam 账号", no_steam="请打开 Steam 并登录",
      wins="胜利", draws="平局", losses="失败", points="积分",
      solo_title="单人游玩", solo_desc="在你的电脑上与 AI 对战。将 AI 踢出房间即可更改其难度。",
-     host_title="创建主机", host_desc="向好友开放你的对局。我会给你一个地址供他们加入。",
-     join_title="加入好友", join_desc="连接到好友的对局。你的进度会一起带过去。",
+     host_title="创建主机", host_desc="向好友开放你的对战。我会给你一个地址供他们加入。",
+     join_title="加入好友", join_desc="连接到好友的对战。你的进度会一起带过去。",
      server_title="自建服务器", server_desc="加入他人搭建的服务器，如有密码请填写。",
      solo_hint="将在你的电脑上启动服务器并打开游戏。创建房间后，空位会由 AI 补上。踢出 AI 即可更改其难度。",
      play_btn="开始游戏", port="端口",
      host_hint="我会尝试自动打开路由器端口。如果好友无法进入，请手动打开，或使用 Tailscale、ZeroTier 或 Radmin VPN。",
-     host_btn="开放对局", friend_addr="好友的地址", friend_ph="例如 83.45.120.7:18080", join_btn="加入",
+     host_btn="开放对战", friend_addr="好友的地址", friend_ph="例如 83.45.120.7:18080", join_btn="加入",
      saved="已保存", name="名称", address="地址", server_ph="server.example.com:18080", password="密码",
      save="保存", delete="删除", connect_btn="连接",
      session_running="会话进行中", copy="复制", stop_session="结束会话",
      game_path="游戏：{path}", no_game="未找到 CRIMESIGHT：请选择 CrimeSight.exe",
      change_folder="更改游戏可执行文件", restore_game="恢复原版游戏", revival_by="Revival 作者", contributions_by="贡献者",
      copied="地址已复制", server_saved="服务器已保存",
-     title_solo="单人对局", title_host="已向好友开放", title_join="已连接到好友", title_server="已连接到服务器",
+     title_solo="单人对战", title_host="已向好友开放", title_join="已连接到好友", title_server="已连接到服务器",
      err_busy="已有会话在进行中。", err_no_game="请先选择游戏的可执行文件。",
      err_no_steam="请打开 Steam 并使用拥有 CRIMESIGHT 的账号登录。", err_no_address="请输入地址。",
      stopping="正在结束会话…", err_unexpected="意外错误：{err}",
@@ -508,7 +508,7 @@ _add("zh-CN",
      err_finish_first="请先结束会话。", restored="游戏已恢复为原始状态。",
      already_original="游戏已经是原始状态。", err_need_address="请至少填写地址。",
      loading_art="正在从你的游戏副本中准备插图（仅首次）…",
-     notice_imported="已导入你在旧版本中的对局记录。",
+     notice_imported="已导入你在旧版本中的对战记录。",
      srv_local_on="本地服务器已启动。", pointing="正在将游戏指向 {url}",
      opening="正在启动 CRIMESIGHT…", srv_stopped="服务器已停止。下次见！",
      host_upnp="服务器已开放。正在尝试打开路由器端口（UPnP）…", port_opened="已在路由器上打开端口 {port}。",
@@ -516,7 +516,7 @@ _add("zh-CN",
      give_address="请把这个地址发给好友：{addr}   （同一家庭网络：{lan}）",
      host_closed="已停止向好友开放，服务器已停止。", checking="正在检查 {url}…",
      need_password="该服务器需要密码：请使用“自建服务器”。", syncing="正在与服务器同步你的进度…",
-     record="你的战绩：{w}胜 {d}平 {l}负 · {p} 积分", fetching="正在取回你的新对局…",
+     record="你的战绩：{w}胜 {d}平 {l}负 · {p} 积分", fetching="正在取回你的新对战…",
      sync_later="暂时无法取回（{err}）。下次连接时会自动合并。",
      game_not_seen="没有检测到游戏启动；你也可以自己从 Steam 启动。",
      game_open="游戏正在运行。关闭游戏即可结束会话。",
@@ -524,33 +524,33 @@ _add("zh-CN",
      err_unreachable="无法连接到 {url}（{reason}）。服务器是否已开启、端口是否已打开？",
      err_password="该服务器的密码错误。", err_sync_rejected="服务器拒绝了同步（{code}）。",
      err_sync_failed="无法与 {url} 同步（{reason}）。",
-     ev_start="对局开始", ev_win="{name} 获胜（+{pts} 积分）", ev_lose="{name} 失败（+{pts} 积分）",
-     ev_draw="{name} 平局（+{pts} 积分）", ev_quit="{name} 离开了对局", ev_kill="目标已被杀害",
-     ev_arrest="最终回合结束：犯人已被逮捕", ev_threat="出现了威胁",
+     ev_start="对战开始", ev_win="{name} 获胜（+{pts} 积分）", ev_lose="{name} 失败（+{pts} 积分）",
+     ev_draw="{name} 平局（+{pts} 积分）", ev_quit="{name} 离开了对战", ev_kill="目标已被杀害",
+     ev_arrest="最终回合结束：杀手已被逮捕", ev_threat="出现了威胁",
      ev_gas="发生了燃气泄漏", ev_synced="资料已同步")
 
 _add("zh-TW",
-     progress_btn='我的進度', progress_title='我的進度', progress_desc='你的對局、勝場和積分儲存在這台電腦上。你可以把它們帶到另一台電腦，或保留一份副本以免遺失。', export_btn='匯出到檔案', import_btn='匯入檔案', backup_label='自動備份', backup_off='已關閉', backup_pick='選擇資料夾', backup_remove='關閉', backup_hint='提示：選擇你的 OneDrive、Google 雲端硬碟或 Dropbox 資料夾。每次工作階段結束都會儲存一份副本，在另一台電腦上選擇同一個資料夾，進度會自動恢復。', close='關閉', exported='進度已儲存到 {path}', imported='完成：已新增 {n} 場新對局。', import_nothing='該檔案中沒有你尚未擁有的對局。', err_save_bad='該檔案不是 CRIMESIGHT Revival 進度檔案。', err_save_other='該檔案屬於另一個 Steam 帳號。', err_save_write='無法儲存檔案（{err}）。', backup_set='已開啟自動備份。', backup_removed='已關閉自動備份。', backup_restored='已從備份恢復進度：{n} 場新對局。', backup_saved='進度已備份。', backup_failed='無法備份（{err}）。', err_backup_missing='找不到備份資料夾：{path}', reset_label='重設檔案', reset_btn='重設檔案…', reset_hint='從零開始：刪除你的所有對局、戰績和教學進度，包括本機以及檔案同步到的所有地方。', reset_title='要重設你的檔案嗎？', reset_text='這將刪除一切：你的所有對局、勝場、積分、行動積分和教學進度，以及本機上的對局紀錄、伺服器紀錄和檔案備份。伺服器和好友的電腦會在下次與你同步時捨棄你的舊檔案。你自己匯出的進度檔案不會被刪除，但匯入它們也不會恢復任何內容。此操作無法復原。', reset_yes='全部重設', reset_no='取消', reset_done='檔案已重設：一切從零開始。', reset_sync_failed='暫時無法連線到 {servers}：下次連線時會收到重設。', err_reset_busy='重設檔案前，請先關閉遊戲並結束工作階段。',
+     progress_btn='我的進度', progress_title='我的進度', progress_desc='你的對戰、勝場和積分儲存在這台電腦上。你可以把它們帶到另一台電腦，或保留一份副本以免遺失。', export_btn='匯出到檔案', import_btn='匯入檔案', backup_label='自動備份', backup_off='已關閉', backup_pick='選擇資料夾', backup_remove='關閉', backup_hint='提示：選擇你的 OneDrive、Google 雲端硬碟或 Dropbox 資料夾。每次工作階段結束都會儲存一份副本，在另一台電腦上選擇同一個資料夾，進度會自動恢復。', close='關閉', exported='進度已儲存到 {path}', imported='完成：已新增 {n} 場新對戰。', import_nothing='該檔案中沒有你尚未擁有的對戰。', err_save_bad='該檔案不是 CRIMESIGHT Revival 進度檔案。', err_save_other='該檔案屬於另一個 Steam 帳號。', err_save_write='無法儲存檔案（{err}）。', backup_set='已開啟自動備份。', backup_removed='已關閉自動備份。', backup_restored='已從備份恢復進度：{n} 場新對戰。', backup_saved='進度已備份。', backup_failed='無法備份（{err}）。', err_backup_missing='找不到備份資料夾：{path}', reset_label='重設檔案', reset_btn='重設檔案…', reset_hint='從零開始：刪除你的所有對戰、戰績和教學進度，包括本機以及檔案同步到的所有地方。', reset_title='要重設你的檔案嗎？', reset_text='這將刪除一切：你的所有對戰、勝場、積分、行動積分和教學進度，以及本機上的對戰紀錄、伺服器紀錄和檔案備份。伺服器和好友的電腦會在下次與你同步時捨棄你的舊檔案。你自己匯出的進度檔案不會被刪除，但匯入它們也不會恢復任何內容。此操作無法復原。', reset_yes='全部重設', reset_no='取消', reset_done='檔案已重設：一切從零開始。', reset_sync_failed='暫時無法連線到 {servers}：下次連線時會收到重設。', err_reset_busy='重設檔案前，請先關閉遊戲並結束工作階段。',
      updating='正在將啟動器更新至 {v} 版…', update_failed='無法更新（{err}），繼續使用目前版本。', kofi='在 Ko-fi 上支持我',
      loading="正在準備啟動器…",
      tagline="為已擁有遊戲的玩家架設的社群伺服器 · 不含任何 Konami 檔案",
      steam_account="Steam 帳號", no_steam="請開啟 Steam 並登入",
      wins="勝利", draws="平手", losses="落敗", points="點數",
      solo_title="單人遊玩", solo_desc="在你的電腦上與 AI 對戰。將 AI 踢出房間即可更改其難度。",
-     host_title="擔任主機", host_desc="向好友開放你的對局。我會提供地址讓他們加入。",
-     join_title="加入好友", join_desc="連線到好友的對局。你的進度會一起帶過去。",
+     host_title="擔任主機", host_desc="向好友開放你的對戰。我會提供地址讓他們加入。",
+     join_title="加入好友", join_desc="連線到好友的對戰。你的進度會一起帶過去。",
      server_title="自架伺服器", server_desc="加入他人架設的伺服器，如有密碼請輸入。",
      solo_hint="將在你的電腦上啟動伺服器並開啟遊戲。建立房間後，空位會由 AI 補上。踢出 AI 即可更改其難度。",
      play_btn="開始遊戲", port="連接埠",
      host_hint="我會嘗試自動開啟路由器的連接埠。如果好友無法進入，請手動開啟，或使用 Tailscale、ZeroTier 或 Radmin VPN。",
-     host_btn="開放對局", friend_addr="好友的地址", friend_ph="例如 83.45.120.7:18080", join_btn="加入",
+     host_btn="開放對戰", friend_addr="好友的地址", friend_ph="例如 83.45.120.7:18080", join_btn="加入",
      saved="已儲存", name="名稱", address="地址", server_ph="server.example.com:18080", password="密碼",
      save="儲存", delete="刪除", connect_btn="連線",
      session_running="工作階段進行中", copy="複製", stop_session="結束工作階段",
      game_path="遊戲：{path}", no_game="找不到 CRIMESIGHT：請選擇 CrimeSight.exe",
      change_folder="變更遊戲執行檔", restore_game="還原原版遊戲", revival_by="Revival 作者", contributions_by="貢獻者",
      copied="已複製地址", server_saved="已儲存伺服器",
-     title_solo="單人對局", title_host="已向好友開放", title_join="已連線到好友", title_server="已連線到伺服器",
+     title_solo="單人對戰", title_host="已向好友開放", title_join="已連線到好友", title_server="已連線到伺服器",
      err_busy="已有工作階段在進行中。", err_no_game="請先選擇遊戲的執行檔。",
      err_no_steam="請開啟 Steam 並以擁有 CRIMESIGHT 的帳號登入。", err_no_address="請輸入地址。",
      stopping="正在結束工作階段…", err_unexpected="意外錯誤：{err}",
@@ -558,7 +558,7 @@ _add("zh-TW",
      err_finish_first="請先結束工作階段。", restored="遊戲已還原為原始狀態。",
      already_original="遊戲已經是原始狀態。", err_need_address="請至少輸入地址。",
      loading_art="正在從你的遊戲副本準備插圖（僅限第一次）…",
-     notice_imported="已匯入你在舊版本的對局紀錄。",
+     notice_imported="已匯入你在舊版本的對戰紀錄。",
      srv_local_on="本機伺服器已啟動。", pointing="正在將遊戲指向 {url}",
      opening="正在啟動 CRIMESIGHT…", srv_stopped="伺服器已停止。下次見！",
      host_upnp="伺服器已開放。正在嘗試開啟路由器連接埠（UPnP）…", port_opened="已在路由器上開啟連接埠 {port}。",
@@ -566,7 +566,7 @@ _add("zh-TW",
      give_address="請把這個地址告訴好友：{addr}   （同一家用網路：{lan}）",
      host_closed="已停止向好友開放，伺服器已停止。", checking="正在檢查 {url}…",
      need_password="該伺服器需要密碼：請使用「自架伺服器」。", syncing="正在與伺服器同步你的進度…",
-     record="你的戰績：{w}勝 {d}平 {l}敗 · {p} 點", fetching="正在取回你的新對局…",
+     record="你的戰績：{w}勝 {d}平 {l}敗 · {p} 點", fetching="正在取回你的新對戰…",
      sync_later="目前無法取回（{err}）。下次連線時會自動合併。",
      game_not_seen="沒有偵測到遊戲啟動；你也可以自己從 Steam 啟動。",
      game_open="遊戲正在執行。關閉遊戲即可結束工作階段。",
@@ -574,26 +574,26 @@ _add("zh-TW",
      err_unreachable="無法連線到 {url}（{reason}）。伺服器是否已開啟、連接埠是否已開放？",
      err_password="該伺服器的密碼錯誤。", err_sync_rejected="伺服器拒絕了同步（{code}）。",
      err_sync_failed="無法與 {url} 同步（{reason}）。",
-     ev_start="對局開始", ev_win="{name} 獲勝（+{pts} 點）", ev_lose="{name} 落敗（+{pts} 點）",
-     ev_draw="{name} 平手（+{pts} 點）", ev_quit="{name} 離開了對局", ev_kill="目標已遭殺害",
-     ev_arrest="最終回合結束：犯人已被逮捕", ev_threat="出現了威脅",
+     ev_start="對戰開始", ev_win="{name} 獲勝（+{pts} 點）", ev_lose="{name} 落敗（+{pts} 點）",
+     ev_draw="{name} 平手（+{pts} 點）", ev_quit="{name} 離開了對戰", ev_kill="目標已遭殺害",
+     ev_arrest="最終回合結束：兇手已被逮捕", ev_threat="出現了威脅",
      ev_gas="發生了瓦斯外洩", ev_synced="個人資料已同步")
 
-# --- appearance mods (new stickers and avatars) ------------------------------------------
+# --- appearance mods (new stamps and avatars) ------------------------------------------
 _MODS = {
     "en": dict(
         mods_btn="Mods", mods_title="Mods",
         mods_desc="Add your own stamps and avatars. They're added as new ones: the game's originals are never changed.",
-        mods_how_stickers="Put your stamp images (PNG, JPG…) in the “stamps” folder inside the mods folder. They're added to the game's stamps. Any size works: they're adjusted automatically.", mods_how_avatars="Put your avatar images (PNG, JPG…) in the “avatars” folder inside the mods folder. They're added to the game's avatars, to use as your profile picture. Any size works: they're adjusted automatically.",
+        mods_how_stamps="Put your stamp images (PNG, JPG…) in the “stamps” folder inside the mods folder. They're added to the game's stamps. Any size works: they're adjusted automatically.", mods_how_avatars="Put your avatar images (PNG, JPG…) in the “avatars” folder inside the mods folder. They're added to the game's avatars, to use as your profile picture. Any size works: they're adjusted automatically.",
         cursor_none="No custom cursor", cursor_on="Custom cursor on", cursor_off="Custom cursor off", cursor_desc_on="{size} · applied when you open the game from the launcher (or within a few seconds if it's already open). {extra} extra cursor(s).", cursor_desc_none="Choose an image (a transparent PNG works best) to use as the game's cursor. Only you can see it. Requires BepInEx.", cursor_hot_tip="Click point: tip (arrow)", cursor_hot_center="Click point: centre (crosshair)", cursor_hot_custom="Click point: custom", cursor_pick="Choose image…", cursor_folder="Folder", cursor_enable="Turn on", cursor_disable="Turn off", cursor_bad_image="That image can't be read ({err}).", mods_cursor="Cursor", mods_open="Open mods folder", mods_reload="Reload", mods_empty="Your mods folder is empty.",
-        mods_count="{stickers} stamps · {avatars} avatars", mods_on="On", mods_off="Off", mods_by="by {author}",
+        mods_count="{stamps} stamps · {avatars} avatars", mods_on="On", mods_off="Off", mods_by="by {author}",
         mods_bad_images="{n} images couldn't be read",
         mods_restart="Changes apply the next time you open the game from the launcher.",
-        mods_installing="Installing mods: {stickers} stamps and {avatars} avatars…",
+        mods_installing="Installing mods: {stamps} stamps and {avatars} avatars…",
         mods_removed="Mods removed from the game.", mods_failed="Couldn't install the mods ({err}).",
         mods_download_failed="Couldn't download the room's mods ({err}).",
         mods_declined="You declined the room's mods, so you didn't join.",
-        mods_downloading="Downloading the room's mods: {stickers} stamps and {avatars} avatars…",
+        mods_downloading="Downloading the room's mods: {stamps} stamps and {avatars} avatars…",
         mods_temp_cleared="The room's temporary mods have been deleted.",
         mods_confirm_title="This room uses mods",
         mods_confirm_text="The host uses custom stamps and avatars. To join you need to download them: they're temporary and get deleted when you leave. Your own mods are paused meanwhile.",
@@ -601,16 +601,16 @@ _MODS = {
     "es": dict(
         mods_btn="Mods", mods_title="Mods",
         mods_desc="Añade tus propios stickers y avatares. Son huecos nuevos: los del juego no se tocan nunca.",
-        mods_how_stickers="Pon las imágenes de tus stickers (PNG, JPG…) en la carpeta “stamps” de la carpeta de mods. Se añaden a los stickers del juego. Sirve cualquier tamaño: se ajustan solas.", mods_how_avatars="Pon las imágenes de tus avatares (PNG, JPG…) en la carpeta “avatars” de la carpeta de mods. Se añaden a los avatares del juego, para usarlos como imagen de perfil. Sirve cualquier tamaño: se ajustan solas.",
+        mods_how_stamps="Pon las imágenes de tus stickers (PNG, JPG…) en la carpeta “stamps” de la carpeta de mods. Se añaden a los stickers del juego. Sirve cualquier tamaño: se ajustan solas.", mods_how_avatars="Pon las imágenes de tus avatares (PNG, JPG…) en la carpeta “avatars” de la carpeta de mods. Se añaden a los avatares del juego, para usarlos como imagen de perfil. Sirve cualquier tamaño: se ajustan solas.",
         cursor_none="Sin cursor propio", cursor_on="Cursor propio activado", cursor_off="Cursor propio desactivado", cursor_desc_on="{size} · se aplica al abrir el juego desde el lanzador (o en unos segundos si ya está abierto). {extra} cursor(es) extra.", cursor_desc_none="Elige una imagen (mejor un PNG con transparencia) y será el cursor del juego. Solo lo ves tú. Necesita BepInEx.", cursor_hot_tip="Clic: punta (flecha)", cursor_hot_center="Clic: centro (mira)", cursor_hot_custom="Clic: personalizado", cursor_pick="Elegir imagen…", cursor_folder="Carpeta", cursor_enable="Activar", cursor_disable="Desactivar", cursor_bad_image="No se puede leer esa imagen ({err}).", mods_cursor="Cursor", mods_open="Abrir carpeta de mods", mods_reload="Recargar", mods_empty="Tu carpeta de mods está vacía.",
-        mods_count="{stickers} stickers · {avatars} avatares", mods_on="Activado", mods_off="Desactivado",
+        mods_count="{stamps} stickers · {avatars} avatares", mods_on="Activado", mods_off="Desactivado",
         mods_by="de {author}", mods_bad_images="{n} imágenes no se han podido leer",
         mods_restart="Los cambios se aplican la próxima vez que abras el juego desde el lanzador.",
-        mods_installing="Instalando mods: {stickers} stickers y {avatars} avatares…",
+        mods_installing="Instalando mods: {stamps} stickers y {avatars} avatares…",
         mods_removed="Mods quitados del juego.", mods_failed="No se pudieron instalar los mods ({err}).",
         mods_download_failed="No se pudieron descargar los mods de la sala ({err}).",
         mods_declined="No has aceptado los mods de la sala, así que no te has unido.",
-        mods_downloading="Descargando los mods de la sala: {stickers} stickers y {avatars} avatares…",
+        mods_downloading="Descargando los mods de la sala: {stamps} stickers y {avatars} avatares…",
         mods_temp_cleared="Mods temporales de la sala borrados.",
         mods_confirm_title="Esta sala usa mods",
         mods_confirm_text="El anfitrión usa stickers y avatares personalizados. Para unirte tienes que descargarlos: son temporales y se borran al salir. Mientras tanto, tus mods quedan en pausa.",
@@ -618,16 +618,16 @@ _MODS = {
     "fr": dict(
         mods_btn="Mods", mods_title="Mods",
         mods_desc="Ajoutez vos propres stickers et avatars. Ce sont de nouveaux emplacements : ceux du jeu ne sont jamais modifiés.",
-        mods_how_stickers="Mettez les images de vos stickers (PNG, JPG…) dans le dossier « stamps » du dossier des mods. Elles s'ajoutent aux stickers du jeu. Toutes les tailles conviennent : elles sont ajustées automatiquement.", mods_how_avatars="Mettez les images de vos avatars (PNG, JPG…) dans le dossier « avatars » du dossier des mods. Elles s'ajoutent aux avatars du jeu, comme image de profil. Toutes les tailles conviennent : elles sont ajustées automatiquement.",
+        mods_how_stamps="Mettez les images de vos stickers (PNG, JPG…) dans le dossier « stamps » du dossier des mods. Elles s'ajoutent aux stickers du jeu. Toutes les tailles conviennent : elles sont ajustées automatiquement.", mods_how_avatars="Mettez les images de vos avatars (PNG, JPG…) dans le dossier « avatars » du dossier des mods. Elles s'ajoutent aux avatars du jeu, comme image de profil. Toutes les tailles conviennent : elles sont ajustées automatiquement.",
         cursor_none="Pas de curseur perso", cursor_on="Curseur perso activé", cursor_off="Curseur perso désactivé", cursor_desc_on="{size} · appliqué en ouvrant le jeu depuis le lanceur (ou en quelques secondes s'il est déjà ouvert). {extra} curseur(s) en plus.", cursor_desc_none="Choisissez une image (de préférence un PNG transparent) et ce sera le curseur du jeu. Vous seul le voyez. Nécessite BepInEx.", cursor_hot_tip="Clic : pointe (flèche)", cursor_hot_center="Clic : centre (viseur)", cursor_hot_custom="Clic : personnalisé", cursor_pick="Choisir une image…", cursor_folder="Dossier", cursor_enable="Activer", cursor_disable="Désactiver", cursor_bad_image="Impossible de lire cette image ({err}).", mods_cursor="Curseur", mods_open="Ouvrir le dossier des mods", mods_reload="Actualiser", mods_empty="Votre dossier des mods est vide.",
-        mods_count="{stickers} stickers · {avatars} avatars", mods_on="Activé", mods_off="Désactivé",
+        mods_count="{stamps} stickers · {avatars} avatars", mods_on="Activé", mods_off="Désactivé",
         mods_by="par {author}", mods_bad_images="{n} images n'ont pas pu être lues",
         mods_restart="Les changements s'appliquent la prochaine fois que vous ouvrez le jeu depuis le lanceur.",
-        mods_installing="Installation des mods : {stickers} stickers et {avatars} avatars…",
+        mods_installing="Installation des mods : {stamps} stickers et {avatars} avatars…",
         mods_removed="Mods retirés du jeu.", mods_failed="Impossible d'installer les mods ({err}).",
         mods_download_failed="Impossible de télécharger les mods du salon ({err}).",
         mods_declined="Vous n'avez pas accepté les mods du salon, vous ne l'avez donc pas rejoint.",
-        mods_downloading="Téléchargement des mods du salon : {stickers} stickers et {avatars} avatars…",
+        mods_downloading="Téléchargement des mods du salon : {stamps} stickers et {avatars} avatars…",
         mods_temp_cleared="Les mods temporaires du salon ont été supprimés.",
         mods_confirm_title="Ce salon utilise des mods",
         mods_confirm_text="L'hôte utilise des stickers et des avatars personnalisés. Pour rejoindre, vous devez les télécharger : ils sont temporaires et supprimés quand vous partez. Vos propres mods sont mis en pause en attendant.",
@@ -635,16 +635,16 @@ _MODS = {
     "it": dict(
         mods_btn="Mod", mods_title="Mod",
         mods_desc="Aggiungi i tuoi sticker e avatar. Sono spazi nuovi: quelli del gioco non vengono mai modificati.",
-        mods_how_stickers="Metti le immagini dei tuoi sticker (PNG, JPG…) nella cartella “stamps” della cartella dei mod. Si aggiungono agli sticker del gioco. Va bene qualsiasi dimensione: vengono adattate da sole.", mods_how_avatars="Metti le immagini dei tuoi avatar (PNG, JPG…) nella cartella “avatars” della cartella dei mod. Si aggiungono agli avatar del gioco, da usare come immagine del profilo. Va bene qualsiasi dimensione: vengono adattate da sole.",
+        mods_how_stamps="Metti le immagini dei tuoi sticker (PNG, JPG…) nella cartella “stamps” della cartella dei mod. Si aggiungono agli sticker del gioco. Va bene qualsiasi dimensione: vengono adattate da sole.", mods_how_avatars="Metti le immagini dei tuoi avatar (PNG, JPG…) nella cartella “avatars” della cartella dei mod. Si aggiungono agli avatar del gioco, da usare come immagine del profilo. Va bene qualsiasi dimensione: vengono adattate da sole.",
         cursor_none="Nessun cursore personalizzato", cursor_on="Cursore personalizzato attivo", cursor_off="Cursore personalizzato disattivato", cursor_desc_on="{size} · si applica aprendo il gioco dal launcher (o in pochi secondi se è già aperto). {extra} cursore/i extra.", cursor_desc_none="Scegli un'immagine (meglio un PNG trasparente) e diventerà il cursore del gioco. Lo vedi solo tu. Serve BepInEx.", cursor_hot_tip="Clic: punta (freccia)", cursor_hot_center="Clic: centro (mirino)", cursor_hot_custom="Clic: personalizzato", cursor_pick="Scegli immagine…", cursor_folder="Cartella", cursor_enable="Attiva", cursor_disable="Disattiva", cursor_bad_image="Impossibile leggere l'immagine ({err}).", mods_cursor="Cursore", mods_open="Apri la cartella dei mod", mods_reload="Ricarica", mods_empty="La tua cartella dei mod è vuota.",
-        mods_count="{stickers} sticker · {avatars} avatar", mods_on="Attivo", mods_off="Disattivato",
+        mods_count="{stamps} sticker · {avatars} avatar", mods_on="Attivo", mods_off="Disattivato",
         mods_by="di {author}", mods_bad_images="{n} immagini non sono leggibili",
         mods_restart="Le modifiche si applicano la prossima volta che apri il gioco dal launcher.",
-        mods_installing="Installazione dei mod: {stickers} sticker e {avatars} avatar…",
+        mods_installing="Installazione dei mod: {stamps} sticker e {avatars} avatar…",
         mods_removed="Mod rimossi dal gioco.", mods_failed="Impossibile installare i mod ({err}).",
         mods_download_failed="Impossibile scaricare i mod della stanza ({err}).",
         mods_declined="Non hai accettato i mod della stanza, quindi non sei entrato.",
-        mods_downloading="Download dei mod della stanza: {stickers} sticker e {avatars} avatar…",
+        mods_downloading="Download dei mod della stanza: {stamps} sticker e {avatars} avatar…",
         mods_temp_cleared="Mod temporanei della stanza eliminati.",
         mods_confirm_title="Questa stanza usa dei mod",
         mods_confirm_text="L'host usa sticker e avatar personalizzati. Per entrare devi scaricarli: sono temporanei e vengono eliminati quando esci. Nel frattempo i tuoi mod restano in pausa.",
@@ -652,16 +652,16 @@ _MODS = {
     "de": dict(
         mods_btn="Mods", mods_title="Mods",
         mods_desc="Füge eigene Sticker und Avatare hinzu. Es sind neue Plätze: Die des Spiels werden nie verändert.",
-        mods_how_stickers="Lege deine Sticker-Bilder (PNG, JPG…) in den Ordner „stamps“ im Mod-Ordner. Sie kommen zu den Stickern des Spiels dazu. Jede Größe funktioniert: Sie werden automatisch angepasst.", mods_how_avatars="Lege deine Avatar-Bilder (PNG, JPG…) in den Ordner „avatars“ im Mod-Ordner. Sie kommen zu den Avataren des Spiels dazu, als Profilbild. Jede Größe funktioniert: Sie werden automatisch angepasst.",
+        mods_how_stamps="Lege deine Sticker-Bilder (PNG, JPG…) in den Ordner „stamps“ im Mod-Ordner. Sie kommen zu den Stickern des Spiels dazu. Jede Größe funktioniert: Sie werden automatisch angepasst.", mods_how_avatars="Lege deine Avatar-Bilder (PNG, JPG…) in den Ordner „avatars“ im Mod-Ordner. Sie kommen zu den Avataren des Spiels dazu, als Profilbild. Jede Größe funktioniert: Sie werden automatisch angepasst.",
         cursor_none="Kein eigener Cursor", cursor_on="Eigener Cursor an", cursor_off="Eigener Cursor aus", cursor_desc_on="{size} · wird beim Start des Spiels über den Launcher angewendet (oder in Sekunden, wenn es schon läuft). {extra} weitere Cursor.", cursor_desc_none="Wähle ein Bild (am besten ein transparentes PNG) und es wird zum Cursor des Spiels. Nur du siehst ihn. Braucht BepInEx.", cursor_hot_tip="Klick: Spitze (Pfeil)", cursor_hot_center="Klick: Mitte (Fadenkreuz)", cursor_hot_custom="Klick: eigener", cursor_pick="Bild wählen…", cursor_folder="Ordner", cursor_enable="Einschalten", cursor_disable="Ausschalten", cursor_bad_image="Das Bild kann nicht gelesen werden ({err}).", mods_cursor="Cursor", mods_open="Mod-Ordner öffnen", mods_reload="Neu laden", mods_empty="Dein Mod-Ordner ist leer.",
-        mods_count="{stickers} Sticker · {avatars} Avatare", mods_on="An", mods_off="Aus",
+        mods_count="{stamps} Sticker · {avatars} Avatare", mods_on="An", mods_off="Aus",
         mods_by="von {author}", mods_bad_images="{n} Bilder konnten nicht gelesen werden",
         mods_restart="Änderungen gelten ab dem nächsten Spielstart über den Launcher.",
-        mods_installing="Mods werden installiert: {stickers} Sticker und {avatars} Avatare…",
+        mods_installing="Mods werden installiert: {stamps} Sticker und {avatars} Avatare…",
         mods_removed="Mods aus dem Spiel entfernt.", mods_failed="Die Mods konnten nicht installiert werden ({err}).",
         mods_download_failed="Die Mods des Raums konnten nicht heruntergeladen werden ({err}).",
         mods_declined="Du hast die Mods des Raums nicht angenommen, daher bist du nicht beigetreten.",
-        mods_downloading="Mods des Raums werden heruntergeladen: {stickers} Sticker und {avatars} Avatare…",
+        mods_downloading="Mods des Raums werden heruntergeladen: {stamps} Sticker und {avatars} Avatare…",
         mods_temp_cleared="Temporäre Mods des Raums gelöscht.",
         mods_confirm_title="Dieser Raum nutzt Mods",
         mods_confirm_text="Der Host nutzt eigene Sticker und Avatare. Zum Beitreten musst du sie herunterladen: Sie sind temporär und werden beim Verlassen gelöscht. Deine eigenen Mods pausieren solange.",
@@ -669,84 +669,84 @@ _MODS = {
     "pt": dict(
         mods_btn="Mods", mods_title="Mods",
         mods_desc="Adicione seus próprios emojis e avatares. São espaços novos: os do jogo nunca são alterados.",
-        mods_how_stickers="Coloque as imagens dos seus emojis (PNG, JPG…) na pasta “stamps” da pasta de mods. Elas se somam aos emojis do jogo. Qualquer tamanho serve: elas são ajustadas sozinhas.", mods_how_avatars="Coloque as imagens dos seus avatares (PNG, JPG…) na pasta “avatars” da pasta de mods. Elas se somam aos avatares do jogo, para usar como foto de perfil. Qualquer tamanho serve: elas são ajustadas sozinhas.",
-        cursor_none="Sem cursor próprio", cursor_on="Cursor próprio ativado", cursor_off="Cursor próprio desativado", cursor_desc_on="{size} · aplicado ao abrir o jogo pelo lançador (ou em segundos se já estiver aberto). {extra} cursor(es) extra.", cursor_desc_none="Escolha uma imagem (de preferência um PNG transparente) e ela será o cursor do jogo. Só você vê. Precisa do BepInEx.", cursor_hot_tip="Clique: ponta (seta)", cursor_hot_center="Clique: centro (mira)", cursor_hot_custom="Clique: personalizado", cursor_pick="Escolher imagem…", cursor_folder="Pasta", cursor_enable="Ativar", cursor_disable="Desativar", cursor_bad_image="Não foi possível ler a imagem ({err}).", mods_cursor="Cursor", mods_open="Abrir pasta de mods", mods_reload="Recarregar", mods_empty="Sua pasta de mods está vazia.",
-        mods_count="{stickers} emojis · {avatars} avatares", mods_on="Ativado", mods_off="Desativado",
+        mods_how_stamps="Coloque as imagens dos seus emojis (PNG, JPG…) na pasta “stamps” da pasta de mods. Elas se somam aos emojis do jogo. Qualquer tamanho serve: elas são ajustadas sozinhas.", mods_how_avatars="Coloque as imagens dos seus avatares (PNG, JPG…) na pasta “avatars” da pasta de mods. Elas se somam aos avatares do jogo, para usar como imagem de perfil. Qualquer tamanho serve: elas são ajustadas sozinhas.",
+        cursor_none="Sem cursor próprio", cursor_on="Cursor próprio ativado", cursor_off="Cursor próprio desativado", cursor_desc_on="{size} · aplicado ao abrir o jogo pelo launcher (ou em segundos se já estiver aberto). {extra} cursor(es) extra.", cursor_desc_none="Escolha uma imagem (de preferência um PNG transparente) e ela será o cursor do jogo. Só você vê. Precisa do BepInEx.", cursor_hot_tip="Clique: ponta (seta)", cursor_hot_center="Clique: centro (mira)", cursor_hot_custom="Clique: personalizado", cursor_pick="Escolher imagem…", cursor_folder="Pasta", cursor_enable="Ativar", cursor_disable="Desativar", cursor_bad_image="Não foi possível ler a imagem ({err}).", mods_cursor="Cursor", mods_open="Abrir pasta de mods", mods_reload="Recarregar", mods_empty="Sua pasta de mods está vazia.",
+        mods_count="{stamps} emojis · {avatars} avatares", mods_on="Ativado", mods_off="Desativado",
         mods_by="de {author}", mods_bad_images="{n} imagens não puderam ser lidas",
         mods_restart="As mudanças valem a partir da próxima vez que abrir o jogo pelo launcher.",
-        mods_installing="Instalando mods: {stickers} emojis e {avatars} avatares…",
+        mods_installing="Instalando mods: {stamps} emojis e {avatars} avatares…",
         mods_removed="Mods removidos do jogo.", mods_failed="Não foi possível instalar os mods ({err}).",
         mods_download_failed="Não foi possível baixar os mods da sala ({err}).",
         mods_declined="Você não aceitou os mods da sala, então não entrou.",
-        mods_downloading="Baixando os mods da sala: {stickers} emojis e {avatars} avatares…",
+        mods_downloading="Baixando os mods da sala: {stamps} emojis e {avatars} avatares…",
         mods_temp_cleared="Mods temporários da sala apagados.",
         mods_confirm_title="Esta sala usa mods",
-        mods_confirm_text="O anfitrião usa emojis e avatares personalizados. Para entrar, você precisa baixá-los: são temporários e apagados quando você sai. Enquanto isso, seus mods ficam pausados.",
+        mods_confirm_text="O host usa emojis e avatares personalizados. Para entrar, você precisa baixá-los: são temporários e apagados quando você sai. Enquanto isso, seus mods ficam pausados.",
         mods_confirm_yes="Baixar e entrar", mods_confirm_no="Não entrar"),
     "ru": dict(
         mods_btn="Моды", mods_title="Моды",
         mods_desc="Добавляйте свои шаблоны и аватары. Это новые слоты: игровые никогда не меняются.",
-        mods_how_stickers="Положите картинки шаблонов (PNG, JPG…) в папку «stamps» в папке модов. Они добавятся к шаблонам игры. Подойдёт любой размер: картинки подгоняются сами.", mods_how_avatars="Положите картинки аватаров (PNG, JPG…) в папку «avatars» в папке модов. Они добавятся к аватарам игры, для фото профиля. Подойдёт любой размер: картинки подгоняются сами.",
+        mods_how_stamps="Положите картинки шаблонов (PNG, JPG…) в папку «stamps» в папке модов. Они добавятся к шаблонам игры. Подойдёт любой размер: картинки подгоняются сами.", mods_how_avatars="Положите картинки аватаров (PNG, JPG…) в папку «avatars» в папке модов. Они добавятся к аватарам игры, как изображение профиля. Подойдёт любой размер: картинки подгоняются сами.",
         cursor_none="Свой курсор не задан", cursor_on="Свой курсор включён", cursor_off="Свой курсор выключен", cursor_desc_on="{size} · применяется при запуске игры из лаунчера (или через пару секунд, если она уже открыта). Доп. курсоров: {extra}.", cursor_desc_none="Выберите картинку (лучше PNG с прозрачностью), и она станет курсором игры. Видите только вы. Нужен BepInEx.", cursor_hot_tip="Клик: кончик (стрелка)", cursor_hot_center="Клик: центр (прицел)", cursor_hot_custom="Клик: свой", cursor_pick="Выбрать картинку…", cursor_folder="Папка", cursor_enable="Включить", cursor_disable="Выключить", cursor_bad_image="Не удаётся прочитать картинку ({err}).", mods_cursor="Курсор", mods_open="Открыть папку модов", mods_reload="Обновить", mods_empty="Папка модов пуста.",
-        mods_count="Шаблоны: {stickers} · аватары: {avatars}", mods_on="Вкл.", mods_off="Выкл.",
+        mods_count="Шаблоны: {stamps} · аватары: {avatars}", mods_on="Вкл.", mods_off="Выкл.",
         mods_by="автор: {author}", mods_bad_images="Не удалось прочитать изображений: {n}",
         mods_restart="Изменения вступят в силу при следующем запуске игры из лаунчера.",
-        mods_installing="Установка модов: шаблоны — {stickers}, аватары — {avatars}…",
+        mods_installing="Установка модов: шаблоны — {stamps}, аватары — {avatars}…",
         mods_removed="Моды удалены из игры.", mods_failed="Не удалось установить моды ({err}).",
         mods_download_failed="Не удалось скачать моды комнаты ({err}).",
         mods_declined="Вы не приняли моды комнаты, поэтому не присоединились.",
-        mods_downloading="Скачивание модов комнаты: шаблоны — {stickers}, аватары — {avatars}…",
+        mods_downloading="Скачивание модов комнаты: шаблоны — {stamps}, аватары — {avatars}…",
         mods_temp_cleared="Временные моды комнаты удалены.",
         mods_confirm_title="В этой комнате есть моды",
-        mods_confirm_text="Хост использует свои шаблоны и аватары. Чтобы присоединиться, их нужно скачать: они временные и удаляются, когда вы выходите. Ваши моды пока будут приостановлены.",
+        mods_confirm_text="Организатор использует свои шаблоны и аватары. Чтобы присоединиться, их нужно скачать: они временные и удаляются, когда вы выходите. Ваши моды пока будут приостановлены.",
         mods_confirm_yes="Скачать и войти", mods_confirm_no="Не входить"),
     "ja": dict(
         mods_btn="MOD", mods_title="MOD",
         mods_desc="自分だけのスタンプやアバターを追加できます。新しい枠として追加されるので、ゲーム本来のものは一切変更されません。",
-        mods_how_stickers="スタンプの画像（PNG、JPGなど）をMODフォルダの中の「stamps」フォルダに入れてください。ゲームのスタンプに追加されます。サイズは自動で調整されます。", mods_how_avatars="アバターの画像（PNG、JPGなど）をMODフォルダの中の「avatars」フォルダに入れてください。ゲームのアバターに追加され、プロフィール画像に使えます。サイズは自動で調整されます。",
+        mods_how_stamps="スタンプの画像（PNG、JPGなど）をMODフォルダの中の「stamps」フォルダに入れてください。ゲームのスタンプに追加されます。サイズは自動で調整されます。", mods_how_avatars="アバターの画像（PNG、JPGなど）をMODフォルダの中の「avatars」フォルダに入れてください。ゲームのアバターに追加され、プロフィール画像に使えます。サイズは自動で調整されます。",
         cursor_none="カスタムカーソルなし", cursor_on="カスタムカーソル：オン", cursor_off="カスタムカーソル：オフ", cursor_desc_on="{size} · ランチャーからゲームを開くと適用されます（起動中なら数秒で反映）。追加カーソル：{extra}", cursor_desc_none="画像（透過PNGがおすすめ）を選ぶとゲームのカーソルになります。自分にだけ表示されます。BepInExが必要です。", cursor_hot_tip="クリック位置：先端（矢印）", cursor_hot_center="クリック位置：中央（照準）", cursor_hot_custom="クリック位置：カスタム", cursor_pick="画像を選ぶ…", cursor_folder="フォルダ", cursor_enable="オンにする", cursor_disable="オフにする", cursor_bad_image="画像を読み込めません（{err}）。", mods_cursor="カーソル", mods_open="MODフォルダを開く", mods_reload="再読み込み", mods_empty="MODフォルダは空です。",
-        mods_count="スタンプ {stickers} · アバター {avatars}", mods_on="オン", mods_off="オフ",
+        mods_count="スタンプ {stamps} · アバター {avatars}", mods_on="オン", mods_off="オフ",
         mods_by="作者：{author}", mods_bad_images="{n} 枚の画像を読み込めませんでした",
         mods_restart="変更は次にランチャーからゲームを起動したときに反映されます。",
-        mods_installing="MODをインストール中：スタンプ {stickers}、アバター {avatars}…",
+        mods_installing="MODをインストール中：スタンプ {stamps}、アバター {avatars}…",
         mods_removed="ゲームからMODを外しました。", mods_failed="MODをインストールできませんでした（{err}）。",
         mods_download_failed="ルームのMODをダウンロードできませんでした（{err}）。",
         mods_declined="ルームのMODを承認しなかったため、参加していません。",
-        mods_downloading="ルームのMODをダウンロード中：スタンプ {stickers}、アバター {avatars}…",
+        mods_downloading="ルームのMODをダウンロード中：スタンプ {stamps}、アバター {avatars}…",
         mods_temp_cleared="ルームの一時MODを削除しました。",
         mods_confirm_title="このルームはMODを使用しています",
-        mods_confirm_text="ホストはオリジナルのスタンプとアバターを使用しています。参加するにはダウンロードが必要です。これらは一時的なもので、退出すると削除されます。その間、あなたのMODは一時停止されます。",
+        mods_confirm_text="オーナーはオリジナルのスタンプとアバターを使用しています。参加するにはダウンロードが必要です。これらは一時的なもので、退出すると削除されます。その間、あなたのMODは一時停止されます。",
         mods_confirm_yes="ダウンロードして参加", mods_confirm_no="参加しない"),
     "ko": dict(
         mods_btn="모드", mods_title="모드",
         mods_desc="나만의 스탬프와 아바타를 추가하세요. 새 슬롯으로 추가되므로 게임 원래의 것은 절대 바뀌지 않습니다.",
-        mods_how_stickers="스탬프 이미지(PNG, JPG 등)를 모드 폴더 안의 “stamps” 폴더에 넣으세요. 게임의 스탬프에 추가됩니다. 크기는 자동으로 맞춰집니다.", mods_how_avatars="아바타 이미지(PNG, JPG 등)를 모드 폴더 안의 “avatars” 폴더에 넣으세요. 게임의 아바타에 추가되어 프로필 이미지로 쓸 수 있습니다. 크기는 자동으로 맞춰집니다.",
+        mods_how_stamps="스탬프 이미지(PNG, JPG 등)를 모드 폴더 안의 “stamps” 폴더에 넣으세요. 게임의 스탬프에 추가됩니다. 크기는 자동으로 맞춰집니다.", mods_how_avatars="아바타 이미지(PNG, JPG 등)를 모드 폴더 안의 “avatars” 폴더에 넣으세요. 게임의 아바타에 추가되어 프로필 이미지로 쓸 수 있습니다. 크기는 자동으로 맞춰집니다.",
         cursor_none="사용자 커서 없음", cursor_on="사용자 커서 켜짐", cursor_off="사용자 커서 꺼짐", cursor_desc_on="{size} · 런처에서 게임을 열면 적용됩니다(이미 열려 있으면 몇 초 안에). 추가 커서 {extra}개.", cursor_desc_none="이미지(투명 PNG 권장)를 고르면 게임 커서가 됩니다. 나만 보입니다. BepInEx가 필요합니다.", cursor_hot_tip="클릭: 끝(화살표)", cursor_hot_center="클릭: 가운데(조준)", cursor_hot_custom="클릭: 사용자 지정", cursor_pick="이미지 선택…", cursor_folder="폴더", cursor_enable="켜기", cursor_disable="끄기", cursor_bad_image="이미지를 읽을 수 없습니다 ({err}).", mods_cursor="커서", mods_open="모드 폴더 열기", mods_reload="새로고침", mods_empty="모드 폴더가 비어 있습니다.",
-        mods_count="스탬프 {stickers} · 아바타 {avatars}", mods_on="켜짐", mods_off="꺼짐",
+        mods_count="스탬프 {stamps} · 아바타 {avatars}", mods_on="켜짐", mods_off="꺼짐",
         mods_by="제작: {author}", mods_bad_images="이미지 {n}개를 읽지 못했습니다",
         mods_restart="변경 사항은 다음에 런처로 게임을 열 때 적용됩니다.",
-        mods_installing="모드 설치 중: 스탬프 {stickers}개, 아바타 {avatars}개…",
+        mods_installing="모드 설치 중: 스탬프 {stamps}개, 아바타 {avatars}개…",
         mods_removed="게임에서 모드를 제거했습니다.", mods_failed="모드를 설치하지 못했습니다 ({err}).",
         mods_download_failed="방의 모드를 내려받지 못했습니다 ({err}).",
         mods_declined="방의 모드를 수락하지 않아 참가하지 않았습니다.",
-        mods_downloading="방의 모드를 내려받는 중: 스탬프 {stickers}개, 아바타 {avatars}개…",
+        mods_downloading="방의 모드를 내려받는 중: 스탬프 {stamps}개, 아바타 {avatars}개…",
         mods_temp_cleared="방의 임시 모드를 삭제했습니다.",
         mods_confirm_title="이 방은 모드를 사용합니다",
-        mods_confirm_text="호스트가 커스텀 스탬프와 아바타를 사용합니다. 참가하려면 내려받아야 하며, 임시 파일이라 나가면 삭제됩니다. 그동안 내 모드는 일시 중지됩니다.",
+        mods_confirm_text="방장이 커스텀 스탬프와 아바타를 사용합니다. 참가하려면 내려받아야 하며, 임시 파일이라 나가면 삭제됩니다. 그동안 내 모드는 일시 중지됩니다.",
         mods_confirm_yes="내려받고 참가", mods_confirm_no="참가 안 함"),
     "zh-CN": dict(
         mods_btn="模组", mods_title="模组",
         mods_desc="添加你自己的表情和头像。它们是新增的栏位，游戏原有的内容永远不会被改动。",
-        mods_how_stickers="把表情图片（PNG、JPG 等）放进模组文件夹里的“stamps”文件夹。它们会加入游戏的表情中。任何尺寸都可以，会自动调整。", mods_how_avatars="把头像图片（PNG、JPG 等）放进模组文件夹里的“avatars”文件夹。它们会加入游戏的头像中，可用作个人资料图片。任何尺寸都可以，会自动调整。",
+        mods_how_stamps="把表情图片（PNG、JPG 等）放进模组文件夹里的“stamps”文件夹。它们会加入游戏的表情中。任何尺寸都可以，会自动调整。", mods_how_avatars="把头像图片（PNG、JPG 等）放进模组文件夹里的“avatars”文件夹。它们会加入游戏的头像中，可用作个人资料图片。任何尺寸都可以，会自动调整。",
         cursor_none="未设置自定义光标", cursor_on="自定义光标：开", cursor_off="自定义光标：关", cursor_desc_on="{size} · 从启动器打开游戏时生效（若游戏已打开，几秒内生效）。额外光标：{extra} 个。", cursor_desc_none="选择一张图片（最好是透明 PNG），它就会成为游戏光标。只有你能看到。需要 BepInEx。", cursor_hot_tip="点击点：尖端（箭头）", cursor_hot_center="点击点：中心（准星）", cursor_hot_custom="点击点：自定义", cursor_pick="选择图片…", cursor_folder="文件夹", cursor_enable="开启", cursor_disable="关闭", cursor_bad_image="无法读取该图片（{err}）。", mods_cursor="光标", mods_open="打开模组文件夹", mods_reload="重新加载", mods_empty="你的模组文件夹是空的。",
-        mods_count="表情 {stickers} · 头像 {avatars}", mods_on="已启用", mods_off="已停用",
+        mods_count="表情 {stamps} · 头像 {avatars}", mods_on="已启用", mods_off="已停用",
         mods_by="作者：{author}", mods_bad_images="有 {n} 张图片无法读取",
         mods_restart="更改会在下次从启动器打开游戏时生效。",
-        mods_installing="正在安装模组：表情 {stickers} 个，头像 {avatars} 个…",
+        mods_installing="正在安装模组：表情 {stamps} 个，头像 {avatars} 个…",
         mods_removed="已从游戏中移除模组。", mods_failed="无法安装模组（{err}）。",
         mods_download_failed="无法下载房间的模组（{err}）。",
         mods_declined="你没有接受房间的模组，因此没有加入。",
-        mods_downloading="正在下载房间的模组：表情 {stickers} 个，头像 {avatars} 个…",
+        mods_downloading="正在下载房间的模组：表情 {stamps} 个，头像 {avatars} 个…",
         mods_temp_cleared="已删除该房间的临时模组。",
         mods_confirm_title="这个房间使用了模组",
         mods_confirm_text="房主使用了自定义表情和头像。要加入就需要下载它们：这些是临时文件，离开后会被删除。在此期间你自己的模组会暂停。",
@@ -754,16 +754,16 @@ _MODS = {
     "zh-TW": dict(
         mods_btn="模組", mods_title="模組",
         mods_desc="加入你自己的貼圖和頭像。它們是新增的欄位，遊戲原有的內容永遠不會被更動。",
-        mods_how_stickers="把貼圖圖片（PNG、JPG 等）放進模組資料夾裡的「stamps」資料夾。它們會加入遊戲的貼圖中。任何尺寸都可以，會自動調整。", mods_how_avatars="把頭像圖片（PNG、JPG 等）放進模組資料夾裡的「avatars」資料夾。它們會加入遊戲的頭像中，可用作個人資料圖片。任何尺寸都可以，會自動調整。",
+        mods_how_stamps="把貼圖圖片（PNG、JPG 等）放進模組資料夾裡的「stamps」資料夾。它們會加入遊戲的貼圖中。任何尺寸都可以，會自動調整。", mods_how_avatars="把頭像圖片（PNG、JPG 等）放進模組資料夾裡的「avatars」資料夾。它們會加入遊戲的頭像中，可用作個人資料圖片。任何尺寸都可以，會自動調整。",
         cursor_none="未設定自訂游標", cursor_on="自訂游標：開", cursor_off="自訂游標：關", cursor_desc_on="{size} · 從啟動器開啟遊戲時生效（若遊戲已開啟，幾秒內生效）。額外游標：{extra} 個。", cursor_desc_none="選擇一張圖片（最好是透明 PNG），它就會成為遊戲游標。只有你看得到。需要 BepInEx。", cursor_hot_tip="點擊點：尖端（箭頭）", cursor_hot_center="點擊點：中心（準星）", cursor_hot_custom="點擊點：自訂", cursor_pick="選擇圖片…", cursor_folder="資料夾", cursor_enable="開啟", cursor_disable="關閉", cursor_bad_image="無法讀取該圖片（{err}）。", mods_cursor="游標", mods_open="開啟模組資料夾", mods_reload="重新載入", mods_empty="你的模組資料夾是空的。",
-        mods_count="貼圖 {stickers} · 頭像 {avatars}", mods_on="已啟用", mods_off="已停用",
+        mods_count="貼圖 {stamps} · 頭像 {avatars}", mods_on="已啟用", mods_off="已停用",
         mods_by="作者：{author}", mods_bad_images="有 {n} 張圖片無法讀取",
         mods_restart="變更會在下次從啟動器開啟遊戲時生效。",
-        mods_installing="正在安裝模組：貼圖 {stickers} 個，頭像 {avatars} 個…",
+        mods_installing="正在安裝模組：貼圖 {stamps} 個，頭像 {avatars} 個…",
         mods_removed="已從遊戲中移除模組。", mods_failed="無法安裝模組（{err}）。",
         mods_download_failed="無法下載房間的模組（{err}）。",
         mods_declined="你沒有接受房間的模組，因此沒有加入。",
-        mods_downloading="正在下載房間的模組：貼圖 {stickers} 個，頭像 {avatars} 個…",
+        mods_downloading="正在下載房間的模組：貼圖 {stamps} 個，頭像 {avatars} 個…",
         mods_temp_cleared="已刪除該房間的暫時模組。",
         mods_confirm_title="這個房間使用了模組",
         mods_confirm_text="房主使用了自訂貼圖和頭像。要加入就需要下載它們：這些是暫時檔案，離開後會被刪除。在此期間你自己的模組會暫停。",
@@ -784,11 +784,11 @@ _TEXT_HINT = {
     "it": "Gli sticker non mostrano nessun messaggio in partita, a meno che tu non gliene dia uno con il pulsante “Messaggi”. Un numero all'inizio del nome del file (01_) serve solo per l'ordine.",
     "de": "Sticker zeigen im Spiel keine Nachricht, außer du gibst ihnen eine über die Schaltfläche „Nachrichten“. Eine Zahl am Anfang des Dateinamens (01_) legt nur die Reihenfolge fest.",
     "pt": "Os emojis não mostram nenhuma mensagem na partida, a menos que você dê uma a eles com o botão “Mensagens”. Um número no início do nome do arquivo (01_) só serve para ordenar.",
-    "ru": "Шаблоны не показывают сообщение в матче, если вы не зададите его кнопкой «Сообщения». Число в начале имени файла (01_) нужно только для порядка.",
-    "ja": "「メッセージ」ボタンで設定しない限り、スタンプは試合中にメッセージを表示しません。ファイル名の先頭の番号（01_）は並び順にだけ使われます。",
+    "ru": "Шаблоны не показывают сообщение в партии, если вы не зададите его кнопкой «Сообщения». Число в начале имени файла (01_) нужно только для порядка.",
+    "ja": "「メッセージ」ボタンで設定しない限り、スタンプは対戦中にメッセージを表示しません。ファイル名の先頭の番号（01_）は並び順にだけ使われます。",
     "ko": "“메시지” 버튼으로 정하지 않으면 스탬프는 게임 중에 메시지를 표시하지 않습니다. 파일 이름 앞의 숫자(01_)는 순서에만 쓰입니다.",
-    "zh-CN": "除非用“消息”按钮设置，表情在对局中不会显示消息。文件名开头的数字（01_）只用于排序。",
-    "zh-TW": "除非用「訊息」按鈕設定，貼圖在對局中不會顯示訊息。檔名開頭的數字（01_）只用於排序。",
+    "zh-CN": "除非用“消息”按钮设置，表情在对战中不会显示消息。文件名开头的数字（01_）只用于排序。",
+    "zh-TW": "除非用「訊息」按鈕設定，貼圖在對戰中不會顯示訊息。檔名開頭的數字（01_）只用於排序。",
 }
 for _l, _v in _TEXT_HINT.items():
     S[_l]["mods_text_hint"] = _v
@@ -829,49 +829,49 @@ _BEP = {
                bep_enable="Aktivieren", bep_disable="BepInEx entfernen", bep_installing="BepInEx wird heruntergeladen… {pct}%", bep_installed="Hot Reload aktiviert.",
                bep_removed="BepInEx entfernt: Das Spiel ist wieder wie vorher.", bep_download_failed="BepInEx konnte nicht heruntergeladen werden ({err}).",
                bep_no_plugin="Dieser Launcher enthält das Mod-Plugin nicht.", bep_busy="Schließe zuerst das Spiel.",
-               mods_live_restart="Hot Reload ist an: Änderungen erscheinen von selbst im Spiel (im Match erst zurück im Menü).",
+               mods_live_restart="Hot Reload ist an: Änderungen erscheinen von selbst im Spiel (in einem Spiel erst zurück im Menü).",
                mods_live_updated="Mods im Spiel aktualisiert.", mods_host_changed="Der Host hat seine Mods geändert: Starte das Spiel neu, um sie zu sehen (oder aktiviere Hot Reload)."),
-    "pt": dict(bep_title="Recarga instantânea", bep_desc="BepInEx é um carregador de mods que mostra as mudanças sem reiniciar o jogo e ativa o cursor próprio, os modelos 3D e os cenários personalizados. O lançador o baixa para você (34 MB); você pode removê-lo quando quiser.",
+    "pt": dict(bep_title="Recarga instantânea", bep_desc="BepInEx é um carregador de mods que mostra as mudanças sem reiniciar o jogo e ativa o cursor próprio, os modelos 3D e os cenários personalizados. O launcher o baixa para você (34 MB); você pode removê-lo quando quiser.",
                bep_status_off="Desativada", bep_status_on="Ativada", bep_status_first="Ativada · a próxima abertura do jogo leva cerca de um minuto (só na primeira vez)",
                bep_enable="Ativar", bep_disable="Remover BepInEx", bep_installing="Baixando o BepInEx… {pct}%", bep_installed="Recarga instantânea ativada.",
                bep_removed="BepInEx removido: o jogo voltou ao normal.", bep_download_failed="Não foi possível baixar o BepInEx ({err}).",
                bep_no_plugin="Este launcher não inclui o plugin de mods.", bep_busy="Feche o jogo primeiro.",
                mods_live_restart="Recarga instantânea ativada: as mudanças aparecem sozinhas no jogo (numa partida, ao voltar ao menu).",
-               mods_live_updated="Mods atualizados no jogo.", mods_host_changed="O anfitrião mudou os mods: reabra o jogo para vê-los (ou ative a recarga instantânea)."),
+               mods_live_updated="Mods atualizados no jogo.", mods_host_changed="O host mudou os mods: reabra o jogo para vê-los (ou ative a recarga instantânea)."),
     "ru": dict(bep_title="Горячая перезагрузка", bep_desc="BepInEx — загрузчик модов: изменения появляются без перезапуска игры, а также работают свой курсор, 3D-модели и свои сценарии. Лаунчер скачает его сам (34 МБ); удалить его можно в любой момент.",
                bep_status_off="Выкл.", bep_status_on="Вкл.", bep_status_first="Вкл. · следующий запуск игры займёт около минуты (только в первый раз)",
                bep_enable="Включить", bep_disable="Удалить BepInEx", bep_installing="Скачивание BepInEx… {pct}%", bep_installed="Горячая перезагрузка включена.",
                bep_removed="BepInEx удалён: игра снова как обычно.", bep_download_failed="Не удалось скачать BepInEx ({err}).",
                bep_no_plugin="В этом лаунчере нет плагина модов.", bep_busy="Сначала закройте игру.",
-               mods_live_restart="Горячая перезагрузка включена: изменения появляются в игре сами (во время матча — после возврата в меню).",
-               mods_live_updated="Моды в игре обновлены.", mods_host_changed="Хост изменил моды: перезапустите игру, чтобы их увидеть (или включите горячую перезагрузку)."),
+               mods_live_restart="Горячая перезагрузка включена: изменения появляются в игре сами (во время партии — после возврата в меню).",
+               mods_live_updated="Моды в игре обновлены.", mods_host_changed="Организатор изменил моды: перезапустите игру, чтобы их увидеть (или включите горячую перезагрузку)."),
     "ja": dict(bep_title="ホットリロード", bep_desc="BepInExはMODローダーです。ゲームを再起動せずにMODの変更が反映され、カスタムカーソル・3Dモデル・カスタムステージが使えます。ランチャーが自動でダウンロードします（34 MB）。いつでも削除できます。",
                bep_status_off="オフ", bep_status_on="オン", bep_status_first="オン · 次回のゲーム起動は1分ほどかかります（初回のみ）",
                bep_enable="オンにする", bep_disable="BepInExを削除", bep_installing="BepInExをダウンロード中… {pct}%", bep_installed="ホットリロードをオンにしました。",
                bep_removed="BepInExを削除しました。ゲームは元どおりです。", bep_download_failed="BepInExをダウンロードできませんでした（{err}）。",
                bep_no_plugin="このランチャーにはMODプラグインが含まれていません。", bep_busy="先にゲームを閉じてください。",
-               mods_live_restart="ホットリロードがオンです：変更は自動でゲームに反映されます（試合中はメニューに戻ったとき）。",
-               mods_live_updated="ゲーム内のMODを更新しました。", mods_host_changed="ホストがMODを変更しました。見るにはゲームを再起動してください（またはホットリロードをオンに）。"),
+               mods_live_restart="ホットリロードがオンです：変更は自動でゲームに反映されます（対戦中はメニューに戻ったとき）。",
+               mods_live_updated="ゲーム内のMODを更新しました。", mods_host_changed="オーナーがMODを変更しました。見るにはゲームを再起動してください（またはホットリロードをオンに）。"),
     "ko": dict(bep_title="실시간 반영", bep_desc="BepInEx는 모드 로더로, 게임을 다시 시작하지 않아도 변경 사항이 반영되고 사용자 커서·3D 모델·커스텀 스테이지를 쓸 수 있습니다. 런처가 대신 내려받으며(34 MB), 언제든지 제거할 수 있습니다.",
                bep_status_off="꺼짐", bep_status_on="켜짐", bep_status_first="켜짐 · 다음 게임 실행은 1분 정도 걸립니다(처음 한 번만)",
                bep_enable="켜기", bep_disable="BepInEx 제거", bep_installing="BepInEx 내려받는 중… {pct}%", bep_installed="실시간 반영을 켰습니다.",
                bep_removed="BepInEx를 제거했습니다. 게임이 원래대로 돌아왔습니다.", bep_download_failed="BepInEx를 내려받지 못했습니다 ({err}).",
                bep_no_plugin="이 런처에는 모드 플러그인이 없습니다.", bep_busy="먼저 게임을 닫으세요.",
                mods_live_restart="실시간 반영이 켜져 있습니다: 변경 사항이 게임에 자동으로 나타납니다(게임 중이면 메뉴로 돌아갈 때).",
-               mods_live_updated="게임의 모드를 업데이트했습니다.", mods_host_changed="호스트가 모드를 바꿨습니다: 보려면 게임을 다시 여세요(또는 실시간 반영을 켜세요)."),
+               mods_live_updated="게임의 모드를 업데이트했습니다.", mods_host_changed="방장이 모드를 바꿨습니다: 보려면 게임을 다시 여세요(또는 실시간 반영을 켜세요)."),
     "zh-CN": dict(bep_title="热重载", bep_desc="BepInEx 是模组加载器：无需重启游戏即可看到模组更改，并支持自定义光标、3D 模型和自定义场景。启动器会自动下载（34 MB），可随时移除。",
                bep_status_off="未开启", bep_status_on="已开启", bep_status_first="已开启 · 下次启动游戏大约需要一分钟（仅第一次）",
                bep_enable="开启", bep_disable="移除 BepInEx", bep_installing="正在下载 BepInEx… {pct}%", bep_installed="已开启热重载。",
                bep_removed="已移除 BepInEx：游戏恢复原样。", bep_download_failed="无法下载 BepInEx（{err}）。",
                bep_no_plugin="此启动器未包含模组插件。", bep_busy="请先关闭游戏。",
-               mods_live_restart="已开启热重载：修改会自动出现在游戏中（对局中则在回到菜单时）。",
+               mods_live_restart="已开启热重载：修改会自动出现在游戏中（对战中则在回到菜单时）。",
                mods_live_updated="游戏中的模组已更新。", mods_host_changed="房主更改了模组：重新打开游戏即可看到（或开启热重载）。"),
     "zh-TW": dict(bep_title="熱重載", bep_desc="BepInEx 是模組載入器：無需重啟遊戲即可看到模組變更，並支援自訂游標、3D 模型和自訂場景。啟動器會自動下載（34 MB），可隨時移除。",
                bep_status_off="未開啟", bep_status_on="已開啟", bep_status_first="已開啟 · 下次啟動遊戲大約需要一分鐘（僅第一次）",
                bep_enable="開啟", bep_disable="移除 BepInEx", bep_installing="正在下載 BepInEx… {pct}%", bep_installed="已開啟熱重載。",
                bep_removed="已移除 BepInEx：遊戲恢復原樣。", bep_download_failed="無法下載 BepInEx（{err}）。",
                bep_no_plugin="此啟動器未包含模組外掛。", bep_busy="請先關閉遊戲。",
-               mods_live_restart="已開啟熱重載：修改會自動出現在遊戲中（對局中則在回到選單時）。",
+               mods_live_restart="已開啟熱重載：修改會自動出現在遊戲中（對戰中則在回到選單時）。",
                mods_live_updated="遊戲中的模組已更新。", mods_host_changed="房主變更了模組：重新開啟遊戲即可看到（或開啟熱重載）。"),
 }
 for _l, _d in _BEP.items():
@@ -906,7 +906,7 @@ _BEP_AUTO = {
                bep_setup="BepInEx wird eingerichtet…"),
     "pt": dict(bep_installing_log="Instalando o BepInEx, o carregador de mods (download de 34 MB, só na primeira vez)…",
                bep_ready_log="BepInEx instalado. A próxima abertura do jogo leva cerca de um minuto (só na primeira vez).",
-               bep_failed_log="{err} Você pode jogar sem ele mesmo assim; o lançador vai tentar de novo da próxima vez.",
+               bep_failed_log="{err} Você pode jogar sem ele mesmo assim; o launcher vai tentar de novo da próxima vez.",
                bep_wait="Aguardando o BepInEx terminar de instalar…",
                bep_setup="Preparando o BepInEx…"),
     "ru": dict(bep_installing_log="Установка BepInEx, загрузчика модов (загрузка 34 МБ, только в первый раз)…",
@@ -945,18 +945,18 @@ _TXT = {
     "it": ("Messaggi", "Messaggi degli sticker", "Ciò che compare in partita quando invii ogni sticker. Puoi usare qualsiasi carattere: ¿?¡!:\"*… Se lo lasci vuoto, non compare nessun messaggio.", "Salvato"),
     "de": ("Nachrichten", "Sticker-Nachrichten", "Was im Spiel erscheint, wenn du den Sticker sendest. Alle Zeichen sind erlaubt: ¿?¡!:\"*… Leer lassen, damit keine Nachricht erscheint.", "Gespeichert"),
     "pt": ("Mensagens", "Mensagens dos emojis", "O que aparece na partida ao enviar cada emoji. Você pode usar qualquer caractere: ¿?¡!:\"*… Deixe vazio para não mostrar nenhuma mensagem.", "Salvo"),
-    "ru": ("Сообщения", "Сообщения шаблонов", "Что появляется в матче, когда вы отправляете шаблон. Можно использовать любые символы: ¿?¡!:\"*… Оставьте пустым, чтобы сообщения не было.", "Сохранено"),
-    "ja": ("メッセージ", "スタンプのメッセージ", "スタンプを送ったときに試合中に表示される文です。どんな文字でも使えます：？！：\"*… 空欄にするとメッセージは表示されません。", "保存しました"),
+    "ru": ("Сообщения", "Сообщения шаблонов", "Что появляется в партии, когда вы отправляете шаблон. Можно использовать любые символы: ¿?¡!:\"*… Оставьте пустым, чтобы сообщения не было.", "Сохранено"),
+    "ja": ("メッセージ", "スタンプのメッセージ", "スタンプを送ったときに対戦中に表示される文です。どんな文字でも使えます：？！：\"*… 空欄にするとメッセージは表示されません。", "保存しました"),
     "ko": ("메시지", "스탬프 메시지", "스탬프를 보낼 때 게임에 표시되는 문구입니다. 어떤 문자든 쓸 수 있습니다: ?!:\"*… 비워 두면 메시지가 표시되지 않습니다.", "저장했습니다"),
-    "zh-CN": ("消息", "表情消息", "发送每个表情时在对局中显示的文字。可以使用任何字符：？！：\"*… 留空则不显示消息。", "已保存"),
-    "zh-TW": ("訊息", "貼圖訊息", "傳送每個貼圖時在對局中顯示的文字。可以使用任何字元：？！：\"*… 留空則不顯示訊息。", "已儲存"),
+    "zh-CN": ("消息", "表情消息", "发送每个表情时在对战中显示的文字。可以使用任何字符：？！：\"*… 留空则不显示消息。", "已保存"),
+    "zh-TW": ("訊息", "貼圖訊息", "傳送每個貼圖時在對戰中顯示的文字。可以使用任何字元：？！：\"*… 留空則不顯示訊息。", "已儲存"),
 }
 for _l, (_b, _ti, _d, _s) in _TXT.items():
     S[_l].update(mods_texts_btn=_b, mods_texts_title=_ti, mods_texts_desc=_d, mods_text_saved=_s)
 
-# Which game sticker each mod sticker is equivalent to (so the AIs reply to it)
+# Which game stamp each mod stamp is equivalent to (so the AIs reply to it)
 _MEANS = {
-    "en": ("The picture on the right of each stamp says which game stamp it counts as, so the AIs can reply to it. Leave it empty and they won't reply.", "Counts as…", "None"),
+    "en": ("The image on the right of each stamp says which game stamp it counts as, so the AIs can reply to it. Leave it empty and they won't reply.", "Counts as…", "None"),
     "es": ("La imagen a la derecha de cada sticker dice a qué sticker del juego equivale, para que las IA puedan contestarle. Si la dejas vacía, no le contestan.", "Equivale a…", "Ninguno"),
     "fr": ("L'image à droite de chaque sticker indique à quel sticker du jeu il correspond, pour que les IA puissent y répondre. Laissez-la vide et elles n'y répondront pas.", "Correspond à…", "Aucun"),
     "it": ("L'immagine a destra di ogni sticker indica a quale sticker del gioco corrisponde, così le IA possono rispondergli. Se la lasci vuota, non rispondono.", "Corrisponde a…", "Nessuno"),
@@ -1047,55 +1047,55 @@ _OFFER = {
     "pt": dict(mods_offer_title="{player} traz mods",
                mods_offer_text="{player} quer usar seus próprios emojis e avatares na sua sala. Se você baixá-los, todos na sala vão vê-los; são temporários e apagados quando a sala fecha.",
                mods_offer_yes="Baixar", mods_offer_no="Não, obrigado",
-               mods_offer_sent="Seus mods foram enviados ao anfitrião: se ele aceitar, todos vão vê-los.",
-               mods_offer_waiting="Aguardando a resposta do anfitrião antes de abrir o jogo (até um minuto)…",
-               mods_offer_ok="✓ O anfitrião aceitou seus mods: você vai vê-los na sala.",
-               mods_offer_timeout="O anfitrião não respondeu a tempo: você entra com os mods da sala. Se ele aceitar depois, seus emojis vão aparecer, mas talvez você precise colocá-los de novo na sua roda.",
-               host_left_win="O anfitrião sumiu no meio da partida: conta como vitória para você (+{points} pontos).",
+               mods_offer_sent="Seus mods foram enviados ao host: se ele aceitar, todos vão vê-los.",
+               mods_offer_waiting="Aguardando a resposta do host antes de abrir o jogo (até um minuto)…",
+               mods_offer_ok="✓ O host aceitou seus mods: você vai vê-los na sala.",
+               mods_offer_timeout="O host não respondeu a tempo: você entra com os mods da sala. Se ele aceitar depois, seus emojis vão aparecer, mas talvez você precise colocá-los de novo na sua roda.",
+               host_left_win="O host sumiu no meio da partida: conta como vitória para você (+{points} pontos).",
                mods_offer_accepted="Mods de {player} adicionados à sala.",
                mods_offer_need_live="{player} traz mods: ative a recarga instantânea (janela Mods) para usá-los na sua sala.",
-               mods_confirm_text="O anfitrião usa emojis e avatares personalizados. Para entrar, você precisa baixá-los: são temporários e apagados quando você sai. Seus mods são oferecidos ao anfitrião: se ele aceitar, todos vão vê-los."),
+               mods_confirm_text="O host usa emojis e avatares personalizados. Para entrar, você precisa baixá-los: são temporários e apagados quando você sai. Seus mods são oferecidos ao host: se ele aceitar, todos vão vê-los."),
     "ru": dict(mods_offer_title="{player} принёс моды",
                mods_offer_text="{player} хочет использовать свои шаблоны и аватары в вашей комнате. Если вы их скачаете, их увидят все в комнате; они временные и удаляются при закрытии комнаты.",
                mods_offer_yes="Скачать", mods_offer_no="Нет, спасибо",
-               mods_offer_sent="Ваши моды отправлены хосту: если он их примет, их увидят все.",
-               mods_offer_waiting="Ждём ответа хоста перед запуском игры (до минуты)…",
-               mods_offer_ok="✓ Хост принял ваши моды: вы увидите их в комнате.",
-               mods_offer_timeout="Хост не ответил вовремя: вы входите с модами комнаты. Если он примет их позже, ваши шаблоны появятся, но, возможно, их придётся снова поставить в колесо.",
-               host_left_win="Хост пропал посреди матча: это засчитывается вам как победа (+{points} очков).",
+               mods_offer_sent="Ваши моды отправлены организатору: если он их примет, их увидят все.",
+               mods_offer_waiting="Ждём ответа организатора перед запуском игры (до минуты)…",
+               mods_offer_ok="✓ Организатор принял ваши моды: вы увидите их в комнате.",
+               mods_offer_timeout="Организатор не ответил вовремя: вы входите с модами комнаты. Если он примет их позже, ваши шаблоны появятся, но, возможно, их придётся снова поставить в колесо.",
+               host_left_win="Организатор пропал посреди партии: это засчитывается вам как победа (+{points} очков).",
                mods_offer_accepted="Моды игрока {player} добавлены в комнату.",
                mods_offer_need_live="{player} принёс моды: включите горячую перезагрузку (окно модов), чтобы использовать их в своей комнате.",
-               mods_confirm_text="Хост использует свои шаблоны и аватары. Чтобы присоединиться, их нужно скачать: они временные и удаляются, когда вы выходите. Ваши моды предлагаются хосту: если он их примет, их увидят все."),
+               mods_confirm_text="Организатор использует свои шаблоны и аватары. Чтобы присоединиться, их нужно скачать: они временные и удаляются, когда вы выходите. Ваши моды предлагаются организатору: если он их примет, их увидят все."),
     "ja": dict(mods_offer_title="{player} がMODを持っています",
                mods_offer_text="{player} が自分のスタンプとアバターをあなたのルームで使いたがっています。ダウンロードするとルームの全員に表示されます。一時的なもので、ルームを閉じると削除されます。",
                mods_offer_yes="ダウンロード", mods_offer_no="いいえ",
-               mods_offer_sent="あなたのMODをホストに送りました。承認されると全員に表示されます。",
-               mods_offer_waiting="ゲームを開く前にホストの返事を待っています（最大1分）…",
-               mods_offer_ok="✓ ホストがあなたのMODを承認しました。ルームで表示されます。",
-               mods_offer_timeout="ホストが時間内に応答しませんでした。ルームのMODで参加します。後で承認されるとスタンプが表示されますが、ホイールに付け直す必要があるかもしれません。",
-               host_left_win="試合中にホストがいなくなりました。あなたの勝利になります（+{points}ポイント）。",
+               mods_offer_sent="あなたのMODをオーナーに送りました。承認されると全員に表示されます。",
+               mods_offer_waiting="ゲームを開く前にオーナーの返事を待っています（最大1分）…",
+               mods_offer_ok="✓ オーナーがあなたのMODを承認しました。ルームで表示されます。",
+               mods_offer_timeout="オーナーが時間内に応答しませんでした。ルームのMODで参加します。後で承認されるとスタンプが表示されますが、ホイールに付け直す必要があるかもしれません。",
+               host_left_win="対戦中にオーナーがいなくなりました。あなたの勝利になります（+{points}ポイント）。",
                mods_offer_accepted="{player} のMODをルームに追加しました。",
                mods_offer_need_live="{player} がMODを持っています。ルームで使うにはホットリロード（MODウィンドウ）をオンにしてください。",
-               mods_confirm_text="ホストはオリジナルのスタンプとアバターを使用しています。参加するにはダウンロードが必要です。これらは一時的なもので、退出すると削除されます。あなたのMODはホストに提案され、承認されると全員に表示されます。"),
+               mods_confirm_text="オーナーはオリジナルのスタンプとアバターを使用しています。参加するにはダウンロードが必要です。これらは一時的なもので、退出すると削除されます。あなたのMODはオーナーに提案され、承認されると全員に表示されます。"),
     "ko": dict(mods_offer_title="{player} 님이 모드를 가져왔습니다",
                mods_offer_text="{player} 님이 자신의 스탬프와 아바타를 내 방에서 쓰고 싶어 합니다. 내려받으면 방의 모두에게 보이며, 임시 파일이라 방을 닫으면 삭제됩니다.",
                mods_offer_yes="내려받기", mods_offer_no="괜찮습니다",
-               mods_offer_sent="내 모드를 호스트에게 보냈습니다: 수락하면 모두에게 보입니다.",
-               mods_offer_waiting="게임을 열기 전에 호스트의 응답을 기다리는 중입니다(최대 1분)…",
-               mods_offer_ok="✓ 호스트가 내 모드를 수락했습니다: 방에서 보입니다.",
-               mods_offer_timeout="호스트가 제시간에 응답하지 않았습니다: 방의 모드로 입장합니다. 나중에 수락되면 스티커가 나타나지만 휠에 다시 넣어야 할 수 있습니다.",
-               host_left_win="경기 도중 호스트가 사라졌습니다: 당신의 승리로 기록됩니다 (+{points}점).",
+               mods_offer_sent="내 모드를 방장에게 보냈습니다: 수락하면 모두에게 보입니다.",
+               mods_offer_waiting="게임을 열기 전에 방장의 응답을 기다리는 중입니다(최대 1분)…",
+               mods_offer_ok="✓ 방장이 내 모드를 수락했습니다: 방에서 보입니다.",
+               mods_offer_timeout="방장이 제시간에 응답하지 않았습니다: 방의 모드로 입장합니다. 나중에 수락되면 스탬프가 나타나지만 휠에 다시 넣어야 할 수 있습니다.",
+               host_left_win="대전 도중 방장이 사라졌습니다: 당신의 승리로 기록됩니다 (+{points}포인트).",
                mods_offer_accepted="{player} 님의 모드를 방에 추가했습니다.",
                mods_offer_need_live="{player} 님이 모드를 가져왔습니다: 내 방에서 쓰려면 실시간 반영(모드 창)을 켜세요.",
-               mods_confirm_text="호스트가 커스텀 스탬프와 아바타를 사용합니다. 참가하려면 내려받아야 하며, 임시 파일이라 나가면 삭제됩니다. 내 모드는 호스트에게 제안되며, 수락하면 모두에게 보입니다."),
+               mods_confirm_text="방장이 커스텀 스탬프와 아바타를 사용합니다. 참가하려면 내려받아야 하며, 임시 파일이라 나가면 삭제됩니다. 내 모드는 방장에게 제안되며, 수락하면 모두에게 보입니다."),
     "zh-CN": dict(mods_offer_title="{player} 带来了模组",
                mods_offer_text="{player} 想在你的房间里使用自己的表情和头像。下载后房间里的所有人都能看到；它们是临时的，房间关闭时会被删除。",
                mods_offer_yes="下载", mods_offer_no="不用了",
                mods_offer_sent="你的模组已发送给房主：如果对方接受，所有人都能看到。",
                mods_offer_waiting="打开游戏前正在等待房主回复（最多一分钟）…",
                mods_offer_ok="✓ 房主接受了你的模组：你会在房间里看到它们。",
-               mods_offer_timeout="房主没有及时回复：你将使用房间的模组加入。如果对方之后接受，你的贴纸会出现，但可能需要重新放到轮盘上。",
-               host_left_win="房主在对局中途消失了：算作你获胜（+{points} 分）。",
+               mods_offer_timeout="房主没有及时回复：你将使用房间的模组加入。如果对方之后接受，你的表情会出现，但可能需要重新放到轮盘上。",
+               host_left_win="房主在对战中途消失了：算作你获胜（+{points} 积分）。",
                mods_offer_accepted="已将 {player} 的模组加入房间。",
                mods_offer_need_live="{player} 带来了模组：开启热重载（模组窗口）即可在你的房间中使用。",
                mods_confirm_text="房主使用了自定义表情和头像。要加入就需要下载它们：这些是临时文件，离开后会被删除。你的模组会提供给房主：如果对方接受，所有人都能看到。"),
@@ -1106,7 +1106,7 @@ _OFFER = {
                mods_offer_waiting="開啟遊戲前正在等待房主回覆（最多一分鐘）…",
                mods_offer_ok="✓ 房主接受了你的模組：你會在房間裡看到它們。",
                mods_offer_timeout="房主沒有及時回覆：你將使用房間的模組加入。如果對方之後接受，你的貼圖會出現，但可能需要重新放到輪盤上。",
-               host_left_win="房主在對局中途消失了：算作你獲勝（+{points} 分）。",
+               host_left_win="房主在對戰中途消失了：算作你獲勝（+{points} 點）。",
                mods_offer_accepted="已將 {player} 的模組加入房間。",
                mods_offer_need_live="{player} 帶來了模組：開啟熱重載（模組視窗）即可在你的房間中使用。",
                mods_confirm_text="房主使用了自訂貼圖和頭像。要加入就需要下載它們：這些是暫時檔案，離開後會被刪除。你的模組會提供給房主：如果對方接受，所有人都能看到。"),
@@ -1117,7 +1117,7 @@ for _l, _d in _OFFER.items():
 # --- host: what to do with the guests' mods (ask or always accept) -------------
 _GUEST = {
     "en": dict(guest_mods_title="Guests' mods", guest_mods_ask="Ask me", guest_mods_always="Always accept",
-               guest_mods_desc="For when you host and someone joins with their own stamps or avatars. You're asked in the game and in the launcher; with \"Always accept\" they're added right away.",
+               guest_mods_desc="For when you host and someone joins with their own stamps or avatars. You're asked in the game and in the launcher; with “Always accept” they're added right away.",
                mods_offer_always="Always accept", mods_offer_auto="{player}'s mods were added to the room (you always accept them)."),
     "es": dict(guest_mods_title="Mods de los invitados", guest_mods_ask="Preguntarme", guest_mods_always="Aceptar siempre",
                guest_mods_desc="Cuando hosteas y alguien entra con sus propios stickers o avatares. Se te pregunta en el juego y en el lanzador; con «Aceptar siempre» se añaden sin preguntar.",
@@ -1126,7 +1126,7 @@ _GUEST = {
                guest_mods_desc="Quand vous hébergez et que quelqu'un rejoint avec ses propres stickers ou avatars. On vous le demande dans le jeu et dans le lanceur ; avec « Toujours accepter » ils sont ajoutés directement.",
                mods_offer_always="Toujours accepter", mods_offer_auto="Mods de {player} ajoutés au salon (vous les acceptez toujours)."),
     "it": dict(guest_mods_title="Mod degli ospiti", guest_mods_ask="Chiedimelo", guest_mods_always="Accetta sempre",
-               guest_mods_desc="Quando ospiti e qualcuno entra con i propri sticker o avatar. Ti viene chiesto nel gioco e nel launcher; con «Accetta sempre» vengono aggiunti subito.",
+               guest_mods_desc="Quando sei l'host e qualcuno entra con i propri sticker o avatar. Ti viene chiesto nel gioco e nel launcher; con «Accetta sempre» vengono aggiunti subito.",
                mods_offer_always="Accetta sempre", mods_offer_auto="Mod di {player} aggiunti alla stanza (li accetti sempre)."),
     "de": dict(guest_mods_title="Mods der Gäste", guest_mods_ask="Nachfragen", guest_mods_always="Immer annehmen",
                guest_mods_desc="Wenn du hostest und jemand mit eigenen Stickern oder Avataren beitritt. Du wirst im Spiel und im Launcher gefragt; mit „Immer annehmen“ werden sie direkt hinzugefügt.",
@@ -1135,13 +1135,13 @@ _GUEST = {
                guest_mods_desc="Quando você hospeda e alguém entra com emojis ou avatares próprios. Você é perguntado no jogo e no launcher; com \"Aceitar sempre\" eles são adicionados na hora.",
                mods_offer_always="Aceitar sempre", mods_offer_auto="Mods de {player} adicionados à sala (você sempre aceita)."),
     "ru": dict(guest_mods_title="Моды гостей", guest_mods_ask="Спрашивать", guest_mods_always="Всегда принимать",
-               guest_mods_desc="Когда вы хост и кто-то заходит со своими шаблонами или аватарами. Вопрос появится в игре и в лаунчере; с «Всегда принимать» они добавляются сразу.",
+               guest_mods_desc="Когда вы организатор и кто-то заходит со своими шаблонами или аватарами. Вопрос появится в игре и в лаунчере; с «Всегда принимать» они добавляются сразу.",
                mods_offer_always="Всегда принимать", mods_offer_auto="Моды {player} добавлены в комнату (вы всегда их принимаете)."),
     "ja": dict(guest_mods_title="ゲストのMOD", guest_mods_ask="毎回確認", guest_mods_always="常に受け入れる",
-               guest_mods_desc="ホスト中に誰かが自分のスタンプやアバターを持って参加したとき。ゲーム内とランチャーで確認されます。「常に受け入れる」ならすぐに追加されます。",
+               guest_mods_desc="あなたがオーナーのとき、誰かが自分のスタンプやアバターを持って参加したとき。ゲーム内とランチャーで確認されます。「常に受け入れる」ならすぐに追加されます。",
                mods_offer_always="常に受け入れる", mods_offer_auto="{player} のMODをルームに追加しました（常に受け入れる設定）。"),
     "ko": dict(guest_mods_title="게스트 모드", guest_mods_ask="매번 묻기", guest_mods_always="항상 수락",
-               guest_mods_desc="호스트 중 누군가 자신의 스탬프나 아바타를 가지고 들어올 때입니다. 게임과 런처에서 물어보며, '항상 수락'이면 바로 추가됩니다.",
+               guest_mods_desc="내가 방장일 때 누군가 자신의 스탬프나 아바타를 가지고 들어올 때입니다. 게임과 런처에서 물어보며, '항상 수락'이면 바로 추가됩니다.",
                mods_offer_always="항상 수락", mods_offer_auto="{player} 님의 모드를 방에 추가했습니다(항상 수락)."),
     "zh-CN": dict(guest_mods_title="访客的模组", guest_mods_ask="每次询问", guest_mods_always="总是接受",
                guest_mods_desc="当你做房主、有人带着自己的表情或头像加入时。会在游戏内和启动器中询问你；选择“总是接受”则直接加入。",
@@ -1155,39 +1155,39 @@ for _l, _d in _GUEST.items():
 
 # mods window with tabs
 _MODTABS = {
-    "en": dict(mods_tab_general="Settings", mods_tab_stickers="Stamps", mods_tab_avatars="Avatars",
-               mods_none_stickers="You don't have any stamps yet.", mods_none_avatars="You don't have any avatars yet.",
-               mods_n_stickers="{n} stamps", mods_n_avatars="{n} avatars", mods_tab_images="Stamps & avatars"),
-    "es": dict(mods_tab_general="Ajustes", mods_tab_stickers="Stickers", mods_tab_avatars="Avatares",
-               mods_none_stickers="Todavía no tienes stickers.", mods_none_avatars="Todavía no tienes avatares.",
-               mods_n_stickers="{n} stickers", mods_n_avatars="{n} avatares", mods_tab_images="Stickers y avatares"),
-    "fr": dict(mods_tab_general="Paramètres", mods_tab_stickers="Stickers", mods_tab_avatars="Avatars",
-               mods_none_stickers="Vous n'avez encore aucun sticker.", mods_none_avatars="Vous n'avez encore aucun avatar.",
-               mods_n_stickers="{n} stickers", mods_n_avatars="{n} avatars", mods_tab_images="Stickers et avatars"),
-    "it": dict(mods_tab_general="Impostazioni", mods_tab_stickers="Sticker", mods_tab_avatars="Avatar",
-               mods_none_stickers="Non hai ancora nessuno sticker.", mods_none_avatars="Non hai ancora nessun avatar.",
-               mods_n_stickers="{n} sticker", mods_n_avatars="{n} avatar", mods_tab_images="Sticker e avatar"),
-    "de": dict(mods_tab_general="Einstellungen", mods_tab_stickers="Sticker", mods_tab_avatars="Avatare",
-               mods_none_stickers="Du hast noch keine Sticker.", mods_none_avatars="Du hast noch keine Avatare.",
-               mods_n_stickers="{n} Sticker", mods_n_avatars="{n} Avatare", mods_tab_images="Sticker & Avatare"),
-    "pt": dict(mods_tab_general="Configurações", mods_tab_stickers="Emojis", mods_tab_avatars="Avatares",
-               mods_none_stickers="Você ainda não tem emojis.", mods_none_avatars="Você ainda não tem avatares.",
-               mods_n_stickers="{n} emojis", mods_n_avatars="{n} avatares", mods_tab_images="Emojis e avatares"),
-    "ru": dict(mods_tab_general="Настройки", mods_tab_stickers="Шаблоны", mods_tab_avatars="Аватары",
-               mods_none_stickers="У вас пока нет шаблонов.", mods_none_avatars="У вас пока нет аватаров.",
-               mods_n_stickers="Шаблоны: {n}", mods_n_avatars="Аватары: {n}", mods_tab_images="Шаблоны и аватары"),
-    "ja": dict(mods_tab_general="設定", mods_tab_stickers="スタンプ", mods_tab_avatars="アバター",
-               mods_none_stickers="スタンプはまだありません。", mods_none_avatars="アバターはまだありません。",
-               mods_n_stickers="スタンプ {n}", mods_n_avatars="アバター {n}", mods_tab_images="スタンプとアバター"),
-    "ko": dict(mods_tab_general="설정", mods_tab_stickers="스탬프", mods_tab_avatars="아바타",
-               mods_none_stickers="아직 스탬프가 없습니다.", mods_none_avatars="아직 아바타가 없습니다.",
-               mods_n_stickers="스탬프 {n}", mods_n_avatars="아바타 {n}", mods_tab_images="스탬프와 아바타"),
-    "zh-CN": dict(mods_tab_general="设置", mods_tab_stickers="表情", mods_tab_avatars="头像",
-               mods_none_stickers="你还没有表情。", mods_none_avatars="你还没有头像。",
-               mods_n_stickers="表情 {n}", mods_n_avatars="头像 {n}", mods_tab_images="表情与头像"),
-    "zh-TW": dict(mods_tab_general="設定", mods_tab_stickers="貼圖", mods_tab_avatars="頭像",
-               mods_none_stickers="你還沒有貼圖。", mods_none_avatars="你還沒有頭像。",
-               mods_n_stickers="貼圖 {n}", mods_n_avatars="頭像 {n}", mods_tab_images="貼圖與頭像"),
+    "en": dict(mods_tab_general="Settings", mods_tab_stamps="Stamps", mods_tab_avatars="Avatars",
+               mods_none_stamps="You don't have any stamps yet.", mods_none_avatars="You don't have any avatars yet.",
+               mods_n_stamps="{n} stamps", mods_n_avatars="{n} avatars", mods_tab_images="Stamps & avatars"),
+    "es": dict(mods_tab_general="Ajustes", mods_tab_stamps="Stickers", mods_tab_avatars="Avatares",
+               mods_none_stamps="Todavía no tienes stickers.", mods_none_avatars="Todavía no tienes avatares.",
+               mods_n_stamps="{n} stickers", mods_n_avatars="{n} avatares", mods_tab_images="Stickers y avatares"),
+    "fr": dict(mods_tab_general="Paramètres", mods_tab_stamps="Stickers", mods_tab_avatars="Avatars",
+               mods_none_stamps="Vous n'avez encore aucun sticker.", mods_none_avatars="Vous n'avez encore aucun avatar.",
+               mods_n_stamps="{n} stickers", mods_n_avatars="{n} avatars", mods_tab_images="Stickers et avatars"),
+    "it": dict(mods_tab_general="Impostazioni", mods_tab_stamps="Sticker", mods_tab_avatars="Avatar",
+               mods_none_stamps="Non hai ancora nessuno sticker.", mods_none_avatars="Non hai ancora nessun avatar.",
+               mods_n_stamps="{n} sticker", mods_n_avatars="{n} avatar", mods_tab_images="Sticker e avatar"),
+    "de": dict(mods_tab_general="Einstellungen", mods_tab_stamps="Sticker", mods_tab_avatars="Avatare",
+               mods_none_stamps="Du hast noch keine Sticker.", mods_none_avatars="Du hast noch keine Avatare.",
+               mods_n_stamps="{n} Sticker", mods_n_avatars="{n} Avatare", mods_tab_images="Sticker & Avatare"),
+    "pt": dict(mods_tab_general="Configurações", mods_tab_stamps="Emojis", mods_tab_avatars="Avatares",
+               mods_none_stamps="Você ainda não tem emojis.", mods_none_avatars="Você ainda não tem avatares.",
+               mods_n_stamps="{n} emojis", mods_n_avatars="{n} avatares", mods_tab_images="Emojis e avatares"),
+    "ru": dict(mods_tab_general="Настройки", mods_tab_stamps="Шаблоны", mods_tab_avatars="Аватары",
+               mods_none_stamps="У вас пока нет шаблонов.", mods_none_avatars="У вас пока нет аватаров.",
+               mods_n_stamps="Шаблоны: {n}", mods_n_avatars="Аватары: {n}", mods_tab_images="Шаблоны и аватары"),
+    "ja": dict(mods_tab_general="設定", mods_tab_stamps="スタンプ", mods_tab_avatars="アバター",
+               mods_none_stamps="スタンプはまだありません。", mods_none_avatars="アバターはまだありません。",
+               mods_n_stamps="スタンプ {n}", mods_n_avatars="アバター {n}", mods_tab_images="スタンプとアバター"),
+    "ko": dict(mods_tab_general="설정", mods_tab_stamps="스탬프", mods_tab_avatars="아바타",
+               mods_none_stamps="아직 스탬프가 없습니다.", mods_none_avatars="아직 아바타가 없습니다.",
+               mods_n_stamps="스탬프 {n}", mods_n_avatars="아바타 {n}", mods_tab_images="스탬프와 아바타"),
+    "zh-CN": dict(mods_tab_general="设置", mods_tab_stamps="表情", mods_tab_avatars="头像",
+               mods_none_stamps="你还没有表情。", mods_none_avatars="你还没有头像。",
+               mods_n_stamps="表情 {n}", mods_n_avatars="头像 {n}", mods_tab_images="表情与头像"),
+    "zh-TW": dict(mods_tab_general="設定", mods_tab_stamps="貼圖", mods_tab_avatars="頭像",
+               mods_none_stamps="你還沒有貼圖。", mods_none_avatars="你還沒有頭像。",
+               mods_n_stamps="貼圖 {n}", mods_n_avatars="頭像 {n}", mods_tab_images="貼圖與頭像"),
 }
 for _l, _d in _MODTABS.items():
     S[_l].update(_d)
@@ -1208,7 +1208,7 @@ _MODELS = {
                models_survivor="Victime", models_traitor="Traître"),
     "it": dict(mods_tab_models="Modelli", models_original="Originale", models_now="Ha l'aspetto di {name}",
                models_desc="Sostituisci il modello 3D di un personaggio con quello di un altro personaggio del gioco (anche Sherlock e Moriarty). Mantiene le sue animazioni e il suo comportamento; cambia solo l'aspetto. Lo vedi solo tu e i ritratti 2D non cambiano.",
-               models_need_bep="Serve il ricaricamento a caldo (BepInEx), nella scheda Impostazioni.",
+               models_need_bep="Serve la ricarica a caldo (BepInEx), nella scheda Impostazioni.",
                models_survivor="Vittima", models_traitor="Traditore"),
     "de": dict(mods_tab_models="Modelle", models_original="Original", models_now="Sieht aus wie {name}",
                models_desc="Ersetze das 3D-Modell einer Figur durch das einer anderen Figur des Spiels (auch Sherlock und Moriarty). Sie behält ihre Animationen und ihr Verhalten; nur das Aussehen ändert sich. Nur du siehst es, und die 2D-Porträts ändern sich nicht.",
@@ -1216,7 +1216,7 @@ _MODELS = {
                models_survivor="Opfer", models_traitor="Verräter"),
     "pt": dict(mods_tab_models="Modelos", models_original="Original", models_now="Aparece como {name}",
                models_desc="Troque o modelo 3D de um personagem pelo de outro personagem do jogo (Sherlock e Moriarty também). Ele mantém as animações e o comportamento; só muda a aparência. Só você vê, e os retratos 2D não mudam.",
-               models_need_bep="Precisa da recarga a quente (BepInEx), na aba Configurações.",
+               models_need_bep="Precisa da recarga instantânea (BepInEx), na aba Configurações.",
                models_survivor="Vítima", models_traitor="Traidor"),
     "ru": dict(mods_tab_models="Модели", models_original="Оригинал", models_now="Выглядит как {name}",
                models_desc="Замените 3D-модель персонажа на модель другого персонажа игры (в том числе Шерлока и Мориарти). Анимации и поведение остаются прежними, меняется только внешний вид. Видите это только вы, 2D-портреты не меняются.",
@@ -1228,7 +1228,7 @@ _MODELS = {
                models_survivor="遭難者", models_traitor="トレイター"),
     "ko": dict(mods_tab_models="모델", models_original="원래 모델", models_now="{name}의 모습",
                models_desc="캐릭터의 3D 모델을 게임 속 다른 캐릭터(셜록과 모리아티 포함)의 모델로 바꿉니다. 애니메이션과 행동은 그대로이고 겉모습만 바뀝니다. 나에게만 보이며 2D 초상화는 바뀌지 않습니다.",
-               models_need_bep="'설정' 탭의 핫 리로드(BepInEx)가 필요합니다.",
+               models_need_bep="'설정' 탭의 실시간 반영(BepInEx)가 필요합니다.",
                models_survivor="조난자", models_traitor="배신자"),
     "zh-CN": dict(mods_tab_models="模型", models_original="原样", models_now="外观为 {name}",
                models_desc="把角色的3D模型换成游戏里另一个角色的模型（也包括夏洛克和莫里亚蒂）。动作和行为保持不变，只改变外观。只有你能看到，2D头像不会改变。",
@@ -1247,7 +1247,7 @@ _MODELS_CUSTOM = {
     "en": dict(models_custom_title="Your own 3D models",
                models_custom_desc="Put a .glb file in the models folder and it appears in the lists above with its file name. To make one, open a character's skeleton (\"skeletons\" folder) in Blender, fit your model to it and export it as glTF Binary (.glb). The README in the folder explains the steps.",
                models_open="Open models folder", models_custom_tag="{name} (yours)",
-               models_skel_ok="{n} skeletons ready in the \"skeletons\" folder.",
+               models_skel_ok="{n} skeletons ready in the “skeletons” folder.",
                models_skel_wait="The skeletons appear after you open the game once with hot reload (BepInEx)."),
     "es": dict(models_custom_title="Tus propios modelos 3D",
                models_custom_desc="Pon un archivo .glb en la carpeta de modelos y aparece en las listas de arriba con su nombre de archivo. Para hacer uno, abre en Blender el esqueleto de un personaje (carpeta \"skeletons\"), ajusta tu modelo a él y expórtalo como glTF Binary (.glb). El README de la carpeta explica los pasos.",
@@ -1263,7 +1263,7 @@ _MODELS_CUSTOM = {
                models_custom_desc="Metti un file .glb nella cartella dei modelli e comparirà negli elenchi qui sopra con il nome del file. Per crearne uno, apri in Blender lo scheletro di un personaggio (cartella \"skeletons\"), adattaci il tuo modello ed esportalo come glTF Binary (.glb). Il README della cartella spiega i passaggi.",
                models_open="Apri cartella dei modelli", models_custom_tag="{name} (tuo)",
                models_skel_ok="{n} scheletri pronti nella cartella \"skeletons\".",
-               models_skel_wait="Gli scheletri compaiono dopo aver aperto il gioco una volta con il ricaricamento a caldo (BepInEx)."),
+               models_skel_wait="Gli scheletri compaiono dopo aver aperto il gioco una volta con la ricarica a caldo (BepInEx)."),
     "de": dict(models_custom_title="Eigene 3D-Modelle",
                models_custom_desc="Lege eine .glb-Datei in den Modellordner, dann erscheint sie mit ihrem Dateinamen in den Listen oben. Um eins zu machen, öffne das Skelett einer Figur (Ordner „skeletons“) in Blender, passe dein Modell daran an und exportiere es als glTF Binary (.glb). Die README im Ordner erklärt die Schritte.",
                models_open="Modellordner öffnen", models_custom_tag="{name} (deins)",
@@ -1273,7 +1273,7 @@ _MODELS_CUSTOM = {
                models_custom_desc="Coloque um arquivo .glb na pasta de modelos e ele aparece nas listas acima com o nome do arquivo. Para fazer um, abra no Blender o esqueleto de um personagem (pasta \"skeletons\"), ajuste seu modelo a ele e exporte como glTF Binary (.glb). O README da pasta explica os passos.",
                models_open="Abrir pasta de modelos", models_custom_tag="{name} (seu)",
                models_skel_ok="{n} esqueletos prontos na pasta \"skeletons\".",
-               models_skel_wait="Os esqueletos aparecem depois de abrir o jogo uma vez com a recarga a quente (BepInEx)."),
+               models_skel_wait="Os esqueletos aparecem depois de abrir o jogo uma vez com a recarga instantânea (BepInEx)."),
     "ru": dict(models_custom_title="Свои 3D-модели",
                models_custom_desc="Положите файл .glb в папку моделей, и он появится в списках выше под своим именем. Чтобы сделать модель, откройте в Blender скелет персонажа (папка «skeletons»), подгоните под него свою модель и экспортируйте как glTF Binary (.glb). Шаги описаны в README в папке.",
                models_open="Открыть папку моделей", models_custom_tag="{name} (ваша)",
@@ -1288,7 +1288,7 @@ _MODELS_CUSTOM = {
                models_custom_desc="모델 폴더에 .glb 파일을 넣으면 위 목록에 파일 이름으로 나타납니다. 만들려면 Blender에서 캐릭터의 뼈대(\"skeletons\" 폴더)를 열고 모델을 맞춘 뒤 glTF Binary(.glb)로 내보내세요. 단계는 폴더의 README에 있습니다.",
                models_open="모델 폴더 열기", models_custom_tag="{name} (내 모델)",
                models_skel_ok="\"skeletons\" 폴더에 뼈대 {n}개가 준비되었습니다.",
-               models_skel_wait="뼈대는 핫 리로드(BepInEx)로 게임을 한 번 실행하면 생깁니다."),
+               models_skel_wait="뼈대는 실시간 반영(BepInEx)로 게임을 한 번 실행하면 생깁니다."),
     "zh-CN": dict(models_custom_title="你自己的3D模型",
                models_custom_desc="把 .glb 文件放进模型文件夹，它就会以文件名出现在上面的列表里。制作方法：在 Blender 中打开角色的骨架（“skeletons”文件夹），把你的模型对齐到骨架上，再导出为 glTF Binary (.glb)。文件夹里的 README 有详细步骤。",
                models_open="打开模型文件夹", models_custom_tag="{name}（自制）",
@@ -1305,7 +1305,7 @@ for _l, _d in _MODELS_CUSTOM.items():
 
 # Models in .fbx (converted automatically) and models with another skeleton (adapted automatically)
 _MODELS_FBX = {
-    "en": dict(models_custom_desc="Put a .fbx or .glb file in the models folder (or a subfolder with the model and its textures) and it appears in the lists above. Humanoid models from Mixamo, VRChat, VRoid, Blender, 3ds Max or MMD are fitted to the character's skeleton automatically. For a perfect fit, build it on one of the skeletons in the \"skeletons\" folder. The README in the folder explains everything.",
+    "en": dict(models_custom_desc="Put a .fbx or .glb file in the models folder (or a subfolder with the model and its textures) and it appears in the lists above. Humanoid models from Mixamo, VRChat, VRoid, Blender, 3ds Max or MMD are fitted to the character's skeleton automatically. For a perfect fit, build it on one of the skeletons in the “skeletons” folder. The README in the folder explains everything.",
                models_convert_error="Couldn't read this model: {err}"),
     "es": dict(models_custom_desc="Pon un archivo .fbx o .glb en la carpeta de modelos (o una subcarpeta con el modelo y sus texturas) y aparece en las listas de arriba. Los modelos humanoides de Mixamo, VRChat, VRoid, Blender, 3ds Max o MMD se adaptan solos al esqueleto del personaje. Para que encaje perfecto, hazlo sobre uno de los esqueletos de la carpeta \"skeletons\". El README de la carpeta lo explica todo.",
                models_convert_error="No he podido leer este modelo: {err}"),
@@ -1361,7 +1361,7 @@ for _l, _d in _MODELS_FBX_NOTES.items():
 
 # custom animations (idle, walk, run) per character
 _MODELS_ANIMS = {
-    "en": dict(models_anims_title="Animations", models_anims_desc="Replace a character's idle, walk or run with your own animation (.fbx or .glb, e.g. from Mixamo) from the \"animations\" folder. Any humanoid animation works: it's fitted to the character's skeleton. Works with both the game's models and yours.", models_anims_open="Open animations folder", models_anims_none="No animations yet: put .fbx or .glb files in the \"animations\" folder and press Reload.", models_anim_idle="Idle", models_anim_walk="Walk", models_anim_run="Run", models_anim_game="Game default"),
+    "en": dict(models_anims_title="Animations", models_anims_desc="Replace a character's idle, walk or run with your own animation (.fbx or .glb, e.g. from Mixamo) from the “animations” folder. Any humanoid animation works: it's fitted to the character's skeleton. Works with both the game's models and yours.", models_anims_open="Open animations folder", models_anims_none="No animations yet: put .fbx or .glb files in the “animations” folder and press Reload.", models_anim_idle="Idle", models_anim_walk="Walk", models_anim_run="Run", models_anim_game="Game default"),
     "es": dict(models_anims_title="Animaciones", models_anims_desc="Cambia el reposo, el andar o el correr de un personaje por una animación tuya (.fbx o .glb, por ejemplo de Mixamo) de la carpeta \"animations\". Vale cualquier animación humanoide: se adapta al esqueleto del personaje. Funciona con los modelos del juego y con los tuyos.", models_anims_open="Abrir carpeta de animaciones", models_anims_none="Aún no hay animaciones: pon archivos .fbx o .glb en la carpeta \"animations\" y pulsa refrescar.", models_anim_idle="Reposo", models_anim_walk="Andar", models_anim_run="Correr", models_anim_game="La del juego"),
     "fr": dict(models_anims_title="Animations", models_anims_desc="Remplacez la pose de repos, la marche ou la course d'un personnage par votre propre animation (.fbx ou .glb, par ex. de Mixamo) du dossier « animations ». Toute animation humanoïde convient : elle s'adapte au squelette du personnage. Fonctionne avec les modèles du jeu et les vôtres.", models_anims_open="Ouvrir le dossier des animations", models_anims_none="Aucune animation pour l'instant : placez des fichiers .fbx ou .glb dans le dossier « animations » et actualisez.", models_anim_idle="Repos", models_anim_walk="Marche", models_anim_run="Course", models_anim_game="Celle du jeu"),
     "it": dict(models_anims_title="Animazioni", models_anims_desc="Sostituisci la posa di riposo, la camminata o la corsa di un personaggio con una tua animazione (.fbx o .glb, ad es. da Mixamo) della cartella \"animations\". Va bene qualsiasi animazione umanoide: si adatta allo scheletro del personaggio. Funziona con i modelli del gioco e con i tuoi.", models_anims_open="Apri cartella delle animazioni", models_anims_none="Non ci sono ancora animazioni: metti file .fbx o .glb nella cartella \"animations\" e aggiorna.", models_anim_idle="Riposo", models_anim_walk="Camminata", models_anim_run="Corsa", models_anim_game="Quella del gioco"),
@@ -1376,7 +1376,7 @@ _MODELS_ANIMS = {
 for _l, _d in _MODELS_ANIMS.items():
     S[_l].update(_d)
 
-# 3D models and animations shared with the room (like the stickers)
+# 3D models and animations shared with the room (like the stamps)
 _MODELS_SYNC = {
     "en": dict(models_room_entry="3D models and animations", models_room_count="{models} models · {anims} animations · {mb} MB",
                models_offer_text="{player} wants to use their own 3D models and animations in your room ({mb} MB). If you accept, everyone in the room will see them on the characters you haven't changed. They're temporary and are deleted when the room closes.",
@@ -1385,7 +1385,7 @@ _MODELS_SYNC = {
                models_downloading="Downloading the room's 3D models ({mb} MB)…", models_uploading="Sending your 3D models to the host ({mb} MB)…",
                models_download_failed="Couldn't download the room's 3D models ({err}).", models_upload_failed="Couldn't send your 3D models ({err}).",
                models_live_updated="3D models updated in the game.",
-               models_desc="Change a character's 3D model and animations, to another character from the game or to your own model. In your room, everyone sees your choices (plus any guests' choices you accept, on characters you haven't changed). In someone else's room you see theirs, and yours come back when you leave. The 2D portraits don't change.",
+               models_desc="Change a character's 3D model and animations to those of another character from the game, or to your own model. In your room, everyone sees your choices (plus any guests' choices you accept, on characters you haven't changed). In someone else's room you see theirs, and yours come back when you leave. The 2D portraits don't change.",
                mods_confirm_text="The host is using mods (stamps, avatars or 3D models). To join, you need to download them: they're temporary and are deleted when you leave. Your own mods are paused in the meantime."),
     "es": dict(models_room_entry="Modelos 3D y animaciones", models_room_count="{models} modelos · {anims} animaciones · {mb} MB",
                models_offer_text="{player} quiere usar sus propios modelos 3D y animaciones en tu sala ({mb} MB). Si aceptas, los verá todo el mundo en la sala en los personajes que tú no hayas cambiado; son temporales y se borran al cerrarla.",
@@ -1413,7 +1413,7 @@ _MODELS_SYNC = {
                models_download_failed="Impossibile scaricare i modelli 3D della stanza ({err}).", models_upload_failed="Impossibile inviare i tuoi modelli 3D ({err}).",
                models_live_updated="Modelli 3D aggiornati nel gioco.",
                models_desc="Cambia il modello 3D e le animazioni di un personaggio: con un altro personaggio del gioco o con un tuo modello. Nella tua stanza tutti vedono le tue scelte (e quelle degli ospiti che accetti, sui personaggi che non hai cambiato); nella stanza di un altro vedi le sue, e le tue tornano quando esci. I ritratti 2D non cambiano.",
-               mods_confirm_text="L'host usa delle mod (sticker, avatar o modelli 3D). Per unirti devi scaricarle: sono temporanee e si cancellano quando esci. Nel frattempo le tue mod vengono messe da parte."),
+               mods_confirm_text="L'host usa dei mod (sticker, avatar o modelli 3D). Per unirti devi scaricarli: sono temporanei e si cancellano quando esci. Nel frattempo i tuoi mod vengono messi da parte."),
     "de": dict(models_room_entry="3D-Modelle und Animationen", models_room_count="{models} Modelle · {anims} Animationen · {mb} MB",
                models_offer_text="{player} möchte eigene 3D-Modelle und Animationen in deinem Raum verwenden ({mb} MB). Wenn du zustimmst, sieht sie jeder im Raum an den Figuren, die du nicht geändert hast; sie sind vorübergehend und werden beim Schließen des Raums gelöscht.",
                models_offer_sent="Deine 3D-Modelle wurden dem Host angeboten: Wenn er zustimmt, werden sie ihm geschickt und alle sehen sie.",
@@ -1425,40 +1425,40 @@ _MODELS_SYNC = {
                mods_confirm_text="Der Host nutzt Mods (Sticker, Avatare oder 3D-Modelle). Um beizutreten, musst du sie herunterladen: Sie sind vorübergehend und werden gelöscht, wenn du gehst. Deine eigenen Mods werden solange beiseitegelegt."),
     "pt": dict(models_room_entry="Modelos 3D e animações", models_room_count="{models} modelos · {anims} animações · {mb} MB",
                models_offer_text="{player} quer usar seus próprios modelos 3D e animações na sua sala ({mb} MB). Se você aceitar, todos na sala os verão nos personagens que você não mudou; são temporários e apagados ao fechar a sala.",
-               models_offer_sent="Seus modelos 3D foram oferecidos ao anfitrião: se ele aceitar, serão enviados e todos os verão.",
-               models_offer_ok="✓ O anfitrião aceitou seus modelos 3D: você os verá na sala.",
-               models_downloading="Baixando os modelos 3D da sala ({mb} MB)…", models_uploading="Enviando seus modelos 3D ao anfitrião ({mb} MB)…",
+               models_offer_sent="Seus modelos 3D foram oferecidos ao host: se ele aceitar, serão enviados e todos os verão.",
+               models_offer_ok="✓ O host aceitou seus modelos 3D: você os verá na sala.",
+               models_downloading="Baixando os modelos 3D da sala ({mb} MB)…", models_uploading="Enviando seus modelos 3D ao host ({mb} MB)…",
                models_download_failed="Não foi possível baixar os modelos 3D da sala ({err}).", models_upload_failed="Não foi possível enviar seus modelos 3D ({err}).",
                models_live_updated="Modelos 3D atualizados no jogo.",
                models_desc="Mude o modelo 3D e as animações de um personagem: por outro personagem do jogo ou por um modelo seu. Na sua sala todos veem suas escolhas (e as dos convidados que você aceitar, nos personagens que você não mudou); na sala de outro você vê as dele, e as suas voltam ao sair. Os retratos 2D não mudam.",
-               mods_confirm_text="O anfitrião usa mods (emojis, avatares ou modelos 3D). Para entrar você precisa baixá-los: são temporários e apagados ao sair. Enquanto isso, seus próprios mods ficam de lado."),
+               mods_confirm_text="O host usa mods (emojis, avatares ou modelos 3D). Para entrar você precisa baixá-los: são temporários e apagados ao sair. Enquanto isso, seus próprios mods ficam de lado."),
     "ru": dict(models_room_entry="3D-модели и анимации", models_room_count="моделей: {models} · анимаций: {anims} · {mb} МБ",
                models_offer_text="{player} хочет использовать в вашей комнате свои 3D-модели и анимации ({mb} МБ). Если вы согласитесь, их увидят все в комнате на тех персонажах, которых вы не меняли; они временные и удалятся при закрытии комнаты.",
-               models_offer_sent="Ваши 3D-модели предложены хосту: если он согласится, они будут отправлены и их увидят все.",
-               models_offer_ok="✓ Хост принял ваши 3D-модели: вы увидите их в комнате.",
-               models_downloading="Загрузка 3D-моделей комнаты ({mb} МБ)…", models_uploading="Отправка ваших 3D-моделей хосту ({mb} МБ)…",
+               models_offer_sent="Ваши 3D-модели предложены организатору: если он согласится, они будут отправлены и их увидят все.",
+               models_offer_ok="✓ Организатор принял ваши 3D-модели: вы увидите их в комнате.",
+               models_downloading="Загрузка 3D-моделей комнаты ({mb} МБ)…", models_uploading="Отправка ваших 3D-моделей организатору ({mb} МБ)…",
                models_download_failed="Не удалось загрузить 3D-модели комнаты ({err}).", models_upload_failed="Не удалось отправить ваши 3D-модели ({err}).",
                models_live_updated="3D-модели обновлены в игре.",
                models_desc="Меняйте 3D-модель и анимации персонажа: на другого персонажа игры или на свою модель. В вашей комнате ваш выбор видят все (и выбор гостей, которых вы примете, на персонажах, которых вы не меняли); в чужой комнате вы видите выбор хозяина, а ваш вернётся, когда выйдете. 2D-портреты не меняются.",
-               mods_confirm_text="Хост использует моды (шаблоны, аватары или 3D-модели). Чтобы войти, их нужно скачать: они временные и удалятся, когда вы выйдете. Ваши собственные моды пока отключаются."),
+               mods_confirm_text="Организатор использует моды (шаблоны, аватары или 3D-модели). Чтобы войти, их нужно скачать: они временные и удалятся, когда вы выйдете. Ваши собственные моды пока отключаются."),
     "ja": dict(models_room_entry="3Dモデルとアニメーション", models_room_count="モデル {models} 個 · アニメーション {anims} 個 · {mb} MB",
                models_offer_text="{player} さんが自分の3Dモデルとアニメーションをあなたのルームで使いたがっています（{mb} MB）。受け入れると、あなたが変えていないキャラクターでルームの全員に表示されます。一時的なもので、ルームを閉じると削除されます。",
-               models_offer_sent="あなたの3Dモデルをホストに提案しました。受け入れられると送信され、全員に表示されます。",
-               models_offer_ok="✓ ホストがあなたの3Dモデルを受け入れました。ルームで表示されます。",
-               models_downloading="ルームの3Dモデルをダウンロード中（{mb} MB）…", models_uploading="あなたの3Dモデルをホストに送信中（{mb} MB）…",
+               models_offer_sent="あなたの3Dモデルをオーナーに提案しました。受け入れられると送信され、全員に表示されます。",
+               models_offer_ok="✓ オーナーがあなたの3Dモデルを受け入れました。ルームで表示されます。",
+               models_downloading="ルームの3Dモデルをダウンロード中（{mb} MB）…", models_uploading="あなたの3Dモデルをオーナーに送信中（{mb} MB）…",
                models_download_failed="ルームの3Dモデルをダウンロードできませんでした（{err}）。", models_upload_failed="あなたの3Dモデルを送信できませんでした（{err}）。",
                models_live_updated="ゲーム内の3Dモデルを更新しました。",
                models_desc="キャラクターの3Dモデルとアニメーションを、ゲームの別のキャラクターや自作モデルに変えます。自分のルームでは全員にあなたの選択が表示されます（受け入れたゲストのものも、あなたが変えていないキャラクターに）。他人のルームではその人の選択が表示され、退出するとあなたの選択に戻ります。2D の顔アイコンは変わりません。",
-               mods_confirm_text="ホストはMOD（スタンプ、アバター、3Dモデル）を使っています。参加するにはダウンロードが必要です。一時的なもので、退出すると削除されます。その間、あなた自身のMODは外されます。"),
+               mods_confirm_text="オーナーはMOD（スタンプ、アバター、3Dモデル）を使っています。参加するにはダウンロードが必要です。一時的なもので、退出すると削除されます。その間、あなた自身のMODは外されます。"),
     "ko": dict(models_room_entry="3D 모델과 애니메이션", models_room_count="모델 {models}개 · 애니메이션 {anims}개 · {mb} MB",
                models_offer_text="{player} 님이 자신의 3D 모델과 애니메이션을 방에서 쓰고 싶어 합니다({mb} MB). 수락하면 당신이 바꾸지 않은 캐릭터에서 방의 모두가 보게 됩니다. 임시이며 방을 닫으면 삭제됩니다.",
-               models_offer_sent="내 3D 모델을 호스트에게 제안했습니다. 수락하면 전송되고 모두가 보게 됩니다.",
-               models_offer_ok="✓ 호스트가 내 3D 모델을 수락했습니다. 방에서 보입니다.",
-               models_downloading="방의 3D 모델을 내려받는 중({mb} MB)…", models_uploading="내 3D 모델을 호스트에게 보내는 중({mb} MB)…",
+               models_offer_sent="내 3D 모델을 방장에게 제안했습니다. 수락하면 전송되고 모두가 보게 됩니다.",
+               models_offer_ok="✓ 방장이 내 3D 모델을 수락했습니다. 방에서 보입니다.",
+               models_downloading="방의 3D 모델을 내려받는 중({mb} MB)…", models_uploading="내 3D 모델을 방장에게 보내는 중({mb} MB)…",
                models_download_failed="방의 3D 모델을 내려받지 못했습니다({err}).", models_upload_failed="내 3D 모델을 보내지 못했습니다({err}).",
                models_live_updated="게임 속 3D 모델을 업데이트했습니다.",
                models_desc="캐릭터의 3D 모델과 애니메이션을 게임의 다른 캐릭터나 내 모델로 바꿉니다. 내 방에서는 모두가 내 선택을 봅니다(수락한 손님의 것도, 내가 바꾸지 않은 캐릭터에). 다른 사람의 방에서는 그 사람의 선택이 보이고, 나가면 내 것이 돌아옵니다. 2D 초상화는 바뀌지 않습니다.",
-               mods_confirm_text="호스트가 모드(스티커, 아바타, 3D 모델)를 사용합니다. 참가하려면 내려받아야 합니다. 임시이며 나가면 삭제됩니다. 그동안 내 모드는 잠시 빠집니다."),
+               mods_confirm_text="방장이 모드(스탬프, 아바타, 3D 모델)를 사용합니다. 참가하려면 내려받아야 합니다. 임시이며 나가면 삭제됩니다. 그동안 내 모드는 잠시 빠집니다."),
     "zh-CN": dict(models_room_entry="3D 模型和动画", models_room_count="{models} 个模型 · {anims} 个动画 · {mb} MB",
                models_offer_text="{player} 想在你的房间里使用自己的 3D 模型和动画（{mb} MB）。如果你接受，房间里的所有人都会在你没有更改的角色上看到它们；它们是临时的，房间关闭时会删除。",
                models_offer_sent="你的 3D 模型已提供给房主：如果房主接受，就会发送过去，大家都能看到。",
@@ -1466,8 +1466,8 @@ _MODELS_SYNC = {
                models_downloading="正在下载房间的 3D 模型（{mb} MB）…", models_uploading="正在把你的 3D 模型发送给房主（{mb} MB）…",
                models_download_failed="无法下载房间的 3D 模型（{err}）。", models_upload_failed="无法发送你的 3D 模型（{err}）。",
                models_live_updated="游戏中的 3D 模型已更新。",
-               models_desc="更换角色的 3D 模型和动画：换成游戏里的另一个角色或你自己的模型。在你的房间里所有人都能看到你的选择（以及你接受的客人的选择，用在你没改的角色上）；在别人的房间里你看到的是对方的，离开后恢复你的。2D 头像不会改变。",
-               mods_confirm_text="房主使用了模组（贴纸、头像或 3D 模型）。要加入需要下载它们：它们是临时的，离开时会删除。在此期间你自己的模组会暂时停用。"),
+               models_desc="更换角色的 3D 模型和动画：换成游戏里的另一个角色或你自己的模型。在你的房间里所有人都能看到你的选择（以及你接受的客人的选择，用在你没改的角色上）；在别人的房间里你看到的是对方的，离开后恢复你的。2D 肖像不会改变。",
+               mods_confirm_text="房主使用了模组（表情、头像或 3D 模型）。要加入需要下载它们：它们是临时的，离开时会删除。在此期间你自己的模组会暂时停用。"),
     "zh-TW": dict(models_room_entry="3D 模型與動畫", models_room_count="{models} 個模型 · {anims} 個動畫 · {mb} MB",
                models_offer_text="{player} 想在你的房間裡使用自己的 3D 模型和動畫（{mb} MB）。如果你接受，房間裡的所有人都會在你沒有更改的角色上看到它們；它們是暫時的，房間關閉時會刪除。",
                models_offer_sent="你的 3D 模型已提供給房主：如果房主接受，就會傳送過去，大家都看得到。",
@@ -1475,8 +1475,8 @@ _MODELS_SYNC = {
                models_downloading="正在下載房間的 3D 模型（{mb} MB）…", models_uploading="正在把你的 3D 模型傳送給房主（{mb} MB）…",
                models_download_failed="無法下載房間的 3D 模型（{err}）。", models_upload_failed="無法傳送你的 3D 模型（{err}）。",
                models_live_updated="遊戲中的 3D 模型已更新。",
-               models_desc="更換角色的 3D 模型和動畫：換成遊戲裡的另一個角色或你自己的模型。在你的房間裡所有人都看得到你的選擇（以及你接受的客人的選擇，用在你沒改的角色上）；在別人的房間裡你看到的是對方的，離開後恢復你的。2D 頭像不會改變。",
-               mods_confirm_text="房主使用了模組（貼紙、頭像或 3D 模型）。要加入需要下載它們：它們是暫時的，離開時會刪除。在此期間你自己的模組會暫時停用。"),
+               models_desc="更換角色的 3D 模型和動畫：換成遊戲裡的另一個角色或你自己的模型。在你的房間裡所有人都看得到你的選擇（以及你接受的客人的選擇，用在你沒改的角色上）；在別人的房間裡你看到的是對方的，離開後恢復你的。2D 肖像不會改變。",
+               mods_confirm_text="房主使用了模組（貼圖、頭像或 3D 模型）。要加入需要下載它們：它們是暫時的，離開時會刪除。在此期間你自己的模組會暫時停用。"),
 }
 for _l, _d in _MODELS_SYNC.items():
     S[_l].update(_d)
@@ -1485,10 +1485,10 @@ S['es']["models_offer_timeout"] = 'El anfitrión no ha contestado a tiempo: entr
 S['fr']["models_offer_timeout"] = "L'hôte n'a pas répondu à temps : vous rejoignez avec les modèles 3D du salon. S'il les accepte plus tard, les vôtres apparaîtront d'eux-mêmes."
 S['it']["models_offer_timeout"] = "L'host non ha risposto in tempo: entri con i modelli 3D della stanza. Se li accetta dopo, i tuoi compariranno da soli."
 S['de']["models_offer_timeout"] = 'Der Host hat nicht rechtzeitig geantwortet: Du trittst mit den 3D-Modellen des Raums bei. Nimmt er sie später an, erscheinen deine von selbst.'
-S['pt']["models_offer_timeout"] = 'O anfitrião não respondeu a tempo: você entra com os modelos 3D da sala. Se ele aceitar depois, os seus aparecerão sozinhos.'
-S['ru']["models_offer_timeout"] = 'Хост не ответил вовремя: вы входите с 3D-моделями комнаты. Если он примет ваши позже, они появятся сами.'
-S['ja']["models_offer_timeout"] = 'ホストが時間内に答えませんでした。ルームの3Dモデルで参加します。後で受け入れられると、あなたのモデルが自動で表示されます。'
-S['ko']["models_offer_timeout"] = '호스트가 제때 답하지 않았습니다. 방의 3D 모델로 참가합니다. 나중에 수락하면 내 모델이 저절로 나타납니다.'
+S['pt']["models_offer_timeout"] = 'O host não respondeu a tempo: você entra com os modelos 3D da sala. Se ele aceitar depois, os seus aparecerão sozinhos.'
+S['ru']["models_offer_timeout"] = 'Организатор не ответил вовремя: вы входите с 3D-моделями комнаты. Если он примет ваши позже, они появятся сами.'
+S['ja']["models_offer_timeout"] = 'オーナーが時間内に答えませんでした。ルームの3Dモデルで参加します。後で受け入れられると、あなたのモデルが自動で表示されます。'
+S['ko']["models_offer_timeout"] = '방장이 제때 답하지 않았습니다. 방의 3D 모델로 참가합니다. 나중에 수락하면 내 모델이 저절로 나타납니다.'
 S['zh-CN']["models_offer_timeout"] = '房主没有及时回应：你将使用房间的 3D 模型加入。如果房主之后接受，你的模型会自动出现。'
 S['zh-TW']["models_offer_timeout"] = '房主沒有及時回應：你將使用房間的 3D 模型加入。如果房主之後接受，你的模型會自動出現。'
 
@@ -1510,7 +1510,7 @@ _CHARS = {
                chars_talk="Frases", chars_talk_hint="Escribe solo las que quieras cambiar; las vacías se quedan con las del personaje cuyo sitio ocupe. Un traidor no habla.",
                chars_talk_keep="(se queda la frase original)", chars_save="Guardar", chars_cancel="Cancelar", chars_active_on="Activado: se comparte con las salas en las que entras o que creas, y puede salir en las partidas.", chars_active_off="Desactivado: no se comparte con ninguna sala (no se sube nada) y no sale nunca.", chars_need_model="Elige un modelo 3D de la carpeta de modelos.",
                chars_has_anims="animaciones propias", chars_has_talk="{n} frases", chars_has_image="imagen", roster_saved="Selección de personajes guardada."),
-    "fr": dict(chars_title="Nouveaux personnages", chars_desc="Un nouveau personnage ne remplace personne : il entre dans le tirage de chaque partie, avec la même chance que les originaux (choisissez qui peut apparaître avec la « Sélection des personnages » de la salle d'attente). Sans nom, animations ou répliques à lui, il utilise ceux du personnage dont il prend la place, et joue toujours comme lui. Pour un skin qui remplace toujours un personnage, utilisez la liste ci-dessus.",
+    "fr": dict(chars_title="Nouveaux personnages", chars_desc="Un nouveau personnage ne remplace personne : il entre dans le tirage de chaque partie, avec la même chance que les originaux (choisissez qui peut apparaître avec la « Sélection des personnages » du salon d'attente). Il joue comme le personnage dont il prend la place, mais bouge comme celui que vous choisissez dans « Animations de » (ou avec vos propres animations). Sans nom ni répliques à lui, il utilise ceux du personnage dont il prend la place. Pour un skin qui remplace toujours un personnage, utilisez la liste ci-dessus.",
                chars_add="Ajouter un personnage", chars_edit="Modifier", chars_delete="Retirer", chars_images_open="Ouvrir le dossier des images",
                chars_none="Aucun nouveau personnage pour l'instant.", chars_name="Nom", chars_name_keep="(garde le nom de la place prise)",
                chars_model="Modèle 3D", chars_role="Type", chars_role_pawn="Personnage", chars_role_traitor="Traître",
@@ -1518,7 +1518,7 @@ _CHARS = {
                chars_talk="Répliques", chars_talk_hint="N'écrivez que celles à changer ; les vides gardent celles du personnage dont il prend la place. Un traître ne parle pas.",
                chars_talk_keep="(garde la réplique d'origine)", chars_save="Enregistrer", chars_cancel="Annuler", chars_active_on="Activé : partagé avec les salons que vous rejoignez ou créez, et il peut apparaître dans les parties.", chars_active_off="Désactivé : il n'est partagé avec aucun salon (rien n'est envoyé) et il n'apparaît jamais.", chars_need_model="Choisissez un modèle 3D du dossier des modèles.",
                chars_has_anims="animations propres", chars_has_talk="{n} répliques", chars_has_image="image", roster_saved="Sélection des personnages enregistrée."),
-    "it": dict(chars_title="Nuovi personaggi", chars_desc="Un nuovo personaggio non sostituisce nessuno: entra nel sorteggio di ogni partita, con la stessa probabilità degli originali (scegli chi può comparire con la «Selezione dei personaggi» della sala d'attesa). Senza nome, animazioni o battute proprie usa quelli del personaggio di cui prende il posto, e gioca sempre come lui. Per una skin che sostituisce sempre un personaggio, usa l'elenco qui sopra.",
+    "it": dict(chars_title="Nuovi personaggi", chars_desc="Un nuovo personaggio non sostituisce nessuno: entra nel sorteggio di ogni partita, con la stessa probabilità degli originali (scegli chi può comparire con la «Selezione dei personaggi» della sala d'attesa). Gioca come il personaggio di cui prende il posto, ma si muove come quello che scegli in «Animazioni di» (o con le tue animazioni). Senza nome o battute proprie usa quelli del personaggio di cui prende il posto. Per una skin che sostituisce sempre un personaggio, usa l'elenco qui sopra.",
                chars_add="Aggiungi personaggio", chars_edit="Modifica", chars_delete="Rimuovi", chars_images_open="Apri cartella delle immagini",
                chars_none="Ancora nessun nuovo personaggio.", chars_name="Nome", chars_name_keep="(resta quello del posto che occupa)",
                chars_model="Modello 3D", chars_role="Tipo", chars_role_pawn="Personaggio", chars_role_traitor="Traditore",
@@ -1526,15 +1526,15 @@ _CHARS = {
                chars_talk="Battute", chars_talk_hint="Scrivi solo quelle da cambiare; quelle vuote restano quelle del personaggio di cui prende il posto. Un traditore non parla.",
                chars_talk_keep="(resta la battuta originale)", chars_save="Salva", chars_cancel="Annulla", chars_active_on="Attivo: condiviso con le stanze in cui entri o che crei, e può apparire nelle partite.", chars_active_off="Disattivato: non è condiviso con nessuna stanza (non si carica nulla) e non appare mai.", chars_need_model="Scegli un modello 3D dalla cartella dei modelli.",
                chars_has_anims="animazioni proprie", chars_has_talk="{n} battute", chars_has_image="immagine", roster_saved="Selezione dei personaggi salvata."),
-    "de": dict(chars_title="Neue Figuren", chars_desc="Eine neue Figur ersetzt niemanden: Sie kommt in die Auslosung jeder Partie, mit derselben Chance wie die Originale (wer erscheinen darf, wählst du mit der „Figurenauswahl“ im Warteraum). Ohne eigenen Namen, Animationen oder Sätze nutzt sie die der Figur, deren Platz sie einnimmt, und spielt immer wie diese. Für einen Skin, der eine Figur immer ersetzt, nimm die Liste oben.",
+    "de": dict(chars_title="Neue Figuren", chars_desc="Eine neue Figur ersetzt niemanden: Sie kommt in die Auslosung jedes Spiels, mit derselben Chance wie die Originale (wer erscheinen darf, wählst du mit der „Figurenauswahl“ im Warteraum). Sie spielt wie die Figur, deren Platz sie einnimmt, bewegt sich aber wie die, die du bei „Animationen von“ wählst (oder mit deinen eigenen Animationen). Ohne eigenen Namen oder Sätze nutzt sie die der Figur, deren Platz sie einnimmt. Für einen Skin, der eine Figur immer ersetzt, nimm die Liste oben.",
                chars_add="Figur hinzufügen", chars_edit="Bearbeiten", chars_delete="Entfernen", chars_images_open="Bilderordner öffnen",
                chars_none="Noch keine neuen Figuren.", chars_name="Name", chars_name_keep="(behält den Namen des Platzes)",
                chars_model="3D-Modell", chars_role="Typ", chars_role_pawn="Figur", chars_role_traitor="Verräter",
                chars_image="Bild (Porträts)", chars_image_none="Aus dem Modell erzeugen", chars_anims="Animationen",
                chars_talk="Sätze", chars_talk_hint="Schreib nur die, die du ändern willst; leere behalten die Sätze der Figur, deren Platz sie einnimmt. Ein Verräter spricht nicht.",
-               chars_talk_keep="(behält den Originalsatz)", chars_save="Speichern", chars_cancel="Abbrechen", chars_active_on="An: wird mit den Räumen geteilt, denen du beitrittst oder die du erstellst, und kann in Partien vorkommen.", chars_active_off="Aus: wird mit keinem Raum geteilt (nichts wird hochgeladen) und kommt nie vor.", chars_need_model="Wähle ein 3D-Modell aus dem Modellordner.",
+               chars_talk_keep="(behält den Originalsatz)", chars_save="Speichern", chars_cancel="Abbrechen", chars_active_on="An: wird mit den Räumen geteilt, denen du beitrittst oder die du erstellst, und kann in Spielen vorkommen.", chars_active_off="Aus: wird mit keinem Raum geteilt (nichts wird hochgeladen) und kommt nie vor.", chars_need_model="Wähle ein 3D-Modell aus dem Modellordner.",
                chars_has_anims="eigene Animationen", chars_has_talk="{n} Sätze", chars_has_image="Bild", roster_saved="Figurenauswahl gespeichert."),
-    "pt": dict(chars_title="Novos personagens", chars_desc="Um novo personagem não substitui ninguém: entra no sorteio de cada partida, com a mesma chance dos originais (escolha quem pode aparecer com a «Seleção de personagens» da sala de espera). Sem nome, animações ou falas próprios, usa os do personagem cujo lugar ocupa, e sempre joga como ele. Para uma skin que substitui sempre um personagem, use a lista acima.",
+    "pt": dict(chars_title="Novos personagens", chars_desc="Um novo personagem não substitui ninguém: entra no sorteio de cada partida, com a mesma chance dos originais (escolha quem pode aparecer com a «Seleção de personagens» da sala de espera). Ele joga como o personagem cujo lugar ocupa, mas se move como o que você escolher em «Animações de» (ou com suas próprias animações). Sem nome ou falas próprios, usa os do personagem cujo lugar ocupa. Para uma skin que substitui sempre um personagem, use a lista acima.",
                chars_add="Adicionar personagem", chars_edit="Editar", chars_delete="Remover", chars_images_open="Abrir pasta de imagens",
                chars_none="Ainda não há novos personagens.", chars_name="Nome", chars_name_keep="(fica o do lugar que ocupar)",
                chars_model="Modelo 3D", chars_role="Tipo", chars_role_pawn="Personagem", chars_role_traitor="Traidor",
@@ -1542,45 +1542,45 @@ _CHARS = {
                chars_talk="Falas", chars_talk_hint="Escreva só as que quer mudar; as vazias ficam com as do personagem cujo lugar ocupa. Um traidor não fala.",
                chars_talk_keep="(fica a fala original)", chars_save="Salvar", chars_cancel="Cancelar", chars_active_on="Ativado: é compartilhado com as salas em que você entra ou que cria, e pode aparecer nas partidas.", chars_active_off="Desativado: não é compartilhado com nenhuma sala (nada é enviado) e nunca aparece.", chars_need_model="Escolha um modelo 3D da pasta de modelos.",
                chars_has_anims="animações próprias", chars_has_talk="{n} falas", chars_has_image="imagem", roster_saved="Seleção de personagens salva."),
-    "ru": dict(chars_title="Новые персонажи", chars_desc="Новый персонаж никого не заменяет: он участвует в жеребьёвке каждого матча с тем же шансом, что и оригиналы (кто может появиться, выбирается в «Выборе персонажей» в зале ожидания). Без своего имени, анимаций или реплик он использует те, что у персонажа, чьё место занимает, и всегда играет как он. Для скина, который всегда заменяет персонажа, используйте список выше.",
+    "ru": dict(chars_title="Новые персонажи", chars_desc="Новый персонаж никого не заменяет: он участвует в жеребьёвке каждой партии с тем же шансом, что и оригиналы (кто может появиться, выбирается в «Выборе персонажей» в зале ожидания). Он играет как персонаж, чьё место занимает, но двигается как тот, кого вы выберете в «Анимации от» (или с вашими анимациями). Без своего имени или реплик он использует те, что у персонажа, чьё место занимает. Для скина, который всегда заменяет персонажа, используйте список выше.",
                chars_add="Добавить персонажа", chars_edit="Изменить", chars_delete="Убрать", chars_images_open="Открыть папку изображений",
                chars_none="Новых персонажей пока нет.", chars_name="Имя", chars_name_keep="(остаётся имя занятого места)",
                chars_model="3D-модель", chars_role="Тип", chars_role_pawn="Персонаж", chars_role_traitor="Предатель",
                chars_image="Изображение (портреты)", chars_image_none="Сделать из модели", chars_anims="Анимации",
                chars_talk="Реплики", chars_talk_hint="Пишите только те, что хотите изменить; пустые остаются репликами персонажа, чьё место он занимает. Предатель не говорит.",
-               chars_talk_keep="(остаётся исходная реплика)", chars_save="Сохранить", chars_cancel="Отмена", chars_active_on="Вкл.: передаётся в комнаты, в которые вы входите или которые создаёте, и может появиться в матче.", chars_active_off="Выкл.: не передаётся ни в одну комнату (ничего не загружается) и никогда не появляется.", chars_need_model="Выберите 3D-модель из папки моделей.",
+               chars_talk_keep="(остаётся исходная реплика)", chars_save="Сохранить", chars_cancel="Отмена", chars_active_on="Вкл.: передаётся в комнаты, в которые вы входите или которые создаёте, и может появиться в партии.", chars_active_off="Выкл.: не передаётся ни в одну комнату (ничего не загружается) и никогда не появляется.", chars_need_model="Выберите 3D-модель из папки моделей.",
                chars_has_anims="свои анимации", chars_has_talk="реплик: {n}", chars_has_image="изображение", roster_saved="Выбор персонажей сохранён."),
-    "ja": dict(chars_title="新キャラクター", chars_desc="新キャラクターは誰とも入れ替わりません。毎試合の抽選にオリジナルと同じ確率で加わります（出場できるキャラはゲームの待機ルームの「キャラクター選択」で選びます）。名前・アニメーション・セリフがなければ、入った枠のキャラクターのものを使い、プレイも常にそのキャラクターと同じです。常に特定のキャラを置き換えるスキンは上のリストを使ってください。",
+    "ja": dict(chars_title="新キャラクター", chars_desc="新キャラクターは誰とも入れ替わりません。対戦ごとの抽選にオリジナルと同じ確率で加わります（出場できるキャラはゲームの待機ルームの「キャラクター選択」で選びます）。プレイは入った枠のキャラクターと同じですが、動きは「アニメーション元」で選んだキャラクターと同じです（自分のアニメーションも使えます）。名前やセリフがなければ、入った枠のキャラクターのものを使います。常に特定のキャラを置き換えるスキンは上のリストを使ってください。",
                chars_add="キャラクターを追加", chars_edit="編集", chars_delete="削除", chars_images_open="画像フォルダーを開く",
                chars_none="新キャラクターはまだいません。", chars_name="名前", chars_name_keep="（入った枠の名前のまま）",
-               chars_model="3Dモデル", chars_role="種類", chars_role_pawn="キャラクター", chars_role_traitor="裏切り者",
+               chars_model="3Dモデル", chars_role="種類", chars_role_pawn="キャラクター", chars_role_traitor="トレイター",
                chars_image="画像（顔アイコン）", chars_image_none="モデルから作る", chars_anims="アニメーション",
-               chars_talk="セリフ", chars_talk_hint="変えたいものだけ書いてください。空欄は入った枠のキャラクターのセリフのままです。裏切り者は話しません。",
-               chars_talk_keep="（元のセリフのまま）", chars_save="保存", chars_cancel="キャンセル", chars_active_on="オン：参加・作成するルームに共有され、試合に登場することがあります。", chars_active_off="オフ：どのルームにも共有されず（何もアップロードされません）、登場しません。", chars_need_model="モデルフォルダーの3Dモデルを選んでください。",
+               chars_talk="セリフ", chars_talk_hint="変えたいものだけ書いてください。空欄は入った枠のキャラクターのセリフのままです。トレイターは話しません。",
+               chars_talk_keep="（元のセリフのまま）", chars_save="保存", chars_cancel="キャンセル", chars_active_on="オン：参加・作成するルームに共有され、対戦に登場することがあります。", chars_active_off="オフ：どのルームにも共有されず（何もアップロードされません）、登場しません。", chars_need_model="モデルフォルダーの3Dモデルを選んでください。",
                chars_has_anims="独自アニメーション", chars_has_talk="セリフ {n} 件", chars_has_image="画像", roster_saved="キャラクター選択を保存しました。"),
-    "ko": dict(chars_title="새 캐릭터", chars_desc="새 캐릭터는 누구도 대체하지 않습니다. 매 판 추첨에 원래 캐릭터와 같은 확률로 들어갑니다(누가 나올 수 있는지는 대기실의 \"캐릭터 선택\"에서 고릅니다). 자기 이름·애니메이션·대사가 없으면 들어간 자리 캐릭터의 것을 쓰고, 플레이도 항상 그 캐릭터와 같습니다. 항상 특정 캐릭터를 대체하는 스킨은 위 목록을 쓰세요.",
+    "ko": dict(chars_title="새 캐릭터", chars_desc="새 캐릭터는 누구도 대체하지 않습니다. 매 판 추첨에 원래 캐릭터와 같은 확률로 들어갑니다(누가 나올 수 있는지는 대기실의 \"캐릭터 선택\"에서 고릅니다). 플레이는 들어간 자리의 캐릭터와 같지만, 움직임은 \"애니메이션 원본\"에서 고른 캐릭터를 따릅니다(직접 넣은 애니메이션도 쓸 수 있습니다). 자기 이름이나 대사가 없으면 들어간 자리 캐릭터의 것을 씁니다. 항상 특정 캐릭터를 대체하는 스킨은 위 목록을 쓰세요.",
                chars_add="캐릭터 추가", chars_edit="편집", chars_delete="제거", chars_images_open="이미지 폴더 열기",
                chars_none="아직 새 캐릭터가 없습니다.", chars_name="이름", chars_name_keep="(들어간 자리의 이름 유지)",
                chars_model="3D 모델", chars_role="종류", chars_role_pawn="캐릭터", chars_role_traitor="배신자",
                chars_image="이미지(초상화)", chars_image_none="모델에서 만들기", chars_anims="애니메이션",
                chars_talk="대사", chars_talk_hint="바꾸고 싶은 것만 쓰세요. 빈칸은 들어간 자리 캐릭터의 대사를 유지합니다. 배신자는 말하지 않습니다.",
-               chars_talk_keep="(원래 대사 유지)", chars_save="저장", chars_cancel="취소", chars_active_on="켜짐: 참가하거나 만드는 방에 공유되며 경기에 나올 수 있습니다.", chars_active_off="꺼짐: 어떤 방에도 공유되지 않고(아무것도 업로드되지 않음) 나오지 않습니다.", chars_need_model="모델 폴더의 3D 모델을 고르세요.",
+               chars_talk_keep="(원래 대사 유지)", chars_save="저장", chars_cancel="취소", chars_active_on="켜짐: 참가하거나 만드는 방에 공유되며 대전에 나올 수 있습니다.", chars_active_off="꺼짐: 어떤 방에도 공유되지 않고(아무것도 업로드되지 않음) 나오지 않습니다.", chars_need_model="모델 폴더의 3D 모델을 고르세요.",
                chars_has_anims="자체 애니메이션", chars_has_talk="대사 {n}개", chars_has_image="이미지", roster_saved="캐릭터 선택을 저장했습니다."),
-    "zh-CN": dict(chars_title="新角色", chars_desc="新角色不替换任何人：它会以与原角色相同的概率加入每局的抽选（在游戏等待室的“角色选择”里决定谁可以出场）。没有自己的名字、动画或台词时，就使用它所占位置的角色的，玩法也始终与该角色相同。想要始终替换某个角色的皮肤，请用上面的列表。",
+    "zh-CN": dict(chars_title="新角色", chars_desc="新角色不替换任何人：它会以与原角色相同的概率加入每局的抽选（在游戏等待室的“角色选择”里决定谁可以出场）。它的玩法与所占位置的角色相同，但动作按“动画来源”中选择的角色（也可以用你自己的动画）。没有自己的名字或台词时，就使用所占位置角色的。想要始终替换某个角色的皮肤，请用上面的列表。",
                chars_add="添加角色", chars_edit="编辑", chars_delete="移除", chars_images_open="打开图片文件夹",
                chars_none="还没有新角色。", chars_name="名字", chars_name_keep="（沿用所占位置的名字）",
-               chars_model="3D 模型", chars_role="类型", chars_role_pawn="角色", chars_role_traitor="叛徒",
+               chars_model="3D 模型", chars_role="类型", chars_role_pawn="角色", chars_role_traitor="背叛者",
                chars_image="图片（头像）", chars_image_none="从模型生成", chars_anims="动画",
-               chars_talk="台词", chars_talk_hint="只写想改的；空着的沿用所占位置角色的台词。叛徒不说话。",
-               chars_talk_keep="（沿用原台词）", chars_save="保存", chars_cancel="取消", chars_active_on="已启用：会共享给你加入或创建的房间，并可能在对局中出现。", chars_active_off="已停用：不共享给任何房间（不上传任何内容），也不会出现。", chars_need_model="请从模型文件夹选择一个 3D 模型。",
+               chars_talk="台词", chars_talk_hint="只写想改的；空着的沿用所占位置角色的台词。背叛者不说话。",
+               chars_talk_keep="（沿用原台词）", chars_save="保存", chars_cancel="取消", chars_active_on="已启用：会共享给你加入或创建的房间，并可能在对战中出现。", chars_active_off="已停用：不共享给任何房间（不上传任何内容），也不会出现。", chars_need_model="请从模型文件夹选择一个 3D 模型。",
                chars_has_anims="自带动画", chars_has_talk="{n} 句台词", chars_has_image="图片", roster_saved="角色选择已保存。"),
-    "zh-TW": dict(chars_title="新角色", chars_desc="新角色不替換任何人：它會以與原角色相同的機率加入每局的抽選（在遊戲等待室的「角色選擇」裡決定誰可以出場）。沒有自己的名字、動畫或台詞時，就使用它所佔位置的角色的，玩法也始終與該角色相同。想要始終替換某個角色的造型，請用上面的清單。",
+    "zh-TW": dict(chars_title="新角色", chars_desc="新角色不替換任何人：它會以與原角色相同的機率加入每局的抽選（在遊戲等待室的「角色選擇」裡決定誰可以出場）。它的玩法與所佔位置的角色相同，但動作按「動畫來源」中選擇的角色（也可以用你自己的動畫）。沒有自己的名字或台詞時，就使用所佔位置角色的。想要始終替換某個角色的造型，請用上面的清單。",
                chars_add="新增角色", chars_edit="編輯", chars_delete="移除", chars_images_open="開啟圖片資料夾",
                chars_none="還沒有新角色。", chars_name="名字", chars_name_keep="（沿用所佔位置的名字）",
-               chars_model="3D 模型", chars_role="類型", chars_role_pawn="角色", chars_role_traitor="叛徒",
+               chars_model="3D 模型", chars_role="類型", chars_role_pawn="角色", chars_role_traitor="背叛者",
                chars_image="圖片（頭像）", chars_image_none="從模型產生", chars_anims="動畫",
-               chars_talk="台詞", chars_talk_hint="只寫想改的；空著的沿用所佔位置角色的台詞。叛徒不說話。",
-               chars_talk_keep="（沿用原台詞）", chars_save="儲存", chars_cancel="取消", chars_active_on="已啟用：會分享給你加入或建立的房間，並可能在對局中出現。", chars_active_off="已停用：不分享給任何房間（不上傳任何內容），也不會出現。", chars_need_model="請從模型資料夾選擇一個 3D 模型。",
+               chars_talk="台詞", chars_talk_hint="只寫想改的；空著的沿用所佔位置角色的台詞。背叛者不說話。",
+               chars_talk_keep="（沿用原台詞）", chars_save="儲存", chars_cancel="取消", chars_active_on="已啟用：會分享給你加入或建立的房間，並可能在對戰中出現。", chars_active_off="已停用：不分享給任何房間（不上傳任何內容），也不會出現。", chars_need_model="請從模型資料夾選擇一個 3D 模型。",
                chars_has_anims="自帶動畫", chars_has_talk="{n} 句台詞", chars_has_image="圖片", roster_saved="角色選擇已儲存。"),
 }
 for _l, _d in _CHARS.items():
@@ -1588,7 +1588,7 @@ for _l, _d in _CHARS.items():
 
 # which game character a new character takes its animations from
 _ANIMFROM = {
-    "en": ("Animations of", "{n}'s animations", "Without its own animations, it moves like the character chosen in \"Animations of\" (not the one whose slot it takes). Your own idle/walk/run animations replace those."),
+    "en": ("Animations of", "{n}'s animations", "Without its own animations, it moves like the character chosen in “Animations of” (not the one whose slot it takes). Your own idle/walk/run animations replace those."),
     "es": ("Animaciones de", "animaciones de {n}", "Sin animaciones propias se mueve como el personaje elegido en «Animaciones de» (no como el del sitio que ocupa). Tus animaciones de reposo/andar/correr sustituyen a esas."),
     "fr": ("Animations de", "animations de {n}", "Sans animations propres, il bouge comme le personnage choisi dans « Animations de » (pas comme celui dont il prend la place). Vos animations repos/marche/course remplacent celles-ci."),
     "it": ("Animazioni di", "animazioni di {n}", "Senza animazioni proprie si muove come il personaggio scelto in «Animazioni di» (non come quello di cui prende il posto). Le tue animazioni di riposo/camminata/corsa sostituiscono quelle."),
@@ -1606,7 +1606,7 @@ S["es"]["chars_desc"] = ("Un personaje nuevo no sustituye a nadie: entra en el s
                          "originales (eliges quién puede salir con la «Selección de personajes» de la sala de espera del juego). Juega "
                          "como el personaje cuyo sitio ocupa, pero se mueve como el que elijas en «Animaciones de» (o con tus animaciones). "
                          "Sin nombre o frases propias usa los del sitio que ocupa. Para una skin que sustituya siempre a un personaje, usa la lista de arriba.")
-S["en"]["chars_desc"] = ("A new character doesn't replace anyone: it's added to the pool for each match, with the same chance of appearing as the originals (choose who can appear with the \"Character Selection\" in the game's waiting room). It plays like the character whose slot it takes, but moves like the one you pick in \"Animations of\" (or with your own animations). If it has no name or lines of its own, it uses those of the character whose slot it takes. For a skin that always replaces a character, use the list above.")
+S["en"]["chars_desc"] = ("A new character doesn't replace anyone: it's added to the pool for each match, with the same chance of appearing as the originals (choose who can appear with the “Character Selection” button in the game's waiting room). It plays like the character whose slot it takes, but moves like the one you pick in “Animations of” (or with your own animations). If it has no name or lines of its own, it uses those of the character whose slot it takes. For a skin that always replaces a character, use the list above.")
 
 # dialogue images (per reaction and per line)
 _TALKIMG = {
@@ -1627,23 +1627,23 @@ for _l, (_w, _a, _h, _rw, _ra, _m, _r) in _TALKIMG.items():
                  chars_react_attacked=_ra, chars_img_main=_m, chars_img_by_react=_r)
 # the line situations (our own description; not the game's text)
 _TALK_LABELS = {
-    "en": ["Searches and finds nothing", "Breathes in gas", "Danger enters the room", "Breaks the fuse box", "Finds a secret passage", "Finds a note", "Finds a fuse box", "Can't carry more items", "Can't carry more weapons", "Picks up food", "Picks up medicine", "Picks up a weapon", "Alone with someone (both suspects)", "Alone with the killer", "Alone with the victim", "Match starts", "Gets attacked", "Gets attacked on the last day", "Healed by someone else", "Repairs the fuse box", "Acts while dying", "Acts while hungry", "Acts while injured", "Walks into a dark room", "Uses a secret passage", "Gives food to someone", "Uses medicine on themselves", "Gives medicine to someone"],
+    "en": ["Searches and finds nothing", "Breathes in gas", "Danger enters the room", "Breaks the fuse box", "Finds a secret passage", "Finds a note", "Finds a fuse box", "Can't carry more items", "Can't carry more weapons", "Picks up food", "Picks up medicine", "Picks up a weapon", "Alone with someone (both suspects)", "Alone with the villain", "Alone with the target", "Match starts", "Gets attacked", "Gets attacked on the last day", "Healed by someone else", "Repairs the fuse box", "Acts while dying", "Acts while hungry", "Acts while injured", "Walks into a dark room", "Uses a secret passage", "Gives food to someone", "Uses medicine on themselves", "Gives medicine to someone"],
     "es": ["Busca y no encuentra nada", "Respira gas", "Un peligro ha entrado en la sala", "Rompe la caja de fusibles",
            "Descubre un pasadizo secreto", "Descubre una nota", "Descubre una caja de fusibles", "No puede llevar más objetos",
            "No puede llevar más armas", "Coge comida", "Coge un medicamento", "Coge un arma",
-           "A solas con alguien (los dos sospechosos)", "A solas con el asesino", "A solas con la víctima",
+           "A solas con alguien (los dos sospechosos)", "A solas con el asesino", "A solas con el objetivo",
            "Empieza la partida", "Le atacan", "Le atacan el último día", "Otro le cura", "Arregla la caja de fusibles",
            "Actúa estando moribundo", "Actúa con hambre", "Actúa estando herido", "Entra en una sala a oscuras", "Usa un pasadizo secreto",
            "Da comida a alguien", "Se toma un medicamento", "Da un medicamento a alguien"],
-    "fr": ["Fouille et ne trouve rien", "Respire du gaz", "Un danger entre dans la salle", "Casse la boîte à fusibles", "Trouve un passage secret", "Trouve une note", "Trouve une boîte à fusibles", "Ne peut pas porter plus d'objets", "Ne peut pas porter plus d'armes", "Ramasse de la nourriture", "Ramasse un médicament", "Ramasse une arme", "Seul avec quelqu'un (tous deux suspects)", "Seul avec le tueur", "Seul avec la victime", "Début de la partie", "Se fait attaquer", "Se fait attaquer le dernier jour", "Soigné par quelqu'un d'autre", "Répare la boîte à fusibles", "Agit en étant mourant", "Agit en ayant faim", "Agit en étant blessé", "Entre dans une salle plongée dans le noir", "Utilise un passage secret", "Donne de la nourriture à quelqu'un", "Prend un médicament", "Donne un médicament à quelqu'un"],
-    "it": ["Cerca e non trova niente", "Respira gas", "Un pericolo entra nella stanza", "Rompe la scatola dei fusibili", "Trova un passaggio segreto", "Trova un biglietto", "Trova una scatola dei fusibili", "Non può portare altri oggetti", "Non può portare altre armi", "Raccoglie cibo", "Raccoglie una medicina", "Raccoglie un'arma", "Solo con qualcuno (entrambi sospettati)", "Solo con l'assassino", "Solo con la vittima", "Inizio della partita", "Viene attaccato", "Viene attaccato l'ultimo giorno", "Curato da qualcun altro", "Ripara la scatola dei fusibili", "Agisce mentre sta morendo", "Agisce affamato", "Agisce ferito", "Entra in una stanza al buio", "Usa un passaggio segreto", "Dà cibo a qualcuno", "Prende una medicina", "Dà una medicina a qualcuno"],
-    "de": ["Sucht und findet nichts", "Atmet Gas ein", "Eine Gefahr dringt in den Raum ein", "Zerstört den Sicherungskasten", "Entdeckt einen Geheimgang", "Entdeckt eine Notiz", "Entdeckt einen Sicherungskasten", "Kann keine Gegenstände mehr tragen", "Kann keine Waffen mehr tragen", "Hebt Essen auf", "Hebt Medizin auf", "Hebt eine Waffe auf", "Allein mit jemandem (beide verdächtig)", "Allein mit dem Mörder", "Allein mit dem Opfer", "Spielbeginn", "Wird angegriffen", "Wird am letzten Tag angegriffen", "Von jemand anderem geheilt", "Repariert den Sicherungskasten", "Handelt im Sterben", "Handelt hungrig", "Handelt verletzt", "Betritt einen dunklen Raum", "Benutzt einen Geheimgang", "Gibt jemandem Essen", "Nimmt Medizin", "Gibt jemandem Medizin"],
-    "pt": ["Procura e não encontra nada", "Respira gás", "Um perigo entra na sala", "Quebra a caixa de fusíveis", "Descobre uma passagem secreta", "Descobre um bilhete", "Descobre uma caixa de fusíveis", "Não consegue carregar mais itens", "Não consegue carregar mais armas", "Pega comida", "Pega um remédio", "Pega uma arma", "Sozinho com alguém (ambos suspeitos)", "Sozinho com o assassino", "Sozinho com a vítima", "Início da partida", "É atacado", "É atacado no último dia", "Curado por outra pessoa", "Conserta a caixa de fusíveis", "Age enquanto está morrendo", "Age com fome", "Age ferido", "Entra em uma sala escura", "Usa uma passagem secreta", "Dá comida a alguém", "Toma um remédio", "Dá um remédio a alguém"],
-    "ru": ["Ищет и ничего не находит", "Вдыхает газ", "В комнату проникла опасность", "Ломает щиток", "Находит тайный ход", "Находит записку", "Находит щиток", "Не может нести больше предметов", "Не может нести больше оружия", "Подбирает еду", "Подбирает лекарство", "Подбирает оружие", "Наедине с кем-то (оба под подозрением)", "Наедине с убийцей", "Наедине с жертвой", "Начало матча", "Подвергается нападению", "Подвергается нападению в последний день", "Его лечит другой", "Чинит щиток", "Действует при смерти", "Действует голодным", "Действует раненым", "Входит в тёмную комнату", "Использует тайный ход", "Даёт кому-то еду", "Принимает лекарство", "Даёт кому-то лекарство"],
-    "ja": ["探索して何も見つからない", "ガスを吸う", "部屋に危険が侵入した", "配電盤を壊す", "隠し通路を見つける", "メモを見つける", "配電盤を見つける", "これ以上アイテムを持てない", "これ以上武器を持てない", "食料を拾う", "薬を拾う", "武器を拾う", "誰かと二人きり（どちらも怪しい）", "殺人鬼と二人きり", "被害者と二人きり", "試合開始", "襲われる", "最終日に襲われる", "他の人に治療される", "配電盤を直す", "瀕死の状態で行動する", "空腹の状態で行動する", "負傷した状態で行動する", "暗い部屋に入る", "隠し通路を使う", "誰かに食料をあげる", "自分に薬を使う", "誰かに薬をあげる"],
-    "ko": ["수색했지만 아무것도 없음", "가스를 들이마심", "방에 위험이 침입함", "배전반을 부숨", "비밀 통로를 발견함", "메모를 발견함", "배전반을 발견함", "아이템을 더 들 수 없음", "무기를 더 들 수 없음", "음식을 주움", "약을 주움", "무기를 주움", "누군가와 단둘이 (둘 다 수상함)", "살인마와 단둘이", "피해자와 단둘이", "게임 시작", "공격당함", "마지막 날에 공격당함", "다른 사람이 치료해 줌", "배전반을 고침", "빈사 상태로 행동함", "배고픈 상태로 행동함", "부상 상태로 행동함", "어두운 방에 들어감", "비밀 통로를 사용함", "누군가에게 음식을 줌", "스스로 약을 씀", "누군가에게 약을 줌"],
-    "zh-CN": ["搜索但一无所获", "吸入毒气", "危险闯入了房间", "破坏配电箱", "发现密道", "发现纸条", "发现配电箱", "拿不下更多道具", "拿不下更多武器", "捡到食物", "捡到药品", "捡到武器", "与某人独处（两人都可疑）", "与杀手独处", "与受害者独处", "对局开始", "遭到袭击", "最后一天遭到袭击", "被别人治疗", "修好配电箱", "濒死时行动", "饥饿时行动", "受伤时行动", "走进黑暗的房间", "使用密道", "把食物给别人", "自己用药", "把药给别人"],
-    "zh-TW": ["搜索但一無所獲", "吸入毒氣", "危險闖入了房間", "破壞配電箱", "發現密道", "發現紙條", "發現配電箱", "拿不下更多道具", "拿不下更多武器", "撿到食物", "撿到藥品", "撿到武器", "與某人獨處（兩人都可疑）", "與殺手獨處", "與受害者獨處", "對局開始", "遭到襲擊", "最後一天遭到襲擊", "被別人治療", "修好配電箱", "瀕死時行動", "飢餓時行動", "受傷時行動", "走進黑暗的房間", "使用密道", "把食物給別人", "自己用藥", "把藥給別人"],
+    "fr": ["Fouille et ne trouve rien", "Respire du gaz", "Un danger entre dans la salle", "Casse la boîte à fusibles", "Trouve un passage secret", "Trouve une note", "Trouve une boîte à fusibles", "Ne peut pas porter plus d'objets", "Ne peut pas porter plus d'armes", "Ramasse de la nourriture", "Ramasse un médicament", "Ramasse une arme", "Seul avec quelqu'un (tous deux suspects)", "Seul avec l'assassin", "Seul avec la cible", "Début de la partie", "Se fait attaquer", "Se fait attaquer le dernier jour", "Soigné par quelqu'un d'autre", "Répare la boîte à fusibles", "Agit en étant mourant", "Agit en ayant faim", "Agit en étant blessé", "Entre dans une salle plongée dans le noir", "Utilise un passage secret", "Donne de la nourriture à quelqu'un", "Prend un médicament", "Donne un médicament à quelqu'un"],
+    "it": ["Cerca e non trova niente", "Respira gas", "Un pericolo entra nella stanza", "Rompe la scatola dei fusibili", "Trova un passaggio segreto", "Trova un biglietto", "Trova una scatola dei fusibili", "Non può portare altri oggetti", "Non può portare altre armi", "Raccoglie cibo", "Raccoglie una medicina", "Raccoglie un'arma", "Solo con qualcuno (entrambi sospettati)", "Solo con l'aggressore", "Solo con il bersaglio", "Inizio della partita", "Viene attaccato", "Viene attaccato l'ultimo giorno", "Curato da qualcun altro", "Ripara la scatola dei fusibili", "Agisce mentre sta morendo", "Agisce affamato", "Agisce ferito", "Entra in una stanza al buio", "Usa un passaggio segreto", "Dà cibo a qualcuno", "Prende una medicina", "Dà una medicina a qualcuno"],
+    "de": ["Sucht und findet nichts", "Atmet Gas ein", "Eine Gefahr dringt in den Raum ein", "Zerstört den Sicherungskasten", "Entdeckt einen Geheimgang", "Entdeckt eine Notiz", "Entdeckt einen Sicherungskasten", "Kann keine Gegenstände mehr tragen", "Kann keine Waffen mehr tragen", "Hebt Essen auf", "Hebt Medizin auf", "Hebt eine Waffe auf", "Allein mit jemandem (beide verdächtig)", "Allein mit dem Schurken", "Allein mit dem Ziel", "Spielbeginn", "Wird angegriffen", "Wird am letzten Tag angegriffen", "Von jemand anderem geheilt", "Repariert den Sicherungskasten", "Handelt im Sterben", "Handelt hungrig", "Handelt verletzt", "Betritt einen dunklen Raum", "Benutzt einen Geheimgang", "Gibt jemandem Essen", "Nimmt Medizin", "Gibt jemandem Medizin"],
+    "pt": ["Procura e não encontra nada", "Respira gás", "Um perigo entra na sala", "Quebra a caixa de fusíveis", "Descobre uma passagem secreta", "Descobre um bilhete", "Descobre uma caixa de fusíveis", "Não consegue carregar mais itens", "Não consegue carregar mais armas", "Pega comida", "Pega um remédio", "Pega uma arma", "Sozinho com alguém (ambos suspeitos)", "Sozinho com o assassino", "Sozinho com o alvo", "Início da partida", "É atacado", "É atacado no último dia", "Curado por outra pessoa", "Conserta a caixa de fusíveis", "Age enquanto está morrendo", "Age com fome", "Age ferido", "Entra em uma sala escura", "Usa uma passagem secreta", "Dá comida a alguém", "Toma um remédio", "Dá um remédio a alguém"],
+    "ru": ["Ищет и ничего не находит", "Вдыхает газ", "В комнату проникла опасность", "Ломает щиток", "Находит тайный ход", "Находит записку", "Находит щиток", "Не может нести больше предметов", "Не может нести больше оружия", "Подбирает еду", "Подбирает лекарство", "Подбирает оружие", "Наедине с кем-то (оба под подозрением)", "Наедине с убийцей", "Наедине с жертвой", "Начало партии", "Подвергается нападению", "Подвергается нападению в последний день", "Его лечит другой", "Чинит щиток", "Действует при смерти", "Действует голодным", "Действует раненым", "Входит в тёмную комнату", "Использует тайный ход", "Даёт кому-то еду", "Принимает лекарство", "Даёт кому-то лекарство"],
+    "ja": ["探索して何も見つからない", "ガスを吸う", "部屋に危険が侵入した", "配電盤を壊す", "隠し通路を見つける", "メモを見つける", "配電盤を見つける", "これ以上アイテムを持てない", "これ以上武器を持てない", "食料を拾う", "薬を拾う", "武器を拾う", "誰かと二人きり（どちらも怪しい）", "キラーと二人きり", "ターゲットと二人きり", "対戦開始", "襲われる", "最終日に襲われる", "他の人に治療される", "配電盤を直す", "瀕死の状態で行動する", "空腹の状態で行動する", "負傷した状態で行動する", "暗い部屋に入る", "隠し通路を使う", "誰かに食料をあげる", "自分に薬を使う", "誰かに薬をあげる"],
+    "ko": ["수색했지만 아무것도 없음", "가스를 들이마심", "방에 위험이 침입함", "배전반을 부숨", "비밀 통로를 발견함", "메모를 발견함", "배전반을 발견함", "아이템을 더 들 수 없음", "무기를 더 들 수 없음", "음식을 주움", "약을 주움", "무기를 주움", "누군가와 단둘이 (둘 다 수상함)", "킬러와 단둘이", "타깃과 단둘이", "게임 시작", "공격당함", "마지막 날에 공격당함", "다른 사람이 치료해 줌", "배전반을 고침", "빈사 상태로 행동함", "배고픈 상태로 행동함", "부상 상태로 행동함", "어두운 방에 들어감", "비밀 통로를 사용함", "누군가에게 음식을 줌", "스스로 약을 씀", "누군가에게 약을 줌"],
+    "zh-CN": ["搜索但一无所获", "吸入毒气", "危险闯入了房间", "破坏配电箱", "发现密道", "发现纸条", "发现配电箱", "拿不下更多道具", "拿不下更多武器", "捡到食物", "捡到药品", "捡到武器", "与某人独处（两人都可疑）", "与杀手独处", "与目标独处", "对战开始", "遭到袭击", "最后一天遭到袭击", "被别人治疗", "修好配电箱", "濒死时行动", "饥饿时行动", "受伤时行动", "走进黑暗的房间", "使用密道", "把食物给别人", "自己用药", "把药给别人"],
+    "zh-TW": ["搜索但一無所獲", "吸入毒氣", "危險闖入了房間", "破壞配電箱", "發現密道", "發現紙條", "發現配電箱", "拿不下更多道具", "拿不下更多武器", "撿到食物", "撿到藥品", "撿到武器", "與某人獨處（兩人都可疑）", "與兇手獨處", "與目標獨處", "對戰開始", "遭到襲擊", "最後一天遭到襲擊", "被別人治療", "修好配電箱", "瀕死時行動", "飢餓時行動", "受傷時行動", "走進黑暗的房間", "使用密道", "把食物給別人", "自己用藥", "把藥給別人"],
 }
 for _l, _labels in _TALK_LABELS.items():
     for _k, _v in zip(("cannotGetAnything", "damagedByGasRoom", "dangerHasInvaded", "destroySwitchboard", "discoverBypass",
@@ -1671,7 +1671,7 @@ for _l, _v in _GAME_OPEN.items():
     S[_l]["err_game_open"] = _v
 
 _LOCKED = {
-    "en": "Windows won't let the launcher change the game's files ({path}). Make sure the game is closed. If you use \"Controlled folder access\" in Windows Security, allow the launcher there. You can also fix damaged files in Steam → CRIMESIGHT → Properties → Installed Files → \"Verify integrity of game files\".",
+    "en": "Windows won't let the launcher change the game's files ({path}). Make sure the game is closed. If you use “Controlled folder access” in Windows Security, allow the launcher there. You can also fix damaged files in Steam → CRIMESIGHT → Properties → Installed Files → “Verify integrity of game files”.",
     "es": "Windows no deja al lanzador modificar los archivos del juego ({path}). Comprueba que el juego está cerrado. Si usas el «Acceso controlado a carpetas» de Seguridad de Windows, permite ahí el lanzador. En Steam → CRIMESIGHT → Propiedades → Archivos instalados → «Verificar integridad» también se arreglan archivos dañados.",
     "fr": "Windows n'autorise pas le lanceur à modifier les fichiers du jeu ({path}). Vérifiez que le jeu est fermé. Si vous utilisez « Dispositif d'accès contrôlé aux dossiers » de Sécurité Windows, autorisez-y le lanceur. Steam → CRIMESIGHT → Propriétés → Fichiers installés → « Vérifier l'intégrité » répare aussi les fichiers endommagés.",
     "it": "Windows non permette al launcher di modificare i file del gioco ({path}). Assicurati che il gioco sia chiuso. Se usi «Accesso alle cartelle controllato» di Sicurezza di Windows, consenti lì il launcher. Steam → CRIMESIGHT → Proprietà → File installati → «Verifica integrità» ripara anche i file danneggiati.",
@@ -1696,19 +1696,19 @@ _UPD_CLOSE = {
                update_close_btn="Tout fermer et mettre à jour", update_closing="Fermeture du jeu et de la session pour la mise à jour…"),
     "it": dict(update_confirm_close="Per aggiornare verranno chiusi il gioco, la sessione in corso e qualsiasi altro launcher aperto. Se sei a metà partita, conta come abbandono.",
                update_close_btn="Chiudi tutto e aggiorna", update_closing="Chiusura del gioco e della sessione per l'aggiornamento…"),
-    "de": dict(update_confirm_close="Zum Aktualisieren werden das Spiel, die laufende Sitzung und alle anderen offenen Launcher geschlossen. Mitten in einer Partie zählt das als Verlassen.",
+    "de": dict(update_confirm_close="Zum Aktualisieren werden das Spiel, die laufende Sitzung und alle anderen offenen Launcher geschlossen. Mitten in einem Spiel zählt das als Verlassen.",
                update_close_btn="Alles schließen und aktualisieren", update_closing="Spiel und Sitzung werden für das Update geschlossen…"),
     "pt": dict(update_confirm_close="Para atualizar, o jogo, a sessão em andamento e qualquer outro launcher aberto serão fechados. Se você estiver no meio de uma partida, conta como abandono.",
                update_close_btn="Fechar tudo e atualizar", update_closing="Fechando o jogo e a sessão para atualizar…"),
-    "ru": dict(update_confirm_close="Для обновления будут закрыты игра, текущий сеанс и другие открытые лаунчеры. Если вы посреди матча, это засчитается как выход.",
+    "ru": dict(update_confirm_close="Для обновления будут закрыты игра, текущий сеанс и другие открытые лаунчеры. Если вы посреди партии, это засчитается как выход.",
                update_close_btn="Закрыть всё и обновить", update_closing="Закрываю игру и сеанс для обновления…"),
     "ja": dict(update_confirm_close="アップデートのため、ゲーム・実行中のセッション・ほかに開いているランチャーを閉じます。対戦中の場合は途中退出になります。",
                update_close_btn="すべて閉じてアップデート", update_closing="アップデートのためゲームとセッションを終了しています…"),
     "ko": dict(update_confirm_close="업데이트하려면 게임, 진행 중인 세션, 열려 있는 다른 런처가 모두 종료됩니다. 대전 중이라면 이탈로 처리됩니다.",
                update_close_btn="모두 닫고 업데이트", update_closing="업데이트를 위해 게임과 세션을 종료하는 중…"),
-    "zh-CN": dict(update_confirm_close="更新时会关闭游戏、正在进行的会话以及其他打开的启动器。如果你正在对局中，将算作中途退出。",
+    "zh-CN": dict(update_confirm_close="更新时会关闭游戏、正在进行的会话以及其他打开的启动器。如果你正在对战中，将算作中途退出。",
                   update_close_btn="全部关闭并更新", update_closing="正在关闭游戏和会话以进行更新…"),
-    "zh-TW": dict(update_confirm_close="更新時會關閉遊戲、正在進行的工作階段以及其他開啟的啟動器。如果你正在對局中，將算作中途退出。",
+    "zh-TW": dict(update_confirm_close="更新時會關閉遊戲、正在進行的工作階段以及其他開啟的啟動器。如果你正在對戰中，將算作中途退出。",
                   update_close_btn="全部關閉並更新", update_closing="正在關閉遊戲和工作階段以進行更新…"),
 }
 for _l, _d in _UPD_CLOSE.items():
@@ -1760,21 +1760,21 @@ S["en"].update(
     stage_rotate='Rotate',
     stage_remove='Remove',
     stage_add='Add a room',
-    stage_help_move="Drag a room to move it. R rotates it and Del removes it. Click a door to change it (door → furniture → secret passage), or click a window to let wolves in through it.",
+    stage_help_move="Drag a room to move it. R rotates it and Del removes it. Click a door to change it (door → furniture → secret passage), or click a window to let the wild dogs in through it.",
     stage_help_gas='Click inside a room to add or remove a gas point.',
     stage_help_spawn='Click a cell to add or remove a starting cell for the characters.',
     stage_l_door='Door',
     stage_l_blocked='Blocked by furniture',
     stage_l_byway='Secret passage',
     stage_l_window='Window',
-    stage_l_wolf='Wolf entrance',
+    stage_l_wolf='Wild dog entrance',
     stage_l_entrance='Front door',
     stage_l_gas='Gas',
     stage_l_spawn='Starting cell',
     stage_ok='No problems.',
     stage_active="Currently in the test stage: {name}",
     stage_active_none="Currently in the test stage: copy of scenario 01",
-    stage_stats='{rooms} rooms · {doors} doors · {wolves} wolf entrances · {gas} gas · {byways} passages',
+    stage_stats='{rooms} rooms · {doors} doors · {wolves} wild dog entrances · {gas} gas · {byways} passages',
     stage_only_host="When joining a room, everyone downloads the host's scenarios. Custom scenarios require every player to have hot reload (BepInEx): until everyone has it, the match can't start, and the room shows a note next to the names of the players missing it.",
     stage_p_no_rooms='Add at least one room.',
     stage_p_out_of_bounds='Room {room} is partly off the grid.',
@@ -1785,7 +1785,7 @@ S["en"].update(
     stage_p_spawn_outside='A starting cell is outside the rooms.',
     stage_p_spawn_blocked='A starting cell is on top of furniture.',
     stage_p_gas_outside='A gas point is outside the rooms.',
-    stage_p_few_wolves="Wolf entrances: {n}. The game's scenarios have {want}.",
+    stage_p_few_wolves="Wild dog entrances: {n}. The game's scenarios have {want}.",
     stage_p_few_gas="Gas points: {n}. The game's scenarios have at least {want}.",
     stage_p_few_byways="Secret passages: {n}. The game's scenarios have at least {want}.",
     stage_p_no_entrance='There is no entrance hall.',
@@ -1828,21 +1828,21 @@ S["es"].update(
     stage_rotate='Girar',
     stage_remove='Quitar',
     stage_add='Añadir una habitación',
-    stage_help_move='Arrastra una habitación para moverla. R la gira y Supr la quita. Haz clic en una puerta para cambiarla (puerta → muebles → pasadizo) o en una ventana para que entren lobos por ella.',
+    stage_help_move='Arrastra una habitación para moverla. R la gira y Supr la quita. Haz clic en una puerta para cambiarla (puerta → muebles → pasadizo) o en una ventana para que entren perros salvajes por ella.',
     stage_help_gas='Haz clic dentro de una habitación para poner o quitar un punto de gas.',
     stage_help_spawn='Haz clic en una casilla para poner o quitar una casilla de salida de los personajes.',
     stage_l_door='Puerta',
     stage_l_blocked='Tapado con muebles',
     stage_l_byway='Pasadizo',
     stage_l_window='Ventana',
-    stage_l_wolf='Entrada de lobos',
+    stage_l_wolf='Entrada de perros salvajes',
     stage_l_entrance='Puerta principal',
     stage_l_gas='Gas',
     stage_l_spawn='Casilla de salida',
     stage_ok='Sin problemas.',
     stage_active='Ahora en el escenario de pruebas: {name}',
     stage_active_none='Ahora en el escenario de pruebas: copia del 01',
-    stage_stats='{rooms} habitaciones · {doors} puertas · {wolves} entradas de lobos · {gas} de gas · {byways} pasadizos',
+    stage_stats='{rooms} habitaciones · {doors} puertas · {wolves} entradas de perros salvajes · {gas} de gas · {byways} pasadizos',
     stage_only_host='En una sala, todos se bajan los escenarios del anfitrión al unirse. Un escenario personalizado necesita que todos los jugadores tengan la recarga en caliente (BepInEx): mientras a alguien le falte, la sala no deja empezar la partida y lo indica junto a su nombre.',
     stage_p_no_rooms='Añade al menos una habitación.',
     stage_p_out_of_bounds='La habitación {room} se sale de la cuadrícula.',
@@ -1853,7 +1853,7 @@ S["es"].update(
     stage_p_spawn_outside='Una casilla de salida está fuera de las habitaciones.',
     stage_p_spawn_blocked='Una casilla de salida cae encima de un mueble.',
     stage_p_gas_outside='Un punto de gas está fuera de las habitaciones.',
-    stage_p_few_wolves='Entradas de lobos: {n}. Los escenarios del juego tienen {want}.',
+    stage_p_few_wolves='Entradas de perros salvajes: {n}. Los escenarios del juego tienen {want}.',
     stage_p_few_gas='Puntos de gas: {n}. Los escenarios del juego tienen al menos {want}.',
     stage_p_few_byways='Pasadizos: {n}. Los escenarios del juego tienen al menos {want}.',
     stage_p_no_entrance='No hay recibidor (habitación de entrada).',
@@ -1896,21 +1896,21 @@ S["fr"].update(
     stage_rotate='Tourner',
     stage_remove='Retirer',
     stage_add='Ajouter une pièce',
-    stage_help_move='Faites glisser une pièce pour la déplacer. R la tourne, Suppr la retire. Cliquez sur une porte pour la changer (porte → meubles → passage secret) ou sur une fenêtre pour que les loups entrent par là.',
+    stage_help_move='Faites glisser une pièce pour la déplacer. R la tourne, Suppr la retire. Cliquez sur une porte pour la changer (porte → meubles → passage secret) ou sur une fenêtre pour que les chiens sauvages entrent par là.',
     stage_help_gas='Cliquez dans une pièce pour ajouter ou retirer un point de gaz.',
     stage_help_spawn='Cliquez sur une case pour ajouter ou retirer une case de départ des personnages.',
     stage_l_door='Porte',
     stage_l_blocked='Bloquée par des meubles',
     stage_l_byway='Passage secret',
     stage_l_window='Fenêtre',
-    stage_l_wolf='Entrée des loups',
+    stage_l_wolf='Entrée des chiens sauvages',
     stage_l_entrance="Porte d'entrée",
     stage_l_gas='Gaz',
     stage_l_spawn='Case de départ',
     stage_ok='Aucun problème.',
     stage_active='Dans le scénario de test : {name}',
     stage_active_none='Dans le scénario de test : copie du scénario 01',
-    stage_stats='{rooms} pièces · {doors} portes · {wolves} entrées de loups · {gas} gaz · {byways} passages',
+    stage_stats='{rooms} pièces · {doors} portes · {wolves} entrées de chiens sauvages · {gas} gaz · {byways} passages',
     stage_only_host="Dans un salon, chacun télécharge les scénarios de l'hôte en rejoignant. Un scénario personnalisé exige que tous les joueurs aient le rechargement à chaud (BepInEx) : tant qu'il manque à quelqu'un, le salon empêche de lancer la partie et l'indique à côté de son nom.",
     stage_p_no_rooms='Ajoutez au moins une pièce.',
     stage_p_out_of_bounds='La pièce {room} dépasse de la grille.',
@@ -1921,7 +1921,7 @@ S["fr"].update(
     stage_p_spawn_outside='Une case de départ est hors des pièces.',
     stage_p_spawn_blocked='Une case de départ est sur un meuble.',
     stage_p_gas_outside='Un point de gaz est hors des pièces.',
-    stage_p_few_wolves='Entrées de loups : {n}. Les scénarios du jeu en ont {want}.',
+    stage_p_few_wolves='Entrées de chiens sauvages : {n}. Les scénarios du jeu en ont {want}.',
     stage_p_few_gas='Points de gaz : {n}. Les scénarios du jeu en ont au moins {want}.',
     stage_p_few_byways='Passages secrets : {n}. Les scénarios du jeu en ont au moins {want}.',
     stage_p_no_entrance="Il n'y a pas de hall d'entrée.",
@@ -1964,21 +1964,21 @@ S["it"].update(
     stage_rotate='Ruota',
     stage_remove='Rimuovi',
     stage_add='Aggiungi una stanza',
-    stage_help_move='Trascina una stanza per spostarla. R la ruota, Canc la rimuove. Clicca su una porta per cambiarla (porta → mobili → passaggio segreto) o su una finestra per far entrare i lupi da lì.',
+    stage_help_move='Trascina una stanza per spostarla. R la ruota, Canc la rimuove. Clicca su una porta per cambiarla (porta → mobili → passaggio segreto) o su una finestra per far entrare i cani selvatici da lì.',
     stage_help_gas='Clicca dentro una stanza per aggiungere o togliere un punto del gas.',
     stage_help_spawn='Clicca su una casella per aggiungere o togliere una casella iniziale dei personaggi.',
     stage_l_door='Porta',
     stage_l_blocked='Bloccata dai mobili',
     stage_l_byway='Passaggio segreto',
     stage_l_window='Finestra',
-    stage_l_wolf='Ingresso dei lupi',
+    stage_l_wolf='Ingresso dei cani selvatici',
     stage_l_entrance="Porta d'ingresso",
     stage_l_gas='Gas',
     stage_l_spawn='Casella iniziale',
     stage_ok='Nessun problema.',
     stage_active='Nello scenario di prova ora: {name}',
     stage_active_none='Nello scenario di prova ora: copia dello scenario 01',
-    stage_stats='{rooms} stanze · {doors} porte · {wolves} ingressi dei lupi · {gas} gas · {byways} passaggi',
+    stage_stats='{rooms} stanze · {doors} porte · {wolves} ingressi dei cani selvatici · {gas} gas · {byways} passaggi',
     stage_only_host="In una stanza, tutti scaricano gli scenari dell'host quando entrano. Uno scenario personalizzato richiede che tutti i giocatori abbiano la ricarica a caldo (BepInEx): finché a qualcuno manca, la stanza non lascia iniziare la partita e lo indica accanto al suo nome.",
     stage_p_no_rooms='Aggiungi almeno una stanza.',
     stage_p_out_of_bounds='La stanza {room} esce in parte dalla griglia.',
@@ -1989,7 +1989,7 @@ S["it"].update(
     stage_p_spawn_outside='Una casella iniziale è fuori dalle stanze.',
     stage_p_spawn_blocked='Una casella iniziale è sopra un mobile.',
     stage_p_gas_outside='Un punto del gas è fuori dalle stanze.',
-    stage_p_few_wolves='Ingressi dei lupi: {n}. Gli scenari del gioco ne hanno {want}.',
+    stage_p_few_wolves='Ingressi dei cani selvatici: {n}. Gli scenari del gioco ne hanno {want}.',
     stage_p_few_gas='Punti del gas: {n}. Gli scenari del gioco ne hanno almeno {want}.',
     stage_p_few_byways='Passaggi segreti: {n}. Gli scenari del gioco ne hanno almeno {want}.',
     stage_p_no_entrance="Manca l'atrio d'ingresso.",
@@ -2032,22 +2032,22 @@ S["de"].update(
     stage_rotate='Drehen',
     stage_remove='Entfernen',
     stage_add='Raum hinzufügen',
-    stage_help_move='Ziehe einen Raum, um ihn zu verschieben. R dreht ihn, Entf entfernt ihn. Klicke auf eine Tür, um sie zu ändern (Tür → Möbel → Geheimgang), oder auf ein Fenster, damit Wölfe dort hereinkommen.',
+    stage_help_move='Ziehe einen Raum, um ihn zu verschieben. R dreht ihn, Entf entfernt ihn. Klicke auf eine Tür, um sie zu ändern (Tür → Möbel → Geheimgang), oder auf ein Fenster, damit wilde Hunde dort hereinkommen.',
     stage_help_gas='Klicke in einen Raum, um einen Gaspunkt hinzuzufügen oder zu entfernen.',
     stage_help_spawn='Klicke auf ein Feld, um ein Startfeld der Figuren hinzuzufügen oder zu entfernen.',
     stage_l_door='Tür',
     stage_l_blocked='Von Möbeln versperrt',
     stage_l_byway='Geheimgang',
     stage_l_window='Fenster',
-    stage_l_wolf='Wolfseingang',
+    stage_l_wolf='Eingang für wilde Hunde',
     stage_l_entrance='Haustür',
     stage_l_gas='Gas',
     stage_l_spawn='Startfeld',
     stage_ok='Keine Probleme.',
     stage_active='Im Testszenario jetzt: {name}',
     stage_active_none='Im Testszenario jetzt: Kopie von Szenario 01',
-    stage_stats='{rooms} Räume · {doors} Türen · {wolves} Wolfseingänge · {gas} Gas · {byways} Geheimgänge',
-    stage_only_host='In einem Raum laden alle beim Beitreten die Szenarien des Hosts herunter. Für ein eigenes Szenario brauchen alle Spieler Hot Reload (BepInEx): Solange es jemandem fehlt, lässt der Raum das Match nicht starten und zeigt es neben dem Namen an.',
+    stage_stats='{rooms} Räume · {doors} Türen · {wolves} Eingänge für wilde Hunde · {gas} Gas · {byways} Geheimgänge',
+    stage_only_host="In einem Raum laden alle beim Beitreten die Szenarien des Hosts herunter. Für ein eigenes Szenario brauchen alle Spieler Hot Reload (BepInEx): Solange es jemandem fehlt, lässt der Raum das Spiel nicht starten und zeigt es neben dem Namen an.",
     stage_p_no_rooms='Füge mindestens einen Raum hinzu.',
     stage_p_out_of_bounds='Raum {room} ragt über das Raster hinaus.',
     stage_p_overlap='Die Räume {room} und {other} überlappen sich.',
@@ -2057,7 +2057,7 @@ S["de"].update(
     stage_p_spawn_outside='Ein Startfeld liegt außerhalb der Räume.',
     stage_p_spawn_blocked='Ein Startfeld liegt auf einem Möbelstück.',
     stage_p_gas_outside='Ein Gaspunkt liegt außerhalb der Räume.',
-    stage_p_few_wolves='Wolfseingänge: {n}. Die Szenarien des Spiels haben {want}.',
+    stage_p_few_wolves='Eingänge für wilde Hunde: {n}. Die Szenarien des Spiels haben {want}.',
     stage_p_few_gas='Gaspunkte: {n}. Die Szenarien des Spiels haben mindestens {want}.',
     stage_p_few_byways='Geheimgänge: {n}. Die Szenarien des Spiels haben mindestens {want}.',
     stage_p_no_entrance='Es gibt keine Eingangshalle.',
@@ -2100,22 +2100,22 @@ S["pt"].update(
     stage_rotate='Girar',
     stage_remove='Remover',
     stage_add='Adicionar uma sala',
-    stage_help_move='Arraste uma sala para movê-la. R gira, Del remove. Clique em uma porta para mudá-la (porta → móveis → passagem secreta) ou em uma janela para os lobos entrarem por ela.',
+    stage_help_move='Arraste uma sala para movê-la. R gira, Del remove. Clique em uma porta para mudá-la (porta → móveis → passagem secreta) ou em uma janela para os cães selvagens entrarem por ela.',
     stage_help_gas='Clique dentro de uma sala para adicionar ou remover um ponto de gás.',
     stage_help_spawn='Clique em uma casa para adicionar ou remover uma casa inicial dos personagens.',
     stage_l_door='Porta',
     stage_l_blocked='Bloqueada por móveis',
     stage_l_byway='Passagem secreta',
     stage_l_window='Janela',
-    stage_l_wolf='Entrada dos lobos',
+    stage_l_wolf='Entrada dos cães selvagens',
     stage_l_entrance='Porta da frente',
     stage_l_gas='Gás',
     stage_l_spawn='Casa inicial',
     stage_ok='Nenhum problema.',
     stage_active='No cenário de testes agora: {name}',
     stage_active_none='No cenário de testes agora: cópia do cenário 01',
-    stage_stats='{rooms} salas · {doors} portas · {wolves} entradas de lobos · {gas} gás · {byways} passagens',
-    stage_only_host='Em uma sala, todos baixam os cenários do anfitrião ao entrar. Um cenário personalizado exige que todos os jogadores tenham a recarga instantânea (BepInEx): enquanto faltar para alguém, a sala não deixa começar a partida e indica isso ao lado do nome.',
+    stage_stats='{rooms} salas · {doors} portas · {wolves} entradas de cães selvagens · {gas} gás · {byways} passagens',
+    stage_only_host='Em uma sala, todos baixam os cenários do host ao entrar. Um cenário personalizado exige que todos os jogadores tenham a recarga instantânea (BepInEx): enquanto faltar para alguém, a sala não deixa começar a partida e indica isso ao lado do nome.',
     stage_p_no_rooms='Adicione pelo menos uma sala.',
     stage_p_out_of_bounds='A sala {room} está parcialmente fora da grade.',
     stage_p_overlap='As salas {room} e {other} se sobrepõem.',
@@ -2125,13 +2125,13 @@ S["pt"].update(
     stage_p_spawn_outside='Uma casa inicial está fora das salas.',
     stage_p_spawn_blocked='Uma casa inicial está em cima de um móvel.',
     stage_p_gas_outside='Um ponto de gás está fora das salas.',
-    stage_p_few_wolves='Entradas de lobos: {n}. Os cenários do jogo têm {want}.',
+    stage_p_few_wolves='Entradas de cães selvagens: {n}. Os cenários do jogo têm {want}.',
     stage_p_few_gas='Pontos de gás: {n}. Os cenários do jogo têm pelo menos {want}.',
     stage_p_few_byways='Passagens secretas: {n}. Os cenários do jogo têm pelo menos {want}.',
     stage_p_no_entrance='Não há hall de entrada.',
     stage_saved_live='Salvo. Agora está na lista de cenários do jogo, com o nome dele.',
     stage_saved_errors='Salvo, mas só vai aparecer no jogo quando você corrigir os problemas marcados em vermelho.',
-    stage_room_need_bep='Esta sala tem cenários personalizados. Sem a recarga instantânea (BepInEx) você não pode jogá-los: o anfitrião não vai conseguir começar com um deles enquanto você estiver na sala.',
+    stage_room_need_bep='Esta sala tem cenários personalizados. Sem a recarga instantânea (BepInEx) você não pode jogá-los: o host não vai conseguir começar com um deles enquanto você estiver na sala.',
     stage_room_synced='Cenários da sala prontos no seu jogo: {n}.',
     stage_room_failed='Não foi possível preparar os cenários personalizados ({err}). Você pode jogar os normais.',
     stage_import_bad='Esse arquivo não é um cenário do CRIMESIGHT Revival, ou é de outra versão do jogo.',
@@ -2168,22 +2168,22 @@ S["ru"].update(
     stage_rotate='Повернуть',
     stage_remove='Убрать',
     stage_add='Добавить комнату',
-    stage_help_move='Перетащите комнату, чтобы переместить её. R — повернуть, Del — убрать. Щёлкните по двери, чтобы изменить её (дверь → мебель → тайный ход), или по окну, чтобы через него входили волки.',
+    stage_help_move='Перетащите комнату, чтобы переместить её. R — повернуть, Del — убрать. Щёлкните по двери, чтобы изменить её (дверь → мебель → тайный ход), или по окну, чтобы через него входили дикие собаки.',
     stage_help_gas='Щёлкните внутри комнаты, чтобы добавить или убрать точку газа.',
     stage_help_spawn='Щёлкните по клетке, чтобы добавить или убрать стартовую клетку персонажей.',
     stage_l_door='Дверь',
     stage_l_blocked='Заставлена мебелью',
     stage_l_byway='Тайный ход',
     stage_l_window='Окно',
-    stage_l_wolf='Вход для волков',
+    stage_l_wolf='Вход для диких собак',
     stage_l_entrance='Входная дверь',
     stage_l_gas='Газ',
     stage_l_spawn='Стартовая клетка',
     stage_ok='Проблем нет.',
     stage_active='Сейчас в тестовом сценарии: {name}',
     stage_active_none='Сейчас в тестовом сценарии: копия сценария 01',
-    stage_stats='Комнат: {rooms} · дверей: {doors} · входов для волков: {wolves} · газ: {gas} · ходов: {byways}',
-    stage_only_host='В комнате все скачивают сценарии хоста при входе. Для своего сценария горячая перезагрузка (BepInEx) нужна всем игрокам: пока у кого-то её нет, комната не даёт начать матч и показывает это рядом с именем игрока.',
+    stage_stats='Комнат: {rooms} · дверей: {doors} · входов для диких собак: {wolves} · газ: {gas} · ходов: {byways}',
+    stage_only_host='В комнате все скачивают сценарии организатора при входе. Для своего сценария горячая перезагрузка (BepInEx) нужна всем игрокам: пока у кого-то её нет, комната не даёт начать партию и показывает это рядом с именем игрока.',
     stage_p_no_rooms='Добавьте хотя бы одну комнату.',
     stage_p_out_of_bounds='Комната {room} частично выходит за сетку.',
     stage_p_overlap='Комнаты {room} и {other} пересекаются.',
@@ -2193,13 +2193,13 @@ S["ru"].update(
     stage_p_spawn_outside='Стартовая клетка находится вне комнат.',
     stage_p_spawn_blocked='Стартовая клетка стоит на мебели.',
     stage_p_gas_outside='Точка газа находится вне комнат.',
-    stage_p_few_wolves='Входов для волков: {n}. В сценариях игры их {want}.',
+    stage_p_few_wolves='Входов для диких собак: {n}. В сценариях игры их {want}.',
     stage_p_few_gas='Точек газа: {n}. В сценариях игры их не меньше {want}.',
     stage_p_few_byways='Тайных ходов: {n}. В сценариях игры их не меньше {want}.',
     stage_p_no_entrance='Нет прихожей.',
     stage_saved_live='Сохранено. Сценарий уже в списке сценариев игры под своим названием.',
     stage_saved_errors='Сохранено, но в игре он не появится, пока не исправлены проблемы, отмеченные красным.',
-    stage_room_need_bep='В этой комнате есть свои сценарии. Без горячей перезагрузки (BepInEx) вы не сможете в них играть: пока вы в комнате, хост не сможет запустить ни один из них.',
+    stage_room_need_bep='В этой комнате есть свои сценарии. Без горячей перезагрузки (BepInEx) вы не сможете в них играть: пока вы в комнате, организатор не сможет запустить ни один из них.',
     stage_room_synced='Сценарии комнаты готовы в вашей игре: {n}.',
     stage_room_failed='Не удалось подготовить свои сценарии ({err}). Обычные сценарии доступны.',
     stage_import_bad='Этот файл не является сценарием CRIMESIGHT Revival или предназначен для другой версии игры.',
@@ -2236,22 +2236,22 @@ S["ja"].update(
     stage_rotate='回転',
     stage_remove='削除',
     stage_add='部屋を追加',
-    stage_help_move='部屋をドラッグして移動します。Rで回転、Delで削除。ドアをクリックすると切り替わります（ドア → 家具 → 隠し通路）。窓をクリックすると、そこからオオカミが入ってきます。',
+    stage_help_move='部屋をドラッグして移動します。Rで回転、Delで削除。ドアをクリックすると切り替わります（ドア → 家具 → 隠し通路）。窓をクリックすると、そこから野犬が入ってきます。',
     stage_help_gas='部屋の中をクリックして、ガスの地点を追加・削除します。',
     stage_help_spawn='マスをクリックして、キャラクターのスタートマスを追加・削除します。',
     stage_l_door='ドア',
     stage_l_blocked='家具でふさがれている',
     stage_l_byway='隠し通路',
     stage_l_window='窓',
-    stage_l_wolf='オオカミの侵入口',
+    stage_l_wolf='野犬の侵入口',
     stage_l_entrance='玄関',
     stage_l_gas='ガス',
     stage_l_spawn='スタートマス',
     stage_ok='問題ありません。',
     stage_active='現在のテスト用ステージ：{name}',
     stage_active_none='現在のテスト用ステージ：ステージ01のコピー',
-    stage_stats='部屋 {rooms} · ドア {doors} · オオカミの侵入口 {wolves} · ガス {gas} · 通路 {byways}',
-    stage_only_host='ルームでは、参加時に全員がホストのステージをダウンロードします。カスタムステージで遊ぶには全員にホットリロード（BepInEx）が必要です。持っていない人がいる間は試合を開始できず、その人の名前の横に表示されます。',
+    stage_stats='部屋 {rooms} · ドア {doors} · 野犬の侵入口 {wolves} · ガス {gas} · 通路 {byways}',
+    stage_only_host='ルームでは、参加時に全員がオーナーのステージをダウンロードします。カスタムステージで遊ぶには全員にホットリロード（BepInEx）が必要です。持っていない人がいる間は対戦を開始できず、その人の名前の横に表示されます。',
     stage_p_no_rooms='部屋を1つ以上追加してください。',
     stage_p_out_of_bounds='部屋{room}がグリッドからはみ出しています。',
     stage_p_overlap='部屋{room}と部屋{other}が重なっています。',
@@ -2261,13 +2261,13 @@ S["ja"].update(
     stage_p_spawn_outside='スタートマスが部屋の外にあります。',
     stage_p_spawn_blocked='スタートマスが家具の上にあります。',
     stage_p_gas_outside='ガスの地点が部屋の外にあります。',
-    stage_p_few_wolves='オオカミの侵入口：{n}。ゲームのステージは{want}です。',
+    stage_p_few_wolves='野犬の侵入口：{n}。ゲームのステージは{want}です。',
     stage_p_few_gas='ガスの地点：{n}。ゲームのステージは{want}以上です。',
     stage_p_few_byways='隠し通路：{n}。ゲームのステージは{want}以上です。',
     stage_p_no_entrance='玄関ホールがありません。',
     stage_saved_live='保存しました。ゲームのステージ一覧にその名前で追加されました。',
     stage_saved_errors='保存しましたが、赤で示された問題を修正するまでゲームには表示されません。',
-    stage_room_need_bep='このルームにはカスタムステージがあります。ホットリロード（BepInEx）がないと遊べません。あなたがルームにいる間、ホストはカスタムステージで開始できません。',
+    stage_room_need_bep='このルームにはカスタムステージがあります。ホットリロード（BepInEx）がないと遊べません。あなたがルームにいる間、オーナーはカスタムステージで開始できません。',
     stage_room_synced='ルームのステージをゲームに用意しました：{n}',
     stage_room_failed='カスタムステージを準備できませんでした（{err}）。通常のステージは遊べます。',
     stage_import_bad='このファイルは CRIMESIGHT Revival のステージではないか、別のバージョンのゲーム用です。',
@@ -2304,22 +2304,22 @@ S["ko"].update(
     stage_rotate='회전',
     stage_remove='제거',
     stage_add='방 추가',
-    stage_help_move='방을 끌어서 옮깁니다. R로 회전, Del로 제거합니다. 문을 클릭하면 바뀝니다(문 → 가구 → 비밀 통로). 창문을 클릭하면 그곳으로 늑대가 들어옵니다.',
+    stage_help_move='방을 끌어서 옮깁니다. R로 회전, Del로 제거합니다. 문을 클릭하면 바뀝니다(문 → 가구 → 비밀 통로). 창문을 클릭하면 그곳으로 들개가 들어옵니다.',
     stage_help_gas='방 안을 클릭해 가스 지점을 추가하거나 제거합니다.',
     stage_help_spawn='칸을 클릭해 캐릭터의 시작 칸을 추가하거나 제거합니다.',
     stage_l_door='문',
     stage_l_blocked='가구로 막힘',
     stage_l_byway='비밀 통로',
     stage_l_window='창문',
-    stage_l_wolf='늑대 입구',
+    stage_l_wolf='들개 입구',
     stage_l_entrance='현관문',
     stage_l_gas='가스',
     stage_l_spawn='시작 칸',
     stage_ok='문제 없음.',
     stage_active='현재 테스트 스테이지: {name}',
     stage_active_none='현재 테스트 스테이지: 스테이지 01의 복사본',
-    stage_stats='방 {rooms} · 문 {doors} · 늑대 입구 {wolves} · 가스 {gas} · 통로 {byways}',
-    stage_only_host='방에 참가하면 모두가 호스트의 스테이지를 내려받습니다. 커스텀 스테이지는 모든 플레이어에게 실시간 반영(BepInEx)이 있어야 합니다. 없는 사람이 있는 동안에는 게임을 시작할 수 없고, 그 사람 이름 옆에 표시됩니다.',
+    stage_stats='방 {rooms} · 문 {doors} · 들개 입구 {wolves} · 가스 {gas} · 통로 {byways}',
+    stage_only_host='방에 참가하면 모두가 방장의 스테이지를 내려받습니다. 커스텀 스테이지는 모든 플레이어에게 실시간 반영(BepInEx)이 있어야 합니다. 없는 사람이 있는 동안에는 게임을 시작할 수 없고, 그 사람 이름 옆에 표시됩니다.',
     stage_p_no_rooms='방을 하나 이상 추가하세요.',
     stage_p_out_of_bounds='방 {room}이(가) 격자 밖으로 나갔습니다.',
     stage_p_overlap='방 {room}과(와) 방 {other}이(가) 겹칩니다.',
@@ -2329,13 +2329,13 @@ S["ko"].update(
     stage_p_spawn_outside='시작 칸이 방 밖에 있습니다.',
     stage_p_spawn_blocked='시작 칸이 가구 위에 있습니다.',
     stage_p_gas_outside='가스 지점이 방 밖에 있습니다.',
-    stage_p_few_wolves='늑대 입구: {n}. 게임의 스테이지에는 {want}개가 있습니다.',
+    stage_p_few_wolves='들개 입구: {n}. 게임의 스테이지에는 {want}개가 있습니다.',
     stage_p_few_gas='가스 지점: {n}. 게임의 스테이지에는 최소 {want}개가 있습니다.',
     stage_p_few_byways='비밀 통로: {n}. 게임의 스테이지에는 최소 {want}개가 있습니다.',
     stage_p_no_entrance='현관 홀이 없습니다.',
     stage_saved_live='저장했습니다. 이제 게임의 스테이지 목록에 그 이름으로 나타납니다.',
     stage_saved_errors='저장했지만, 빨간색으로 표시된 문제를 고치기 전에는 게임에 나타나지 않습니다.',
-    stage_room_need_bep='이 방에는 커스텀 스테이지가 있습니다. 실시간 반영(BepInEx)이 없으면 플레이할 수 없습니다. 당신이 방에 있는 동안 호스트는 커스텀 스테이지로 시작할 수 없습니다.',
+    stage_room_need_bep='이 방에는 커스텀 스테이지가 있습니다. 실시간 반영(BepInEx)이 없으면 플레이할 수 없습니다. 당신이 방에 있는 동안 방장은 커스텀 스테이지로 시작할 수 없습니다.',
     stage_room_synced='방의 스테이지가 게임에 준비되었습니다: {n}',
     stage_room_failed='커스텀 스테이지를 준비하지 못했습니다({err}). 일반 스테이지는 플레이할 수 있습니다.',
     stage_import_bad='이 파일은 CRIMESIGHT Revival 스테이지가 아니거나 다른 버전의 게임용입니다.',
@@ -2372,22 +2372,22 @@ S["zh-CN"].update(
     stage_rotate='旋转',
     stage_remove='移除',
     stage_add='添加房间',
-    stage_help_move='拖动房间来移动它。R 旋转，Del 移除。点击一扇门可切换它（门 → 家具 → 密道），点击一扇窗可让狼从那里进入。',
+    stage_help_move='拖动房间来移动它。R 旋转，Del 移除。点击一扇门可切换它（门 → 家具 → 密道），点击一扇窗可让野狗从那里进入。',
     stage_help_gas='在房间内点击以添加或移除煤气点。',
     stage_help_spawn='点击格子以添加或移除角色的起始格。',
     stage_l_door='门',
     stage_l_blocked='被家具挡住',
     stage_l_byway='密道',
     stage_l_window='窗户',
-    stage_l_wolf='狼的入口',
+    stage_l_wolf='野狗的入口',
     stage_l_entrance='正门',
     stage_l_gas='煤气',
     stage_l_spawn='起始格',
     stage_ok='没有问题。',
     stage_active='当前测试场景：{name}',
     stage_active_none='当前测试场景：场景 01 的副本',
-    stage_stats='{rooms} 个房间 · {doors} 扇门 · {wolves} 个狼入口 · {gas} 个煤气点 · {byways} 条密道',
-    stage_only_host='在房间里，所有人加入时都会下载主机的场景。自定义场景需要所有玩家都开启热重载（BepInEx）：只要有人没有，房间就不允许开始对局，并在其名字旁标出。',
+    stage_stats='{rooms} 个房间 · {doors} 扇门 · {wolves} 个野狗入口 · {gas} 个煤气点 · {byways} 条密道',
+    stage_only_host='在房间里，所有人加入时都会下载主机的场景。自定义场景需要所有玩家都开启热重载（BepInEx）：只要有人没有，房间就不允许开始对战，并在其名字旁标出。',
     stage_p_no_rooms='请至少添加一个房间。',
     stage_p_out_of_bounds='房间 {room} 有一部分超出了网格。',
     stage_p_overlap='房间 {room} 和房间 {other} 重叠了。',
@@ -2397,7 +2397,7 @@ S["zh-CN"].update(
     stage_p_spawn_outside='有一个起始格在房间外。',
     stage_p_spawn_blocked='有一个起始格在家具上。',
     stage_p_gas_outside='有一个煤气点在房间外。',
-    stage_p_few_wolves='狼的入口：{n}。游戏的场景有 {want} 个。',
+    stage_p_few_wolves='野狗的入口：{n}。游戏的场景有 {want} 个。',
     stage_p_few_gas='煤气点：{n}。游戏的场景至少有 {want} 个。',
     stage_p_few_byways='密道：{n}。游戏的场景至少有 {want} 条。',
     stage_p_no_entrance='没有门厅。',
@@ -2440,22 +2440,22 @@ S["zh-TW"].update(
     stage_rotate='旋轉',
     stage_remove='移除',
     stage_add='新增房間',
-    stage_help_move='拖曳房間來移動它。R 旋轉，Del 移除。點擊一扇門可切換它（門 → 家具 → 密道），點擊一扇窗可讓狼從那裡進入。',
+    stage_help_move='拖曳房間來移動它。R 旋轉，Del 移除。點擊一扇門可切換它（門 → 家具 → 密道），點擊一扇窗可讓野狗從那裡進入。',
     stage_help_gas='在房間內點擊以新增或移除瓦斯點。',
     stage_help_spawn='點擊格子以新增或移除角色的起始格。',
     stage_l_door='門',
     stage_l_blocked='被家具擋住',
     stage_l_byway='密道',
     stage_l_window='窗戶',
-    stage_l_wolf='狼的入口',
+    stage_l_wolf='野狗的入口',
     stage_l_entrance='正門',
     stage_l_gas='瓦斯',
     stage_l_spawn='起始格',
     stage_ok='沒有問題。',
     stage_active='目前的測試場景：{name}',
     stage_active_none='目前的測試場景：場景 01 的複本',
-    stage_stats='{rooms} 個房間 · {doors} 扇門 · {wolves} 個狼入口 · {gas} 個瓦斯點 · {byways} 條密道',
-    stage_only_host='在房間裡，所有人加入時都會下載主機的場景。自訂場景需要所有玩家都開啟熱重載（BepInEx）：只要有人沒有，房間就不允許開始對局，並在其名字旁標示。',
+    stage_stats='{rooms} 個房間 · {doors} 扇門 · {wolves} 個野狗入口 · {gas} 個瓦斯點 · {byways} 條密道',
+    stage_only_host='在房間裡，所有人加入時都會下載主機的場景。自訂場景需要所有玩家都開啟熱重載（BepInEx）：只要有人沒有，房間就不允許開始對戰，並在其名字旁標示。',
     stage_p_no_rooms='請至少新增一個房間。',
     stage_p_out_of_bounds='房間 {room} 有一部分超出了格線。',
     stage_p_overlap='房間 {room} 和房間 {other} 重疊了。',
@@ -2465,7 +2465,7 @@ S["zh-TW"].update(
     stage_p_spawn_outside='有一個起始格在房間外。',
     stage_p_spawn_blocked='有一個起始格在家具上。',
     stage_p_gas_outside='有一個瓦斯點在房間外。',
-    stage_p_few_wolves='狼的入口：{n}。遊戲的場景有 {want} 個。',
+    stage_p_few_wolves='野狗的入口：{n}。遊戲的場景有 {want} 個。',
     stage_p_few_gas='瓦斯點：{n}。遊戲的場景至少有 {want} 個。',
     stage_p_few_byways='密道：{n}。遊戲的場景至少有 {want} 條。',
     stage_p_no_entrance='沒有門廳。',
@@ -2529,18 +2529,192 @@ def from_steam(name):
     return STEAM_CODES.get(str(name or "").lower())
 
 
+# --- errors and notices that used to be in Spanish only (game start, scenarios, mods, setup) ---
+_ERR_KEYS = ("err_exe_missing", "err_game_start", "art_missing", "stage_err_not_found", "stage_err_broken",
+             "stage_err_base", "stage_err_layout", "mods_err_version", "mods_err_original", "err_game_file_missing",
+             "err_game_version", "keys_err_read", "err_url_scheme", "close_running", "browser_open")
+_ERRORS = {
+    "en": ("Can't find CrimeSight.exe. Choose it with “Change game executable”.",
+           "Couldn't start the game: {err}",
+           "Some of the game's artwork wasn't found. The launcher works anyway.",
+           "Can't find the scenarios in this copy of the game.",
+           "One of the game's scenarios couldn't be read.",
+           "Unknown base scenario.",
+           "The layout has problems: fix the ones marked in red.",
+           "This version of the game isn't supported.",
+           "The original copy of {file} is missing: verify the game files in Steam.",
+           "Can't find {path}. Is that the CRIMESIGHT folder?",
+           "The game's files aren't as expected. Is it a different version of the game?",
+           "Couldn't read the keys from your copy of the game. Is it a different version of the game?",
+           "The address must start with http:// or https://",
+           "A session is running. Close anyway?",
+           "Open that address in your browser."),
+    "es": ("No encuentro CrimeSight.exe. Elígelo con «Cambiar ejecutable del juego».",
+           "No se pudo iniciar el juego: {err}",
+           "No he encontrado algunas ilustraciones del juego. El lanzador funciona igual.",
+           "No encuentro los escenarios en esta copia del juego.",
+           "No se ha podido leer uno de los escenarios del juego.",
+           "Escenario base desconocido.",
+           "La distribución tiene problemas: corrige los marcados en rojo.",
+           "Esta versión del juego no es compatible.",
+           "Falta la copia original de {file}: verifica los archivos del juego en Steam.",
+           "No encuentro {path}. ¿Es la carpeta de CRIMESIGHT?",
+           "Los archivos del juego no son como se esperaba. ¿Es otra versión del juego?",
+           "No he podido leer las claves de tu copia del juego. ¿Es otra versión del juego?",
+           "La dirección debe empezar por http:// o https://",
+           "Hay una sesión en marcha. ¿Cerrar de todas formas?",
+           "Abre esa dirección en tu navegador."),
+    "fr": ("Impossible de trouver CrimeSight.exe. Choisissez-le avec « Changer l'exécutable du jeu ».",
+           "Impossible de lancer le jeu : {err}",
+           "Certaines illustrations du jeu sont introuvables. Le lanceur fonctionne quand même.",
+           "Impossible de trouver les scénarios dans cette copie du jeu.",
+           "Un des scénarios du jeu n'a pas pu être lu.",
+           "Scénario de base inconnu.",
+           "La disposition a des problèmes : corrigez ceux marqués en rouge.",
+           "Cette version du jeu n'est pas prise en charge.",
+           "La copie originale de {file} est introuvable : vérifiez les fichiers du jeu dans Steam.",
+           "Impossible de trouver {path}. Est-ce bien le dossier de CRIMESIGHT ?",
+           "Les fichiers du jeu ne sont pas comme prévu. S'agit-il d'une autre version du jeu ?",
+           "Impossible de lire les clés de votre copie du jeu. S'agit-il d'une autre version du jeu ?",
+           "L'adresse doit commencer par http:// ou https://",
+           "Une session est en cours. Fermer quand même ?",
+           "Ouvrez cette adresse dans votre navigateur."),
+    "it": ("Non trovo CrimeSight.exe. Sceglilo con «Cambia eseguibile del gioco».",
+           "Impossibile avviare il gioco: {err}",
+           "Alcune illustrazioni del gioco non sono state trovate. Il launcher funziona comunque.",
+           "Non trovo gli scenari in questa copia del gioco.",
+           "Non è stato possibile leggere uno degli scenari del gioco.",
+           "Scenario di base sconosciuto.",
+           "La disposizione ha dei problemi: correggi quelli segnati in rosso.",
+           "Questa versione del gioco non è supportata.",
+           "Manca la copia originale di {file}: verifica i file del gioco su Steam.",
+           "Non trovo {path}. È la cartella di CRIMESIGHT?",
+           "I file del gioco non sono come previsto. È un'altra versione del gioco?",
+           "Non è stato possibile leggere le chiavi dalla tua copia del gioco. È un'altra versione del gioco?",
+           "L'indirizzo deve iniziare con http:// o https://",
+           "C'è una sessione in corso. Chiudere comunque?",
+           "Apri quell'indirizzo nel browser."),
+    "de": ("CrimeSight.exe nicht gefunden. Wähle sie mit „Spiel-EXE ändern“ aus.",
+           "Das Spiel konnte nicht gestartet werden: {err}",
+           "Einige Illustrationen des Spiels wurden nicht gefunden. Der Launcher funktioniert trotzdem.",
+           "In dieser Kopie des Spiels wurden keine Szenarien gefunden.",
+           "Eines der Szenarien des Spiels konnte nicht gelesen werden.",
+           "Unbekanntes Basisszenario.",
+           "Die Anordnung hat Probleme: Behebe die rot markierten.",
+           "Diese Spielversion wird nicht unterstützt.",
+           "Die Originalkopie von {file} fehlt: Überprüfe die Spieldateien in Steam.",
+           "{path} nicht gefunden. Ist das der CRIMESIGHT-Ordner?",
+           "Die Spieldateien sind nicht wie erwartet. Ist es eine andere Spielversion?",
+           "Die Schlüssel konnten nicht aus deiner Kopie des Spiels gelesen werden. Ist es eine andere Spielversion?",
+           "Die Adresse muss mit http:// oder https:// beginnen.",
+           "Eine Sitzung läuft. Trotzdem schließen?",
+           "Öffne diese Adresse in deinem Browser."),
+    "pt": ("Não encontrei o CrimeSight.exe. Escolha-o em “Mudar executável do jogo”.",
+           "Não foi possível iniciar o jogo: {err}",
+           "Algumas ilustrações do jogo não foram encontradas. O launcher funciona mesmo assim.",
+           "Não encontrei os cenários nesta cópia do jogo.",
+           "Não foi possível ler um dos cenários do jogo.",
+           "Cenário base desconhecido.",
+           "O layout tem problemas: corrija os marcados em vermelho.",
+           "Esta versão do jogo não é compatível.",
+           "Falta a cópia original de {file}: verifique os arquivos do jogo na Steam.",
+           "Não encontrei {path}. É a pasta do CRIMESIGHT?",
+           "Os arquivos do jogo não estão como esperado. É outra versão do jogo?",
+           "Não foi possível ler as chaves da sua cópia do jogo. É outra versão do jogo?",
+           "O endereço deve começar com http:// ou https://",
+           "Há uma sessão em andamento. Fechar mesmo assim?",
+           "Abra esse endereço no seu navegador."),
+    "ru": ("Не найден CrimeSight.exe. Выберите его кнопкой «Сменить exe-файл игры».",
+           "Не удалось запустить игру: {err}",
+           "Некоторые иллюстрации игры не найдены. Лаунчер всё равно работает.",
+           "В этой копии игры не найдены сценарии.",
+           "Не удалось прочитать один из сценариев игры.",
+           "Неизвестный базовый сценарий.",
+           "В планировке есть ошибки: исправьте отмеченные красным.",
+           "Эта версия игры не поддерживается.",
+           "Нет оригинальной копии {file}: проверьте файлы игры в Steam.",
+           "Не найден {path}. Это папка CRIMESIGHT?",
+           "Файлы игры не такие, как ожидалось. Может, это другая версия игры?",
+           "Не удалось прочитать ключи из вашей копии игры. Может, это другая версия игры?",
+           "Адрес должен начинаться с http:// или https://",
+           "Сеанс ещё идёт. Всё равно закрыть?",
+           "Откройте этот адрес в браузере."),
+    "ja": ("CrimeSight.exe が見つかりません。「ゲームの実行ファイルを変更」で選んでください。",
+           "ゲームを起動できませんでした: {err}",
+           "ゲームのイラストの一部が見つかりませんでした。ランチャーはそのまま使えます。",
+           "このゲームのコピーにステージが見つかりません。",
+           "ゲームのステージの1つを読み込めませんでした。",
+           "不明なベースステージです。",
+           "レイアウトに問題があります。赤く表示された箇所を直してください。",
+           "このバージョンのゲームには対応していません。",
+           "{file} の元のコピーがありません。Steamでゲームファイルの整合性を確認してください。",
+           "{path} が見つかりません。CRIMESIGHT のフォルダーですか？",
+           "ゲームファイルが想定と違います。別のバージョンのゲームではありませんか？",
+           "ゲームのコピーからキーを読み込めませんでした。別のバージョンのゲームではありませんか？",
+           "アドレスは http:// または https:// で始める必要があります。",
+           "セッションが実行中です。それでも閉じますか？",
+           "そのアドレスをブラウザで開いてください。"),
+    "ko": ("CrimeSight.exe를 찾을 수 없습니다. '게임 실행 파일 변경'으로 선택하세요.",
+           "게임을 시작할 수 없습니다: {err}",
+           "게임 일러스트 일부를 찾지 못했습니다. 런처는 그대로 사용할 수 있습니다.",
+           "이 게임 사본에서 스테이지를 찾을 수 없습니다.",
+           "게임 스테이지 중 하나를 읽을 수 없습니다.",
+           "알 수 없는 기본 스테이지입니다.",
+           "배치에 문제가 있습니다. 빨간색으로 표시된 부분을 고치세요.",
+           "이 버전의 게임은 지원되지 않습니다.",
+           "{file}의 원본 사본이 없습니다. Steam에서 게임 파일 무결성을 확인하세요.",
+           "{path}을(를) 찾을 수 없습니다. CRIMESIGHT 폴더가 맞나요?",
+           "게임 파일이 예상과 다릅니다. 다른 버전의 게임인가요?",
+           "게임 사본에서 키를 읽을 수 없습니다. 다른 버전의 게임인가요?",
+           "주소는 http:// 또는 https://로 시작해야 합니다.",
+           "세션이 실행 중입니다. 그래도 닫을까요?",
+           "그 주소를 브라우저에서 여세요."),
+    "zh-CN": ("找不到 CrimeSight.exe。请用“更改游戏可执行文件”选择它。",
+              "无法启动游戏：{err}",
+              "未找到游戏的部分插图。启动器仍可正常使用。",
+              "在此游戏副本中找不到场景。",
+              "无法读取游戏的某个场景。",
+              "未知的基础场景。",
+              "布局有问题：请修正标为红色的部分。",
+              "不支持此版本的游戏。",
+              "缺少 {file} 的原始副本：请在 Steam 中验证游戏文件。",
+              "找不到 {path}。这是 CRIMESIGHT 的文件夹吗？",
+              "游戏文件与预期不符。是其他版本的游戏吗？",
+              "无法从你的游戏副本中读取密钥。是其他版本的游戏吗？",
+              "地址必须以 http:// 或 https:// 开头。",
+              "有会话正在运行。仍要关闭吗？",
+              "请在浏览器中打开该地址。"),
+    "zh-TW": ("找不到 CrimeSight.exe。請用「變更遊戲執行檔」選擇它。",
+              "無法啟動遊戲：{err}",
+              "找不到遊戲的部分插圖。啟動器仍可正常使用。",
+              "在此遊戲副本中找不到場景。",
+              "無法讀取遊戲的某個場景。",
+              "未知的基礎場景。",
+              "版面配置有問題：請修正標為紅色的部分。",
+              "不支援此版本的遊戲。",
+              "缺少 {file} 的原始副本：請在 Steam 中驗證遊戲檔案。",
+              "找不到 {path}。這是 CRIMESIGHT 的資料夾嗎？",
+              "遊戲檔案與預期不符。是其他版本的遊戲嗎？",
+              "無法從你的遊戲副本讀取金鑰。是其他版本的遊戲嗎？",
+              "位址必須以 http:// 或 https:// 開頭。",
+              "有工作階段正在執行。仍要關閉嗎？",
+              "請在瀏覽器中開啟該位址。"),
+}
+for _l, _v in _ERRORS.items():
+    S[_l].update(zip(_ERR_KEYS, _v))
+
 # --- server lines shown in the launcher's log -------------------------
 _EVENTS = [
-    (re.compile(r"empieza la partida"), lambda m: t("ev_start")),
-    (re.compile(r": (.+?) \([a-z]+\) GANA, \+(\d+)"), lambda m: t("ev_win", name=m.group(1), pts=m.group(2))),
-    (re.compile(r": (.+?) \([a-z]+\) PIERDE, \+(\d+)"), lambda m: t("ev_lose", name=m.group(1), pts=m.group(2))),
-    (re.compile(r": (.+?) \([a-z]+\) EMPATA, \+(\d+)"), lambda m: t("ev_draw", name=m.group(1), pts=m.group(2))),
-    (re.compile(r": (.+?) \([a-z]+\) ABANDONA"), lambda m: t("ev_quit", name=m.group(1))),
-    (re.compile(r"la victima ha muerto"), lambda m: t("ev_kill")),
-    (re.compile(r"turno final sin asesinato"), lambda m: t("ev_arrest")),
-    (re.compile(r"aparece una amenaza"), lambda m: t("ev_threat")),
-    (re.compile(r"aparece un escape de gas"), lambda m: t("ev_gas")),
-    (re.compile(r"Perfil sincronizado"), lambda m: t("ev_synced")),
+    (re.compile(r"match starts"), lambda m: t("ev_start")),
+    (re.compile(r": (.+?) \([a-z]+\) WINS, \+(\d+)"), lambda m: t("ev_win", name=m.group(1), pts=m.group(2))),
+    (re.compile(r": (.+?) \([a-z]+\) LOSES, \+(\d+)"), lambda m: t("ev_lose", name=m.group(1), pts=m.group(2))),
+    (re.compile(r": (.+?) \([a-z]+\) DRAWS, \+(\d+)"), lambda m: t("ev_draw", name=m.group(1), pts=m.group(2))),
+    (re.compile(r": (.+?) \([a-z]+\) QUITS"), lambda m: t("ev_quit", name=m.group(1))),
+    (re.compile(r"the target has died"), lambda m: t("ev_kill")),
+    (re.compile(r"last turn ends with no murder"), lambda m: t("ev_arrest")),
+    (re.compile(r"a threat appears"), lambda m: t("ev_threat")),
+    (re.compile(r"a gas leak appears"), lambda m: t("ev_gas")),
+    (re.compile(r"Profile synced"), lambda m: t("ev_synced")),
 ]
 
 
@@ -2556,8 +2730,8 @@ def server_event(msg):
 # ------------------------------------------------------------------ READMEs of the mods folders
 # README.txt of mods\, mods\models\ and mods\cursor\, written in the launcher's language (core.mods_dir,
 # models_dir and cursor_dir). The three share one layout: title, what's in the folder, then short sections.
-# "[Modelos]", "CSR_borra_esta_malla" and "[Cursor] el juego usa el cursor" stay as they are: that is how they
-# appear in the game's log and in Blender.
+# "[Models]", "CSR_delete_this_mesh" and "[Cursor] the game uses cursor" are quoted exactly as they appear in the
+# game's log and in Blender: change them here together with the plugin.
 _READMES = {
     "en": ("""CRIMESIGHT Revival - mods
 =========================
@@ -2603,7 +2777,7 @@ Models
    (PNG, JPG, TGA, BMP, PSD...).
  - Keep each model under about 60,000 triangles.
  - If the game is open, changes appear right away (press "Reload" after exporting a model again).
- - If something looks wrong, BepInEx/LogOutput.log has lines starting with [Modelos] that say
+ - If something looks wrong, BepInEx/LogOutput.log has lines starting with [Models] that say
    which bones were recognised.
 
 For a perfect fit (optional, Blender 3.6 or later)
@@ -2611,7 +2785,7 @@ For a perfect fit (optional, Blender 3.6 or later)
     character (Agatha.glb, Berkeley.glb..., plus Traitor.glb and Victim.glb). They only contain
     bones, made from your own copy of the game.
  2. In Blender: File > Import > glTF 2.0, pick the skeleton and delete the tiny mesh
-    "CSR_borra_esta_malla".
+    "CSR_delete_this_mesh".
  3. Fit your model over the bones. Select the model, then the armature (Shift+click), and press
     Ctrl+P > With Automatic Weights. Don't rename the bones.
  4. File > Export > glTF 2.0 (.glb) or FBX, into this folder.
@@ -2622,10 +2796,10 @@ New characters (Mods > Models > New characters)
    can appear with the "Character Selection" button in the game's waiting room (the host decides
    for their room; at least 6).
  - It needs a 3D model. Everything else is optional:
-     name and lines: without them, it uses those of the character whose place it takes;
+     name and lines: without them, it uses those of the character whose slot it takes;
      image: put it in the "images" folder; without one, it's generated from the model;
      animations: without its own, it moves like the character chosen in "Animations of".
- - It always plays like the character whose place it takes.
+ - It always plays like the character whose slot it takes.
  - Characters of the "Traitor" type don't appear in matches yet.
 
 Animations (folder "animations")
@@ -2647,7 +2821,7 @@ Your own mouse cursor. The easiest way is to use the launcher: Mods > Settings >
                  crosshair: 16,16
   other .png     optional: each one replaces the game cursor with the same name (move, run,
                  attack...). The names appear in BepInEx/LogOutput.log, in the lines
-                 "[Cursor] el juego usa el cursor ...".
+                 "[Cursor] the game uses cursor ...".
 
  - Only you see it.
  - It needs Hot reload (BepInEx) on, in Mods > Settings.
@@ -2661,7 +2835,7 @@ Your own mouse cursor. The easiest way is to use the launcher: Mods > Settings >
 Esta es tu carpeta de mods. Todo lo que hay en ella se gestiona desde la ventana Mods del lanzador.
 
   stamps\\      las imágenes de tus stickers
-  avatars\\     las imágenes de tus avatares (para usarlas como foto de perfil)
+  avatars\\     las imágenes de tus avatares (para usarlas como imagen de perfil)
   mod.json     opcional: el nombre y el autor que se muestran para tus mods
   models\\      tus modelos 3D y animaciones (mira el README.txt de dentro)
   cursor\\      tu cursor propio (mira el README.txt de dentro)
@@ -2701,7 +2875,7 @@ Modelos
  - Procura que cada modelo tenga menos de unos 60.000 triángulos.
  - Si el juego está abierto, los cambios se ven al momento (pulsa "Recargar" después de volver a
    exportar un modelo).
- - Si algo se ve mal, BepInEx/LogOutput.log tiene líneas que empiezan por [Modelos] que dicen qué
+ - Si algo se ve mal, BepInEx/LogOutput.log tiene líneas que empiezan por [Models] que dicen qué
    huesos se han reconocido.
 
 Para un ajuste perfecto (opcional, Blender 3.6 o posterior)
@@ -2709,7 +2883,7 @@ Para un ajuste perfecto (opcional, Blender 3.6 o posterior)
     entonces un esqueleto por personaje (Agatha.glb, Berkeley.glb..., además de Traitor.glb y
     Victim.glb). Solo contienen huesos, sacados de tu propia copia del juego.
  2. En Blender: Archivo > Importar > glTF 2.0, elige el esqueleto y borra la malla pequeñita
-    "CSR_borra_esta_malla".
+    "CSR_delete_this_mesh".
  3. Ajusta tu modelo sobre los huesos. Selecciona el modelo, luego el esqueleto (Mayús+clic), y
     pulsa Ctrl+P > Con pesos automáticos. No cambies el nombre de los huesos.
  4. Archivo > Exportar > glTF 2.0 (.glb) o FBX, en esta carpeta.
@@ -2745,7 +2919,7 @@ Tu propio cursor del ratón. Lo más fácil es usar el lanzador: Mods > Ajustes 
                  mira centrada de 32x32: 16,16
   otros .png     opcional: cada uno sustituye al cursor del juego que se llama igual (moverse,
                  correr, atacar...). Los nombres salen en BepInEx/LogOutput.log, en las líneas
-                 "[Cursor] el juego usa el cursor ...".
+                 "[Cursor] the game uses cursor ...".
 
  - Solo lo ves tú.
  - Necesita la Recarga en caliente (BepInEx) activada, en Mods > Ajustes.
@@ -2758,7 +2932,7 @@ Tu propio cursor del ratón. Lo más fácil es usar el lanzador: Mods > Ajustes 
 Ceci est votre dossier de mods. Tout ce qu'il contient se gère depuis la fenêtre Mods du lanceur.
 
   stamps\\      les images de vos stickers
-  avatars\\     les images de vos avatars (à utiliser comme photo de profil)
+  avatars\\     les images de vos avatars (à utiliser comme image de profil)
   mod.json     facultatif : le nom et l'auteur affichés pour vos mods
   models\\      vos modèles 3D et animations (voir le README.txt à l'intérieur)
   cursor\\      votre curseur personnalisé (voir le README.txt à l'intérieur)
@@ -2799,7 +2973,7 @@ Modèles
  - Restez sous environ 60 000 triangles par modèle.
  - Si le jeu est ouvert, les changements apparaissent tout de suite (appuyez sur « Actualiser »
    après avoir réexporté un modèle).
- - Si quelque chose cloche, BepInEx/LogOutput.log contient des lignes commençant par [Modelos]
+ - Si quelque chose cloche, BepInEx/LogOutput.log contient des lignes commençant par [Models]
    qui indiquent quels os ont été reconnus.
 
 Pour un ajustement parfait (facultatif, Blender 3.6 ou plus récent)
@@ -2807,7 +2981,7 @@ Pour un ajustement parfait (facultatif, Blender 3.6 ou plus récent)
     alors un squelette par personnage (Agatha.glb, Berkeley.glb..., plus Traitor.glb et
     Victim.glb). Ils ne contiennent que des os, créés à partir de votre propre copie du jeu.
  2. Dans Blender : Fichier > Importer > glTF 2.0, choisissez le squelette et supprimez le petit
-    maillage « CSR_borra_esta_malla ».
+    maillage « CSR_delete_this_mesh ».
  3. Placez votre modèle sur les os. Sélectionnez le modèle, puis l'armature (Maj+clic), et faites
     Ctrl+P > Avec poids automatiques. Ne renommez pas les os.
  4. Fichier > Exporter > glTF 2.0 (.glb) ou FBX, dans ce dossier.
@@ -2846,7 +3020,7 @@ ici vous-même :
                  viseur centré de 32x32 : 16,16
   autres .png    facultatif : chacun remplace le curseur du jeu qui porte le même nom (se
                  déplacer, courir, attaquer...). Les noms apparaissent dans
-                 BepInEx/LogOutput.log, dans les lignes « [Cursor] el juego usa el cursor ... ».
+                 BepInEx/LogOutput.log, dans les lignes « [Cursor] the game uses cursor ... ».
 
  - Vous seul le voyez.
  - Il nécessite le Rechargement à chaud (BepInEx) activé, dans Mods > Paramètres.
@@ -2901,7 +3075,7 @@ Modelli
  - Tieni ogni modello sotto i 60.000 triangoli circa.
  - Se il gioco è aperto, le modifiche compaiono subito (premi "Ricarica" dopo aver riesportato
    un modello).
- - Se qualcosa non va, BepInEx/LogOutput.log contiene righe che iniziano con [Modelos] e indicano
+ - Se qualcosa non va, BepInEx/LogOutput.log contiene righe che iniziano con [Models] e indicano
    quali ossa sono state riconosciute.
 
 Per un adattamento perfetto (facoltativo, Blender 3.6 o successivo)
@@ -2909,7 +3083,7 @@ Per un adattamento perfetto (facoltativo, Blender 3.6 o successivo)
     uno scheletro per personaggio (Agatha.glb, Berkeley.glb..., più Traitor.glb e Victim.glb).
     Contengono solo ossa, create dalla tua copia del gioco.
  2. In Blender: File > Importa > glTF 2.0, scegli lo scheletro ed elimina la piccola mesh
-    "CSR_borra_esta_malla".
+    "CSR_delete_this_mesh".
  3. Adatta il tuo modello alle ossa. Seleziona il modello, poi l'armatura (Maiusc+clic), e premi
     Ctrl+P > Con pesi automatici. Non rinominare le ossa.
  4. File > Esporta > glTF 2.0 (.glb) o FBX, in questa cartella.
@@ -2947,7 +3121,7 @@ Il tuo cursore del mouse. Il modo più semplice è usare il launcher: Mod > Impo
                  centrato di 32x32: 16,16
   altri .png     facoltativo: ognuno sostituisce il cursore del gioco con lo stesso nome
                  (muoversi, correre, attaccare...). I nomi compaiono in BepInEx/LogOutput.log,
-                 nelle righe "[Cursor] el juego usa el cursor ...".
+                 nelle righe "[Cursor] the game uses cursor ...".
 
  - Lo vedi solo tu.
  - Richiede la Ricarica a caldo (BepInEx) attiva, in Mod > Impostazioni.
@@ -2970,7 +3144,7 @@ Sticker und Avatare
  - PNG, JPG, WEBP... Jede Größe funktioniert: Sie werden automatisch angepasst.
  - Sie werden als neue hinzugefügt: Die Sticker und Avatare des Spiels werden nie verändert.
  - In deinem Raum sehen sie alle (im Raum eines anderen siehst du seine).
- - Ein Sticker zeigt in der Partie keine Nachricht, es sei denn, du gibst ihm eine über die Schaltfläche
+ - Ein Sticker zeigt im Spiel keine Nachricht, es sei denn, du gibst ihm eine über die Schaltfläche
    "Nachrichten" (Mods > Sticker & Avatare). Eine Zahl am Anfang des Dateinamens (01_) legt nur die
    Reihenfolge fest.
  - Änderungen erscheinen, wenn du das Spiel das nächste Mal über den Launcher startest, oder sofort
@@ -3001,7 +3175,7 @@ Modelle
  - Bleib pro Modell unter etwa 60.000 Dreiecken.
  - Ist das Spiel offen, erscheinen Änderungen sofort (nach erneutem Export eines Modells
    "Neu laden" drücken).
- - Wenn etwas falsch aussieht, stehen in BepInEx/LogOutput.log Zeilen mit [Modelos], die zeigen,
+ - Wenn etwas falsch aussieht, stehen in BepInEx/LogOutput.log Zeilen mit [Models], die zeigen,
    welche Knochen erkannt wurden.
 
 Für eine perfekte Anpassung (optional, Blender 3.6 oder neuer)
@@ -3009,14 +3183,14 @@ Für eine perfekte Anpassung (optional, Blender 3.6 oder neuer)
     ein Skelett pro Figur (Agatha.glb, Berkeley.glb..., dazu Traitor.glb und Victim.glb). Sie
     enthalten nur Knochen, erstellt aus deiner eigenen Kopie des Spiels.
  2. In Blender: Datei > Importieren > glTF 2.0, wähle das Skelett und lösche das winzige Mesh
-    "CSR_borra_esta_malla".
+    "CSR_delete_this_mesh".
  3. Passe dein Modell an die Knochen an. Wähle das Modell aus, dann das Armature (Umschalt+Klick),
     und drücke Strg+P > Mit automatischen Gewichten. Benenne die Knochen nicht um.
  4. Datei > Exportieren > glTF 2.0 (.glb) oder FBX, in diesen Ordner.
 
 Neue Figuren (Mods > Modelle > Neue Figuren)
- - Statt immer jemanden zu ersetzen, nimmt eine neue Figur an der Auslosung jeder Partie teil:
-   Jede Partie wählt 6 der aktivierten Figuren, und Originale und neue haben die gleiche Chance.
+ - Statt immer jemanden zu ersetzen, nimmt eine neue Figur an der Auslosung jedes Spiels teil:
+   Jedes Spiel wählt 6 der aktivierten Figuren, und Originale und neue haben die gleiche Chance.
    Wer erscheinen kann, legst du mit der Schaltfläche "Figurenauswahl" im Warteraum des Spiels
    fest (der Host entscheidet für seinen Raum; mindestens 6).
  - Sie braucht ein 3D-Modell. Alles andere ist optional:
@@ -3024,7 +3198,7 @@ Neue Figuren (Mods > Modelle > Neue Figuren)
      Bild: lege es in den Ordner "images"; ohne Bild wird es aus dem Modell erzeugt;
      Animationen: ohne eigene bewegt sie sich wie die Figur, die unter "Animationen von" gewählt ist.
  - Sie spielt sich immer wie die Figur, deren Platz sie einnimmt.
- - Figuren vom Typ "Verräter" erscheinen noch nicht in Partien.
+ - Figuren vom Typ "Verräter" erscheinen noch nicht in Spielen.
 
 Animationen (Ordner "animations")
  - Lege hier .fbx- oder .glb-Animationen ab (von Mixamo: "FBX Binary" und "Without Skin" wählen,
@@ -3039,14 +3213,14 @@ Animationen (Ordner "animations")
 Dein eigener Mauszeiger. Am einfachsten geht es im Launcher: Mods > Einstellungen > Cursor >
 "Bild wählen...", dann den Klickpunkt wählen. Du kannst die Dateien auch selbst hier ablegen:
 
-  cursor.png     der normale Cursor, in Menüs und in Partien. Ein PNG mit transparentem
+  cursor.png     der normale Cursor, in Menüs und in Spielen. Ein PNG mit transparentem
                  Hintergrund, am besten 32x32 oder 64x64 Pixel.
   hotspot.txt    optional: der Punkt von cursor.png, der klickt, als "x,y" in Pixeln von der
                  oberen linken Ecke (standardmäßig 0,0, wie ein Pfeil). Für ein zentriertes
                  32x32-Fadenkreuz: 16,16
   andere .png    optional: jede ersetzt den gleichnamigen Cursor des Spiels (bewegen, rennen,
                  angreifen...). Die Namen stehen in BepInEx/LogOutput.log, in den Zeilen
-                 "[Cursor] el juego usa el cursor ...".
+                 "[Cursor] the game uses cursor ...".
 
  - Nur du siehst ihn.
  - Er braucht eingeschaltetes Hot Reload (BepInEx), unter Mods > Einstellungen.
@@ -3061,7 +3235,7 @@ Dein eigener Mauszeiger. Am einfachsten geht es im Launcher: Mods > Einstellunge
 Esta é a sua pasta de mods. Tudo o que há nela é gerenciado pela janela Mods do launcher.
 
   stamps\\      as imagens dos seus emojis
-  avatars\\     as imagens dos seus avatares (para usar como foto de perfil)
+  avatars\\     as imagens dos seus avatares (para usar como imagem de perfil)
   mod.json     opcional: o nome e o autor mostrados para os seus mods
   models\\      seus modelos 3D e animações (veja o README.txt lá dentro)
   cursor\\      seu cursor próprio (veja o README.txt lá dentro)
@@ -3100,7 +3274,7 @@ Modelos
  - Mantenha cada modelo abaixo de uns 60.000 triângulos.
  - Se o jogo estiver aberto, as mudanças aparecem na hora (aperte "Recarregar" depois de
    exportar um modelo de novo).
- - Se algo parecer errado, BepInEx/LogOutput.log tem linhas começando com [Modelos] que dizem
+ - Se algo parecer errado, BepInEx/LogOutput.log tem linhas começando com [Models] que dizem
    quais ossos foram reconhecidos.
 
 Para um ajuste perfeito (opcional, Blender 3.6 ou mais recente)
@@ -3108,7 +3282,7 @@ Para um ajuste perfeito (opcional, Blender 3.6 ou mais recente)
     esqueleto por personagem (Agatha.glb, Berkeley.glb..., além de Traitor.glb e Victim.glb).
     Eles só têm ossos, feitos a partir da sua própria cópia do jogo.
  2. No Blender: Arquivo > Importar > glTF 2.0, escolha o esqueleto e apague a pequena malha
-    "CSR_borra_esta_malla".
+    "CSR_delete_this_mesh".
  3. Ajuste seu modelo sobre os ossos. Selecione o modelo, depois a armação (Shift+clique), e
     aperte Ctrl+P > Com pesos automáticos. Não renomeie os ossos.
  4. Arquivo > Exportar > glTF 2.0 (.glb) ou FBX, para esta pasta.
@@ -3117,7 +3291,7 @@ Novos personagens (Mods > Modelos > Novos personagens)
  - Em vez de sempre substituir alguém, um novo personagem entra no sorteio de cada partida: cada
    partida escolhe 6 dos personagens ativados, e os originais e os novos têm a mesma chance.
    Escolha quem pode aparecer com o botão "Seleção de personagens" na sala de espera do jogo
-   (o anfitrião decide pela sua sala; pelo menos 6).
+   (o host decide pela sua sala; pelo menos 6).
  - Ele precisa de um modelo 3D. Todo o resto é opcional:
      nome e falas: sem eles, usa os do personagem cujo lugar ocupa;
      imagem: coloque-a na pasta "images"; sem ela, é gerada a partir do modelo;
@@ -3147,7 +3321,7 @@ aqui manualmente:
                  centralizada de 32x32: 16,16
   outros .png    opcional: cada um substitui o cursor do jogo com o mesmo nome (mover, correr,
                  atacar...). Os nomes aparecem em BepInEx/LogOutput.log, nas linhas
-                 "[Cursor] el juego usa el cursor ...".
+                 "[Cursor] the game uses cursor ...".
 
  - Só você o vê.
  - Precisa da Recarga instantânea (BepInEx) ativada, em Mods > Configurações.
@@ -3160,7 +3334,7 @@ aqui manualmente:
 Это ваша папка модов. Всё, что в ней лежит, настраивается в окне «Моды» лаунчера.
 
   stamps\\      картинки ваших шаблонов
-  avatars\\     картинки ваших аватаров (для фото профиля)
+  avatars\\     картинки ваших аватаров (как изображение профиля)
   mod.json     необязательно: имя и автор, которые показываются для ваших модов
   models\\      ваши 3D-модели и анимации (см. README.txt внутри)
   cursor\\      ваш курсор (см. README.txt внутри)
@@ -3170,7 +3344,7 @@ aqui manualmente:
  - PNG, JPG, WEBP... Подходит любой размер: они подгоняются автоматически.
  - Они добавляются как новые: шаблоны и аватары игры никогда не меняются.
  - В вашей комнате их видят все (в чужой комнате вы видите шаблоны и аватары хозяина).
- - Шаблон не показывает сообщение в матче, если вы не зададите его кнопкой «Сообщения»
+ - Шаблон не показывает сообщение в партии, если вы не зададите его кнопкой «Сообщения»
    (Моды > Шаблоны и аватары). Число в начале имени файла (01_) задаёт только порядок.
  - Изменения появятся, когда вы в следующий раз откроете игру из лаунчера, или сразу, если включена
    «Горячая перезагрузка» (BepInEx) в разделе Моды > Настройки.""",
@@ -3198,7 +3372,7 @@ aqui manualmente:
    (PNG, JPG, TGA, BMP, PSD...).
  - Держите каждую модель в пределах примерно 60 000 треугольников.
  - Если игра открыта, изменения видны сразу (после повторного экспорта модели нажмите «Обновить»).
- - Если что-то выглядит не так, в BepInEx/LogOutput.log есть строки, начинающиеся с [Modelos], —
+ - Если что-то выглядит не так, в BepInEx/LogOutput.log есть строки, начинающиеся с [Models], —
    там видно, какие кости распознаны.
 
 Для идеальной подгонки (необязательно, Blender 3.6 или новее)
@@ -3206,14 +3380,14 @@ aqui manualmente:
     скелету на каждого персонажа (Agatha.glb, Berkeley.glb..., а также Traitor.glb и Victim.glb).
     В них только кости, созданные из вашей копии игры.
  2. В Blender: Файл > Импорт > glTF 2.0, выберите скелет и удалите крошечный меш
-    «CSR_borra_esta_malla».
+    «CSR_delete_this_mesh».
  3. Подгоните модель под кости. Выделите модель, затем арматуру (Shift+щелчок) и нажмите
     Ctrl+P > С автоматическими весами. Не переименовывайте кости.
  4. Файл > Экспорт > glTF 2.0 (.glb) или FBX, в эту папку.
 
 Новые персонажи (Моды > Модели > Новые персонажи)
- - Вместо того чтобы всегда кого-то заменять, новый персонаж участвует в жеребьёвке каждого
-   матча: в каждом матче выбираются 6 из включённых персонажей, и у оригинальных и новых шансы
+ - Вместо того чтобы всегда кого-то заменять, новый персонаж участвует в жеребьёвке каждой
+   партии: в каждой партии выбираются 6 из включённых персонажей, и у оригинальных и новых шансы
    равны. Кто может появиться, выбирается кнопкой «Выбор персонажей» в зале ожидания игры (решает
    хозяин комнаты; минимум 6).
  - Нужна 3D-модель. Всё остальное необязательно:
@@ -3221,7 +3395,7 @@ aqui manualmente:
      изображение: положите его в папку «images»; без него оно создаётся из модели;
      анимации: без своих он двигается как персонаж, выбранный в «Анимации от».
  - Играет он всегда как персонаж, чьё место занимает.
- - Персонажи типа «Предатель» пока не появляются в матчах.
+ - Персонажи типа «Предатель» пока не появляются в партиях.
 
 Анимации (папка «animations»)
  - Положите сюда анимации .fbx или .glb (из Mixamo: выберите «FBX Binary» и «Without Skin», а для
@@ -3236,14 +3410,14 @@ aqui manualmente:
 Ваш собственный курсор мыши. Проще всего сделать это через лаунчер: Моды > Настройки > Курсор >
 «Выбрать картинку...», затем выберите точку нажатия. Файлы можно положить сюда и вручную:
 
-  cursor.png     обычный курсор, в меню и в матче. PNG с прозрачным фоном, лучше 32x32 или
+  cursor.png     обычный курсор, в меню и в партии. PNG с прозрачным фоном, лучше 32x32 или
                  64x64 пикселя.
   hotspot.txt    необязательно: точка cursor.png, которая нажимает, в виде «x,y» в пикселях от
                  левого верхнего угла (по умолчанию 0,0, как у стрелки). Для прицела 32x32 по
                  центру: 16,16
   другие .png    необязательно: каждый заменяет курсор игры с тем же именем (движение, бег,
                  атака...). Имена есть в BepInEx/LogOutput.log, в строках
-                 «[Cursor] el juego usa el cursor ...».
+                 «[Cursor] the game uses cursor ...».
 
  - Видите его только вы.
  - Нужна включённая «Горячая перезагрузка» (BepInEx) в разделе Моды > Настройки.
@@ -3266,8 +3440,8 @@ aqui manualmente:
 スタンプとアバター
  - PNG、JPG、WEBP など。サイズは自由で、自動で調整されます。
  - 新しく追加されるので、ゲーム本来のスタンプやアバターは変更されません。
- - 自分の部屋では全員に見えます（他の人の部屋ではその人のものが見えます）。
- - スタンプは「メッセージ」ボタン（MOD > スタンプとアバター）で設定しない限り、試合中にメッセージを
+ - 自分のルームでは全員に見えます（他の人のルームではその人のものが見えます）。
+ - スタンプは「メッセージ」ボタン（MOD > スタンプとアバター）で設定しない限り、対戦中にメッセージを
    表示しません。ファイル名の先頭の番号（01_）は並び順にだけ使われます。
  - 変更は次にランチャーからゲームを開いたときに反映されます。MOD > 設定 の
    「ホットリロード」（BepInEx）がオンなら、すぐに反映されます。""",
@@ -3285,7 +3459,7 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
 
 モデル
  - MOD > モデル でキャラクターにモデルを割り当てると、そのキャラクターの見た目が変わります。
- - 自分の部屋では全員に見えます（他の人の部屋ではその人のものが見えます）。
+ - 自分のルームでは全員に見えます（他の人のルームではその人のものが見えます）。
  - モデルにはゲームのアニメーションが再生されます。
  - 人型モデル（Mixamo、VRChat/Unity、VRoid、Blender、3ds Max Biped、DAZ、MMD など）は自動で
    合わせられます。ボーンは名前で認識され、モデルはまっすぐ立てられ、キャラクターの大きさに
@@ -3296,7 +3470,7 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
  - モデル1つにつき三角形は約 60,000 以下にしてください。
  - ゲームが開いていれば変更はすぐに反映されます（モデルをエクスポートし直したら
    「再読み込み」を押してください）。
- - おかしく見えるときは、BepInEx/LogOutput.log の [Modelos] で始まる行に、どのボーンが
+ - おかしく見えるときは、BepInEx/LogOutput.log の [Models] で始まる行に、どのボーンが
    認識されたかが出ています。
 
 ぴったり合わせるには（任意、Blender 3.6 以降）
@@ -3304,22 +3478,22 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
     キャラクターごとの骨格（Agatha.glb、Berkeley.glb など。ほかに Traitor.glb と Victim.glb）が
     できます。中身はボーンだけで、あなたのゲームから作られています。
  2. Blender で：ファイル > インポート > glTF 2.0 で骨格を選び、小さなメッシュ
-    「CSR_borra_esta_malla」を削除します。
+    「CSR_delete_this_mesh」を削除します。
  3. モデルをボーンに合わせます。モデルを選択してからアーマチュアを選択（Shift+クリック）し、
     Ctrl+P > 自動のウェイトで を押します。ボーンの名前は変えないでください。
  4. ファイル > エクスポート > glTF 2.0 (.glb) または FBX で、このフォルダーに保存します。
 
 新キャラクター（MOD > モデル > 新キャラクター）
- - 新キャラクターは誰かを常に置き換えるのではなく、毎試合の抽選に加わります。毎試合、有効な
+ - 新キャラクターは誰かを常に置き換えるのではなく、対戦ごとの抽選に加わります。対戦ごとに、有効な
    キャラクターから6人が選ばれ、元のキャラクターと新キャラクターの確率は同じです。出られる
-   キャラクターはゲームの待合室の「キャラクター選択」ボタンで選びます（部屋ごとにホストが
+   キャラクターはゲームの待機ルームの「キャラクター選択」ボタンで選びます（ルームごとにオーナーが
    決めます。最低6人）。
  - 3Dモデルが必要です。それ以外はすべて任意です：
      名前とセリフ：ない場合は、入れ替わるキャラクターのものを使います。
      画像：「images」フォルダーに入れます。ない場合はモデルから作られます。
      アニメーション：ない場合は「アニメーション元」で選んだキャラクターと同じ動きをします。
  - プレイはいつも、入れ替わるキャラクターと同じです。
- - 種類が「裏切り者」のキャラクターは、まだ試合に登場しません。
+ - 種類が「トレイター」のキャラクターは、まだ対戦に登場しません。
 
 アニメーション（「animations」フォルダー）
  - .fbx か .glb のアニメーションを入れます（Mixamo では「FBX Binary」と「Without Skin」を選び、
@@ -3334,12 +3508,12 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
 自分だけのマウスカーソルです。いちばん簡単なのはランチャーを使う方法です：MOD > 設定 > カーソル >
 「画像を選ぶ...」で画像を選び、クリックする点を選びます。ファイルを自分でここに置くこともできます：
 
-  cursor.png     通常のカーソル（メニューと試合中）。背景が透明な PNG で、32x32 か 64x64
+  cursor.png     通常のカーソル（メニューと対戦中）。背景が透明な PNG で、32x32 か 64x64
                  ピクセルがおすすめです。
   hotspot.txt    任意：cursor.png のクリックする点。左上の角からのピクセルで "x,y"
                  （初期値は矢印と同じ 0,0）。32x32 の中央の照準なら：16,16
   ほかの .png    任意：それぞれ、同じ名前のゲームのカーソル（移動、走る、攻撃など）を置き換えます。
-                 名前は BepInEx/LogOutput.log の "[Cursor] el juego usa el cursor ..." の行に出ます。
+                 名前は BepInEx/LogOutput.log の "[Cursor] the game uses cursor ..." の行に出ます。
 
  - 見えるのは自分だけです。
  - MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要があります。
@@ -3352,7 +3526,7 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
 이곳은 내 모드 폴더입니다. 안에 있는 모든 것은 런처의 "모드" 창에서 관리합니다.
 
   stamps\\      스탬프 이미지
-  avatars\\     아바타 이미지(프로필 사진으로 사용)
+  avatars\\     아바타 이미지(프로필 이미지로 사용)
   mod.json     선택: 내 모드에 표시되는 이름과 제작자
   models\\      3D 모델과 애니메이션(안의 README.txt 참고)
   cursor\\      커서 변경(안의 README.txt 참고)
@@ -3389,7 +3563,7 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
  - 모델 하나당 삼각형은 약 60,000개 이하로 하세요.
  - 게임이 열려 있으면 변경 사항이 바로 반영됩니다(모델을 다시 내보낸 뒤에는 "새로고침"을
    누르세요).
- - 이상해 보이면 BepInEx/LogOutput.log의 [Modelos]로 시작하는 줄에 어떤 본이 인식됐는지
+ - 이상해 보이면 BepInEx/LogOutput.log의 [Models]로 시작하는 줄에 어떤 본이 인식됐는지
    나옵니다.
 
 완벽하게 맞추려면(선택 사항, Blender 3.6 이상)
@@ -3397,7 +3571,7 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
     (Agatha.glb, Berkeley.glb 등, 그리고 Traitor.glb와 Victim.glb)이 생깁니다. 본만 들어 있으며,
     내 게임에서 만들어집니다.
  2. Blender에서: 파일 > 가져오기 > glTF 2.0으로 골격을 고르고, 작은 메시
-    "CSR_borra_esta_malla"를 지우세요.
+    "CSR_delete_this_mesh"를 지우세요.
  3. 모델을 본에 맞추세요. 모델을 선택한 다음 아마추어를 선택(Shift+클릭)하고
     Ctrl+P > 자동 웨이트로를 누르세요. 본 이름은 바꾸지 마세요.
  4. 파일 > 내보내기 > glTF 2.0 (.glb) 또는 FBX로 이 폴더에 저장하세요.
@@ -3429,7 +3603,7 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
   hotspot.txt    선택: cursor.png에서 클릭되는 지점, 왼쪽 위 모서리부터의 픽셀로 "x,y"
                  (기본값은 화살표처럼 0,0). 가운데에 있는 32x32 조준점이라면: 16,16
   다른 .png      선택: 각각 이름이 같은 게임 커서(이동, 달리기, 공격 등)를 바꿉니다. 이름은
-                 BepInEx/LogOutput.log의 "[Cursor] el juego usa el cursor ..." 줄에 나옵니다.
+                 BepInEx/LogOutput.log의 "[Cursor] the game uses cursor ..." 줄에 나옵니다.
 
  - 나만 볼 수 있습니다.
  - 모드 > 설정의 "실시간 반영"(BepInEx)을 켜야 합니다.
@@ -3452,7 +3626,7 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
  - PNG、JPG、WEBP 等。任何尺寸都可以：会自动调整。
  - 它们会作为新的添加进来：游戏自带的表情和头像永远不会被修改。
  - 在你的房间里所有人都能看到（在别人的房间里你看到的是对方的）。
- - 表情在对局中不会显示消息，除非你用"消息"按钮（模组 > 表情与头像）给它设置一条。
+ - 表情在对战中不会显示消息，除非你用"消息"按钮（模组 > 表情与头像）给它设置一条。
    文件名开头的数字（01_）只用来排序。
  - 更改会在下次从启动器打开游戏时生效；如果在 模组 > 设置 中开启了"热重载"（BepInEx），
    会立即生效。""",
@@ -3478,27 +3652,27 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
  - 贴图：每个材质的颜色贴图，放在模型文件里面或旁边（PNG、JPG、TGA、BMP、PSD 等）。
  - 每个模型请控制在约 60,000 个三角面以内。
  - 如果游戏开着，更改会立即生效（重新导出模型后请按"重新加载"）。
- - 如果看起来不对，BepInEx/LogOutput.log 中以 [Modelos] 开头的行会显示识别了哪些骨骼。
+ - 如果看起来不对，BepInEx/LogOutput.log 中以 [Models] 开头的行会显示识别了哪些骨骼。
 
 想要完美贴合（可选，Blender 3.6 或更新版本）
  1. 开启"热重载"后打开一次游戏。之后 "skeletons" 文件夹里会有每个角色的骨架
     （Agatha.glb、Berkeley.glb 等，另外还有 Traitor.glb 和 Victim.glb）。里面只有骨骼，
     由你自己的游戏生成。
- 2. 在 Blender 中：文件 > 导入 > glTF 2.0，选择骨架，并删除小网格 "CSR_borra_esta_malla"。
+ 2. 在 Blender 中：文件 > 导入 > glTF 2.0，选择骨架，并删除小网格 "CSR_delete_this_mesh"。
  3. 把你的模型对准骨骼。先选中模型，再选中骨架（Shift+点击），然后按 Ctrl+P > 附带自动权重。
     不要重命名骨骼。
  4. 文件 > 导出 > glTF 2.0 (.glb) 或 FBX，保存到这个文件夹。
 
 新角色（模组 > 模型 > 新角色）
  - 新角色不会总是替换某个人，而是参加每局的抽选：每局从已启用的角色中选出 6 人，原有角色和
-   新角色的机会相同。能出场的角色在游戏等候室的"角色选择"按钮里选择（由房主为自己的房间
+   新角色的机会相同。能出场的角色在游戏等待室的"角色选择"按钮里选择（由房主为自己的房间
    决定；至少 6 名）。
  - 需要一个 3D 模型。其他都是可选的：
      名字和台词：没有的话，使用它所顶替的角色的；
      图片：放进 "images" 文件夹；没有的话从模型生成；
      动画：没有自己的动画时，它的动作和"动画来源"中选择的角色一样。
  - 它的玩法总是和它所顶替的角色一样。
- - 类型为"叛徒"的角色暂时还不会在对局中出现。
+ - 类型为"背叛者"的角色暂时还不会在对战中出现。
 
 动画（"animations" 文件夹）
  - 在这里放 .fbx 或 .glb 动画（从 Mixamo 下载时选择 "FBX Binary" 和 "Without Skin"，
@@ -3512,11 +3686,11 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
 你自己的鼠标光标。最简单的方法是用启动器：模组 > 设置 > 光标 > "选择图片..."，
 然后选择点击位置。你也可以自己把文件放在这里：
 
-  cursor.png     普通光标，用于菜单和对局中。背景透明的 PNG，最好是 32x32 或 64x64 像素。
+  cursor.png     普通光标，用于菜单和对战中。背景透明的 PNG，最好是 32x32 或 64x64 像素。
   hotspot.txt    可选：cursor.png 中点击的位置，从左上角算起的像素 "x,y"
                  （默认 0,0，和箭头一样）。居中的 32x32 准星：16,16
   其他 .png      可选：每个都会替换游戏中同名的光标（移动、跑步、攻击等）。名字可以在
-                 BepInEx/LogOutput.log 中 "[Cursor] el juego usa el cursor ..." 这几行里看到。
+                 BepInEx/LogOutput.log 中 "[Cursor] the game uses cursor ..." 这几行里看到。
 
  - 只有你自己能看到。
  - 需要在 模组 > 设置 中开启"热重载"（BepInEx）。
@@ -3539,7 +3713,7 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
  - PNG、JPG、WEBP 等。任何尺寸都可以：會自動調整。
  - 它們會作為新的加入：遊戲內建的貼圖和頭像永遠不會被修改。
  - 在你的房間裡所有人都看得到（在別人的房間裡你看到的是對方的）。
- - 貼圖在對局中不會顯示訊息，除非你用「訊息」按鈕（模組 > 貼圖與頭像）幫它設定一則。
+ - 貼圖在對戰中不會顯示訊息，除非你用「訊息」按鈕（模組 > 貼圖與頭像）幫它設定一則。
    檔名開頭的數字（01_）只用來排序。
  - 變更會在下次從啟動器開啟遊戲時生效；如果在 模組 > 設定 中開啟了「熱重載」（BepInEx），
    會立即生效。""",
@@ -3565,27 +3739,27 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
  - 貼圖：每個材質的顏色貼圖，放在模型檔案裡面或旁邊（PNG、JPG、TGA、BMP、PSD 等）。
  - 每個模型請控制在約 60,000 個三角面以內。
  - 如果遊戲開著，變更會立即生效（重新匯出模型後請按「重新載入」）。
- - 如果看起來不對，BepInEx/LogOutput.log 中以 [Modelos] 開頭的行會顯示辨識了哪些骨骼。
+ - 如果看起來不對，BepInEx/LogOutput.log 中以 [Models] 開頭的行會顯示辨識了哪些骨骼。
 
 想要完美貼合（選用，Blender 3.6 或更新版本）
  1. 開啟「熱重載」後開啟一次遊戲。之後 "skeletons" 資料夾裡會有每個角色的骨架
     （Agatha.glb、Berkeley.glb 等，另外還有 Traitor.glb 和 Victim.glb）。裡面只有骨骼，
     由你自己的遊戲產生。
- 2. 在 Blender 中：檔案 > 匯入 > glTF 2.0，選擇骨架，並刪除小網格 "CSR_borra_esta_malla"。
+ 2. 在 Blender 中：檔案 > 匯入 > glTF 2.0，選擇骨架，並刪除小網格 "CSR_delete_this_mesh"。
  3. 把你的模型對準骨骼。先選取模型，再選取骨架（Shift+點擊），然後按 Ctrl+P > 附帶自動權重。
     不要重新命名骨骼。
  4. 檔案 > 匯出 > glTF 2.0 (.glb) 或 FBX，儲存到這個資料夾。
 
 新角色（模組 > 模型 > 新角色）
  - 新角色不會總是取代某個人，而是參加每局的抽選：每局從已啟用的角色中選出 6 人，原有角色和
-   新角色的機會相同。能出場的角色在遊戲等候室的「角色選擇」按鈕裡選擇（由房主為自己的房間
+   新角色的機會相同。能出場的角色在遊戲等待室的「角色選擇」按鈕裡選擇（由房主為自己的房間
    決定；至少 6 名）。
  - 需要一個 3D 模型。其他都是選用的：
      名稱和台詞：沒有的話，使用它所取代的角色的；
      圖片：放進 "images" 資料夾；沒有的話從模型產生；
      動畫：沒有自己的動畫時，它的動作和「動畫來源」中選擇的角色一樣。
  - 它的玩法總是和它所取代的角色一樣。
- - 類型為「叛徒」的角色暫時還不會在對局中出現。
+ - 類型為「背叛者」的角色暫時還不會在對戰中出現。
 
 動畫（"animations" 資料夾）
  - 在這裡放 .fbx 或 .glb 動畫（從 Mixamo 下載時選擇 "FBX Binary" 和 "Without Skin"，
@@ -3599,11 +3773,11 @@ MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要
 你自己的滑鼠游標。最簡單的方法是用啟動器：模組 > 設定 > 游標 > 「選擇圖片...」，
 然後選擇點擊位置。你也可以自己把檔案放在這裡：
 
-  cursor.png     一般游標，用於選單和對局中。背景透明的 PNG，最好是 32x32 或 64x64 像素。
+  cursor.png     一般游標，用於選單和對戰中。背景透明的 PNG，最好是 32x32 或 64x64 像素。
   hotspot.txt    選用：cursor.png 中點擊的位置，從左上角算起的像素 "x,y"
                  （預設 0,0，和箭頭一樣）。置中的 32x32 準星：16,16
   其他 .png      選用：每個都會取代遊戲中同名的游標（移動、跑步、攻擊等）。名稱可以在
-                 BepInEx/LogOutput.log 中 "[Cursor] el juego usa el cursor ..." 這幾行裡看到。
+                 BepInEx/LogOutput.log 中 "[Cursor] the game uses cursor ..." 這幾行裡看到。
 
  - 只有你自己看得到。
  - 需要在 模組 > 設定 中開啟「熱重載」（BepInEx）。
@@ -3642,25 +3816,25 @@ _KEPT = {
                kept_solo="Sua partida está esperando por você. Pressione “Reabrir o jogo” em até {min} min para voltar, ou encerre a sessão.",
                kept_over="A partida não está mais esperando por você."),
     "ru": dict(reopen_game="Открыть игру снова",
-               kept_host="Ваш матч продолжается: пока вас нет, за вас играет ИИ. Нажмите «Открыть игру снова» в течение {min} мин., чтобы вернуться, или завершите сеанс.",
-               kept_solo="Ваш матч ждёт вас. Нажмите «Открыть игру снова» в течение {min} мин., чтобы вернуться, или завершите сеанс.",
-               kept_over="Матч больше вас не ждёт."),
+               kept_host="Ваша партия продолжается: пока вас нет, за вас играет ИИ. Нажмите «Открыть игру снова» в течение {min} мин., чтобы вернуться, или завершите сеанс.",
+               kept_solo="Ваша партия ждёт вас. Нажмите «Открыть игру снова» в течение {min} мин., чтобы вернуться, или завершите сеанс.",
+               kept_over="Партия больше вас не ждёт."),
     "ja": dict(reopen_game="ゲームを再度開く",
-               kept_host="マッチは続いています。その間はAIがあなたの代わりにプレイします。{min}分以内に「ゲームを再度開く」を押すと復帰できます。セッションを終了することもできます。",
-               kept_solo="マッチはあなたを待っています。{min}分以内に「ゲームを再度開く」を押すと復帰できます。セッションを終了することもできます。",
-               kept_over="マッチはもうあなたを待っていません。"),
+               kept_host="対戦は続いています。その間はAIがあなたの代わりにプレイします。{min}分以内に「ゲームを再度開く」を押すと復帰できます。セッションを終了することもできます。",
+               kept_solo="対戦はあなたを待っています。{min}分以内に「ゲームを再度開く」を押すと復帰できます。セッションを終了することもできます。",
+               kept_over="対戦はもうあなたを待っていません。"),
     "ko": dict(reopen_game="게임 다시 열기",
-               kept_host="매치가 계속됩니다. 그동안 AI가 대신 플레이합니다. {min}분 안에 「게임 다시 열기」를 눌러 복귀하거나 세션을 종료하세요.",
-               kept_solo="매치가 당신을 기다리고 있습니다. {min}분 안에 「게임 다시 열기」를 눌러 복귀하거나 세션을 종료하세요.",
-               kept_over="매치가 더 이상 기다리지 않습니다."),
+               kept_host="대전이 계속됩니다. 그동안 AI가 대신 플레이합니다. {min}분 안에 '게임 다시 열기'를 눌러 복귀하거나 세션을 종료하세요.",
+               kept_solo="대전이 당신을 기다리고 있습니다. {min}분 안에 '게임 다시 열기'를 눌러 복귀하거나 세션을 종료하세요.",
+               kept_over="대전이 더 이상 기다리지 않습니다."),
     "zh-CN": dict(reopen_game="重新打开游戏",
-                  kept_host="你的比赛仍在进行：在此期间由AI代你游玩。请在{min}分钟内点击“重新打开游戏”重新加入，或结束会话。",
-                  kept_solo="你的比赛正在等你。请在{min}分钟内点击“重新打开游戏”重新加入，或结束会话。",
-                  kept_over="比赛已不再等你。"),
+                  kept_host="你的对战仍在进行：在此期间由AI代你游玩。请在{min}分钟内点击“重新打开游戏”重新加入，或结束会话。",
+                  kept_solo="你的对战正在等你。请在{min}分钟内点击“重新打开游戏”重新加入，或结束会话。",
+                  kept_over="对战已不再等你。"),
     "zh-TW": dict(reopen_game="重新開啟遊戲",
-                  kept_host="你的比賽仍在進行：在此期間由AI代你遊玩。請在{min}分鐘內點擊「重新開啟遊戲」重新加入，或結束工作階段。",
-                  kept_solo="你的比賽正在等你。請在{min}分鐘內點擊「重新開啟遊戲」重新加入，或結束工作階段。",
-                  kept_over="比賽已不再等你。"),
+                  kept_host="你的對戰仍在進行：在此期間由AI代你遊玩。請在{min}分鐘內點擊「重新開啟遊戲」重新加入，或結束工作階段。",
+                  kept_solo="你的對戰正在等你。請在{min}分鐘內點擊「重新開啟遊戲」重新加入，或結束工作階段。",
+                  kept_over="對戰已不再等你。"),
 }
 for _l, _d in _KEPT.items():
     S[_l].update(_d)

@@ -21,15 +21,15 @@ namespace CrimeSightRevival.Mods
             try
             {
                 var m = AccessTools.Method(typeof(OutGameRoomPopupRoomSetting), "Start");
-                if (m == null) { Plugin.L.LogWarning("[Turnos] no encuentro la ventana de ajustes"); return; }
+                if (m == null) { Plugin.L.LogWarning("[Turns] cannot find the settings window"); return; }
                 h.Patch(m, postfix: Hm(nameof(AfterStart)));
                 h.Patch(AccessTools.Method(typeof(OutGameRoomPopupRoomSetting), "OnTurnSliderValueChanged"), postfix: Hm(nameof(AfterSlider)));
                 h.Patch(AccessTools.Method(typeof(RoomSettings), nameof(RoomSettings.GetParam)), postfix: Hm(nameof(AfterGetParam)));
                 var init = AccessTools.Method(typeof(OutGameRoomPopupRoomSetting), "InitializeSettingValue");
                 if (init != null) h.Patch(init, prefix: Hm(nameof(BeforeInit)), postfix: Hm(nameof(AfterInit)));
-                else Plugin.L.LogWarning("[Turnos] no encuentro el ajuste de tiempo");
+                else Plugin.L.LogWarning("[Turns] cannot find the time setting");
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Turnos] " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Turns] " + e.Message); }
         }
 
         static HarmonyMethod Hm(string n) => new HarmonyMethod(typeof(Turns).GetMethod(n,
@@ -46,7 +46,7 @@ namespace CrimeSightRevival.Mods
                 __instance.MIN_SECONDS = MIN_SEC; __instance.MAX_SECONDS = MAX_SEC;
                 __instance.MIN_SECOND_PUBLIC = MIN_SEC; __instance.MAX_SECOND_PUBLIC = MAX_SEC;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Turnos] tiempo: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Turns] time: " + e.Message); }
         }
 
         static void AfterInit(OutGameRoomPopupRoomSetting __instance)
@@ -66,10 +66,10 @@ namespace CrimeSightRevival.Mods
                         __instance.SecondsInputField.text = v.ToString();
                     }
                 }
-                __instance.SetText();   // "60 - 999 segundo(s)"
-                if (!_timeLogged) { _timeLogged = true; Plugin.L.LogInfo("[Turnos] tiempo por turno: 60-999 s"); }
+                __instance.SetText();   // "60 - 999 second(s)"
+                if (!_timeLogged) { _timeLogged = true; Plugin.L.LogInfo("[Turns] time per turn: 60-999 s"); }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Turnos] tiempo: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Turns] time: " + e.Message); }
         }
         static bool _timeLogged;
         static int _chosen;          // turns chosen in the window (0 = not touched)
@@ -93,7 +93,7 @@ namespace CrimeSightRevival.Mods
                 if (v != now) win.TurnSlider.value = v;           // notifies the slider -> AfterSlider
                 else AfterSlider(win, v);
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Turnos] casilla: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Turns] field: " + e.Message); }
         }
 
         // What the box says when pressing "Apply" (in case it is pressed without leaving it)
@@ -118,7 +118,7 @@ namespace CrimeSightRevival.Mods
                 int now = NetworkManager.Instance?.currentRoom?.MaxTurn ?? 0;
                 if (__instance != null && _chosen != now) __instance.SetApplyButtonEnable(true);
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Turnos] aplicar: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Turns] apply: " + e.Message); }
         }
 
         static void AfterGetParam(RoomSettings __instance, Il2CppSystem.Collections.Generic.Dictionary<string, Il2CppSystem.Object> __result)
@@ -131,7 +131,7 @@ namespace CrimeSightRevival.Mods
                 if (__result.ContainsKey("max_turn")) __result["max_turn"] = boxed;
                 else __result.Add("max_turn", boxed);
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Turnos] " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Turns] " + e.Message); }
         }
 
         static void AfterStart(OutGameRoomPopupRoomSetting __instance)
@@ -153,7 +153,7 @@ namespace CrimeSightRevival.Mods
                     }
                     __instance.SetText();
                 }
-                catch (Exception e) { Plugin.L.LogWarning("[Turnos] rango: " + e.Message); }
+                catch (Exception e) { Plugin.L.LogWarning("[Turns] range: " + e.Message); }
                 // the turns box also works for typing them
                 try
                 {
@@ -164,7 +164,7 @@ namespace CrimeSightRevival.Mods
                             Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<UnityEngine.Events.UnityAction<string>>(
                                 new Action<string>(t => TypedTurns(win, t))));
                 }
-                catch (Exception e) { Plugin.L.LogWarning("[Turnos] casilla: " + e.Message); }
+                catch (Exception e) { Plugin.L.LogWarning("[Turns] field: " + e.Message); }
                 // the slider starts at the turns the room has now
                 try
                 {
@@ -194,9 +194,9 @@ namespace CrimeSightRevival.Mods
                         }
                     }
                 }
-                Plugin.L.LogInfo(shown > 0 ? "[Turnos] ajuste de turnos visible" : "[Turnos] el ajuste de turnos no estaba escondido");
+                Plugin.L.LogInfo(shown > 0 ? "[Turns] turns setting visible" : "[Turns] the turns setting was not hidden");
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Turnos] " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Turns] " + e.Message); }
         }
     }
 }

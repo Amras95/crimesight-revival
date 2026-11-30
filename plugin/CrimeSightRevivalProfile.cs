@@ -24,7 +24,7 @@ namespace CrimeSightRevival.Mods
                     h.Patch(AccessTools.Method(typeof(OutGameProfile), name),
                         prefix: new HarmonyMethod(typeof(ProfileText), nameof(Fix)));
                 }
-                catch (Exception e) { Plugin.L.LogWarning("[Perfil] " + name + ": " + e.Message); }
+                catch (Exception e) { Plugin.L.LogWarning("[Profile] " + name + ": " + e.Message); }
             }
         }
 
@@ -41,7 +41,7 @@ namespace CrimeSightRevival.Mods
             }
             catch (Exception e)
             {
-                if (!_warned) { _warned = true; Plugin.L.LogWarning("[Perfil] " + e.Message); }
+                if (!_warned) { _warned = true; Plugin.L.LogWarning("[Profile] " + e.Message); }
             }
         }
     }

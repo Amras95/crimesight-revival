@@ -7,11 +7,11 @@ python "%~dp0tools\extract_keys.py" "%GAME%" || goto :error
 python "%~dp0tools\patch_client.py" "%GAME%" || goto :error
 python "%~dp0tools\credits_patch.py" "%GAME%" || goto :error
 echo.
-echo Listo. Ahora abre 2_servidor.bat y despues lanza el juego desde Steam.
+echo Done. Now open 2_server.bat, then start the game from Steam.
 pause
 exit /b 0
 :error
 echo.
-echo Algo ha fallado. Revisa el mensaje de arriba.
+echo Something went wrong. Check the message above.
 pause
 exit /b 1

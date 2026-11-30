@@ -54,11 +54,11 @@ namespace CrimeSightRevival.Mods
             try
             {
                 var m = AccessTools.Method(typeof(OutGameOptionMainPopup), "Start");
-                if (m == null) { Plugin.L.LogWarning("[Creditos] no encuentro la ventana de Opciones"); return; }
+                if (m == null) { Plugin.L.LogWarning("[Credits] cannot find the Options window"); return; }
                 h.Patch(m, postfix: new HarmonyMethod(typeof(RevivalCredits).GetMethod(nameof(AfterStart),
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Creditos] " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Credits] " + e.Message); }
         }
 
         static int Lang()
@@ -100,7 +100,7 @@ namespace CrimeSightRevival.Mods
                 var lt = tmp != null ? Same(copy.transform, item, tmp.transform)?.GetComponent<TextMeshProUGUI>() : null;
                 (lt ?? copy.GetComponentInChildren<TextMeshProUGUI>(true)).text = ButtonLabel[Lang()];
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Creditos] boton: " + e); }
+            catch (Exception e) { Plugin.L.LogWarning("[Credits] button: " + e); }
         }
 
         /// <summary>If the buttons aren't in an automatic list, the new one goes one slot below
@@ -206,7 +206,7 @@ namespace CrimeSightRevival.Mods
                 }
                 try { p.SetPause(); } catch { }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Creditos] abrir: " + e); }
+            catch (Exception e) { Plugin.L.LogWarning("[Credits] open: " + e); }
         }
 
         static void Close()
@@ -218,7 +218,7 @@ namespace CrimeSightRevival.Mods
                 _window.SetActive(false);
                 try { _popup?.ResetPause(); } catch { }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Creditos] cerrar: " + e); }
+            catch (Exception e) { Plugin.L.LogWarning("[Credits] close: " + e); }
         }
 
         /// <summary>Copies the Options window without its code: it is copied inside a disabled object so

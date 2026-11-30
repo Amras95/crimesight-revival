@@ -1,7 +1,7 @@
 // CRIMESIGHT Revival - a new character moves like the game character chosen for it in the launcher.
 //
 // Each seat (A..F) plays as its original, and the game gives it its animations (that character's: van_..., drt_...).
-// If a new character with "Animations from: Dorothy" appears in that seat, after the game's animations
+// If a new character with "Animations of: Dorothy" appears in that seat, after the game's animations
 // (LateUpdate, before the custom skeleton copies the bones) Dorothy's equivalent animation is put on its bones:
 // same action (idle, walk, run...) at the same point. Rotations only; the hips, with their height scaled.
 // While the game plays a one-off action (PlayClip: attack, pick up...) the game's is left, with a short fade, and
@@ -35,8 +35,8 @@ namespace CrimeSightRevival.Mods
             if (_borrowMap.Count > 0)
             {
                 var sb = new System.Text.StringBuilder();
-                foreach (var kv in _borrowMap) sb.Append(sb.Length > 0 ? ", " : "").Append(kv.Key).Append(" como ").Append(kv.Value);
-                Plugin.L.LogInfo("[Animaciones] se mueven como otro personaje: " + sb);
+                foreach (var kv in _borrowMap) sb.Append(sb.Length > 0 ? ", " : "").Append(kv.Key).Append(" as ").Append(kv.Value);
+                Plugin.L.LogInfo("[Anims] moving like another character: " + sb);
             }
         }
 
@@ -148,7 +148,7 @@ namespace CrimeSightRevival.Mods
             _borrows[id] = b;                                       // even if it isn't valid: so it isn't repeated every second
             if (cmp == null || b.fromCode == null || b.clips.Count == 0)
             {
-                Warn("borrow" + key, $"[Animaciones] {key}: no encuentro las animaciones de {from}");
+                Warn("borrow" + key, $"[Anims] {key}: cannot find the animations of {from}");
                 b.cmp = null;
                 return;
             }
@@ -160,7 +160,7 @@ namespace CrimeSightRevival.Mods
             b.hipsRest = RestHips(key);
             b.fromHipsRest = RestHips(from);
             if (b.fromHipsRest.y > 0.01f && b.hipsRest.y > 0.01f) b.hipK = b.hipsRest.y / b.fromHipsRest.y;
-            Plugin.L.LogInfo($"[Animaciones] {key} se mueve como {from} ({b.clips.Count} animaciones de {b.fromCode})");
+            Plugin.L.LogInfo($"[Anims] {key} moves like {from} ({b.clips.Count} animations from {b.fromCode})");
         }
 
         static Vector3 RestHips(string key)
@@ -181,7 +181,7 @@ namespace CrimeSightRevival.Mods
                 if (b.root == null) { (gone ??= new List<int>()).Add(kv.Key); continue; }
                 if (b.cmp == null) continue;
                 try { DriveBorrow(b); }
-                catch (Exception e) { Warn("borrowd" + b.key, "[Animaciones] " + b.key + ": " + e.Message); b.cmp = null; }
+                catch (Exception e) { Warn("borrowd" + b.key, "[Anims] " + b.key + ": " + e.Message); b.cmp = null; }
             }
             if (gone != null) foreach (var id in gone) _borrows.Remove(id);
         }
@@ -190,7 +190,7 @@ namespace CrimeSightRevival.Mods
         {
             if (InScene(b.cmp))                                                   // the scene rules, right away
             {
-                if (!b.scene) { b.scene = true; Plugin.L.LogInfo($"[Animaciones] {b.key}: escena del juego ({_sceneNames}), con sus animaciones"); }
+                if (!b.scene) { b.scene = true; Plugin.L.LogInfo($"[Anims] {b.key}: game scene ({_sceneNames}), with its animations"); }
                 b.w = 0f;
                 return;
             }

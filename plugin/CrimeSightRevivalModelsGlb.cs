@@ -50,8 +50,8 @@ namespace CrimeSightRevival.Mods
         static Custom LoadCustom(string id)
         {
             string path = CustomPath(id), sig;
-            try { var fi = new FileInfo(path); if (!fi.Exists) { Warn("nofile" + id, "[Modelos] no esta " + path); return null; } sig = fi.Length + ":" + fi.LastWriteTimeUtc.Ticks; }
-            catch (Exception e) { Warn("nofile" + id, "[Modelos] " + id + ": " + e.Message); return null; }
+            try { var fi = new FileInfo(path); if (!fi.Exists) { Warn("nofile" + id, "[Models] missing " + path); return null; } sig = fi.Length + ":" + fi.LastWriteTimeUtc.Ticks; }
+            catch (Exception e) { Warn("nofile" + id, "[Models] " + id + ": " + e.Message); return null; }
             if (_custom.TryGetValue(id, out var have) && have.sig == sig) return have;
             if (have != null)                                                   // the .glb changed: out with the old
             {
@@ -63,7 +63,7 @@ namespace CrimeSightRevival.Mods
             try
             {
                 var model = _parsed.TryRemove(id, out var pre) && pre.sig == sig ? pre.model : Glb.Read(File.ReadAllBytes(path));
-                foreach (var n in model.notes) Plugin.L.LogWarning("[Modelos] " + id + ": " + n);
+                foreach (var n in model.notes) Plugin.L.LogWarning("[Models] " + id + ": " + n);
                 if (model.parts.Count == 0) { _customFailed.Add(id + "|" + sig); return null; }
                 var c = new Custom { sig = sig, model = model, tex = new Texture2D[model.images.Count] };
                 for (int i = 0; i < model.images.Count; i++)
@@ -89,22 +89,22 @@ namespace CrimeSightRevival.Mods
                         {
                             if (rt != null) UnityEngine.Object.Destroy(rt);
                             im.raw = null;
-                            Plugin.L.LogWarning($"[Modelos] {id}: textura {i} preparada no valida ({e.Message}), se lee como antes");
+                            Plugin.L.LogWarning($"[Models] {id}: prepared texture {i} not valid ({e.Message}), reading it as before");
                         }
                     }
                     var t = new Texture2D(2, 2, TextureFormat.RGBA32, true) { name = "csr_" + id + "_" + i, hideFlags = HideFlags.DontUnloadUnusedAsset };
                     if (ImageConversion.LoadImage(t, model.images[i].data, false)) { t.wrapMode = TextureWrapMode.Repeat; c.tex[i] = t; }
-                    else Plugin.L.LogWarning($"[Modelos] {id}: no pude leer la textura {i} ({model.images[i].mime})");
+                    else Plugin.L.LogWarning($"[Models] {id}: could not read texture {i} ({model.images[i].mime})");
                 }
                 int verts = 0; foreach (var p in model.parts) verts += p.pos.Length / 3;
-                Plugin.L.LogInfo($"[Modelos] {id}.glb: {model.parts.Count} malla(s), {verts} vertices, {model.joints.Count} huesos, {model.images.Count} textura(s)");
+                Plugin.L.LogInfo($"[Models] {id}.glb: {model.parts.Count} mesh(es), {verts} vertices, {model.joints.Count} bones, {model.images.Count} texture(s)");
                 _custom[id] = c;
                 return c;
             }
             catch (Exception e)
             {
                 _customFailed.Add(id + "|" + sig);
-                Plugin.L.LogWarning("[Modelos] no pude leer " + id + ".glb: " + e.Message);
+                Plugin.L.LogWarning("[Models] could not read " + id + ".glb: " + e.Message);
                 return null;
             }
         }
@@ -118,7 +118,7 @@ namespace CrimeSightRevival.Mods
             GameObject prefab = null;
             try { prefab = key.StartsWith("PawnTypeData_") || key.StartsWith("ThreatTypeData_") ? Template(key) : null; } catch { }
             var src = prefab != null ? (ModelRoot(prefab) ?? prefab) : root;      // the same level as the character's (c_hum_XX)
-            if (prefab == null) Warn("rest" + key, "[Modelos] no encuentro el modelo original de " + key + ": se usa su postura de ahora");
+            if (prefab == null) Warn("rest" + key, "[Models] cannot find the original model of " + key + ": using its current pose");
             var toRoot = src.transform.worldToLocalMatrix;
             foreach (var t in src.GetComponentsInChildren<Transform>(true))
                 if (!rest.ContainsKey(t.name))
@@ -151,10 +151,10 @@ namespace CrimeSightRevival.Mods
                     foreach (var kv in rest)
                         if (live.ContainsKey(kv.Key))
                             game[kv.Key] = new Humanoid.GameBone { name = kv.Key, parent = parents.GetValueOrDefault(kv.Key), pos = new double[] { kv.Value.m03, kv.Value.m13, kv.Value.m23 } };
-                    try { fit = Humanoid.Retarget(model, game, out var report); Plugin.L.LogInfo($"[Modelos] {id} en {key}: {report}"); }
-                    catch (Exception e) { fit = null; Plugin.L.LogWarning($"[Modelos] {id} en {key}: no pude adaptarlo: {e}"); }
-                    if (fit == null) Warn("fitc" + key + id, $"[Modelos] {id} no usa el esqueleto del juego ni lo reconozco como humanoide " +
-                                          "(mira la linea de arriba); hazlo sobre uno de los esqueletos de la carpeta de modelos");
+                    try { fit = Humanoid.Retarget(model, game, out var report); Plugin.L.LogInfo($"[Models] {id} on {key}: {report}"); }
+                    catch (Exception e) { fit = null; Plugin.L.LogWarning($"[Models] {id} on {key}: could not fit it: {e}"); }
+                    if (fit == null) Warn("fitc" + key + id, $"[Models] {id} does not use the game skeleton and is not recognised as a humanoid " +
+                                          "(see the line above); build it on one of the skeletons in the models folder");
                     c.fitted[key] = fit;
                 }
                 if (fit == null) return null;
@@ -243,7 +243,7 @@ namespace CrimeSightRevival.Mods
             {
                 if (meshes[i] == null) continue;
                 var part = model.parts[i];
-                var go = new GameObject("CSR_Modelo_" + part.name);
+                var go = new GameObject("CSR_Model_" + part.name);
                 go.transform.SetParent(root.transform, false);
                 go.layer = layer;
                 var smr = go.AddComponent<SkinnedMeshRenderer>();
@@ -259,7 +259,7 @@ namespace CrimeSightRevival.Mods
             foreach (var r in root.GetComponentsInChildren<MeshRenderer>(true))
                 if (r.name.StartsWith("mesh_") && r.enabled) { a.hidden.Add((r, r.enabled)); r.enabled = false; }
 
-            Plugin.L.LogInfo($"[Modelos] {key} con {id}.glb ({exact} de {real} huesos, escala {s:0.###})");
+            Plugin.L.LogInfo($"[Models] {key} with {id}.glb ({exact} of {real} bones, scale {s:0.###})");
             return a;
         }
 
@@ -474,7 +474,7 @@ namespace CrimeSightRevival.Mods
         }
 
         // ------------------------------------------------------------ skeletons for Blender
-        const string SkeletonVersion = "2";
+        const string SkeletonVersion = "3";
         static readonly (string key, string name)[] SkeletonOf =
         {
             ("PawnTypeData_A", "Agatha"), ("PawnTypeData_B", "Berkeley"), ("PawnTypeData_C", "Catherine"),
@@ -519,9 +519,9 @@ namespace CrimeSightRevival.Mods
                     File.WriteAllText(stamp, SkeletonVersion);
                     _skeletonsDone = true;
                 }
-                if (written > 0) Plugin.L.LogInfo($"[Modelos] esqueletos para Blender: {written} en {dir}" + (missing > 0 ? $" (faltan {missing}, cuando el juego los cargue)" : ""));
+                if (written > 0) Plugin.L.LogInfo($"[Models] skeletons for Blender: {written} in {dir}" + (missing > 0 ? $" ({missing} missing, once the game loads them)" : ""));
             }
-            catch (Exception e) { Warn("skel", "[Modelos] esqueletos: " + e.Message); _skeletonsDone = true; }
+            catch (Exception e) { Warn("skel", "[Models] esqueletos: " + e.Message); _skeletonsDone = true; }
         }
 
         /// <summary>The bones the model's meshes use (and their parents), in parent-to-child order.</summary>

@@ -94,8 +94,8 @@ namespace CrimeSightRevival.Mods
                 }
             }
             catch { }
-            Plugin.L.LogInfo(_tex.Count == 0 ? "[Cursor] cursores del juego" :
-                $"[Cursor] {_tex.Count} imagen(es) de cursor" + (_main != null ? $" (cursor.png {_main.width}x{_main.height})" : ""));
+            Plugin.L.LogInfo(_tex.Count == 0 ? "[Cursor] game cursors" :
+                $"[Cursor] {_tex.Count} cursor image(s)" + (_main != null ? $" (cursor.png {_main.width}x{_main.height})" : ""));
         }
 
         static void BeforeSet(ref Texture2D texture, ref Vector2 hotspot, ref CursorMode cursorMode)
@@ -108,7 +108,7 @@ namespace CrimeSightRevival.Mods
                     return;
                 }
                 string name = texture.name ?? "";
-                if (_logged.Add(name)) Plugin.L.LogInfo($"[Cursor] el juego usa el cursor \"{name}\" ({texture.width}x{texture.height})");
+                if (_logged.Add(name)) Plugin.L.LogInfo($"[Cursor] the game uses cursor \"{name}\" ({texture.width}x{texture.height})");
                 if (name.Length > 0 && _tex.TryGetValue(name, out var mine) && mine != null && mine.Pointer != texture.Pointer)
                 {
                     // same click point, at the new image's scale

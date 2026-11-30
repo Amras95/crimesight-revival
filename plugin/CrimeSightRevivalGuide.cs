@@ -72,7 +72,7 @@ namespace CrimeSightRevival.Mods
                 Patch(h, typeof(OutGameTips), "RefreshTipsList", post: nameof(AfterRefreshTips));
                 Patch(h, typeof(OutGameTips), "Open", pre: nameof(BeforeTipsOpen), fin: nameof(TipsOpenError));   // the guide's lists or the game's
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] " + e.Message); }
             // which button was pressed last (mouse, gamepad and keyboard all go through these)
             try
             {
@@ -80,13 +80,13 @@ namespace CrimeSightRevival.Mods
                 Patch(h, typeof(Button), nameof(Button.OnSubmit), pre: nameof(BeforeButtonPress));
                 _pressSeen = AccessTools.Method(typeof(Button), nameof(Button.OnPointerClick)) != null;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] botones: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] buttons: " + e.Message); }
         }
 
         static void Patch(Harmony h, Type t, string method, string pre = null, string post = null, string fin = null)
         {
             var m = AccessTools.Method(t, method);
-            if (m == null) { Plugin.L.LogWarning("[Guia] no encuentro " + t.Name + "." + method); return; }
+            if (m == null) { Plugin.L.LogWarning("[Guide] cannot find " + t.Name + "." + method); return; }
             HarmonyMethod Hm(string n) => n == null ? null : new HarmonyMethod(typeof(Guide).GetMethod(n,
                 System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic));
             h.Patch(m, prefix: Hm(pre), postfix: Hm(post), finalizer: Hm(fin));
@@ -129,7 +129,7 @@ namespace CrimeSightRevival.Mods
                 _createAt = 0;
                 if (_btn != null) { try { UnityEngine.Object.Destroy(_btn); } catch { } _btn = null; }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] boton: " + e); }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] button: " + e); }
         }
 
         static float _waitSince = -1;
@@ -183,7 +183,7 @@ namespace CrimeSightRevival.Mods
                     SetGameText(HelpId, GuideText.Help(Lang()), keep: true);
                     if (_setposCopy != null) m.SetButtonEnterEvent(b, _setposCopy.gameObject, HelpId);
                 }
-                catch (Exception e) { Plugin.L.LogWarning("[Guia] resaltado: " + e.Message); }
+                catch (Exception e) { Plugin.L.LogWarning("[Guide] highlight: " + e.Message); }
                 b.onClick = new Button.ButtonClickedEvent();
                 _onClick ??= DelegateSupport.ConvertDelegate<UnityEngine.Events.UnityAction>(new Action(OpenFromMenu));
                 b.onClick.AddListener(_onClick);
@@ -219,8 +219,8 @@ namespace CrimeSightRevival.Mods
             _cs = ToArr(_src.GetComponentsInChildren<CanvasGroup>(true)); _cd = ToArr(copy.GetComponentsInChildren<CanvasGroup>(true));
             if (_cs.Length != _cd.Length) _cs = _cd = new CanvasGroup[0];
             Place();
-            Plugin.L.LogInfo($"[Guia] boton en {copy.transform.position} (copia de {(tips ? "consejos" : "tutorial")} en {src.position}), " +
-                             $"clic {(b != null)}, texto {(_label != null ? _label.name : "-")}, aviso {(_badge != null)}");
+            Plugin.L.LogInfo($"[Guide] button at {copy.transform.position} (copy of {(tips ? "tips" : "tutorial")} at {src.position}), " +
+                             $"click {(b != null)}, text {(_label != null ? _label.name : "-")}, badge {(_badge != null)}");
         }
 
         static Transform _copyButton;
@@ -284,14 +284,14 @@ namespace CrimeSightRevival.Mods
         {
             _ourClickAt = Time.unscaledTime;
             try { if (_menu != null) _menu.ClickTipsButton(); }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] abrir: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] open: " + e.Message); }
         }
 
         /// <summary>Every frame (Update and LateUpdate): the diamond follows the tutorial's; and the guide, if it is
         /// open.</summary>
         public static void Frame(bool late)
         {
-            try { GuideFrame(); } catch (Exception e) { if (!_lateFailed) { _lateFailed = true; Plugin.L.LogWarning("[Guia] guia: " + e); } }
+            try { GuideFrame(); } catch (Exception e) { if (!_lateFailed) { _lateFailed = true; Plugin.L.LogWarning("[Guide] guia: " + e); } }
             Place();
         }
 
@@ -361,7 +361,7 @@ namespace CrimeSightRevival.Mods
                 if (_setposCopy != null && _setposSrc != null) _setposCopy.position = _setposSrc.position + (want - sr.position);
                 if (_label != null) { var txt = ButtonLabel[Lang()]; if (_label.text != txt) _label.text = txt; }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] boton (sitio): " + e.Message); _menu = null; }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] button (position): " + e.Message); _menu = null; }
         }
 
         static void AfterMenuText(OutGameSelectGameMenu __instance)
@@ -374,7 +374,7 @@ namespace CrimeSightRevival.Mods
             bool ours = OurPress();
             if (!ours)                                                   // the game's tips screen, not the guide
             {
-                Plugin.L.LogInfo("[Guia] consejos del juego (no la guia)");
+                Plugin.L.LogInfo("[Guide] the game's tips (not the guide)");
                 Close();
                 return;
             }
@@ -385,7 +385,7 @@ namespace CrimeSightRevival.Mods
             try { File.WriteAllText(SeenFile, DateTime.UtcNow.ToString("o")); } catch { }
             try { if (_badge != null) _badge.SetActive(false); } catch { }
             Pad.EnsureIcons();
-            Plugin.L.LogInfo("[Guia] abierta");
+            Plugin.L.LogInfo("[Guide] open");
         }
 
         static void NotGuide() => Close();
@@ -410,7 +410,7 @@ namespace CrimeSightRevival.Mods
         // the game
         // fails (ArgumentOutOfRange) right there, at the end of Open: what gets skipped (opening that tutorial) the
         // guide doesn't
-        // want, so with the guide that error is silenced. Without the guide, the error goes its way.
+        // want, so with the guide that error is silenced. Without the guide, the error goes through as usual.
         static Exception TipsOpenError(Exception __exception)
         {
             if (__exception == null || !Active) return __exception;
@@ -426,7 +426,7 @@ namespace CrimeSightRevival.Mods
                 if (_builtFor == BuiltNone || _builtFor == want || _rebuilding) return;
                 RebuildLists(__instance, want);
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] listas: " + e); }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] lists: " + e); }
         }
 
         // The section headers (Tutorial, Tips...) are created by the game the first time it builds each section
@@ -456,7 +456,7 @@ namespace CrimeSightRevival.Mods
                         tut.transform.SetSiblingIndex(tips.transform.GetSiblingIndex());
                 }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] cabeceras: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] headers: " + e.Message); }
         }
 
         static void RebuildLists(OutGameTips t, int want)
@@ -479,15 +479,15 @@ namespace CrimeSightRevival.Mods
                 // the section names are set when the screen is built; the guide changes the "Tips" one
                 // while it is open (and gives it back on closing), so they are set again
                 try { t.SetTipsHeaderText(); t.SetTutorialHeaderText(); t.SetSoloRoomHeaderText(); }
-                catch (Exception e) { Plugin.L.LogWarning("[Guia] nombres de secciones: " + e.Message); }
+                catch (Exception e) { Plugin.L.LogWarning("[Guide] section names: " + e.Message); }
                 // the selection belonged to the earlier list (without this, back in the tutorial the game fails
                 // building its list)
                 try { t.selectTipsIndex = 0; t.selectTipsIndexPre = 0; }
-                catch (Exception e) { Plugin.L.LogWarning("[Guia] seleccion: " + e.Message); }
+                catch (Exception e) { Plugin.L.LogWarning("[Guide] selection: " + e.Message); }
                 FixHeaders(t, want);
                 _builtFor = want;
-                Plugin.L.LogInfo($"[Guia] listas rehechas para {(want == BuiltGuide ? "la guia" : "el juego")}: " +
-                    $"{old} entradas quitadas, {(list != null ? list.Count : -1)} nuevas");
+                Plugin.L.LogInfo($"[Guide] lists rebuilt for {(want == BuiltGuide ? "the guide" : "the game")}: " +
+                    $"{old} entries removed, {(list != null ? list.Count : -1)} new");
             }
             finally { _rebuilding = false; }
         }
@@ -570,7 +570,7 @@ namespace CrimeSightRevival.Mods
                 }
                 __result = only.Count > 0 && only.Count < all.Count ? only : all;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] lista: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] list: " + e.Message); }
         }
 
         static bool Ours(TipsData d, out int topic)
@@ -631,7 +631,7 @@ namespace CrimeSightRevival.Mods
                 SetPicture(img.transform, topic);
                 RefreshPage();
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] pagina: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] page: " + e.Message); }
         }
 
         /// <summary>The topic's screenshot (if it has one) goes on top, and the text below; see Layout.</summary>
@@ -701,7 +701,7 @@ namespace CrimeSightRevival.Mods
             {
                 _page.enableAutoSizing = true;
                 _page.fontSizeMax = BodySize; _page.fontSizeMin = MinBodySize;
-                Plugin.L.LogInfo($"[Guia] la pagina {_topic + 1} no cabe a {BodySize} ({textH:0} de {room:0} px): se reduce la letra");
+                Plugin.L.LogInfo($"[Guide] page {_topic + 1} does not fit at {BodySize} ({textH:0} of {room:0} px): shrinking the text");
             }
         }
 
@@ -717,14 +717,14 @@ namespace CrimeSightRevival.Mods
                     tex = new Texture2D(2, 2, TextureFormat.RGBA32, false) { name = "csr_guide_" + name, hideFlags = HideFlags.DontUnloadUnusedAsset };
                     if (!ImageConversion.LoadImage(tex, Convert.FromBase64String(b64), false)) tex = null;
                 }
-                if (tex == null) Plugin.L.LogWarning("[Guia] no pude cargar la captura " + name);
+                if (tex == null) Plugin.L.LogWarning("[Guide] could not load screenshot " + name);
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] captura " + name + ": " + e.Message); tex = null; }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] screenshot " + name + ": " + e.Message); tex = null; }
             _picTex[name] = tex;
             return tex;
         }
 
-        /// <summary>Sets the topic's text (again if there are icons or stickers now that weren't there
+        /// <summary>Sets the topic's text (again if there are icons or stamps now that weren't there
         /// before).</summary>
         static void RefreshPage()
         {
@@ -816,7 +816,7 @@ namespace CrimeSightRevival.Mods
                     _padLabels.Add(t);
                 }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] dibujo del mando: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] controller drawing: " + e.Message); }
         }
 
         /// <summary>Font sizes of the gamepad drawing, depending on how tall it ended up.</summary>
@@ -840,13 +840,13 @@ namespace CrimeSightRevival.Mods
             try
             {
                 using var st = typeof(Guide).Assembly.GetManifestResourceStream("CrimeSightRevival.GuideController.png");
-                if (st == null) { Plugin.L.LogWarning("[Guia] falta el dibujo del mando en la DLL"); return null; }
+                if (st == null) { Plugin.L.LogWarning("[Guide] the controller drawing is missing from the DLL"); return null; }
                 var ms = new System.IO.MemoryStream();
                 st.CopyTo(ms);
                 var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false) { name = "csr_guide_controller", hideFlags = HideFlags.DontUnloadUnusedAsset };
                 if (ImageConversion.LoadImage(tex, ms.ToArray(), false)) _padTex = tex;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] dibujo del mando: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] controller drawing: " + e.Message); }
             return _padTex;
         }
 
@@ -880,15 +880,15 @@ namespace CrimeSightRevival.Mods
                 RefreshPage();
                 return true;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] pagina: " + e.Message); return true; }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] page: " + e.Message); return true; }
         }
 
-        /// <summary>Every frame with the guide open: icons, stickers, text, page arrows and their number.</summary>
+        /// <summary>Every frame with the guide open: icons, stamps, text, page arrows and their number.</summary>
         static void GuideFrame()
         {
             if (!Active || _tips == null) return;
             if (Pad.KeyIcons == null) Pad.EnsureIcons();
-            Stickers.Ensure();
+            Stamps.Ensure();
             RefreshPage();
             int n = _topic >= 0 ? Pages().Length : 1;
             void Show(Button b, bool on) { if (b != null && b.gameObject.activeSelf != on) b.gameObject.SetActive(on); }
@@ -938,22 +938,22 @@ namespace CrimeSightRevival.Mods
                 .Replace("{START}", S(st + "_start")).Replace("{BACK}", S(st + "_back"))
                 .Replace("{LS}", S("lstick")).Replace("{RS}", S("rstick")).Replace("{DPAD}", S("dpad"))
                 .Replace("{DUP}", S("dpad_up")).Replace("{DDOWN}", S("dpad_down")).Replace("{DLEFT}", S("dpad_left")).Replace("{DRIGHT}", S("dpad_right"))
-                .Replace("{ST_IRENE}", Stickers.Tag(38)).Replace("{ST_SUS}", Stickers.Tag(25)).Replace("{ST_NOSUS}", Stickers.Tag(24))
+                .Replace("{ST_IRENE}", Stamps.Tag(38)).Replace("{ST_SUS}", Stamps.Tag(25)).Replace("{ST_NOSUS}", Stamps.Tag(24))
                 .Replace("{H}", "<color=#1f6e57>").Replace("{/H}", "</color>");
         }
     }
 
-    /// <summary>The game's sticker images, to put them inside the guide's text.</summary>
-    static class Stickers
+    /// <summary>The game's stamp images, to put them inside the guide's text.</summary>
+    static class Stamps
     {
-        static readonly Dictionary<int, string> _names = new();   // sticker type -> icon name
+        static readonly Dictionary<int, string> _names = new();   // stamp type -> icon name
         static readonly HashSet<int> _wanted = new() { 38, 25, 24 };   // Irene "killer", I suspect, I don't think
         // 24 and 25 have one version per character (killerSuspicion_I, _M, _S, _W...): the guide uses them on
         // Watson's page
         static readonly Dictionary<int, string> _suffix = new() { [24] = "_W", [25] = "_W" };
         static float _nextTry;
 
-        /// <summary>The sticker's icon for TextMeshPro, or nothing if it isn't there yet.</summary>
+        /// <summary>The stamp's icon for TextMeshPro, or nothing if it isn't there yet.</summary>
         public static string Tag(int type) => _names.TryGetValue(type, out var n) ? $"<sprite name=\"{n}\">" : "";
 
         public static void Ensure()
@@ -980,10 +980,10 @@ namespace CrimeSightRevival.Mods
                     if (root.fallbackSpriteAssets == null) root.fallbackSpriteAssets = new Il2CppSystem.Collections.Generic.List<TMP_SpriteAsset>();
                     root.fallbackSpriteAssets.Add(asset);
                     _names[type] = name;
-                    Plugin.L.LogInfo($"[Guia] sticker {type} listo ({sp.name})");
+                    Plugin.L.LogInfo($"[Guide] stamp {type} ready ({sp.name})");
                 }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Guia] stickers: " + e.Message); _nextTry = float.MaxValue; }
+            catch (Exception e) { Plugin.L.LogWarning("[Guide] stamps: " + e.Message); _nextTry = float.MaxValue; }
         }
 
         /// <summary>A game sprite as a TextMeshPro icon (without copying the image: its texture is used as it

@@ -6,7 +6,7 @@ CREDITS text and, after it, "Contributions by Ashen" translated into each langua
 Revival credits and in the launcher). Konami's logo and copyright aren't touched.
 
 How it works: the game's texts are indented JSON inside resources.assets. The affected JSON
-is rewritten without indentation (it takes much less), the credit is added and it is padded with spaces
+is rewritten without indentation (it takes up much less space), the credit is added and it is padded with spaces
 up to the original size, so the file changes neither size nor structure. A
 copy of the original is kept (resources.assets.original) and it can be undone with --restore.
 
@@ -79,7 +79,7 @@ def _apply(data, text):
 def patch(game_dir, text=None):
     path = os.path.join(game_dir, ASSETS_REL)
     if not os.path.isfile(path):
-        raise ValueError(f"No encuentro {path}")
+        raise ValueError(f"Cannot find {path}")
     backup = path + ".original"
     if not os.path.isfile(backup):
         shutil.copy2(path, backup)
@@ -106,14 +106,14 @@ def patch(game_dir, text=None):
             new = (b"\xef\xbb\xbf" if bom else b"") + json.dumps(data, ensure_ascii=False,
                                                               separators=(",", ":")).encode("utf-8")
             if len(new) > length:
-                raise ValueError("El credito no cabe en el archivo de textos.")
+                raise ValueError("The credit does not fit in the text file.")
             block = new + b" " * (length - len(new))
             d[start:start + length] = block
             edits.append((start, bytes(block)))
             done += 1
         pos = start + length
     if not done:
-        raise ValueError("No encuentro la linea de copyright de la pantalla de titulo.")
+        raise ValueError("Cannot find the title screen's copyright line.")
     # Only those bytes are written, in the same file: no copying the whole .assets (hundreds of MB)
     # to a .tmp and renaming it, which the antivirus scans right away and blocks ("Access denied").
     with open(path, "r+b") as f:
@@ -150,13 +150,13 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     if "--restore" in sys.argv:
-        print("Textos originales restaurados." if restore(sys.argv[1]) else "No habia nada que restaurar.")
+        print("Original texts restored." if restore(sys.argv[1]) else "There was nothing to restore.")
         return
     try:
         n = patch(sys.argv[1])
     except ValueError as e:
         sys.exit(str(e))
-    print(f"Creditos anadidos a la pantalla de titulo ({n} archivo/s de textos).")
+    print(f"Credits added to the title screen ({n} text file(s)).")
 
 
 if __name__ == "__main__":

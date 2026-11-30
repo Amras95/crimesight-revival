@@ -13,6 +13,8 @@ If the tab is closed and no session is running, the launcher closes by itself.
 import json, logging, os, secrets, shutil, subprocess, sys, threading, time, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from i18n import t
+
 log = logging.getLogger("crimesight")
 IDLE_EXIT = 90          # seconds without the tab open (and without a session) before closing
 
@@ -22,7 +24,7 @@ _last_seen = [time.time()]
 
 
 def push(fn, *args):
-    """Equivalente a window.evaluate_js("ui.fn(...)") de pywebview."""
+    """Same as pywebview's window.evaluate_js("ui.fn(...)")."""
     with _cond:
         _events.append({"fn": fn, "args": list(args)})
         del _events[:-500]
@@ -72,7 +74,7 @@ def dialog(kind, save_filename=None, file_types=None):
         root.destroy()
         return res or None
     except Exception:  # noqa: BLE001
-        log.warning("No hay selector de archivos (zenity, kdialog o tkinter)")
+        log.warning("No file picker available (zenity, kdialog or tkinter)")
         return None
 
 
@@ -144,17 +146,17 @@ def serve(api, ui_dir, busy=lambda: False):
                 args = json.loads(self.rfile.read(length) or b"[]")
                 result = fn(*args)
             except Exception as e:  # noqa: BLE001
-                log.exception("Fallo en %s", name)
+                log.exception("Failed in %s", name)
                 return self._send(500, {"error": str(e)})
             return self._send(200, {"result": result})
 
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     url = f"http://127.0.0.1:{httpd.server_port}{prefix}/"
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    log.warning("Interfaz en el navegador: %s", url.replace(token, "…"))
+    log.warning("Interface in the browser: %s", url.replace(token, "…"))
     print("CRIMESIGHT Revival:", url, flush=True)
     if not webbrowser.open(url):
-        print("Abre esa direccion en tu navegador / Open that address in your browser.", flush=True)
+        print(t("browser_open"), flush=True)
     # lives while the tab stays open (polls /events) or a session is running
     try:
         while True:

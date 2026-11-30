@@ -3,7 +3,7 @@
 // The launcher writes in csr_live/models.json which character is seen with which model:
 //   { "swaps": { "PawnTypeData_A": "sherlock", "PawnTypeData_C": "PawnTypeData_E" } }
 // Keys (what is swapped): PawnTypeData_A..F (Agatha, Berkeley, Catherine, Dorothy, Ellery, Freeman),
-//   ThreatTypeData_Survivor / ThreatTypeData_Traitor (victim and traitor).
+//   ThreatTypeData_Survivor / ThreatTypeData_Traitor (survivor and traitor).
 // Values (the model put on): the same keys, or "sherlock" / "moriarty" (the models of the murder
 //   scene, KillCutPrefab, which the game loads with Addressables), or "custom:<name>" (a custom model in
 //   csr_live/models/<name>.glb: see CrimeSightRevivalModelsGlb.cs).
@@ -73,7 +73,7 @@ namespace CrimeSightRevival.Mods
                 ExportSkeletons();
                 Scan();
             }
-            catch (Exception e) { Warn("frame", "[Modelos] " + e.Message); }
+            catch (Exception e) { Warn("frame", "[Models] " + e.Message); }
         }
 
         // ------------------------------------------------------------ config
@@ -101,7 +101,7 @@ namespace CrimeSightRevival.Mods
                             if (set.Count > 0) anims[kv.Key] = set;
                         }
                 }
-                catch (Exception e) { Plugin.L.LogWarning("[Modelos] models.json: " + e.Message); }
+                catch (Exception e) { Plugin.L.LogWarning("[Models] models.json: " + e.Message); }
             _swaps = swaps;
             _anims = anims;
             _animMaps.Clear();
@@ -109,9 +109,9 @@ namespace CrimeSightRevival.Mods
             _sig = json + CustomSigs(swaps) + AnimSigs(anims);
             _customTried.Clear();
             RevertAll();                                   // with the new config everything is applied again
-            Plugin.L.LogInfo("[Modelos] " + (swaps.Count == 0 ? "sin cambios de modelo"
-                : swaps.Count + " cambio(s): " + string.Join(", ", Pairs(swaps))));
-            foreach (var kv in anims) Plugin.L.LogInfo("[Animaciones] " + kv.Key + ": " + string.Join(", ", Pairs(kv.Value)));
+            Plugin.L.LogInfo("[Models] " + (swaps.Count == 0 ? "no model swaps"
+                : swaps.Count + " swap(s): " + string.Join(", ", Pairs(swaps))));
+            foreach (var kv in anims) Plugin.L.LogInfo("[Anims] " + kv.Key + ": " + string.Join(", ", Pairs(kv.Value)));
         }
 
         static string CustomSigs(Dictionary<string, string> swaps)
@@ -197,7 +197,7 @@ namespace CrimeSightRevival.Mods
             {
                 if (_killCut == null) return null;
                 var t = _killCut.transform.Find(target == "sherlock" ? "Timeline/Ruler01/c_hum_10" : "Timeline/Ruler02/c_hum_11");
-                if (t == null) Warn("tpl" + target, "[Modelos] no encuentro a " + target + " en KillCutPrefab");
+                if (t == null) Warn("tpl" + target, "[Models] cannot find " + target + " in KillCutPrefab");
                 return t != null ? t.gameObject : null;
             }
             foreach (var o in Resources.FindObjectsOfTypeAll(Il2CppType.Of<PawnTypeData>()))
@@ -210,7 +210,7 @@ namespace CrimeSightRevival.Mods
                 var d = o.TryCast<ThreatTypeData>();
                 if (d != null && d.name == target && d.modelPrefab != null) return d.modelPrefab;
             }
-            Warn("tpl" + target, "[Modelos] no encuentro el modelo " + target);
+            Warn("tpl" + target, "[Models] cannot find model " + target);
             return null;
         }
 
@@ -226,14 +226,14 @@ namespace CrimeSightRevival.Mods
                     _killCutAsked = true;
                     var key = new Il2CppSystem.Object(IL2CPP.ManagedStringToIl2Cpp("KillCutPrefab"));
                     _killCutHandle = Addressables.LoadAssetAsync<GameObject>(key);
-                    Plugin.L.LogInfo("[Modelos] cargando los modelos de Sherlock y Moriarty");
+                    Plugin.L.LogInfo("[Models] loading the Sherlock and Moriarty models");
                     return;
                 }
                 if (!_killCutHandle.IsDone) return;
                 _killCut = _killCutHandle.Result;
-                Plugin.L.LogInfo(_killCut != null ? "[Modelos] Sherlock y Moriarty listos" : "[Modelos] no pude cargar KillCutPrefab");
+                Plugin.L.LogInfo(_killCut != null ? "[Models] Sherlock and Moriarty ready" : "[Models] could not load KillCutPrefab");
             }
-            catch (Exception e) { Warn("killcut", "[Modelos] KillCutPrefab: " + e.Message); }
+            catch (Exception e) { Warn("killcut", "[Models] KillCutPrefab: " + e.Message); }
         }
 
         // ------------------------------------------------------------ mesh swap
@@ -257,7 +257,7 @@ namespace CrimeSightRevival.Mods
                 if (!tplBones.ContainsKey(t.name)) tplBones[t.name] = t;
 
             var tSmrs = tpl.GetComponentsInChildren<SkinnedMeshRenderer>(true);
-            if (tSmrs.Length == 0) { Warn("nosmr" + target, "[Modelos] " + target + " no tiene mallas"); return null; }
+            if (tSmrs.Length == 0) { Warn("nosmr" + target, "[Models] " + target + " has no meshes"); return null; }
 
             // does the skeleton fit? (how many bones used by the other model exist here)
             int used = 0, found = 0;
@@ -266,7 +266,7 @@ namespace CrimeSightRevival.Mods
                     if (b != null) { used++; if (bones.ContainsKey(b.name)) found++; }
             if (used == 0 || found < used * 0.6f)
             {
-                Warn("fit" + key + target, $"[Modelos] {target} no encaja en {key} ({found} de {used} huesos): no se cambia");
+                Warn("fit" + key + target, $"[Models] {target} does not fit {key} ({found} of {used} bones): not swapped");
                 return null;
             }
 
@@ -313,7 +313,7 @@ namespace CrimeSightRevival.Mods
             foreach (var r in root.GetComponentsInChildren<MeshRenderer>(true))
                 if (r.name.StartsWith("mesh_") && r.enabled) { a.hidden.Add((r, r.enabled)); r.enabled = false; }
 
-            Plugin.L.LogInfo($"[Modelos] {key} con el modelo de {target} ({found} de {used} huesos, {a.created.Count} piezas nuevas)");
+            Plugin.L.LogInfo($"[Models] {key} with the model of {target} ({found} of {used} bones, {a.created.Count} new parts)");
             return a;
         }
 
@@ -353,7 +353,7 @@ namespace CrimeSightRevival.Mods
                 foreach (var (r, en) in a.hidden) if (r != null) r.enabled = en;
                 for (int i = a.created.Count - 1; i >= 0; i--) if (a.created[i] != null) UnityEngine.Object.Destroy(a.created[i]);
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Modelos] deshacer: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Models] undo: " + e.Message); }
         }
 
         static void RevertAll()

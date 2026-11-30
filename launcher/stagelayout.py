@@ -3,7 +3,7 @@ CRIMESIGHT Revival - stage creator: from the editor's layout to what the plugin 
 
 A layout (what the editor saves) says which rooms of the base stage are used, on which
 square and with which rotation, and a few player decisions: which connections between rooms are
-closed with furniture instead of a door, where there are passages, which windows the wolves come in through,
+closed with furniture instead of a door, where there are passages, which windows the wild dogs come in through,
 where the gas comes out and on which squares the characters start.
 
 Everything else is worked out here, just as the game builds its stages:
@@ -18,6 +18,7 @@ Everything else is worked out here, just as the game builds its stages:
 """
 import math
 
+from i18n import t
 from stagedata import GRID, MIN_X, MAX_X, MIN_Z, MAX_Z, cell_to_id, edge_cells, rot_xz, _inside
 
 FORMAT = 1
@@ -111,7 +112,7 @@ def derive(cat, layout):
     layout (clean), rooms, edges (to draw), pieces/hide/locators (for the plugin) and problems."""
     stage = cat["stages"].get(layout.get("base"))
     if stage is None:
-        raise ValueError("Escenario base desconocido.")
+        raise ValueError(t("stage_err_base"))
     lay = _clean(layout, stage)
     types = cat["types"]
     problems = []
@@ -360,7 +361,7 @@ def compile_layout(cat, layout):
     """What the plugin applies: where each base stage piece comes from and where it goes."""
     d = derive(cat, layout)
     if not d["ok"]:
-        raise ValueError("La distribucion tiene errores.")
+        raise ValueError(t("stage_err_layout"))
     stage = cat["stages"][d["layout"]["base"]]
     src_room = lambda r: {"name": r["name"], "sx": r["x"], "sz": r["z"], "syaw": r["yaw"]}  # noqa: E731
     src_piece = lambda p: {"name": p["name"], "sx": p["x"], "sz": p["z"], "syaw": p["yaw"]}  # noqa: E731

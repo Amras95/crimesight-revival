@@ -309,7 +309,7 @@ footer .updpill.on{display:inline-block}
     <p data-t="mods_desc"></p>
     <div class="tabs" id="modtabs">
       <button class="tab" data-tab="general" onclick="modTab('general')" data-t="mods_tab_general"></button>
-      <button class="tab" data-tab="stickers" onclick="modTab('stickers')" data-t="mods_tab_images"></button>
+      <button class="tab" data-tab="stamps" onclick="modTab('stamps')" data-t="mods_tab_images"></button>
       <button class="tab" data-tab="models" onclick="modTab('models')" data-t="mods_tab_models"></button>
     </div>
     <div class="tabbody">
@@ -347,11 +347,11 @@ footer .updpill.on{display:inline-block}
           </div>
         </div>
       </div>
-      <div class="pane" data-pane="stickers">
-        <div class="sub" data-t="mods_tab_stickers"></div>
-        <p data-t="mods_how_stickers"></p>
+      <div class="pane" data-pane="stamps">
+        <div class="sub" data-t="mods_tab_stamps"></div>
+        <p data-t="mods_how_stamps"></p>
         <p data-t="mods_text_hint"></p>
-        <div class="mods" id="modlist_stickers"></div>
+        <div class="mods" id="modlist_stamps"></div>
         <div class="sub" data-t="mods_tab_avatars"></div>
         <p data-t="mods_how_avatars"></p>
         <div class="mods" id="modlist_avatars"></div>
@@ -600,26 +600,26 @@ async function pickBackup(){done(await api('pick_backup'))}
 async function clearBackup(){done(await api('clear_backup'))}
 
 /* appearance mods */
-function modCount(m){return m.text||T('mods_count',{stickers:m.stickers,avatars:m.avatars})}
+function modCount(m){return m.text||T('mods_count',{stamps:m.stamps,avatars:m.avatars})}
 function modRow(m,kind){
-  const th=(kind==='avatars'?m.avatar_thumbs:m.sticker_thumbs)||m.thumbs||[];
+  const th=(kind==='avatars'?m.avatar_thumbs:m.stamp_thumbs)||m.thumbs||[];
   const on=m[kind+'_on'];
   return `<div class="mod${on?'':' off'}">
-    <div class="info"><b>${esc(T(kind==='avatars'?'mods_n_avatars':'mods_n_stickers',{n:m[kind]}))}</b>${m.author?`<small>${esc(T('mods_by',{author:m.author}))}</small>`:''}
+    <div class="info"><b>${esc(T(kind==='avatars'?'mods_n_avatars':'mods_n_stamps',{n:m[kind]}))}</b>${m.author?`<small>${esc(T('mods_by',{author:m.author}))}</small>`:''}
       ${m.errors?`<small class="warn"> · ${esc(T('mods_bad_images',{n:m.errors}))}</small>`:''}</div>
     <div class="thumbs big">${th.map(u=>`<img src="${u}">`).join('')}</div>
-    ${kind==='stickers'?`<button class="btn ghost small" onclick="openTexts(${esc(JSON.stringify(m.folder))})">${esc(T('mods_texts_btn'))}</button>`:''}
+    ${kind==='stamps'?`<button class="btn ghost small" onclick="openTexts(${esc(JSON.stringify(m.folder))})">${esc(T('mods_texts_btn'))}</button>`:''}
     <button class="btn ghost small" onclick="toggleMod('${kind}',${!on})">${esc(T(on?'mods_on':'mods_off'))}</button>
   </div>`;
 }
 async function loadMods(){
   const r=await api('mods_list');
-  for(const kind of ['stickers','avatars']){
+  for(const kind of ['stamps','avatars']){
     const L=$('#modlist_'+kind);
     if(!r){L.innerHTML='';continue}
     const ms=r.mods.filter(m=>m[kind]>0);
     L.innerHTML=ms.length?ms.map(m=>modRow(m,kind)).join('')
-      :`<div class="empty">${esc(T(r.mods.length?(kind==='avatars'?'mods_none_avatars':'mods_none_stickers'):'mods_empty'))}</div>`;
+      :`<div class="empty">${esc(T(r.mods.length?(kind==='avatars'?'mods_none_avatars':'mods_none_stamps'):'mods_empty'))}</div>`;
   }
 }
 let MODELS=null;
@@ -667,10 +667,10 @@ async function loadChars(){
 async function loadDevRoles(r){
   r=r||await api('dev_roles_state');const e=$('#devroles');
   if(!r||!r.dev){e.style.display='none';e.innerHTML='';return}
-  const sel=(id,cur)=>`<select class="small" id="${id}" onchange="devRolesSet()"><option value="">Al azar</option>${r.options.map(o=>`<option value="${esc(o.id)}"${o.id===cur?' selected':''}>${esc(o.name)}${o.new?' (nuevo)':''}</option>`).join('')}</select>`;
-  e.innerHTML=`<div class="sub">Asesino y objetivo (modo desarrollador)</div>
-    <p class="note">Solo en las salas que creas t\u00fa. El personaje elegido sale siempre en el reparto y le toca ese papel; con \u00abAl azar\u00bb, como siempre.</p>
-    <div class="row2"><label><small>Asesino</small>${sel('dev_killer',r.killer)}</label><label><small>Objetivo</small>${sel('dev_target',r.target)}</label></div>`;
+  const sel=(id,cur)=>`<select class="small" id="${id}" onchange="devRolesSet()"><option value="">Random</option>${r.options.map(o=>`<option value="${esc(o.id)}"${o.id===cur?' selected':''}>${esc(o.name)}${o.new?' (new)':''}</option>`).join('')}</select>`;
+  e.innerHTML=`<div class="sub">Villain and target (developer mode)</div>
+    <p class="note">Only in rooms you create. The chosen character is always in the cast and gets that role; with \u201cRandom\u201d, as usual.</p>
+    <div class="row2"><label><small>Villain</small>${sel('dev_killer',r.killer)}</label><label><small>Target</small>${sel('dev_target',r.target)}</label></div>`;
   e.style.display='block';
 }
 async function devRolesSet(){loadDevRoles(await api('dev_roles_set',$('#dev_killer').value,$('#dev_target').value))}
@@ -734,15 +734,15 @@ async function toggleBep(){
   if(r.msg){toast(r.msg);loadBep()} else $('#bepbtn').disabled=true;
 }
 let TXT_FOLDER=null;
-// game stickers a mod one can be equivalent to (images in ui/stickers/). Without "roger": its emoticon
+// game stamps a mod one can be equivalent to (images in ui/stamps/). Without "roger": its emoticon
 // is the same as "good" and the AIs reply the same to both (mod.json still accepts it)
 const MEANS=['hello','good','why','no_way','relieved','frightened','scream','worried','please','hold_on','smirk',
   'suspicious','killer_no_suspicion','killer_suspicion','target_no_suspicion','target_suspicion'];
-function meansFace(v){return v?`<img src="stickers/${v}.png" alt="">`:'—'}
+function meansFace(v){return v?`<img src="stamps/${v}.png" alt="">`:'—'}
 async function openTexts(folder){
-  const r=await api('mods_stickers',folder);if(!r)return;TXT_FOLDER=folder;
+  const r=await api('mods_stamps',folder);if(!r)return;TXT_FOLDER=folder;
   $('#modtextsname').textContent=r.name;
-  $('#modtextsl').innerHTML=r.stickers.map(s=>`<div class="stxt"><img src="${s.thumb}">
+  $('#modtextsl').innerHTML=r.stamps.map(s=>`<div class="stxt"><img src="${s.thumb}">
     <input maxlength="40" value="${esc(s.text)}" data-key="${esc(s.key)}"
       onchange="saveText(this)" onkeydown="if(event.key==='Enter')this.blur()">
     <button class="means${s.means?' set':''}" data-key="${esc(s.key)}" data-means="${esc(s.means)}" title="${esc(T('mods_means_tip'))}"

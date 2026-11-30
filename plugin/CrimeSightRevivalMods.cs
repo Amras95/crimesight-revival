@@ -1,9 +1,9 @@
-// CRIMESIGHT Revival - OPTIONAL BepInEx plugin: mod stickers and avatars, live.
+// CRIMESIGHT Revival - OPTIONAL BepInEx plugin: mod stamps and avatars, live.
 //
 // Without this plugin, the launcher puts the mods into the game's files before opening it (a
 // restart is needed to change them). With BepInEx installed, the launcher leaves the game original and writes
 // the room's mod set in BepInEx\csr_live\live.json (in the game folder). This plugin
-// watches it and, outside matches, creates the new stickers and avatars in memory and adds them to
+// watches it and, outside matches, creates the new stamps and avatars in memory and adds them to
 // the game's lists (the game's own aren't touched). If it changes while you play, it is applied when going back
 // to the menu, so every player always has the same list.
 //
@@ -53,13 +53,13 @@ namespace CrimeSightRevival.Mods
             ResultNames.Init(h);
             Rejoin.Init(h);
             ProfileText.Init(h);
-            L.LogInfo("Mods en caliente activos. Carpeta: " + LiveMods.LiveDir);
+            L.LogInfo("Hot-reload mods on. Folder: " + LiveMods.LiveDir);
         }
     }
 
     // ---------------------------------------------------------------- hooks
-    // The game builds the sticker wheel and looks up the chosen avatar right when each scene loads. If
-    // our stickers/avatars aren't there at that moment, it puts others in their place (and they look
+    // The game builds the stamp wheel and looks up the chosen avatar right when each scene loads. If
+    // our stamps/avatars aren't there at that moment, it puts others in their place (and they look
     // "removed"). That is why, besides checking every second, they are inserted right when the game registers
     // its lists or is about to read them.
     [HarmonyPatch]
@@ -71,8 +71,8 @@ namespace CrimeSightRevival.Mods
         [HarmonyPrefix, HarmonyPatch(typeof(PingStampMenuBase), nameof(PingStampMenuBase.RefreshMenuStampReferenceSaveData))]
         static void BeforeStampMenu() => LiveMods.Instance?.Sync();
 
-        // When a wheel is created (on loading each scene) the game puts the first sticker of the list in the slots
-        // whose saved sticker isn't there: it is rebuilt just like when the list changes, with the default one.
+        // When a wheel is created (on loading each scene) the game puts the first stamp of the list in the slots
+        // whose saved stamp isn't there: it is rebuilt just like when the list changes, with the default one.
         [HarmonyPostfix, HarmonyPatch(typeof(PingStampMenuBase), "Start")]
         static void AfterMenuStart(PingStampMenuBase __instance) => LiveMods.RefreshMenu(__instance);
 
@@ -88,7 +88,7 @@ namespace CrimeSightRevival.Mods
         [HarmonyPrefix, HarmonyPatch(typeof(CursorAvatarManager), nameof(CursorAvatarManager.GetMyCursorAvatarData))]
         static void BeforeMyAvatar() => LiveMods.Instance?.Sync();
 
-        // A mod sticker without a message writes nothing in the match log: neither "Player: ..."
+        // A mod stamp without a message writes nothing in the match log: neither "Player: ..."
         // when sending it, nor the line for answering a ping with it.
         [HarmonyPrefix, HarmonyPatch(typeof(StampManager), nameof(StampManager.CallStampInGameLog))]
         static bool BeforeStampLog(ref StampParam param) => !LiveMods.Silent(param?.logMsgId);
@@ -174,7 +174,7 @@ namespace CrimeSightRevival.Mods
     }
 
     // ---------------------------------------------------------------- live.json format
-    public class LiveSticker
+    public class LiveStamp
     {
         public int type { get; set; }
         public string png { get; set; }
@@ -192,7 +192,7 @@ namespace CrimeSightRevival.Mods
     public class LiveState
     {
         public string hash { get; set; } = "";
-        public List<LiveSticker> stickers { get; set; } = new();
+        public List<LiveStamp> stamps { get; set; } = new();
         public List<LiveAvatar> avatars { get; set; } = new();
     }
 
@@ -228,7 +228,7 @@ namespace CrimeSightRevival.Mods
         readonly List<StampData> _stamps = new();
         readonly List<CursorAvatarData> _avatars = new();
         readonly Dictionary<string, string[]> _texts = new();
-        static readonly HashSet<string> _silent = new();   // texts of the stickers without a message
+        static readonly HashSet<string> _silent = new();   // texts of the stamps without a message
 
         [HideFromIl2Cpp]
         internal static bool Silent(string msgId) => msgId != null && _silent.Contains(msgId);
@@ -237,14 +237,14 @@ namespace CrimeSightRevival.Mods
         {
             Perf.Frame();
             StageLab.Frame();
-            { long t0 = Perf.T(); try { Pad.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Mando] " + e.Message); } Perf.Done("Pad.Frame", t0); }
+            { long t0 = Perf.T(); try { Pad.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Pad] " + e.Message); } Perf.Done("Pad.Frame", t0); }
             { long t0 = Perf.T(); try { CustomCursor.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Cursor] " + e.Message); } Perf.Done("CustomCursor.Frame", t0); }
             { long t0 = Perf.T(); try { ModOffer.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Mods] " + e.Message); } Perf.Done("ModOffer.Frame", t0); }
-            { long t0 = Perf.T(); try { AiPicker.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[IA] " + e.Message); } Perf.Done("AiPicker.Frame", t0); }
-            { long t0 = Perf.T(); try { Guide.Frame(false); } catch (Exception e) { Plugin.L.LogWarning("[Guia] " + e.Message); } Perf.Done("Guide.Frame(false)", t0); }
-            { long t0 = Perf.T(); try { RevivalCredits.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Creditos] " + e.Message); } Perf.Done("RevivalCredits.Frame", t0); }
-            { long t0 = Perf.T(); try { Models.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Modelos] " + e.Message); } Perf.Done("Models.Frame", t0); }
-            { long t0 = Perf.T(); try { Roster.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Personajes] " + e.Message); } Perf.Done("Roster.Frame", t0); }
+            { long t0 = Perf.T(); try { AiPicker.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[AI] " + e.Message); } Perf.Done("AiPicker.Frame", t0); }
+            { long t0 = Perf.T(); try { Guide.Frame(false); } catch (Exception e) { Plugin.L.LogWarning("[Guide] " + e.Message); } Perf.Done("Guide.Frame(false)", t0); }
+            { long t0 = Perf.T(); try { RevivalCredits.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Credits] " + e.Message); } Perf.Done("RevivalCredits.Frame", t0); }
+            { long t0 = Perf.T(); try { Models.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Models] " + e.Message); } Perf.Done("Models.Frame", t0); }
+            { long t0 = Perf.T(); try { Roster.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Characters] " + e.Message); } Perf.Done("Roster.Frame", t0); }
             try { TalkSkip.Frame(); } catch { }
             try { Rejoin.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Rejoin] " + e.Message); }
             try { Team.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Team] " + e.Message); }
@@ -268,7 +268,7 @@ namespace CrimeSightRevival.Mods
             {
                 if (InGame())
                 {
-                    if (!_waitLogged) Plugin.L.LogInfo("Mods nuevos: se aplicaran al terminar la partida.");
+                    if (!_waitLogged) Plugin.L.LogInfo("New mods: they apply when the match ends.");
                     _waitLogged = true;
                 }
                 else
@@ -279,7 +279,7 @@ namespace CrimeSightRevival.Mods
                 }
             }
             Ensure();
-            try { StageLab.EnsureTexts(); } catch (Exception e) { Plugin.L.LogWarning("[Escenario] textos: " + e.Message); }
+            try { StageLab.EnsureTexts(); } catch (Exception e) { Plugin.L.LogWarning("[Stage] texts: " + e.Message); }
         }
 
         static bool InGame()
@@ -300,7 +300,7 @@ namespace CrimeSightRevival.Mods
             }
             catch (Exception e)
             {
-                Plugin.L.LogWarning("live.json ilegible (lo vuelvo a leer en un momento): " + e.Message);
+                Plugin.L.LogWarning("live.json unreadable (reading it again in a moment): " + e.Message);
                 _seen = DateTime.MinValue;
             }
         }
@@ -326,7 +326,7 @@ namespace CrimeSightRevival.Mods
             var next = new Dictionary<string, Entry>();
             _stamps.Clear(); _avatars.Clear(); _texts.Clear(); _silent.Clear();
 
-            foreach (var s in st.stickers)
+            foreach (var s in st.stamps)
             {
                 string key = $"s{s.type}|{Sig(s.png)}|{Sig(s.bg)}";
                 if (!_cache.TryGetValue(key, out var e))
@@ -390,7 +390,7 @@ namespace CrimeSightRevival.Mods
             _cache.Clear();
             foreach (var kv in next) _cache[kv.Key] = kv.Value;
             RefreshMenus();
-            Plugin.L.LogInfo($"Mods aplicados: {_stamps.Count} stickers y {_avatars.Count} avatares.");
+            Plugin.L.LogInfo($"Mods applied: {_stamps.Count} stamps and {_avatars.Count} avatars.");
         }
 
         [HideFromIl2Cpp]
@@ -418,13 +418,13 @@ namespace CrimeSightRevival.Mods
         static bool Ours(StampData d) =>
             d != null && (int)d.FaceType == 0 && (int)d.Type >= FIRST_TYPE;
 
-        // The sticker wheel stores "position in the list" (not the sticker). When the list changes
+        // The stamp wheel stores "position in the list" (not the stamp). When the list changes
         // (another player's mods come in, interleaved when sorting by type), the positions of
         // yours change: the wheel has to be recalculated from your settings, or others would show.
         // ALL the wheels are recalculated, also the closed ones (in the room it usually is closed when
         // another player's mods arrive): before, only the visible ones were looked for and the closed one kept the
-        // old positions (you used "your" sticker and someone else's showed) until the match started. And just
-        // in case, when a wheel opens it is recalculated if the stickers changed since the last time.
+        // old positions (you used "your" stamp and someone else's showed) until the match started. And just
+        // in case, when a wheel opens it is recalculated if the stamps changed since the last time.
         static int _stampGen;
         static readonly Dictionary<IntPtr, int> _menuGen = new();
 
@@ -451,7 +451,7 @@ namespace CrimeSightRevival.Mods
             {
                 // Like PingStampMenuBase.Start: first the default wheels and, only if the player has
                 // customised theirs (ConfigSystem.isUseStampCustomize), the saved one on top. Without saved
-                // settings, loading "the saved one" left every slot with the same sticker.
+                // settings, loading "the saved one" left every slot with the same stamp.
                 var defaults = new List<StampReference>[4];
                 for (int p = 0; p < 4; p++)
                 {
@@ -468,9 +468,9 @@ namespace CrimeSightRevival.Mods
                     {
                         var preset = (StampManager.PresetType)p;
                         menu.RefreshMenuStampReferenceSaveData(ref preset);
-                        // A saved sticker that isn't there now (a disabled mod, or from someone who isn't in
+                        // A saved stamp that isn't there now (a disabled mod, or from someone who isn't in
                         // the room) is swapped by the game for the first in the list. That slot gets its default
-                        // sticker; when the mod comes back, the next time the wheel is rebuilt its own comes back.
+                        // stamp; when the mod comes back, the next time the wheel is rebuilt its own comes back.
                         var refs = PresetRefs(menu, p);
                         if (refs == null) continue;
                         for (int i = 0; i < refs.Count && i < defaults[p].Count; i++)
@@ -485,7 +485,7 @@ namespace CrimeSightRevival.Mods
                 menu.RefreshMenuStampReferenceCustom();
                 _menuGen[menu.Pointer] = _stampGen;
             }
-            catch (Exception e) { Plugin.L.LogWarning("No pude refrescar la rueda: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("Could not refresh the wheel: " + e.Message); }
         }
 
         // The lists of each wheel page (like in RefreshMenuStampReferenceDefault)
@@ -505,7 +505,7 @@ namespace CrimeSightRevival.Mods
             if (!_menuGen.TryGetValue(menu.Pointer, out var g) || g != _stampGen) RefreshMenu(menu);
         }
 
-        // every second: the game's lists have exactly our stickers/avatars (when the scene changes
+        // every second: the game's lists have exactly our stamps/avatars (when the scene changes
         // the game creates its own again, so it is always checked)
         void Ensure()
         {

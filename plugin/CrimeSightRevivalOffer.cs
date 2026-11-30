@@ -1,6 +1,6 @@
 // CRIMESIGHT Revival - a guest's mods notice inside the game.
 //
-// When someone enters your room with their own stickers or avatars, the launcher asks you whether
+// When someone enters your room with their own stamps or avatars, the launcher asks you whether
 // to download them. But the host is usually looking at the game, not the launcher, so the launcher also leaves
 // the notice in csr_live/offer.json and here it is shown over the game with two buttons. The
 // answer goes to csr_live/offer_answer.json and the launcher picks it up (answering in either
@@ -52,7 +52,7 @@ namespace CrimeSightRevival.Mods
             catch { m = null; }
             if (m == null || string.IsNullOrEmpty(m.id))
             {
-                if (_root != null) { Hide(); Plugin.L.LogInfo("[Mods] aviso de mods cerrado desde el lanzador"); }
+                if (_root != null) { Hide(); Plugin.L.LogInfo("[Mods] mods notice closed from the launcher"); }
                 return;
             }
             if (m.id == _shownId || m.id == _answeredId) return;
@@ -64,9 +64,9 @@ namespace CrimeSightRevival.Mods
             try
             {
                 File.WriteAllText(AnswerFile, JsonSerializer.Serialize(new { id = _shownId, accept, always }));
-                Plugin.L.LogInfo("[Mods] mods del invitado " + (always ? "aceptados (siempre)" : accept ? "aceptados" : "rechazados") + " desde el juego");
+                Plugin.L.LogInfo("[Mods] guest's mods " + (always ? "accepted (always)" : accept ? "accepted" : "declined") + " from the game");
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Mods] no pude guardar la respuesta: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Mods] could not save the answer: " + e.Message); }
             _answeredId = _shownId;
             Hide();
         }
@@ -174,7 +174,7 @@ namespace CrimeSightRevival.Mods
                     if (three) _alwaysImg = _gw.AddBottomButton(m.always, false, 1, n, null, out _alwaysRect, out _);
                     _noImg = _gw.AddBottomButton(m.no, false, n - 1, n, null, out _noRect, out _);
                     _shownId = m.id;
-                    Plugin.L.LogInfo("[Mods] aviso de mods en el juego: " + m.title);
+                    Plugin.L.LogInfo("[Mods] mods notice in the game: " + m.title);
                     return;
                 }
                 var panel = sk.MakePanel(_root.transform, new Vector2(860, 440)).transform;
@@ -195,11 +195,11 @@ namespace CrimeSightRevival.Mods
                 _yesBase = _yesImg.color; _noBase = _noImg.color;
                 if (_alwaysImg != null) _alwaysBase = _alwaysImg.color;
                 _shownId = m.id;
-                Plugin.L.LogInfo("[Mods] aviso de mods en el juego: " + m.title);
+                Plugin.L.LogInfo("[Mods] mods notice in the game: " + m.title);
             }
             catch (Exception e)
             {
-                Plugin.L.LogWarning("[Mods] no pude ensenar el aviso de mods: " + e.Message);
+                Plugin.L.LogWarning("[Mods] could not show the mods notice: " + e.Message);
                 Hide();
                 _answeredId = m.id;        // not retried in a loop: the launcher's notice stays
             }

@@ -1,6 +1,6 @@
 // CRIMESIGHT Revival - "Character Selector" in the waiting room.
 //
-// A button (a person's silhouette with "Character Selector" below) opens a window with every character
+// A button (a person's silhouette with "Character Selection" below) opens a window with every character
 // that can appear in the room: the original ones and the new ones each player brings. Each one has its image, its
 // name below and a box on the left to let it appear or not; hovering over it shows its 3D model
 // on the right, spinning. In each match 6 are drawn at random among the ticked ones (with the same probability), so
@@ -28,47 +28,47 @@ namespace CrimeSightRevival.Mods
         static readonly string[] TBtn = { "キャラクター選択", "Character Selection", "Sélection des personnages", "Selezione dei personaggi",
             "Figurenauswahl", "Selección de personajes", "Seleção de personagens", "Выбор персонажей", "캐릭터 선택", "角色选择", "角色選擇" };
         static readonly string[] THost = {
-            "毎試合、チェックしたキャラから6人がランダムに選ばれます。6人以上チェックしてください。",
+            "対戦ごとに、チェックしたキャラから6人がランダムに選ばれます。6人以上チェックしてください。",
             "Each match picks 6 of the ticked characters at random. Keep at least 6 ticked.",
             "Chaque partie tire au hasard 6 des personnages cochés. Gardez-en au moins 6 cochés.",
             "Ogni partita sceglie a caso 6 dei personaggi spuntati. Tienine spuntati almeno 6.",
-            "Jede Partie wählt zufällig 6 der angehakten Figuren. Lass mindestens 6 angehakt.",
+            "Jedes Spiel wählt zufällig 6 der angehakten Figuren. Lass mindestens 6 angehakt.",
             "Cada partida elige al azar 6 de los personajes marcados. Deja al menos 6 marcados.",
             "Cada partida escolhe ao acaso 6 dos personagens marcados. Deixe pelo menos 6 marcados.",
-            "В каждом матче случайно выбираются 6 из отмеченных персонажей. Оставьте отмеченными не меньше 6.",
+            "В каждой партии случайно выбираются 6 из отмеченных персонажей. Оставьте отмеченными не меньше 6.",
             "매 판 체크한 캐릭터 중 6명이 무작위로 나옵니다. 6명 이상 체크해 두세요.",
             "每局从勾选的角色中随机选出 6 人。请至少勾选 6 人。",
             "每局從勾選的角色中隨機選出 6 人。請至少勾選 6 人。" };
-        static readonly string[] TGuest = { "出場キャラを変更できるのはホストだけです。", "Only the host can change which characters can appear.",
+        static readonly string[] TGuest = { "出場キャラを変更できるのはオーナーだけです。", "Only the host can change which characters can appear.",
             "Seul l'hôte peut choisir les personnages qui peuvent apparaître.", "Solo l'host può scegliere quali personaggi possono comparire.",
             "Nur der Host kann festlegen, welche Figuren erscheinen können.", "Solo el anfitrión puede elegir qué personajes pueden salir.",
-            "Só o anfitrião pode escolher quais personagens podem aparecer.", "Выбирать персонажей может только хозяин комнаты.",
+            "Só o host pode escolher quais personagens podem aparecer.", "Выбирать персонажей может только хозяин комнаты.",
             "출전할 캐릭터는 방장만 바꿀 수 있습니다.", "只有房主可以更改能出场的角色。", "只有房主可以變更能出場的角色。" };
         static readonly string[] TNeedPawns = { "キャラは{0}人以上チェックしてください。", "Keep at least {0} characters ticked.",
             "Gardez au moins {0} personnages cochés.", "Tieni spuntati almeno {0} personaggi.", "Lass mindestens {0} Figuren angehakt.",
             "Deja al menos {0} personajes marcados.", "Deixe pelo menos {0} personagens marcados.", "Оставьте отмеченными не меньше {0} персонажей.",
             "캐릭터를 {0}명 이상 체크해 두세요.", "请至少勾选 {0} 名角色。", "請至少勾選 {0} 名角色。" };
-        static readonly string[] TNeedTraitor = { "裏切り者は最低1人必要です。", "There must be at least 1 traitor.", "Il faut au moins 1 traître.",
+        static readonly string[] TNeedTraitor = { "トレイターは最低1人必要です。", "There must be at least 1 traitor.", "Il faut au moins 1 traître.",
             "Serve almeno 1 traditore.", "Es muss mindestens 1 Verräter sein.", "Tiene que haber al menos 1 traidor.",
-            "É preciso ter pelo menos 1 traidor.", "Нужен хотя бы 1 предатель.", "배신자는 최소 1명 필요합니다.", "至少需要 1 名叛徒。", "至少需要 1 名叛徒。" };
+            "É preciso ter pelo menos 1 traidor.", "Нужен хотя бы 1 предатель.", "배신자는 최소 1명 필요합니다.", "至少需要 1 名背叛者。", "至少需要 1 名背叛者。" };
         static readonly string[] TCount = { "選択中 {0} / {1}", "{0} of {1} ticked", "{0} sur {1} cochés", "{0} su {1} spuntati",
             "{0} von {1} angehakt", "{0} de {1} marcados", "{0} de {1} marcados", "Отмечено: {0} из {1}", "{0} / {1} 선택됨", "已勾选 {0} / {1}", "已勾選 {0} / {1}" };
         static readonly string[] TSave = { "保存", "Save", "Enregistrer", "Salva", "Speichern", "Guardar", "Salvar", "Сохранить", "저장", "保存", "儲存" };
         static readonly string[] TCancel = { "キャンセル", "Cancel", "Annuler", "Annulla", "Abbrechen", "Cancelar", "Cancelar", "Отмена", "취소", "取消", "取消" };
         static readonly string[] TClose = { "閉じる", "Close", "Fermer", "Chiudi", "Schließen", "Cerrar", "Fechar", "Закрыть", "닫기", "关闭", "關閉" };
-        static readonly string[] TTraitor = { "裏切り者", "Traitor", "Traître", "Traditore", "Verräter", "Traidor", "Traidor", "Предатель", "배신자", "叛徒", "叛徒" };
-        static readonly string[] TOrigTraitor = { "裏切り者（オリジナル）", "Traitor (original)", "Traître (original)", "Traditore (originale)",
-            "Verräter (Original)", "Traidor (original)", "Traidor (original)", "Предатель (оригинал)", "배신자(원래)", "叛徒（原版）", "叛徒（原版）" };
+        static readonly string[] TTraitor = { "トレイター", "Traitor", "Traître", "Traditore", "Verräter", "Traidor", "Traidor", "Предатель", "배신자", "背叛者", "背叛者" };
+        static readonly string[] TOrigTraitor = { "トレイター（オリジナル）", "Traitor (original)", "Traître (original)", "Traditore (originale)",
+            "Verräter (Original)", "Traidor (original)", "Traidor (original)", "Предатель (оригинал)", "배신자(원래)", "背叛者（原版）", "背叛者（原版）" };
         static readonly string[] TNew = { "新キャラ", "New", "Nouveau", "Nuovo", "Neu", "Nuevo", "Novo", "Новый", "새 캐릭터", "新角色", "新角色" };
-        static readonly string[] TNoModel = { "3Dモデルは試合を1回すると表示されます", "The 3D model shows up after your first match",
-            "Le modèle 3D apparaît après votre première partie", "Il modello 3D compare dopo la prima partita", "Das 3D-Modell erscheint nach deiner ersten Partie",
-            "El modelo 3D se ve después de tu primera partida", "O modelo 3D aparece depois da sua primeira partida", "3D-модель появится после первого матча",
+        static readonly string[] TNoModel = { "3Dモデルは対戦を1回すると表示されます", "The 3D model shows up after your first match",
+            "Le modèle 3D apparaît après votre première partie", "Il modello 3D compare dopo la prima partita", "Das 3D-Modell erscheint nach deinem ersten Spiel",
+            "El modelo 3D se ve después de tu primera partida", "O modelo 3D aparece depois da sua primeira partida", "3D-модель появится после первой партии",
             "3D 모델은 첫 판 이후에 보입니다", "3D 模型在第一局之后显示", "3D 模型在第一局之後顯示" };
         static readonly string[] TLoading = { "読み込み中…", "Loading…", "Chargement…", "Caricamento…", "Wird geladen…", "Cargando…",
             "Carregando…", "Загрузка…", "불러오는 중…", "加载中…", "載入中…" };
-        static readonly string[] TSaved = { "保存しました。次の試合から有効です。", "Saved: it applies from the next match.", "Enregistré : valable dès la prochaine partie.",
-            "Salvato: vale dalla prossima partita.", "Gespeichert: gilt ab der nächsten Partie.", "Guardado: vale desde la próxima partida.",
-            "Salvo: vale a partir da próxima partida.", "Сохранено: действует со следующего матча.", "저장했습니다. 다음 판부터 적용됩니다.", "已保存，从下一局起生效。", "已儲存，從下一局起生效。" };
+        static readonly string[] TSaved = { "保存しました。次の対戦から有効です。", "Saved: it applies from the next match.", "Enregistré : valable dès la prochaine partie.",
+            "Salvato: vale dalla prossima partita.", "Gespeichert: gilt ab dem nächsten Spiel.", "Guardado: vale desde la próxima partida.",
+            "Salvo: vale a partir da próxima partida.", "Сохранено: действует со следующей партии.", "저장했습니다. 다음 판부터 적용됩니다.", "已保存，从下一局起生效。", "已儲存，從下一局起生效。" };
 
         class Item { public string id, key, role, name, image, model, animFrom; public bool enabled, orig; }
 
@@ -174,7 +174,7 @@ namespace CrimeSightRevival.Mods
 
         /// <summary>With the room covered the button takes no clicks and looks exactly like the manual one next to
         /// it: they are
-        /// in the same place, so whatever the game darkens darkens both, and on top of that what the manual one has
+        /// in the same place, so anything the game darkens affects both, and on top of that what the manual one has
         /// is copied (its transparency and whether it is disabled).</summary>
         static void FadeButton(bool faded)
         {
@@ -244,7 +244,7 @@ namespace CrimeSightRevival.Mods
             return false;
         }
 
-        /// <summary>"Character Selector" -> "Character" on top and "Selector" below (the first word alone).</summary>
+        /// <summary>"Character Selection" -> "Character" on top and "Selection" below (the first word alone).</summary>
         static string BtnText()
         {
             string t = TBtn[_lang];
@@ -271,11 +271,11 @@ namespace CrimeSightRevival.Mods
                 Material fontMat = srcLabel != null ? srcLabel.fontSharedMaterial : null;
                 Color ink = srcLabel != null ? srcLabel.color : Color.black;
                 // the copy is made inside a disabled object: that way the game scripts it carries never start
-                var holder = new GameObject("CSR_Copia");
+                var holder = new GameObject("CSR_Copy");
                 holder.SetActive(false);
                 holder.transform.SetParent(manual.parent, false);
                 var go = UnityEngine.Object.Instantiate(manual.gameObject, holder.transform, false);
-                go.name = "CSR_SelectorPersonajes";
+                go.name = "CSR_SelectorCharacters";
                 // remove the game's texts and scripts (the one that sets "Online manual" and its action); the image
                 // and the button stay
                 foreach (var c in go.GetComponentsInChildren(Il2CppType.Of<TextMeshProUGUI>(), true))
@@ -309,7 +309,7 @@ namespace CrimeSightRevival.Mods
                     })));
                     try { UIScriptingHelper.SetMouseOverSoundEvent(btn); } catch { }   // the copy loses the game's hover sound
                 }
-                var icon = ModOffer.Box("Icono", rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 28), new Vector2(40, 40));
+                var icon = ModOffer.Box("Icon", rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 28), new Vector2(40, 40));
                 var ri = icon.gameObject.AddComponent<RawImage>();
                 ri.texture = Silhouette(); ri.color = ink; ri.raycastTarget = false;
                 var lbl = ModOffer.Label(rt, BtnText(), font, 17, new Vector2(0, -22), new Vector2(BtnSize.x - 56, 56));
@@ -324,12 +324,12 @@ namespace CrimeSightRevival.Mods
                 UnityEngine.Object.Destroy(holder);
                 go.SetActive(true);
                 _btnRoot = go; _btnRect = rt; _manual = manual; _ownCanvas = false;
-                Plugin.L.LogInfo($"[Selector] boton a la izquierda de \"Manual online\" (manual {ms.x:0}x{ms.y:0}, boton en {rt.anchoredPosition.x:0},{rt.anchoredPosition.y:0})");
+                Plugin.L.LogInfo($"[Selector] button to the left of \"Manual online\" (manual {ms.x:0}x{ms.y:0}, button at {rt.anchoredPosition.x:0},{rt.anchoredPosition.y:0})");
                 return true;
             }
             catch (Exception e)
             {
-                Plugin.L.LogWarning("[Selector] no pude copiar el boton del manual: " + e.Message);
+                Plugin.L.LogWarning("[Selector] could not copy the manual button: " + e.Message);
                 if (_btnRoot != null) UnityEngine.Object.Destroy(_btnRoot);
                 _btnRoot = null;
                 return false;
@@ -358,7 +358,7 @@ namespace CrimeSightRevival.Mods
         static void OwnButton()
         {
             var sk = Skin.Get();
-            _btnRoot = new GameObject("CSR_SelectorBoton");
+            _btnRoot = new GameObject("CSR_SelectorButton");
             UnityEngine.Object.DontDestroyOnLoad(_btnRoot);
             var canvas = _btnRoot.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -373,7 +373,7 @@ namespace CrimeSightRevival.Mods
             _btnRect.anchorMin = _btnRect.anchorMax = new Vector2(1f, 1f);
             _btnRect.anchoredPosition = new Vector2(-720, -78);
             _btnBase = _btnImg.color;
-            var icon = ModOffer.Box("Icono", _btnRect, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 28), new Vector2(40, 40));
+            var icon = ModOffer.Box("Icon", _btnRect, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 28), new Vector2(40, 40));
             var ri = icon.gameObject.AddComponent<RawImage>();
             ri.texture = Silhouette(); ri.color = sk.BtnSubText; ri.raycastTarget = false;
             var lbl = sk.MakeText(_btnRect, BtnText(), 17, new Vector2(0, -22), new Vector2(BtnSize.x - 40, 56), false);
@@ -383,7 +383,7 @@ namespace CrimeSightRevival.Mods
             lbl.lineSpacing = -8f;
             lbl.raycastTarget = false;
             _ownCanvas = true;
-            Plugin.L.LogInfo("[Selector] no encuentro \"Manual online\": boton propio arriba a la derecha");
+            Plugin.L.LogInfo("[Selector] cannot find \"Manual online\": own button at the top right");
         }
 
         // ------------------------------------------------------------ window
@@ -541,7 +541,7 @@ namespace CrimeSightRevival.Mods
                 _colorCards[key] = t;
                 return t;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Selector] cara en color de " + key + ": " + e.Message); return null; }
+            catch (Exception e) { Plugin.L.LogWarning("[Selector] colour face of " + key + ": " + e.Message); return null; }
         }
 
         // photos taken from the model (the original traitor; new characters without an image): kept while the game
@@ -646,11 +646,11 @@ namespace CrimeSightRevival.Mods
                 SetStatus(null);
                 Fill();
                 if (!_reopening) Sfx(AudioManager.PlayOutGameWindowOpen);
-                Plugin.L.LogInfo($"[Selector] abierto ({_items.Count} personajes, {(_host ? "anfitrion" : "solo ver")})");
+                Plugin.L.LogInfo($"[Selector] open ({_items.Count} characters, {(_host ? "host" : "view only")})");
             }
             catch (Exception e)
             {
-                Plugin.L.LogWarning("[Selector] no pude ensenar la ventana: " + e);
+                Plugin.L.LogWarning("[Selector] could not show the window: " + e);
                 Close();
             }
         }
@@ -1035,7 +1035,7 @@ namespace CrimeSightRevival.Mods
                 if (pv != null) { go = pv.holder; _pvs[it.id] = pv; }
                 else if (!it.orig && !string.IsNullOrEmpty(it.model)) go = Models.PreviewGlb(it.model, Rig.Layer, _made);   // still
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Selector] vista de " + it.id + ": " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Selector] preview of " + it.id + ": " + e.Message); }
             if (go == null) { _noModel.Add(it.id); return null; }
             go.SetActive(false);
             go.transform.SetParent(_rig.root.transform, false);
@@ -1056,9 +1056,9 @@ namespace CrimeSightRevival.Mods
                 File.WriteAllText(SelectFile + ".part", sb.ToString(), new UTF8Encoding(false));
                 File.Copy(SelectFile + ".part", SelectFile, true);
                 File.Delete(SelectFile + ".part");
-                Plugin.L.LogInfo("[Selector] guardado: " + (off.Count == 0 ? "todos" : off.Count + " sin marcar"));
+                Plugin.L.LogInfo("[Selector] saved: " + (off.Count == 0 ? "all" : off.Count + " unticked"));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Selector] no pude guardar: " + e.Message); SetStatus(e.Message); return; }
+            catch (Exception e) { Plugin.L.LogWarning("[Selector] could not save: " + e.Message); SetStatus(e.Message); return; }
             Sfx(AudioManager.PlayOutGameDecideClick);
             Close();
             Toast(TSaved[_lang]);
@@ -1092,7 +1092,7 @@ namespace CrimeSightRevival.Mods
             try
             {
                 if (_toast != null) UnityEngine.Object.Destroy(_toast);
-                _toast = new GameObject("CSR_SelectorAviso");
+                _toast = new GameObject("CSR_SelectorToast");
                 UnityEngine.Object.DontDestroyOnLoad(_toast);
                 var canvas = _toast.AddComponent<Canvas>();
                 canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -1102,7 +1102,7 @@ namespace CrimeSightRevival.Mods
                 scaler.referenceResolution = new Vector2(1920, 1080);
                 scaler.matchWidthOrHeight = 0.5f;
                 var sk = Skin.Get();
-                var box = ModOffer.Box("Fondo", _toast.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -170), new Vector2(760, 60));
+                var box = ModOffer.Box("Background", _toast.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -170), new Vector2(760, 60));
                 box.gameObject.AddComponent<Image>().color = new Color(0.05f, 0.06f, 0.1f, 0.88f);
                 var t = sk.MakeText(box, text, 24, Vector2.zero, new Vector2(740, 52), false);
                 t.color = Color.white;

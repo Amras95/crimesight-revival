@@ -259,13 +259,13 @@ def steam_account():
         sid = None
     name = _reg(r"Software\Valve\Steam", "AutoLoginUser") or ""
     users = _login_users()
-    how = "registro" if sid else ""
+    how = "registry" if sid else ""
     if not sid:
         recent = [u for u in users if u[1].get("MostRecent") == "1"]
         if recent:
             sid, how = recent[0][0], "loginusers (MostRecent)"
         elif len(users) == 1:
-            sid, how = users[0][0], "loginusers (unica cuenta)"
+            sid, how = users[0][0], "loginusers (only account)"
     if not sid and not IS_WINDOWS:
         acc = _newest_userdata()
         if acc:
@@ -276,8 +276,8 @@ def steam_account():
             break
     if not IS_WINDOWS:
         global _ACC_LOGGED
-        msg = "Cuenta de Steam: %s (%s). Carpetas de Steam: %s; cuentas en loginusers: %d" % (
-            sid or "ninguna", how or "no encontrada", ", ".join(_linux_steam_roots()) or "ninguna", len(users))
+        msg = "Steam account: %s (%s). Steam folders: %s; accounts in loginusers: %d" % (
+            sid or "none", how or "not found", ", ".join(_linux_steam_roots()) or "none", len(users))
         if msg != _ACC_LOGGED:                       # to the log (launcher.log) once per change
             _ACC_LOGGED = msg
             logging.getLogger("crimesight").warning(msg)
@@ -385,7 +385,7 @@ def unlock_game_files(game_dir):
             except OSError:
                 pass
     if n:
-        logging.getLogger("crimesight").warning("Quitado 'solo lectura' a %d archivos del juego", n)
+        logging.getLogger("crimesight").warning("Removed 'read-only' from %d game files", n)
     return n
 
 
@@ -394,12 +394,12 @@ def point_game_to(game_dir, url):
     if not credits_patch.is_patched(game_dir):
         try:
             credits_patch.patch(game_dir)    # credits line on the title screen (decorative only)
-        except OSError as e:
-            logging.getLogger("crimesight").warning("No pude poner la linea de creditos (%s); se intentara la proxima vez", e)
+        except (OSError, ValueError) as e:
+            logging.getLogger("crimesight").warning("Could not add the credits line (%s); will try next time", e)
     try:
         return patch_client.patch(game_dir, url)
     except PermissionError as e:
-        logging.getLogger("crimesight").warning("No puedo modificar el juego: %s", e)
+        logging.getLogger("crimesight").warning("Cannot modify the game: %s", e)
         raise ValueError(t("err_game_locked", path=getattr(e, "filename", "") or game_dir))
 
 
@@ -434,11 +434,11 @@ def launch_game():
     if IS_WINDOWS:
         exe = game_exe_path()
         if not exe:
-            raise ValueError("No encuentro CrimeSight.exe. Elígelo con «Cambiar ejecutable…».")
+            raise ValueError(t("err_exe_missing"))
         try:
             subprocess.Popen([exe], cwd=os.path.dirname(exe))
         except OSError as e:
-            raise ValueError(f"No se pudo iniciar el juego: {e}")
+            raise ValueError(t("err_game_start", err=e))
     elif shutil.which("steam"):
         subprocess.Popen(["steam", f"steam://rungameid/{APP_ID}"], start_new_session=True,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -670,7 +670,7 @@ def wait_game(log, start_timeout=180, stop_flag=lambda: False, game_dir=None):
         elif not _wait_start(6, stop_flag):    # really closed (checked again for a few seconds)
             break
     if not stop_flag():
-        logging.getLogger("crimesight").info("El juego se ha cerrado: termina la sesion")
+        logging.getLogger("crimesight").info("The game has closed: ending the session")
     return True
 
 
@@ -769,7 +769,7 @@ def mod_owner():
 
 
 def my_mods(cfg):
-    """Your mod (the mods folder), in a list like a room's. "stickers_on" / "avatars_on": each kind's switch."""
+    """Your mod (the mods folder), in a list like a room's. "stamps_on" / "avatars_on": each kind's switch."""
     import modpack
     d = mods_dir()
     m = modpack.load_mod(d, mod_owner())
@@ -780,11 +780,11 @@ def my_mods(cfg):
     return [m]
 
 
-MOD_KINDS = ("stickers", "avatars")      # the kinds of your mods with their own switch (Mods > Stamps / Avatars)
+MOD_KINDS = ("stamps", "avatars")      # the kinds of your mods with their own switch (Mods > Stamps / Avatars)
 
 
 def mods_off(cfg=None):
-    """The kinds of your mods switched off ("stickers", "avatars"): they aren't used or shared with your room.
+    """The kinds of your mods switched off ("stamps", "avatars"): they aren't used or shared with your room.
     Your models, animations and new characters have no switch: they follow what you give each character.
     Before there was one switch for the whole mods folder ("mods" in mods_disabled), which also turned the models
     off: it is read as both kinds off."""
@@ -969,7 +969,7 @@ def install_cursor(game_dir):
 
 # ---------------------------------------------------------------- 3D models (swap one character for another)
 # The slots that can be changed and the models that can be used (the plugin's keys, CrimeSightRevivalModels.cs).
-# The characters' names are the game's (the same in every language); victim and traitor are translated.
+# The characters' names are the game's (the same in every language); survivor and traitor are translated.
 MODEL_SLOTS = [("PawnTypeData_A", "Agatha"), ("PawnTypeData_B", "Berkeley"), ("PawnTypeData_C", "Catherine"),
                ("PawnTypeData_D", "Dorothy"), ("PawnTypeData_E", "Ellery"), ("PawnTypeData_F", "Freeman"),
                ("ThreatTypeData_Survivor", None), ("ThreatTypeData_Traitor", None)]
@@ -1095,7 +1095,7 @@ def sync_skeletons(game_dir):
                     continue
                 shutil.copy2(a, b)
             except OSError as e:
-                logging.getLogger("crimesight").warning("No pude copiar el esqueleto %s: %s", f, e)
+                logging.getLogger("crimesight").warning("Could not copy skeleton %s: %s", f, e)
     except OSError:
         pass
     return n
@@ -1142,7 +1142,7 @@ def built_glb(name, src, issues):
         issues[name] = "; ".join(t("models_" + k, **kw) for k, kw in notes) or None
         return b
     except Exception as e:                                           # noqa: BLE001 (an odd file doesn't bring anything down)
-        logging.getLogger("crimesight").warning("No pude preparar el modelo %s: %s", name, e)
+        logging.getLogger("crimesight").warning("Could not prepare model %s: %s", name, e)
         key = getattr(e, "key", None)
         issues[name] = t("models_convert_error", err=t("models_" + key) if key else e)
         try:
@@ -1215,7 +1215,7 @@ def slim_glb_bytes(data, max_side=SHARE_MAX_TEXTURE):
         body = struct.pack("<II", len(js), 0x4E4F534A) + js + struct.pack("<II", len(buf), 0x004E4942) + bytes(buf)
         return struct.pack("<III", 0x46546C67, 2, 12 + len(body)) + body
     except Exception as e:                                           # noqa: BLE001 (the full file still works)
-        logging.getLogger("crimesight").warning("No pude reducir las texturas del modelo: %s", e)
+        logging.getLogger("crimesight").warning("Could not shrink the model's textures: %s", e)
         return data
 
 
@@ -1277,7 +1277,7 @@ def _sync_files(d, want, sources, issues):
                 f.write(sig)
             changed = True
         except OSError as e:
-            logging.getLogger("crimesight").warning("No pude copiar el modelo %s: %s", name, e)
+            logging.getLogger("crimesight").warning("Could not copy model %s: %s", name, e)
             try:
                 os.remove(b + ".part")
             except OSError:
@@ -1356,7 +1356,7 @@ def set_anim_swap(slot, kind, name):
 # A new character doesn't replace anyone: it joins each match's draw (Character Selection). It has its
 # model and, if you want, its animations, its name, its image and its lines; whatever it lacks comes from the
 # character
-# whose place it takes (also its way of playing). If it comes out as the traitor, only the model and the animations
+# whose slot it takes (also its way of playing). If it comes out as the traitor, only the model and the animations
 # count.
 IMAGE_DIR = "images"
 IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".bmp")
@@ -1496,7 +1496,7 @@ def _image_file(name, src):
             from PIL import Image
             Image.open(src).convert("RGBA").save(b, "PNG")
         except Exception as e:  # noqa: BLE001
-            logging.getLogger("crimesight").warning("No pude leer la imagen %s: %s", name, e)
+            logging.getLogger("crimesight").warning("Could not read image %s: %s", name, e)
             return None
     return b
 
@@ -1546,7 +1546,7 @@ def install_models(game_dir):
     return True
 
 
-# ---------------------------------------------------------------- room models (like the stickers)
+# ---------------------------------------------------------------- room models (like the stamps)
 # The host shares their models and animations with their room, and the guests' ones they accept fill the
 # free characters. Whoever joins downloads them (only the files they don't have, by their sha256) to models_room,
 # which
@@ -2147,7 +2147,7 @@ def write_live(rs, game_dir):
     except (OSError, ValueError):
         pass
     order = list(modpack.LANGS)
-    files, stickers, avatars = set(), [], []
+    files, stamps, avatars = set(), [], []
 
     def put(name, data):
         # only if it changes: the plugin reuses what doesn't change (otherwise the chosen avatar would be lost)
@@ -2161,11 +2161,11 @@ def write_live(rs, game_dir):
         with open(path, "wb") as f:
             f.write(data)
 
-    for s in rs["stickers"]:
+    for s in rs["stamps"]:
         fg, bg = f"s_{s['type']}.png", f"s_{s['type']}_bg.png"
         put(fg, s["png"])
         buf = io.BytesIO()
-        modpack.sticker_background(s["png"]).save(buf, "PNG")
+        modpack.stamp_background(s["png"]).save(buf, "PNG")
         put(bg, buf.getvalue())
         entry = {"type": s["type"], "png": fg, "bg": bg}
         if s.get("text"):
@@ -2173,14 +2173,14 @@ def write_live(rs, game_dir):
             texts = [g[modpack.LANGS[k]] for k in order]
             entry["doc"] = texts
             entry["log"] = ["{player}: " + x for x in texts]
-        stickers.append(entry)
+        stamps.append(entry)
         files |= {fg, bg}
     for a in rs["avatars"]:
         fn = f"a_{a['data_id']}.png"
         put(fn, a["png"])
         avatars.append({"id": a["data_id"], "png": fn})
         files.add(fn)
-    _write_json(state_path, {"hash": rs["hash"], "stickers": stickers, "avatars": avatars})
+    _write_json(state_path, {"hash": rs["hash"], "stamps": stamps, "avatars": avatars})
     for name in os.listdir(d):                  # images from an earlier set
         if name.endswith(".png") and name not in files:
             try:
@@ -2292,16 +2292,6 @@ def _store():
     return server.Store(os.path.join(data_dir(), "db.json"))
 
 
-def local_summary(steam_id):
-    import server, stats
-    if not steam_id:
-        return "sin cuenta de Steam detectada"
-    st = _store()
-    pid, _ = server.derived_ids(3, steam_id)
-    u = st.db["users"].get(pid)
-    return stats.summary(u) if u else "sin partidas todavia"
-
-
 def local_record(steam_id):
     """{w, d, l, p}: wins, draws, losses and points from the local record."""
     import server, stats
@@ -2390,7 +2380,7 @@ def set_rejoin(game_dir, room):
         elif os.path.exists(path):
             os.remove(path)
     except OSError as e:
-        logging.getLogger("crimesight").warning("No pude actualizar rejoin.json: %s", e)
+        logging.getLogger("crimesight").warning("Could not update rejoin.json: %s", e)
 
 
 def rejoin_pending(game_dir):
@@ -2490,7 +2480,7 @@ def stage_catalog(game_dir, progress=None):
 
 def _stage_slug(name):
     slug = re.sub(r"[^a-z0-9]+", "-", str(name or "").lower()).strip("-")[:40]
-    return slug or "escenario"
+    return slug or "stage"
 
 
 def stage_hash(layout):
@@ -2608,7 +2598,7 @@ STAGE_TEST_FILE = "layout_test.json"
 
 
 def stage_test(game_dir, cat, layout):
-    """Leaves the layout ready to play in the "Test stage (CSR)" (needs the plugin)."""
+    """Leaves the layout ready to play in the "Test Stage (CSR)" (needs the plugin)."""
     import stagedata, stagelayout
     if not live_mode(game_dir):
         raise ValueError(t("stage_need_bep"))
@@ -2791,11 +2781,11 @@ def reset_profile(cfg, steam_id):
                 try:
                     open(path, "w").close()
                 except OSError:
-                    logging.getLogger("crimesight").warning("No pude borrar %s", path)
+                    logging.getLogger("crimesight").warning("Could not delete %s", path)
     try:
         backup_now(cfg, steam_id)        # the automatic backup gets the empty profile (and its old copy is dropped)
     except ValueError:
-        logging.getLogger("crimesight").warning("No pude reescribir la copia automatica tras reiniciar el perfil")
+        logging.getLogger("crimesight").warning("Could not rewrite the automatic backup after resetting the profile")
     synced, failed = 0, []
     for s in [s for s in server_list(cfg) if s.get("official")]:
         try:
@@ -2825,7 +2815,7 @@ def backup_now(cfg, steam_id):
         try:
             added = import_save(steam_id, path)
         except ValueError:
-            logging.getLogger("crimesight").warning("Copia de seguridad ilegible, se sobrescribe: %s", path)
+            logging.getLogger("crimesight").warning("Unreadable backup, overwriting it: %s", path)
     export_save(steam_id, path)
     return added
 

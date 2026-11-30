@@ -4,7 +4,7 @@
 // In the texts:
 //   {A} {B} {X} {Y} {LB} {RB} {LT} {RT} {LBRB} {LTRT} {START} {BACK} {LS} {RS} {DPAD} {DUP} {DDOWN} {DLEFT} {DRIGHT}:
 //   icon of the
-//   button of the gamepad in use (Xbox, PlayStation or Switch); {ST_IRENE} {ST_SUS} {ST_NOSUS}: the game's sticker
+//   button of the gamepad in use (Xbox, PlayStation or Switch); {ST_IRENE} {ST_SUS} {ST_NOSUS}: the game's stamp
 //   image
 //   ("Here is your killer", "I suspect they are the killer", "I don't think they are the killer");
 //   {H}...{/H}: highlighted in green.
@@ -78,7 +78,7 @@ namespace CrimeSightRevival.Mods
                 "Cuanto más difícil, más puntos al ganar: de 200 (Fácil) a 1200 (Pesadilla).",
             "Si llevas a Irene y Moriarty lo controla la IA, le das órdenes con tus stickers:\n\n" +
                 "{ST_IRENE}  Pon el sticker {H}«¡Aquí tienes a tu asesino!»{/H} sobre un personaje y luego el indicador {H}«Moverse»{/H} en el suelo, donde quieras que vaya: Moriarty lo mueve este turno y te contesta «Entendido». Puedes hacerlo con {H}hasta dos personajes por turno{/H}.\n\n" +
-                "• {H}Para matar{/H}: pon el sticker sobre el asesino y {H}«Moverse»{/H} en la casilla de la víctima. Si lleva arma y llega este turno, ataca. Antes, comprueba que no haya testigos.\n" +
+                "• {H}Para matar{/H}: pon el sticker sobre el asesino y {H}«Moverse»{/H} en la casilla del objetivo. Si lleva arma y llega este turno, ataca. Antes, comprueba que no haya testigos.\n" +
                 "• Pon {H}«Yo controlaré a…»{/H} sobre un personaje: Moriarty no lo toca este turno.\n" +
                 "• Si no le das órdenes, Moriarty juega solo y ataca cuando puede hacerlo sin que lo vean.\n\n" +
                 "Tu compañero IA juega en Difícil (o en Experto si los rivales son Experto o Pesadilla).",
@@ -101,7 +101,7 @@ namespace CrimeSightRevival.Mods
                 "• {H}En una sala{/H}: todos reciben los mods del anfitrión. Si un invitado trae los suyos, el anfitrión elige {H}«Descargar»{/H}, {H}«Aceptar siempre»{/H} o {H}«No, gracias»{/H}.\n\n" +
                 "Los mods nunca modifican los stickers ni avatares originales del juego, tampoco los de pago.",
             "En el lanzador, abre {H}Mods → «Creador de escenarios»{/H} para recolocar las habitaciones de un escenario y guardarlo como uno nuevo.\n\n" +
-                "• Mueve, gira, quita o repite habitaciones, y elige puertas, ventanas de los perros, gas y casillas de salida.\n" +
+                "• Mueve, gira, quita o repite habitaciones, y elige puertas, ventanas de los perros salvajes, gas y casillas de salida.\n" +
                 "• Pulsa {H}«Prueba rápida»{/H} para probarlo en el {H}«Escenario de pruebas (CSR)»{/H} sin guardarlo.\n" +
                 "• Los escenarios guardados salen en la lista de escenarios de la sala, y todos en la sala reciben los del anfitrión antes de empezar.\n\n" +
                 "Todos los jugadores de la sala deben activar en el lanzador {H}Mods → «Recarga en caliente»{/H}.",
@@ -131,13 +131,13 @@ namespace CrimeSightRevival.Mods
             "In the room, click {H}\"Kick\"{/H} on an AI to pick its difficulty, apply it to {H}every AI{/H}, or {H}free the seat{/H} for another player.\n\n" +
                 "• {H}Easy{/H}: makes mistakes; good for learning.\n" +
                 "• {H}Normal{/H}: plays sensibly, without going overboard.\n" +
-                "• {H}Hard{/H}: as the killer, only strikes when it's safe; as a detective, never leaves a character alone.\n" +
+                "• {H}Hard{/H}: as the villain, only strikes when it's safe; as a detective, never leaves a character alone.\n" +
                 "• {H}Expert{/H}: thinks harder, no cheating; predicts your orders and uses decoys.\n" +
                 "• {H}Nightmare{/H}: like Expert, but learns from your previous matches on that server (it needs at least 3 of yours in that role).\n\n" +
                 "The harder the AI, the more points you get for winning: from 200 (Easy) to 1200 (Nightmare).",
             "If you play Irene and Moriarty is controlled by the AI, you give him orders with your stamps:\n\n" +
                 "{ST_IRENE}  Place the {H}\"Here is your villain!\"{/H} stamp on a character, then the {H}\"Move\"{/H} ping on the floor where you want them to go: Moriarty moves them this turn and answers \"Understood\". You can do this with {H}up to two characters per turn{/H}.\n\n" +
-                "• {H}To kill{/H}: place the stamp on the killer and {H}\"Move\"{/H} on the victim's tile. If they're armed and can get there this turn, they strike. Check for witnesses first.\n" +
+                "• {H}To kill{/H}: place the stamp on the villain and {H}\"Move\"{/H} on the target's tile. If they're armed and can get there this turn, they strike. Check for witnesses first.\n" +
                 "• Place {H}\"I'll command…\"{/H} on a character: Moriarty leaves them alone this turn.\n" +
                 "• If you give no orders, Moriarty plays on his own and strikes when he can do so unseen.\n\n" +
                 "Your AI partner plays on Hard (or Expert if your opponents are Expert or Nightmare).",
@@ -160,7 +160,7 @@ namespace CrimeSightRevival.Mods
                 "• {H}In a room{/H}: everyone gets the host's mods. If a guest brings their own, the host chooses {H}\"Download\"{/H}, {H}\"Always accept\"{/H} or {H}\"No thanks\"{/H}.\n\n" +
                 "Mods never change the game's original stamps or avatars, including paid ones.",
             "In the launcher, open {H}Mods → \"Scenario Creator\"{/H} to rearrange the rooms of a scenario and save it as a new one.\n\n" +
-                "• Move, rotate, remove or repeat rooms, and choose doors, dog windows, gas and starting cells.\n" +
+                "• Move, rotate, remove or repeat rooms, and choose doors, wild dog windows, gas and starting cells.\n" +
                 "• Click {H}\"Quick test\"{/H} to try it in the {H}\"Test Stage (CSR)\"{/H} without saving it.\n" +
                 "• Saved scenarios appear in the room's scenario list, and everyone in the room gets the host's scenarios before the match starts.\n\n" +
                 "Every player in the room must turn on {H}Mods → \"Hot reload\"{/H} in the launcher.",
@@ -174,7 +174,7 @@ namespace CrimeSightRevival.Mods
             "Come funziona tutto ciò che aggiunge Revival: launcher, controller, IA, sticker e altro.",
             "So funktioniert alles, was Revival hinzufügt: Launcher, Controller, KI, Sticker und mehr.",
             "Cómo funciona lo que añade Revival: lanzador, mando, IA, stickers y más.",
-            "Como funciona tudo o que o Revival adiciona: inicializador, controle, IA, emojis e mais.",
+            "Como funciona tudo o que o Revival adiciona: launcher, controle, IA, emojis e mais.",
             "Как работает все, что добавляет Revival: лаунчер, геймпад, ИИ, шаблоны и не только.",
             "Revival이 더한 기능의 사용법: 런처, 컨트롤러, AI, 스탬프 등.",
             "Revival新增功能的用法：启动器、手柄、AI、表情等。",
@@ -262,21 +262,21 @@ namespace CrimeSightRevival.Mods
             "コマンドフェイズ中に降参するには、{H}「システム設定」{/H}メニューを開いて{H}「降参」{/H}を選びます。どの役でも1ターン目からでき、敗北になります。\n\n" +
                 "• {H}チームに他の人がいる場合{/H}：先にその人に確認し、20秒以内に答えてもらいます。断るか答えがなければ、対戦は続きます。\n" +
                 "• {H}対戦から退出した場合{/H}：あなたは敗北となり、他の人がまだプレイしていれば、最後までAIがあなたの代わりを務めます。誰も残っていなければ、降参と同じ扱いです。\n\n" +
-                "ホストがゲームを閉じても、ゲストの勝利はそれぞれのPCに記録されます（インターネットに接続していれば）。",
+                "オーナーがゲームを閉じても、ゲストの勝利はそれぞれのPCに記録されます（インターネットに接続していれば）。",
             "ルームの{H}「ゲーム設定変更」{/H}では、2つの設定がオリジナルと異なります：\n\n" +
                 "• {H}最大ターン数{/H}：オリジナルでは隠れていましたが、表示されるようになりました。1〜99（標準は10）。広いマップやオリジナルステージに便利です。\n" +
                 "• {H}制限時間{/H}：どのルームでも60〜999秒（以前は公開ルームでは180秒まで）。じっくり遊べます。\n\n" +
-                "ホストが決め、全員に適用されます。",
+                "オーナーが決め、全員に適用されます。",
             "ランチャーで{H}MOD{/H}を開くと、どんな画像もスタンプ、アバター、カーソルにできます。\n\n" +
                 "• {H}スタンプ{/H}：複数のスタンプが並んだ画像は、背景を消して1つずつに分けられます。それぞれに対戦ログ用のテキストを付けられます。\n" +
                 "• {H}アバター{/H}：選んだ枠いっぱいに、すき間なく画像が入ります。\n" +
                 "• {H}カーソル{/H}：先端と中央のどちらでクリックするか選べます。見えるのはあなただけです。\n" +
-                "• {H}ルームでは{/H}：全員がホストのMODを受け取ります。ゲストが自分のMODを持っていれば、ホストは{H}「ダウンロード」{/H}、{H}「常に受け入れる」{/H}、{H}「いいえ」{/H}から選びます。\n\n" +
+                "• {H}ルームでは{/H}：全員がオーナーのMODを受け取ります。ゲストが自分のMODを持っていれば、オーナーは{H}「ダウンロード」{/H}、{H}「常に受け入れる」{/H}、{H}「いいえ」{/H}から選びます。\n\n" +
                 "MODがゲーム本来のスタンプやアバター（有料のものも含む）を変えることはありません。",
             "ランチャーで{H}MOD →「ステージクリエイター」{/H}を開くと、ステージの部屋を並べ替えて新しいステージとして保存できます。\n\n" +
                 "• 部屋の移動・回転・削除・複製ができ、ドア、野犬の窓、ガス、開始マスも選べます。\n" +
                 "• {H}「クイックテスト」{/H}を押すと、保存せずに{H}「テスト用ステージ (CSR)」{/H}で試せます。\n" +
-                "• 保存したステージはルームのステージ一覧に表示され、ルームの全員が開始前にホストのステージを受け取ります。\n\n" +
+                "• 保存したステージはルームのステージ一覧に表示され、ルームの全員が開始前にオーナーのステージを受け取ります。\n\n" +
                 "ルームの全員が、ランチャーで{H}MOD →「ホットリロード」{/H}をオンにする必要があります。",
         };
 
@@ -355,7 +355,7 @@ namespace CrimeSightRevival.Mods
                 "• {H}Dans un salon{/H} : tout le monde reçoit les mods de l'hôte. Si un invité apporte les siens, l'hôte choisit {H}\"Télécharger\"{/H}, {H}\"Toujours accepter\"{/H} ou {H}\"Non merci\"{/H}.\n\n" +
                 "Les mods ne modifient jamais les stickers ni les avatars d'origine du jeu, payants compris.",
             "Dans le lanceur, ouvrez {H}Mods → \"Créateur de scénarios\"{/H} pour réorganiser les pièces d'un scénario et l'enregistrer comme nouveau scénario.\n\n" +
-                "• Déplacez, tournez, retirez ou dupliquez des pièces, et choisissez les portes, les fenêtres des chiens, le gaz et les cases de départ.\n" +
+                "• Déplacez, tournez, retirez ou dupliquez des pièces, et choisissez les portes, les fenêtres des chiens sauvages, le gaz et les cases de départ.\n" +
                 "• Cliquez sur {H}\"Test rapide\"{/H} pour l'essayer dans le {H}\"Scénario de test (CSR)\"{/H} sans l'enregistrer.\n" +
                 "• Les scénarios enregistrés apparaissent dans la liste des scénarios du salon, et tout le monde reçoit ceux de l'hôte avant le début.\n\n" +
                 "Tous les joueurs du salon doivent activer {H}Mods → \"Rechargement à chaud\"{/H} dans le lanceur.",
@@ -436,7 +436,7 @@ namespace CrimeSightRevival.Mods
                 "• {H}In una stanza{/H}: tutti ricevono le mod dell'host. Se un ospite porta le sue, l'host sceglie {H}\"Scarica\"{/H}, {H}\"Accetta sempre\"{/H} o {H}\"No, grazie\"{/H}.\n\n" +
                 "Le mod non cambiano mai gli sticker e gli avatar originali del gioco, nemmeno quelli a pagamento.",
             "Nel launcher, apri {H}Mod → \"Creatore di scenari\"{/H} per risistemare le stanze di uno scenario e salvarlo come nuovo.\n\n" +
-                "• Sposta, ruota, togli o ripeti le stanze, e scegli porte, finestre dei cani, gas e caselle di partenza.\n" +
+                "• Sposta, ruota, togli o ripeti le stanze, e scegli porte, finestre dei cani selvatici, gas e caselle di partenza.\n" +
                 "• Premi {H}\"Prova rapida\"{/H} per provarlo nello {H}\"Scenario di prova (CSR)\"{/H} senza salvarlo.\n" +
                 "• Gli scenari salvati compaiono nell'elenco degli scenari della stanza, e tutti nella stanza ricevono quelli dell'host prima di iniziare.\n\n" +
                 "Tutti i giocatori nella stanza devono attivare {H}Mod → \"Ricarica a caldo\"{/H} nel launcher.",
@@ -517,7 +517,7 @@ namespace CrimeSightRevival.Mods
                 "• {H}In einem Raum{/H}: Alle bekommen die Mods des Hosts. Bringt ein Gast eigene mit, wählt der Host {H}„Herunterladen“{/H}, {H}„Immer annehmen“{/H} oder {H}„Nein, danke“{/H}.\n\n" +
                 "Mods ändern nie die Original-Sticker oder -Avatare des Spiels, auch nicht die kostenpflichtigen.",
             "Öffne im Launcher {H}Mods → „Szenario-Editor“{/H}, um die Zimmer eines Szenarios neu anzuordnen und es als neues zu speichern.\n\n" +
-                "• Verschiebe, drehe, entferne oder wiederhole Zimmer und wähle Türen, Hundefenster, Gas und Startfelder.\n" +
+                "• Verschiebe, drehe, entferne oder wiederhole Zimmer und wähle Türen, Fenster für wilde Hunde, Gas und Startfelder.\n" +
                 "• Klicke auf {H}„Schnelltest“{/H}, um es ohne Speichern im {H}„Testszenario (CSR)“{/H} auszuprobieren.\n" +
                 "• Gespeicherte Szenarien erscheinen in der Szenarioliste des Raums, und alle im Raum bekommen vor dem Start die Szenarien des Hosts.\n\n" +
                 "Alle Spieler im Raum müssen im Launcher {H}Mods → „Hot Reload“{/H} einschalten.",
@@ -534,7 +534,7 @@ namespace CrimeSightRevival.Mods
         static readonly string[] TitlesPt =
         {
             "O que é o Revival?",
-            "Inicializador",
+            "Launcher",
             "Controle",
             "Dificuldade da IA",
             "Irene: dar ordens a Moriarty",
@@ -548,10 +548,10 @@ namespace CrimeSightRevival.Mods
         static readonly string[] PagesPt =
         {
             "O {H}CRIMESIGHT Revival{/H} traz de volta o jogo on-line com servidores da comunidade e adiciona novos recursos. Este guia explica como usá-los.\n\n" +
-                "• Você joga pelo {H}inicializador{/H}: contra a IA, com amigos ou em servidores da comunidade.\n" +
+                "• Você joga pelo {H}launcher{/H}: contra a IA, com amigos ou em servidores da comunidade.\n" +
                 "• Há suporte a controle, cinco dificuldades de IA, seus próprios emojis, avatares e cenários, e mais.\n\n" +
                 "O Revival não inclui arquivos da Konami: você precisa ter CRIMESIGHT na Steam.",
-            "Escolha um dos {H}quatro modos{/H} e clique em {H}\"Jogar\"{/H}: o inicializador abre o jogo já conectado.\n\n" +
+            "Escolha um dos {H}quatro modos{/H} e clique em {H}\"Jogar\"{/H}: o launcher abre o jogo já conectado.\n\n" +
                 "• A sessão termina quando você fecha o jogo ou clica em {H}\"Encerrar sessão\"{/H}.\n" +
                 "• Um {H}sino{/H} no topo avisa que há uma nova versão: clique nele para atualizar.\n" +
                 "• Suas partidas, vitórias e pontos ficam salvos no seu PC.",
@@ -586,22 +586,22 @@ namespace CrimeSightRevival.Mods
             "Para desistir durante a fase de comando, abra o menu {H}\"Configurações do sistema\"{/H} e escolha {H}\"Desistir\"{/H}. Vale para qualquer papel, desde a primeira rodada, e conta como derrota.\n\n" +
                 "• {H}Com outra pessoa na sua equipe{/H}: ela é consultada primeiro e tem 20 segundos para responder. Se disser não ou não responder, a partida continua.\n" +
                 "• {H}Se você sair da partida{/H}: a derrota fica com você e, se ainda houver outras pessoas, uma IA assume seu lugar até o final. Se não sobrar mais ninguém, conta como desistência.\n\n" +
-                "Se o anfitrião fechar o jogo, a vitória dos convidados é registrada mesmo assim no PC deles (se estiverem on-line).",
+                "Se o host fechar o jogo, a vitória dos convidados é registrada mesmo assim no PC deles (se estiverem on-line).",
             "Na sala, {H}\"Editar configurações do jogo\"{/H} muda duas opções em relação ao original:\n\n" +
                 "• {H}Máximo de rodadas{/H}: o original a escondia; agora ela aparece, de 1 a 99 (10 por padrão). Útil em mapas grandes e cenários próprios.\n" +
                 "• {H}Limite de tempo{/H}: de 60 a 999 segundos em qualquer sala (nas salas públicas ia só até 180), para jogar com calma.\n\n" +
-                "O anfitrião define as duas, e elas valem para todos.",
-            "No inicializador, abra {H}Mods{/H} para transformar qualquer imagem em emoji, avatar ou cursor.\n\n" +
+                "O host define as duas, e elas valem para todos.",
+            "No launcher, abra {H}Mods{/H} para transformar qualquer imagem em emoji, avatar ou cursor.\n\n" +
                 "• {H}Emojis{/H}: uma folha com vários emojis é separada em emojis avulsos, sem fundo. Você pode adicionar a cada um deles um texto para o registro da partida.\n" +
                 "• {H}Avatares{/H}: a imagem preenche a moldura escolhida, sem espaços vazios.\n" +
                 "• {H}Cursor{/H}: escolha se ele clica com a ponta ou com o centro. Só você o vê.\n" +
-                "• {H}Em uma sala{/H}: todos recebem os mods do anfitrião. Se um convidado trouxer os seus, o anfitrião escolhe {H}\"Baixar\"{/H}, {H}\"Aceitar sempre\"{/H} ou {H}\"Não, obrigado\"{/H}.\n\n" +
+                "• {H}Em uma sala{/H}: todos recebem os mods do host. Se um convidado trouxer os seus, o host escolhe {H}\"Baixar\"{/H}, {H}\"Aceitar sempre\"{/H} ou {H}\"Não, obrigado\"{/H}.\n\n" +
                 "Os mods nunca alteram os emojis nem os avatares originais do jogo, nem mesmo os pagos.",
-            "No inicializador, abra {H}Mods → \"Criador de cenários\"{/H} para reorganizar os cômodos de um cenário e salvá-lo como um novo.\n\n" +
-                "• Mova, gire, remova ou repita cômodos, e escolha portas, janelas dos cães, gás e casas de partida.\n" +
+            "No launcher, abra {H}Mods → \"Criador de cenários\"{/H} para reorganizar os cômodos de um cenário e salvá-lo como um novo.\n\n" +
+                "• Mova, gire, remova ou repita cômodos, e escolha portas, janelas dos cães selvagens, gás e casas de partida.\n" +
                 "• Clique em {H}\"Teste rápido\"{/H} para testá-lo no {H}\"Cenário de testes (CSR)\"{/H} sem salvar.\n" +
-                "• Os cenários salvos aparecem na lista de cenários da sala, e todos na sala recebem os do anfitrião antes de começar.\n\n" +
-                "Todos os jogadores da sala devem ativar {H}Mods → \"Recarga instantânea\"{/H} no inicializador.",
+                "• Os cenários salvos aparecem na lista de cenários da sala, e todos na sala recebem os do host antes de começar.\n\n" +
+                "Todos os jogadores da sala devem ativar {H}Mods → \"Recarga instantânea\"{/H} no launcher.",
         };
 
         static readonly string[] PadPt =
@@ -650,45 +650,45 @@ namespace CrimeSightRevival.Mods
             "В комнате нажмите {H}«Выгнать»{/H} у ИИ, чтобы выбрать его сложность, применить ее ко {H}всем ИИ{/H} или {H}освободить место{/H} для другого игрока.\n\n" +
                 "• {H}Легко{/H}: ошибается; подходит для обучения.\n" +
                 "• {H}Нормально{/H}: играет разумно, без крайностей.\n" +
-                "• {H}Сложно{/H}: за Moriarty нападает, только когда это безопасно; за Sherlock никогда не оставляет фигуранта одного.\n" +
+                "• {H}Сложно{/H}: за Moriarty нападает, только когда это безопасно; за Sherlock никогда не оставляет персонажа одного.\n" +
                 "• {H}Эксперт{/H}: думает дольше, без жульничества; предугадывает ваши приказы и использует приманки.\n" +
                 "• {H}Кошмар{/H}: как Эксперт, но учится на ваших прошлых партиях на этом сервере (нужно минимум 3 ваши партии в этой роли).\n\n" +
                 "Чем сложнее ИИ, тем больше очков за победу: от 200 (Легко) до 1200 (Кошмар).",
             "Если вы играете за Irene, а Moriarty управляет ИИ, вы отдаете ему приказы шаблонами:\n\n" +
-                "{ST_IRENE}  Поставьте шаблон {H}«вот он, злодей!»{/H} на фигуранта, а затем сигнал {H}«Перемещение»{/H} на пол, куда он должен пойти: Moriarty передвинет его в этот ход и ответит «Ясно». Так можно сделать {H}не более чем с двумя фигурантами за ход{/H}.\n\n" +
+                "{ST_IRENE}  Поставьте шаблон {H}«вот он, злодей!»{/H} на персонажа, а затем сигнал {H}«Перемещение»{/H} на пол, куда он должен пойти: Moriarty передвинет его в этот ход и ответит «Ясно». Так можно сделать {H}не более чем с двумя персонажами за ход{/H}.\n\n" +
                 "• {H}Чтобы убить{/H}: поставьте шаблон на убийцу и {H}«Перемещение»{/H} на клетку жертвы. Если он вооружен и дойдет туда в этот ход, он нападет. Сначала проверьте, нет ли свидетелей.\n" +
-                "• Поставьте {H}«Я отдам приказ…»{/H} на фигуранта: Moriarty не тронет его в этот ход.\n" +
+                "• Поставьте {H}«Я отдам приказ…»{/H} на персонажа: Moriarty не тронет его в этот ход.\n" +
                 "• Без приказов Moriarty играет сам и нападает, когда его никто не видит.\n\n" +
                 "Ваш напарник-ИИ играет на уровне Сложно (или Эксперт, если соперники на уровне Эксперт или Кошмар).",
             "Если вы играете за Watson, а Sherlock управляет ИИ, вы направляете его шаблонами:\n\n" +
-                "{ST_SUS}  Поставьте {H}«Я подозреваю, что этот фигурант — убийца.»{/H} на фигуранта (или сигнал {H}«Опасность»{/H}): ход за ходом Sherlock уводит от него всех, кто с ним в одной комнате, а в конце обвиняет его. Он отвечает «Ясно».\n\n" +
-                "{ST_NOSUS}  Поставьте {H}«Я не думаю, что этот фигурант — убийца.»{/H} на того же фигуранта: Sherlock перестанет его подозревать.\n\n" +
+                "{ST_SUS}  Поставьте {H}«Я подозреваю, что этот фигурант — убийца.»{/H} на персонажа (или сигнал {H}«Опасность»{/H}): ход за ходом Sherlock уводит от него всех, кто с ним в одной комнате, а в конце обвиняет его. Он отвечает «Ясно».\n\n" +
+                "{ST_NOSUS}  Поставьте {H}«Я не думаю, что этот фигурант — убийца.»{/H} на того же персонажа: Sherlock перестанет его подозревать.\n\n" +
                 "Ваш напарник-ИИ играет на уровне Сложно (или Эксперт, если соперники на уровне Эксперт или Кошмар).",
             "Чтобы сдаться в фазе команд, откройте меню {H}«Системные настройки»{/H} и выберите {H}«Сдаться»{/H}. Это можно сделать в любой роли с первого хода, и это считается поражением.\n\n" +
                 "• {H}Если в вашей команде есть другой человек{/H}: сначала спрашивают его, и у него 20 секунд на ответ. Если он откажется или не ответит, партия продолжится.\n" +
                 "• {H}Если вы выйдете из партии{/H}: вам засчитают поражение, и если остались другие люди, ваше место до конца займет ИИ. Если больше никого нет, это то же самое, что сдаться.\n\n" +
-                "Если хост закроет игру, победа гостей все равно сохранится на их ПК (если они в сети).",
+                "Если организатор закроет игру, победа гостей все равно сохранится на их ПК (если они в сети).",
             "В комнате в окне {H}«Изменить настройки игры»{/H} две настройки работают иначе, чем в оригинале:\n\n" +
                 "• {H}Макс. ходов{/H}: в оригинале эта настройка была скрыта; теперь она видна, от 1 до 99 (по умолчанию 10). Удобно для больших карт и своих сценариев.\n" +
                 "• {H}Лимит времени{/H}: от 60 до 999 секунд в любой комнате (в публичных раньше было максимум 180), чтобы играть без спешки.\n\n" +
-                "Их выбирает хост, и они действуют для всех.",
+                "Их выбирает организатор, и они действуют для всех.",
             "В лаунчере откройте {H}Моды{/H}, чтобы превратить любое изображение в шаблон, аватар или курсор.\n\n" +
                 "• {H}Шаблоны{/H}: лист с несколькими шаблонами делится на отдельные шаблоны без фона. К каждому можно добавить текст для журнала партии.\n" +
                 "• {H}Аватары{/H}: изображение заполняет выбранную рамку без пустых мест.\n" +
                 "• {H}Курсор{/H}: выберите, чем он нажимает — кончиком или центром. Его видите только вы.\n" +
-                "• {H}В комнате{/H}: все получают моды хоста. Если гость приносит свои, хост выбирает {H}«Скачать»{/H}, {H}«Всегда принимать»{/H} или {H}«Нет, спасибо»{/H}.\n\n" +
+                "• {H}В комнате{/H}: все получают моды организатора. Если гость приносит свои, организатор выбирает {H}«Скачать»{/H}, {H}«Всегда принимать»{/H} или {H}«Нет, спасибо»{/H}.\n\n" +
                 "Моды никогда не меняют оригинальные шаблоны и аватары игры, в том числе платные.",
             "В лаунчере откройте {H}Моды → «Редактор сценариев»{/H}, чтобы переставить комнаты сценария и сохранить его как новый.\n\n" +
-                "• Перемещайте, поворачивайте, убирайте или повторяйте комнаты, выбирайте двери, окна для собак, газ и стартовые клетки.\n" +
+                "• Перемещайте, поворачивайте, убирайте или повторяйте комнаты, выбирайте двери, окна для диких собак, газ и стартовые клетки.\n" +
                 "• Нажмите {H}«Быстрый тест»{/H}, чтобы без сохранения опробовать его: он появится как {H}«Тестовый сценарий (CSR)»{/H}.\n" +
-                "• Сохраненные сценарии появляются в списке сценариев комнаты, и перед началом все в комнате получают сценарии хоста.\n\n" +
+                "• Сохраненные сценарии появляются в списке сценариев комнаты, и перед началом все в комнате получают сценарии организатора.\n\n" +
                 "Все игроки в комнате должны включить в лаунчере {H}Моды → «Горячая перезагрузка»{/H}.",
         };
 
         static readonly string[] PadRu =
         {
             "Отдалить", "Поворот · Вкладка", "Журнал", "Настройки",
-            "След. фигурант", "Пред. фигурант", "Убрать места", "Курсор",
+            "След. персонаж", "Пред. персонаж", "Убрать места", "Курсор",
             "Приблизить", "Поворот · Вкладка", "Конец хода · ОК", "Подозреваемые",
             "Шаблоны", "Отмена · Назад", "Клик", "Камера",
         };
@@ -748,21 +748,21 @@ namespace CrimeSightRevival.Mods
             "지시 단계 중에 기권하려면 {H}'시스템 설정'{/H} 메뉴를 열고 {H}'기권'{/H}을 고르세요. 어떤 역할이든 첫 턴부터 할 수 있으며, 패배로 처리됩니다.\n\n" +
                 "• {H}팀에 다른 사람이 있으면{/H}: 먼저 그 사람에게 묻고, 그 사람은 20초 안에 답해야 합니다. 거절하거나 답이 없으면 대전은 계속됩니다.\n" +
                 "• {H}대전에서 나가면{/H}: 당신은 패배로 처리되고, 다른 사람이 남아 있으면 끝날 때까지 AI가 당신 자리를 맡습니다. 아무도 남지 않으면 기권으로 처리됩니다.\n\n" +
-                "호스트가 게임을 닫아도 게스트의 승리는 각자의 PC에 기록됩니다(인터넷에 연결되어 있으면).",
+                "방장이 게임을 닫아도 게스트의 승리는 각자의 PC에 기록됩니다(인터넷에 연결되어 있으면).",
             "방의 {H}'게임 설정 변경'{/H}에서는 설정 2개가 원작과 다릅니다:\n\n" +
                 "• {H}최대 턴 수{/H}: 원작에서는 숨겨져 있었지만 이제 표시됩니다. 1~99(기본 10). 큰 맵과 나만의 스테이지에 유용합니다.\n" +
                 "• {H}제한 시간{/H}: 어떤 방에서든 60~999초(예전에는 공개 방에서 180초까지). 여유롭게 플레이할 수 있습니다.\n\n" +
-                "호스트가 정하며 모두에게 적용됩니다.",
+                "방장이 정하며 모두에게 적용됩니다.",
             "런처에서 {H}모드{/H}를 열면 어떤 이미지든 스탬프, 아바타, 커서로 만들 수 있습니다.\n\n" +
                 "• {H}스탬프{/H}: 여러 스탬프가 담긴 이미지는 배경 없이 하나씩 나뉩니다. 각각에 대전 기록용 텍스트를 붙일 수 있습니다.\n" +
                 "• {H}아바타{/H}: 이미지가 고른 틀을 빈틈없이 채웁니다.\n" +
                 "• {H}커서{/H}: 끝으로 클릭할지 가운데로 클릭할지 고릅니다. 나에게만 보입니다.\n" +
-                "• {H}방에서는{/H}: 모두가 호스트의 모드를 받습니다. 게스트가 자기 모드를 가져오면 호스트가 {H}'내려받기'{/H}, {H}'항상 수락'{/H}, {H}'괜찮습니다'{/H} 중에서 고릅니다.\n\n" +
+                "• {H}방에서는{/H}: 모두가 방장의 모드를 받습니다. 게스트가 자기 모드를 가져오면 방장이 {H}'내려받기'{/H}, {H}'항상 수락'{/H}, {H}'괜찮습니다'{/H} 중에서 고릅니다.\n\n" +
                 "모드는 게임의 원래 스탬프나 아바타(유료 포함)를 절대 바꾸지 않습니다.",
             "런처에서 {H}모드 → '스테이지 제작기'{/H}를 열면 스테이지의 방 배치를 바꿔 새 스테이지로 저장할 수 있습니다.\n\n" +
                 "• 방을 옮기고, 돌리고, 지우고, 반복할 수 있으며, 문, 들개 창문, 가스, 시작 칸도 고를 수 있습니다.\n" +
                 "• {H}'빠른 테스트'{/H}를 누르면 저장하지 않고 {H}'테스트 스테이지 (CSR)'{/H}에서 시험해 볼 수 있습니다.\n" +
-                "• 저장한 스테이지는 방의 스테이지 목록에 나오며, 시작 전에 방의 모두가 호스트의 스테이지를 받습니다.\n\n" +
+                "• 저장한 스테이지는 방의 스테이지 목록에 나오며, 시작 전에 방의 모두가 방장의 스테이지를 받습니다.\n\n" +
                 "방의 모든 플레이어가 런처에서 {H}모드 → '실시간 반영'{/H}을 켜야 합니다.",
         };
 
@@ -782,7 +782,7 @@ namespace CrimeSightRevival.Mods
             "AI难度",
             "Irene：向Moriarty下令",
             "Watson：引导Sherlock",
-            "认输与退出对局",
+            "认输与退出对战",
             "房间设置",
             "模组：表情、头像与光标",
             "自制场景",
@@ -797,7 +797,7 @@ namespace CrimeSightRevival.Mods
             "从{H}四种模式{/H}中选择一种，点击{H}“开始游戏”{/H}：启动器会打开已连接好的游戏。\n\n" +
                 "• 关闭游戏或点击{H}“结束会话”{/H}即结束会话。\n" +
                 "• 顶部出现{H}铃铛{/H}表示有新版本：点击即可更新。\n" +
-                "• 你的对局数、胜场和积分保存在你的电脑上。",
+                "• 你的对战数、胜场和积分保存在你的电脑上。",
             "{PAGE}屏幕上可操作的地方会显示对应按钮的图标。\n\n" +
                 "• {H}菜单{/H}：{START}确认，{B}返回或关闭。\n\n" +
                 "• {H}房间{/H}：\n" +
@@ -806,7 +806,7 @@ namespace CrimeSightRevival.Mods
                 "{DRIGHT}添加玩家。\n<size=40%>\n</size>" +
                 "{DDOWN}移除空位。</indent>\n\n" +
                 "• {H}设置与个人资料{/H}：{LB}和{RB}切换标签页；{Y}更换头像。\n\n" +
-                "• {H}对局{/H}：{B}跳过对话。\n\n" +
+                "• {H}对战{/H}：{B}跳过对话。\n\n" +
                 "• {H}速度{/H}：按下{LS}（左摇杆）更改光标速度，按下{RS}（右摇杆）更改视角速度：慢、中、快（手柄振动1、2或3次）。\n\n" +
                 "通过Steam输入支持Xbox、PlayStation、Switch和Steam Deck手柄。按钮图标与你的手柄一致。",
             "在房间中对AI点击{H}“踢出房间”{/H}，可以选择其难度、应用到{H}所有 AI{/H}，或{H}空出位置{/H}给其他玩家。\n\n" +
@@ -814,7 +814,7 @@ namespace CrimeSightRevival.Mods
                 "• {H}普通{/H}：认真思考，但不过分。\n" +
                 "• {H}困难{/H}：在Moriarty一方时只在安全时出手；在Sherlock一方时绝不让任何角色落单。\n" +
                 "• {H}专家{/H}：想得更多，绝不作弊；会预判你的指令并使用诱饵。\n" +
-                "• {H}噩梦{/H}：与专家相同，但会从你在该服务器上的过往对局中学习（需要你以该身份至少玩过3局）。\n\n" +
+                "• {H}噩梦{/H}：与专家相同，但会从你在该服务器上的过往对战中学习（需要你以该身份至少玩过3局）。\n\n" +
                 "难度越高，获胜积分越多：从200（简单）到1200（噩梦）。",
             "如果你扮演Irene，而Moriarty由AI控制，你可以用表情向他下令：\n\n" +
                 "{ST_IRENE}  把{H}“我来控制杀手！”{/H}表情放在一个角色上，再把{H}“移动”{/H}Ping放在希望其前往的地面上：Moriarty会在本回合移动该角色，并回答“明白”。{H}每回合最多两个角色{/H}。\n\n" +
@@ -827,15 +827,15 @@ namespace CrimeSightRevival.Mods
                 "{ST_NOSUS}  把{H}“声称不是杀手。”{/H}放在同一角色上：Sherlock就不再怀疑该角色。\n\n" +
                 "你的AI搭档以困难难度游玩（若对手为专家或噩梦，则为专家）。",
             "要在指令阶段认输，请打开{H}“系统设置”{/H}菜单并选择{H}“认输”{/H}。任何身份从第一回合起都可以认输，计为失败。\n\n" +
-                "• {H}队伍中有其他真人玩家时{/H}：会先询问对方，对方有20秒回答。若对方拒绝或未回答，对局继续。\n" +
-                "• {H}如果你退出对局{/H}：你会被记为失败；若仍有其他真人玩家，AI会接替你的位置直到结束。若没有其他人，则视为认输。\n\n" +
+                "• {H}队伍中有其他真人玩家时{/H}：会先询问对方，对方有20秒回答。若对方拒绝或未回答，对战继续。\n" +
+                "• {H}如果你退出对战{/H}：你会被记为失败；若仍有其他真人玩家，AI会接替你的位置直到结束。若没有其他人，则视为认输。\n\n" +
                 "如果房主关闭游戏，客人的胜利仍会记录在他们的电脑上（需联网）。",
             "在房间中，{H}“变更游戏设置”{/H}有两个设置与原版不同：\n\n" +
                 "• {H}最大回合数{/H}：原版中被隐藏，现在会显示，可设为1到99（默认10）。适合大地图和自制场景。\n" +
                 "• {H}限制时间{/H}：任何房间都可设为60到999秒（原本公开房间最多只能设到180秒），慢慢玩。\n\n" +
                 "由房主设定，对所有人生效。",
             "在启动器中打开{H}模组{/H}，可以把任何图片变成表情、头像或光标。\n\n" +
-                "• {H}表情{/H}：包含多个表情的图片会被拆分成单独的表情并去除背景。可为每个表情添加用于对局记录的文字。\n" +
+                "• {H}表情{/H}：包含多个表情的图片会被拆分成单独的表情并去除背景。可为每个表情添加用于对战记录的文字。\n" +
                 "• {H}头像{/H}：图片会填满你选择的边框，不留空隙。\n" +
                 "• {H}光标{/H}：选择用尖端还是中心点击。只有你能看到。\n" +
                 "• {H}在房间中{/H}：所有人都会收到房主的模组。若客人带了自己的模组，房主可选择{H}“下载”{/H}、{H}“总是接受”{/H}或{H}“不用了”{/H}。\n\n" +

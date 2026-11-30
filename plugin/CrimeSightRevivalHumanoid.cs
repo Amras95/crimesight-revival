@@ -358,15 +358,15 @@ namespace CrimeSightRevival.Mods
                 var upv = Sub(pos[neckOrHead], pos[hp0]);
                 if (Len(down) > 1e-9 && Len(upv) > 1e-9 && Dot(Norm(down), Norm(upv)) > -0.6)
                 {
-                    report = "no parece un humanoide de pie (las piernas no van hacia abajo desde la cadera)";
+                    report = "does not look like a standing humanoid (the legs do not go down from the hips)";
                     return null;
                 }
             }
             if (!role.ContainsKey("hips") || neckOrHead == null || !(arms || legs))
             {
-                report = "no parece un humanoide: no encuentro " + string.Join(", ",
-                    new[] { role.ContainsKey("hips") ? null : "la cadera", neckOrHead != null ? null : "el cuello o la cabeza",
-                            arms || legs ? null : "los brazos o las piernas" }.Where(x => x != null));
+                report = "does not look like a humanoid: cannot find " + string.Join(", ",
+                    new[] { role.ContainsKey("hips") ? null : "the hips", neckOrHead != null ? null : "the neck or the head",
+                            arms || legs ? null : "the arms or the legs" }.Where(x => x != null));
                 return null;
             }
 
@@ -580,8 +580,8 @@ namespace CrimeSightRevival.Mods
             }
             foreach (var jt in outModel.joints.ToList()) foreach (var an in jt.ancestors) GameJoint(an);   // the whole chain up to the root
             int known = roleOf.Count(kv => !kv.Value.StartsWith("spine:"));
-            report = $"adaptado como humanoide: {known} huesos reconocidos ({(arms ? "brazos" : "sin brazos")}, {(legs ? "piernas" : "sin piernas")}, " +
-                     $"{role.Keys.Count(k => k.Contains("1."))} dedos), {aimed} giros a la postura del juego, escala {scale:0.###}";
+            report = $"fitted as a humanoid: {known} bones recognised ({(arms ? "arms" : "no arms")}, {(legs ? "legs" : "no legs")}, " +
+                     $"{role.Keys.Count(k => k.Contains("1."))} fingers), {aimed} turns to the game's pose, scale {scale:0.###}";
             return outModel;
         }
 
@@ -651,7 +651,7 @@ namespace CrimeSightRevival.Mods
             // parents to children (so the plugin puts each rotation over its parent's, already set)
             int Depth(string g) { int d = 0; for (var p = game[g].parent; p != null && game.ContainsKey(p); p = game[p].parent) d++; return d; }
             m.bones.Sort((x, y) => Depth(x.game).CompareTo(Depth(y.game)));
-            m.report = report = $"animacion adaptada: {m.bones.Count} huesos del juego movidos";
+            m.report = report = $"animation fitted: {m.bones.Count} game bones moved";
             return m;
         }
 

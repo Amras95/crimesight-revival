@@ -5,6 +5,6 @@ python -m pip install -q -r "%~dp0requirements.txt" || goto :error
 start "" pythonw "%~dp0launcher\webapp.py"
 exit /b 0
 :error
-echo Algo ha fallado instalando dependencias.
+echo Something went wrong installing the dependencies.
 pause
 exit /b 1

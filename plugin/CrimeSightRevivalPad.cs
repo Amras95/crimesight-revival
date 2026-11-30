@@ -13,7 +13,7 @@
 //   Left stick: cursor                       A: click       B: right click
 //   L3 / R3: cursor / camera speed (slow, medium, fast; 1, 2 or 3 vibration taps)
 //   Right stick: move the camera             LB / RB: turn the camera   LT / RT: zoom out / in
-//   X: indicators and stickers               Y: see suspects            D-pad: arrows
+//   X: indicators and stamps               Y: see suspects            D-pad: arrows
 //   Start: End turn / Skip action            Back: Log
 //   Create room, waiting room and their windows: B / Start / Back (and LB / RB, X / Y) press their button; D-pad
 //   up: the settings cog (see CrimeSightRevivalPadUi.cs)
@@ -92,7 +92,7 @@ namespace CrimeSightRevival.Mods
             ["UpArrow"] = DUP, ["DownArrow"] = DDOWN, ["LeftArrow"] = DLEFT, ["RightArrow"] = DRIGHT,
         };
 
-        static void Log(string s) => Plugin.L.LogInfo("[Mando] " + s);
+        static void Log(string s) => Plugin.L.LogInfo("[Pad] " + s);
 
         // speeds: 0 slow, 1 medium, 2 fast (saved in csr_live/pad.txt)
         static readonly float[] CursorSpeeds = { 0.5f, 0.9f, 1.4f };     // screens per second at full tilt
@@ -136,11 +136,11 @@ namespace CrimeSightRevival.Mods
                 try
                 {
                     var m = AccessTools.DeclaredMethod(typeof(KeySettingManager), method);
-                    if (m == null) { Log($"KeySettingManager.{method}: no existe"); return; }
+                    if (m == null) { Log($"KeySettingManager.{method}: does not exist"); return; }
                     h.Patch(m, postfix: new HarmonyMethod(typeof(Pad).GetMethod(post,
                         System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
                 }
-                catch (Exception e) { Plugin.L.LogWarning($"[Mando] {method}: {e.Message}"); }
+                catch (Exception e) { Plugin.L.LogWarning($"[Pad] {method}: {e.Message}"); }
             }
             Post("IsDown", nameof(AfterIsDown));
             Post("IsUp", nameof(AfterIsUp));
@@ -154,7 +154,7 @@ namespace CrimeSightRevival.Mods
                 if (m != null) h.Patch(m, postfix: new HarmonyMethod(typeof(Pad).GetMethod(nameof(AfterSpriteMacro),
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Mando] iconos: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Pad] iconos: " + e.Message); }
             // GetSpriteMacro is private and the game's compiler inlines it into its callers, so
             // the already built text is touched up too: the keyboard/mouse icons are swapped for the gamepad's.
             // (SetKeyMacroColor isn't touched: its colour reaches the plugin wrong and texts came out in odd colours;
@@ -164,9 +164,9 @@ namespace CrimeSightRevival.Mods
                 var m = AccessTools.DeclaredMethod(typeof(KeySettingManager), "SetKeyMacroText");
                 if (m != null) h.Patch(m, postfix: new HarmonyMethod(typeof(Pad).GetMethod(nameof(AfterMacroText),
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
-                else Log("KeySettingManager.SetKeyMacroText: no existe");
+                else Log("KeySettingManager.SetKeyMacroText: does not exist");
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Mando] SetKeyMacroText: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Pad] SetKeyMacroText: " + e.Message); }
         }
 
         static readonly System.Text.RegularExpressions.Regex SpriteTag =
@@ -225,7 +225,7 @@ namespace CrimeSightRevival.Mods
                 } while (s != prev);
                 __result = s;
             }
-            catch (Exception e) { if (!_macroWarned) { _macroWarned = true; Plugin.L.LogWarning("[Mando] texto de teclas: " + e.Message); } }
+            catch (Exception e) { if (!_macroWarned) { _macroWarned = true; Plugin.L.LogWarning("[Pad] key text: " + e.Message); } }
         }
         static bool _macroWarned;
 
@@ -243,7 +243,7 @@ namespace CrimeSightRevival.Mods
                     catch (DllNotFoundException) { }
                     catch (EntryPointNotFoundException) { }
                 }
-                if (_get == null) { _noXInput = true; Log("XInput no disponible: sin soporte de mando"); return false; }
+                if (_get == null) { _noXInput = true; Log("XInput not available: no controller support"); return false; }
             }
             // with the gamepad connected its slot is read every frame; without a gamepad the four are searched once
             // a second (asking about empty slots is slow and would stutter)
@@ -319,7 +319,7 @@ namespace CrimeSightRevival.Mods
             if (!_connected)
             {
                 _connected = true;
-                if (!_announced) { _style = DetectStyle(); Log("mando conectado (" + _style + ")"); _announced = true; }
+                if (!_announced) { _style = DetectStyle(); Log("controller connected (" + _style + ")"); _announced = true; }
             }
             if (!Application.isFocused) { Release(); return; }
             Icons();
@@ -333,8 +333,8 @@ namespace CrimeSightRevival.Mods
             _lt = s.lt > 30 ? (s.lt - 30) / 225f : 0; _rt = s.rt > 30 ? (s.rt - 30) / 225f : 0;
             float dt = Math.Min(Time.unscaledDeltaTime, 0.05f);
 
-            if (Pressed(L3)) { _cursorSpeed = (_cursorSpeed + 1) % 3; SaveSpeeds(); SpeedTaps(_cursorSpeed); Log("velocidad del cursor: " + _cursorSpeed); }
-            if (Pressed(R3)) { _cameraSpeed = (_cameraSpeed + 1) % 3; SaveSpeeds(); SpeedTaps(_cameraSpeed); Log("velocidad de la camara: " + _cameraSpeed); }
+            if (Pressed(L3)) { _cursorSpeed = (_cursorSpeed + 1) % 3; SaveSpeeds(); SpeedTaps(_cursorSpeed); Log("cursor speed: " + _cursorSpeed); }
+            if (Pressed(R3)) { _cameraSpeed = (_cameraSpeed + 1) % 3; SaveSpeeds(); SpeedTaps(_cameraSpeed); Log("camera speed: " + _cameraSpeed); }
 
             // camera: the game moves it at a fixed speed while the "key" is held; it is held only in some
             // of the frames, depending on how far the stick is tilted and the chosen speed
@@ -351,7 +351,7 @@ namespace CrimeSightRevival.Mods
             {
                 _wheel = 0;
                 try { CameraStick(s.rx, s.ry, k, dt); }
-                catch (Exception e) { if (!_camWarned) { _camWarned = true; Plugin.L.LogWarning("[Mando] camara: " + e.Message); } }
+                catch (Exception e) { if (!_camWarned) { _camWarned = true; Plugin.L.LogWarning("[Pad] camera: " + e.Message); } }
             }
 
             // cursor: the stick as a vector (round dead zone and curve over the distance, not per axis),
@@ -365,7 +365,7 @@ namespace CrimeSightRevival.Mods
 
             if (Pressed(A)) Mouse(LDOWN);
             if (Released(A)) Mouse(LUP);
-            // B: in the match it is "Cancel" (Esc) and not the right click, which opens the sticker window
+            // B: in the match it is "Cancel" (Esc) and not the right click, which opens the stamp window
             if (Pressed(B) && !_bConsumed) { if (_inGame) _bCancel = true; else Mouse(RDOWN); }
             if (Released(B)) { if (!_bConsumed && !_bCancel) Mouse(RUP); _bConsumed = false; _bCancel = false; }
 
@@ -542,11 +542,11 @@ namespace CrimeSightRevival.Mods
             try
             {
                 var hud = GetHud();
-                if (hud == null) { Log("Start: no encuentro la interfaz de la partida"); return; }
+                if (hud == null) { Log("Start: cannot find the match interface"); return; }
                 if (!ClickAt(hud.instructCompleteButton) && !ClickAt(hud.skipActionPhaseButton))
-                    if (!Click(hud.instructCompleteButton) && !Click(hud.skipActionPhaseButton)) Log("Start: no hay boton de turno activo");
+                    if (!Click(hud.instructCompleteButton) && !Click(hud.skipActionPhaseButton)) Log("Start: no active turn button");
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Mando] Finalizar turno: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Pad] End turn: " + e.Message); }
         }
 
         static void ToggleLog()
@@ -557,7 +557,7 @@ namespace CrimeSightRevival.Mods
                 if (log == null) return;
                 if (log.IsOpenLogWindow()) log.CloseLogWindow(); else log.OpenLogWindow();
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Mando] Registro: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Pad] Registration: " + e.Message); }
         }
 
         // ------------------------------------------------------------ gamepad icons in the help bar
@@ -632,7 +632,7 @@ namespace CrimeSightRevival.Mods
                     if (t != null && t.text != null && t.text.IndexOf("<sprite", StringComparison.Ordinal) >= 0) t.SetAllDirty();
                 }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Mando] iconos (cambio): " + e.Message); _aliasState = want; }
+            catch (Exception e) { Plugin.L.LogWarning("[Pad] icons (switch): " + e.Message); _aliasState = want; }
         }
 
         const int CELL = 64, SHEET = 512;
@@ -658,7 +658,7 @@ namespace CrimeSightRevival.Mods
                 using (var st = typeof(Pad).Assembly.GetManifestResourceStream("CrimeSightRevival.PadIcons.png"))
                 using (var ms = new System.IO.MemoryStream()) { st.CopyTo(ms); png = ms.ToArray(); }
                 var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false) { name = "csr_pad_icons" };
-                if (!ImageConversion.LoadImage(tex, png, false)) { _iconsFailed = true; Log("no pude cargar los iconos"); return; }
+                if (!ImageConversion.LoadImage(tex, png, false)) { _iconsFailed = true; Log("could not load the icons"); return; }
                 tex.hideFlags = HideFlags.DontUnloadUnusedAsset;
 
                 var mine = UnityEngine.Object.Instantiate(src);
@@ -712,11 +712,11 @@ namespace CrimeSightRevival.Mods
                 if (src.fallbackSpriteAssets == null) src.fallbackSpriteAssets = new Il2CppSystem.Collections.Generic.List<TMP_SpriteAsset>();
                 src.fallbackSpriteAssets.Add(mine);
                 _iconsReady = true;
-                Log("iconos de mando listos");
+                Log("controller icons ready");
                 Aliases();
                 if (_padMode) RefreshHelp();
             }
-            catch (Exception e) { _iconsFailed = true; Plugin.L.LogWarning("[Mando] iconos: " + e); }
+            catch (Exception e) { _iconsFailed = true; Plugin.L.LogWarning("[Pad] iconos: " + e); }
         }
 
         static string Sprite(string name) => $"<sprite name=\"csr_{name}\">";
@@ -783,11 +783,11 @@ namespace CrimeSightRevival.Mods
                 if (hud != null)
                 {
                     try { hud.SetKeyHelpLangText(); }
-                    catch (Exception e) { if (!_helpWarned) { _helpWarned = true; Plugin.L.LogWarning("[Mando] barra de ayuda (textos): " + e); } }
+                    catch (Exception e) { if (!_helpWarned) { _helpWarned = true; Plugin.L.LogWarning("[Pad] help bar (texts): " + e); } }
                     try { hud.RefreshKeyHelp(); } catch { }
                 }
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Mando] barra de ayuda: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Pad] help bar: " + e.Message); }
             FixTexts();
         }
 
@@ -816,7 +816,7 @@ namespace CrimeSightRevival.Mods
                     catch { }
                 }
             }
-            catch (Exception e) { if (!_fixWarned) { _fixWarned = true; Plugin.L.LogWarning("[Mando] textos: " + e.Message); } }
+            catch (Exception e) { if (!_fixWarned) { _fixWarned = true; Plugin.L.LogWarning("[Pad] texts: " + e.Message); } }
         }
         static bool _fixWarned;
 
@@ -852,7 +852,7 @@ namespace CrimeSightRevival.Mods
             float now = Time.unscaledTime;
             if (_steamUntil < 0) _steamUntil = now + 20f;            // it is tried for 20 s
             if (now < _steamNext) return;
-            if (now > _steamUntil) { _steamFailed = true; Log("Steam no dice que mando es"); return; }
+            if (now > _steamUntil) { _steamFailed = true; Log("Steam does not say which controller it is"); return; }
             _steamNext = now + 1f;
             try
             {
@@ -875,10 +875,10 @@ namespace CrimeSightRevival.Mods
                 var st = SteamTypeStyle(type);
                 if (st == null) return;
                 _steamFound = true;
-                Log("Steam dice que el mando es de tipo " + type + " (" + st + ")");
+                Log("Steam says the controller is of type " + type + " (" + st + ")");
                 if (st != _style) { _style = st; Aliases(); if (_iconsReady && _padMode) RefreshHelp(); }
             }
-            catch (Exception e) { _steamFailed = true; Log("Steam Input no disponible: " + e.Message); }
+            catch (Exception e) { _steamFailed = true; Log("Steam Input not available: " + e.Message); }
         }
 
         static string DetectStyle()
@@ -972,7 +972,7 @@ namespace CrimeSightRevival.Mods
                     if (name == null || Array.FindIndex(Cues, c => c.timeline == name) < 0) continue;
                     double last = -1;
                     foreach (var k in _directors) if (k.d != null && k.d.Pointer == d.Pointer) { last = k.last; break; }
-                    if (last < 0) Log($"escena {name}");
+                    if (last < 0) Log($"scene {name}");
                     found.Add((d, name, last < 0 ? d.time : last));
                 }
                 _directors.Clear();
@@ -1077,10 +1077,10 @@ namespace CrimeSightRevival.Mods
                 try
                 {
                     var m = AccessTools.DeclaredMethod(t, method);
-                    if (m == null) { Log($"{t.Name}.{method}: no existe"); return; }
+                    if (m == null) { Log($"{t.Name}.{method}: does not exist"); return; }
                     h.Patch(m, postfix: M(post));
                 }
-                catch (Exception e) { Plugin.L.LogWarning($"[Mando] {t.Name}.{method}: {e.Message}"); }
+                catch (Exception e) { Plugin.L.LogWarning($"[Pad] {t.Name}.{method}: {e.Message}"); }
             }
             try
             {
@@ -1088,7 +1088,7 @@ namespace CrimeSightRevival.Mods
                     if (m.Name == "PostEvent" && m.GetParameters().Length > 0)
                         h.Patch(m, postfix: M(nameof(AfterPostEvent)));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Mando] sonidos: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Pad] sounds: " + e.Message); }
             Patch(typeof(PawnController), "SelectPawn", nameof(AfterSelectPawn));
             Patch(typeof(PawnController), "SetPing", nameof(AfterOrder));
             Patch(typeof(GameManager), "PlayKillScene", nameof(AfterKillScene));

@@ -10,12 +10,10 @@ quick fix doesn't repeat the previous version's notes.
 import os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HEAD = """Descarga **CrimeSightRevival.exe** y ábrelo. Necesitas tener CRIMESIGHT en tu biblioteca de Steam.
-Download **CrimeSightRevival.exe** and run it. You need to own CRIMESIGHT on Steam.
+HEAD = """Download **CrimeSightRevival.exe** and run it. You need to own CRIMESIGHT on Steam.
+Descarga **CrimeSightRevival.exe** y ábrelo. Necesitas tener CRIMESIGHT en tu biblioteca de Steam.
 
 SHA-256: `{sha}`
-
-## Cambios / Changes
 
 <!-- changes -->
 {changes}
@@ -106,12 +104,12 @@ def build(sha, before, message):
 if __name__ == "__main__":
     sha = sys.argv[1] if len(sys.argv) > 1 else ""
     before = sys.argv[2] if len(sys.argv) > 2 else ""
-    out = sys.argv[3] if len(sys.argv) > 3 else "notas.md"
+    out = sys.argv[3] if len(sys.argv) > 3 else "notes.md"
     try:
         text = build(sha, before, os.environ.get("COMMIT_MESSAGE"))
     except Exception as e:  # noqa: BLE001  (a release without notes is better than not publishing)
         text = HEAD.format(sha=sha, changes=(os.environ.get("COMMIT_MESSAGE") or "-").strip())
-        print("No pude preparar las notas:", e)
+        print("Could not prepare the notes:", e)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
-    print(f"Notas escritas en {out}")
+    print(f"Notes written to {out}")

@@ -54,21 +54,21 @@ namespace CrimeSightRevival.Mods
         static Glb.Model LoadAnim(string name)
         {
             string path = AnimPath(name), sig = FileSig(path);
-            if (sig == "-") { Warn("noanim" + name, "[Animaciones] no esta " + path); return null; }
+            if (sig == "-") { Warn("noanim" + name, "[Anims] missing " + path); return null; }
             if (_animFiles.TryGetValue(name, out var have) && have.sig == sig) return have.model;
             if (_animFailed.Contains(name + "|" + sig)) return null;
             try
             {
                 var m = Glb.Read(File.ReadAllBytes(path));
-                if (m.anims.Count == 0) { _animFailed.Add(name + "|" + sig); Warn("noanim2" + name, "[Animaciones] " + name + " no tiene ninguna animacion"); return null; }
+                if (m.anims.Count == 0) { _animFailed.Add(name + "|" + sig); Warn("noanim2" + name, "[Anims] " + name + " has no animations"); return null; }
                 _animFiles[name] = new AnimFile { sig = sig, model = m };
-                Plugin.L.LogInfo($"[Animaciones] {name}: {m.anims[0].name}, {m.anims[0].duration:0.##} s, {m.nodes.Count} huesos");
+                Plugin.L.LogInfo($"[Anims] {name}: {m.anims[0].name}, {m.anims[0].duration:0.##} s, {m.nodes.Count} bones");
                 return m;
             }
             catch (Exception e)
             {
                 _animFailed.Add(name + "|" + sig);
-                Plugin.L.LogWarning("[Animaciones] no pude leer " + name + ": " + e.Message);
+                Plugin.L.LogWarning("[Anims] could not read " + name + ": " + e.Message);
                 return null;
             }
         }
@@ -90,9 +90,9 @@ namespace CrimeSightRevival.Mods
                     if (live.ContainsKey(kv.Key))
                         game[kv.Key] = new Humanoid.GameBone { name = kv.Key, parent = parents.GetValueOrDefault(kv.Key), pos = new double[] { kv.Value.m03, kv.Value.m13, kv.Value.m23 } };
                 map = Humanoid.PrepareAnim(m, m.anims[0], game, out var report);
-                Plugin.L.LogInfo($"[Animaciones] {name} en {d.key}: {report}");
+                Plugin.L.LogInfo($"[Anims] {name} on {d.key}: {report}");
             }
-            catch (Exception e) { Plugin.L.LogWarning($"[Animaciones] {name} en {d.key}: {e.Message}"); }
+            catch (Exception e) { Plugin.L.LogWarning($"[Anims] {name} on {d.key}: {e.Message}"); }
             _animMaps[k] = map;
             return map;
         }
@@ -105,7 +105,7 @@ namespace CrimeSightRevival.Mods
             int id = root.GetInstanceID();
             if (_drivers.ContainsKey(id)) return;
             var cmp = owner.GetComponentInChildren<ControllerMixerPlayable>(true);
-            if (cmp == null) { Warn("nocmp" + key, "[Animaciones] " + key + " no tiene ControllerMixerPlayable"); return; }
+            if (cmp == null) { Warn("nocmp" + key, "[Anims] " + key + " has no ControllerMixerPlayable"); return; }
             _drivers[id] = new Driver { root = root, key = key, cmp = cmp };
         }
 
@@ -155,7 +155,7 @@ namespace CrimeSightRevival.Mods
                 var d = kv.Value;
                 if (d.root == null || d.cmp == null) { (gone ??= new List<int>()).Add(kv.Key); continue; }
                 try { Drive(d, kv.Key); }
-                catch (Exception e) { Warn("drive" + d.key, "[Animaciones] " + d.key + ": " + e.Message); }
+                catch (Exception e) { Warn("drive" + d.key, "[Anims] " + d.key + ": " + e.Message); }
             }
             if (gone != null) foreach (var id in gone) _drivers.Remove(id);
         }

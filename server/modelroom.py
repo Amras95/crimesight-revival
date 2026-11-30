@@ -1,7 +1,7 @@
 """
 CRIMESIGHT Revival - a room's 3D models and animations: the host's + the ones they accept from each player.
 
-It works like the stickers (modroom.py), with one difference: models are heavy, so the guest doesn't
+It works like the stamps (modroom.py), with one difference: models are heavy, so the guest doesn't
 upload them when offering them. First it sends the list (POST /revival/models/offer); the host gets the notice and, if they
 accept, the guest uploads only the missing files (PUT /revival/models/upload/<offer>/<sha>). When they are
 all there, they move into the room and each one downloads them (only the ones they don't have). The host's rule: the
@@ -52,7 +52,7 @@ class ModelRoom:
         ms = modelpack.merge(parts)
         if ms["hash"]:
             s = modelpack.summary(ms)
-            log.info("Modelos de la sala: %d modelo(s) y %d animacion(es), %.1f MB", s["models"], s["anims"], s["bytes"] / 1e6)
+            log.info("Room models: %d model(s) and %d animation(s), %.1f MB", s["models"], s["anims"], s["bytes"] / 1e6)
         return ms
 
     def set_base(self, ms):
@@ -107,7 +107,7 @@ class ModelRoom:
                     self.accepted.pop(k, None)
                 self.accepted[oid] = {"player": player, "ms": ms, "have": have}
                 self.ms = self._build()
-                log.info("%s actualiza sus modelos (ya aceptados)", player)
+                log.info("%s updates their models (already accepted)", player)
                 return "accepted", oid, self._need(oid)
             # nothing to contribute: what they bring is already in the room or the characters are already changed
             if not self._adds(ms):
@@ -121,7 +121,7 @@ class ModelRoom:
                 return "accepted", oid, self._need(oid)
             self.pending[oid] = entry
             s = modelpack.summary(ms)
-            log.info("%s ofrece %d modelo(s) y %d animacion(es)", entry["player"], s["models"], s["anims"])
+            log.info("%s offers %d model(s) and %d animation(s)", entry["player"], s["models"], s["anims"])
             return "pending", oid, []
 
     def _adds(self, ms):

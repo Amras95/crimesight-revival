@@ -450,7 +450,7 @@ namespace CrimeSightRevival.Mods
             "{0} möchte das Spiel aufgeben. Bist du einverstanden?\nWenn du zustimmst, verliert dein Team das Spiel.",
             "{0} quiere abandonar la partida. ¿Estás de acuerdo?\nSi aceptas, tu equipo pierde la partida.",
             "{0} quer desistir do jogo. Você concorda?\nSe concordar, sua equipe perde a partida.",
-            "{0} предлагает сдаться. Вы согласны?\nЕсли вы согласитесь, ваша команда проиграет матч.",
+            "{0} предлагает сдаться. Вы согласны?\nЕсли вы согласитесь, ваша команда проиграет партию.",
             "{0}이(가) 기권을 제안했습니다. 동의하시겠습니까?\n동의하면 팀이 대전에서 패배합니다.",
             "{0}想要认输。你同意吗？\n同意后你的队伍将输掉本局游戏。",
             "{0}想要投降。你同意嗎？\n同意後你的隊伍將輸掉本場對戰。",
@@ -478,7 +478,7 @@ namespace CrimeSightRevival.Mods
             "{0} möchte nicht aufgeben. Das Spiel geht weiter.",
             "{0} no quiere abandonar. La partida continúa.",
             "{0} não quer desistir. O jogo continua.",
-            "{0} не хочет сдаваться. Матч продолжается.",
+            "{0} не хочет сдаваться. Партия продолжается.",
             "{0}이(가) 기권에 동의하지 않았습니다. 대전이 계속됩니다.",
             "{0}不同意认输。游戏继续。",
             "{0}不同意投降。對戰繼續。",
@@ -492,7 +492,7 @@ namespace CrimeSightRevival.Mods
             "{0} hat nicht geantwortet. Das Spiel geht weiter.",
             "{0} no ha respondido. La partida continúa.",
             "{0} não respondeu. O jogo continua.",
-            "{0} не ответил. Матч продолжается.",
+            "{0} не ответил. Партия продолжается.",
             "{0}이(가) 응답하지 않았습니다. 대전이 계속됩니다.",
             "{0}没有回复。游戏继续。",
             "{0}沒有回覆。對戰繼續。",
@@ -506,10 +506,10 @@ namespace CrimeSightRevival.Mods
             "{0} hat das Spiel verlassen. Eine KI übernimmt.",
             "{0} ha abandonado la partida. Una IA ocupa su lugar.",
             "{0} saiu da partida. Uma IA assume o lugar.",
-            "{0} покинул матч. Его место занимает ИИ.",
+            "{0} покинул партию. Его место занимает ИИ.",
             "{0}이(가) 게임을 나갔습니다. AI가 대신 플레이합니다.",
-            "{0} 离开了对局。由AI接替。",
-            "{0} 離開了對局。由AI接替。",
+            "{0} 离开了对战。由AI接替。",
+            "{0} 離開了對戰。由AI接替。",
         };
         static readonly string[] Rejoined =
         {
@@ -520,10 +520,10 @@ namespace CrimeSightRevival.Mods
             "{0} ist wieder im Spiel.",
             "{0} ha vuelto a la partida.",
             "{0} voltou para a partida.",
-            "{0} вернулся в матч.",
+            "{0} вернулся в партию.",
             "{0}이(가) 게임에 돌아왔습니다.",
-            "{0} 回到了对局。",
-            "{0} 回到了對局。",
+            "{0} 回到了对战。",
+            "{0} 回到了對戰。",
         };
     }
 }

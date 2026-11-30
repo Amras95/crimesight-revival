@@ -55,14 +55,14 @@ namespace CrimeSightRevival.Mods
                 if (m != null) h.Patch(m, prefix: new HarmonyLib.HarmonyMethod(typeof(Roster).GetMethod(nameof(BeforeOpenTalk),
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Personajes] presentacion: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Characters] introduction: " + e.Message); }
             try
             {
                 var m = HarmonyLib.AccessTools.DeclaredMethod(typeof(CharaTalkDialogue2way), "SetCharaImage");
                 if (m != null) h.Patch(m, prefix: new HarmonyLib.HarmonyMethod(typeof(Roster).GetMethod(nameof(BeforeSetCharaImage),
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Personajes] conversacion: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Characters] conversation: " + e.Message); }
         }
 
         static bool BeforeOpenTalk(object[] __args, ref bool __result)
@@ -85,7 +85,7 @@ namespace CrimeSightRevival.Mods
                 // rest aren't let into the queue (so the queue never gets to ask for them).
                 if (!_introLine.TryGetValue(k, out var chosen)) { _introLine[k] = name; return true; }
                 if (chosen == name) return true;
-                Plugin.L.LogInfo("[Personajes] presentacion: " + (_cur.pos[i].name ?? Pawns[i]) + " ya habla en " + chosen + ", se quita " + name);
+                Plugin.L.LogInfo("[Characters] introduction: " + (_cur.pos[i].name ?? Pawns[i]) + " already speaks in " + chosen + ", removing " + name);
                 __result = true;
                 return false;
             }
@@ -94,8 +94,8 @@ namespace CrimeSightRevival.Mods
 
         public static void Frame()
         {
-            try { Snaps(); } catch (Exception e) { Warn("snap", "[Personajes] " + e.Message); }
-            try { SpriteJobs(); } catch (Exception e) { Warn("jobs", "[Personajes] " + e.Message); }
+            try { Snaps(); } catch (Exception e) { Warn("snap", "[Characters] " + e.Message); }
+            try { SpriteJobs(); } catch (Exception e) { Warn("jobs", "[Characters] " + e.Message); }
             if (Time.unscaledTime < _next) return;
             _next = Time.unscaledTime + 1f;
             try
@@ -106,7 +106,7 @@ namespace CrimeSightRevival.Mods
                 if (Time.unscaledTime >= _nextTalk) { _nextTalk = Time.unscaledTime + 5f; ApplyTalkPics(); }
                 CacheOriginals();
             }
-            catch (Exception e) { Warn("frame", "[Personajes] " + e.Message); }
+            catch (Exception e) { Warn("frame", "[Characters] " + e.Message); }
         }
 
         static readonly HashSet<string> _warned = new();
@@ -134,17 +134,17 @@ namespace CrimeSightRevival.Mods
                     foreach (var e in st.pos) any |= e != null;
                     if (!any) st = null;
                 }
-                catch (Exception e) { Plugin.L.LogWarning("[Personajes] roster.json: " + e.Message); st = null; }
+                catch (Exception e) { Plugin.L.LogWarning("[Characters] roster.json: " + e.Message); st = null; }
             RestoreSprites();
             RestoreTalkPics();
             _nextTalk = 0f;
             _cur = st;
-            if (st == null) { Plugin.L.LogInfo("[Personajes] partida con los personajes originales"); return; }
+            if (st == null) { Plugin.L.LogInfo("[Characters] match with the original characters"); return; }
             var sb = new StringBuilder();
             for (int i = 0; i < 6; i++)
                 if (st.pos[i] != null) sb.Append(sb.Length > 0 ? ", " : "").Append(DefaultNames[i]).Append(" -> ").Append(st.pos[i].name ?? st.pos[i].id);
-            if (st.traitor != null) sb.Append(sb.Length > 0 ? ", " : "").Append("traidor -> ").Append(st.traitor.id);
-            Plugin.L.LogInfo("[Personajes] reparto " + st.id + ": " + sb);
+            if (st.traitor != null) sb.Append(sb.Length > 0 ? ", " : "").Append("traitor -> ").Append(st.traitor.id);
+            Plugin.L.LogInfo("[Characters] cast " + st.id + ": " + sb);
             foreach (var e in st.pos) if (e?.model != null) Models.Prefetch(e.model);      // read on another thread while the match loads
         }
 
@@ -302,7 +302,7 @@ namespace CrimeSightRevival.Mods
                 if (!_savedText.ContainsKey(k)) _savedText[k] = v;
                 lt[k] = nv;
             }
-            Plugin.L.LogInfo($"[Personajes] textos: {changes.Count} cambiado(s) ({talks} frase(s) propias)");
+            Plugin.L.LogInfo($"[Characters] texts: {changes.Count} changed ({talks} own line(s))");
         }
 
         // ------------------------------------------------------------ character images
@@ -440,7 +440,7 @@ namespace CrimeSightRevival.Mods
             bool any = false;
             if (_cur != null) foreach (var e in _cur.pos) any |= e != null;
             if (!any) { RestoreTalkPics(); return; }
-            try { Apply2way(CharaTalkDialogue2way.Instance); } catch (Exception ex) { Warn("2way", "[Personajes] conversacion: " + ex.Message); }
+            try { Apply2way(CharaTalkDialogue2way.Instance); } catch (Exception ex) { Warn("2way", "[Characters] conversation: " + ex.Message); }
             var all = Resources.FindObjectsOfTypeAll(Il2CppType.Of<HintTalkData>());
             if (all.Length == _talkSeen) return;                              // nothing new loaded
             _talkSeen = all.Length;
@@ -461,7 +461,7 @@ namespace CrimeSightRevival.Mods
                 {
                     var img = path != null ? LoadImage(Path.Combine(LiveMods.LiveDir, path)) : null;
                     try { ns = img != null ? FitContain(img, sp, _talkObjs) : Fitted(null, sp, 0, _talkObjs); }
-                    catch (Exception ex) { Warn("talkfit", "[Personajes] dialogo: " + ex.Message); ns = null; }
+                    catch (Exception ex) { Warn("talkfit", "[Characters] dialogue: " + ex.Message); ns = null; }
                     _talkMade[mk] = ns;
                 }
                 if (ns == null) continue;
@@ -470,7 +470,7 @@ namespace CrimeSightRevival.Mods
                 d.CharaImage = ns;
                 n++;
             }
-            if (n > 0) Plugin.L.LogInfo($"[Personajes] {n} dialogo(s) con el retrato del personaje nuevo ({_talkMade.Count} imagen(es))");
+            if (n > 0) Plugin.L.LogInfo($"[Characters] {n} dialogue(s) with the new character's portrait ({_talkMade.Count} image(s))");
         }
 
         /// <summary>A line's image (by its name, ctg_talk_pwPawn0N_situation_...): its own or the main one.</summary>
@@ -608,7 +608,7 @@ namespace CrimeSightRevival.Mods
                 {
                     var img = path != null ? LoadImage(Path.Combine(LiveMods.LiveDir, path)) : null;
                     try { ns = img != null ? FitContain(img, orig, _2wayObjs) : Fitted(null, orig, 0, _2wayObjs); }
-                    catch (Exception ex) { Warn("2wayfit", "[Personajes] conversacion: " + ex.Message); ns = null; }
+                    catch (Exception ex) { Warn("2wayfit", "[Characters] conversation: " + ex.Message); ns = null; }
                     _2wayMade[mk] = ns;
                 }
                 if (ns == null) continue;
@@ -623,12 +623,12 @@ namespace CrimeSightRevival.Mods
                 Set2way(d, i, ns);
                 n++;
             }
-            if (n > 0) Plugin.L.LogInfo($"[Personajes] conversaciones: {n} ilustracion(es) del personaje nuevo");
+            if (n > 0) Plugin.L.LogInfo($"[Characters] conversations: {n} illustration(s) of the new character");
         }
 
         static void BeforeSetCharaImage(CharaTalkDialogue2way __instance)
         {
-            try { if (_cur != null) Apply2way(__instance); } catch (Exception ex) { Warn("2wayset", "[Personajes] conversacion: " + ex.Message); }
+            try { if (_cur != null) Apply2way(__instance); } catch (Exception ex) { Warn("2wayset", "[Characters] conversation: " + ex.Message); }
         }
 
         static void Restore2way()
@@ -676,7 +676,7 @@ namespace CrimeSightRevival.Mods
                     }
                 }
             }
-            catch (Exception e) { Warn("panel", "[Personajes] placa del nombre: " + e.Message); }
+            catch (Exception e) { Warn("panel", "[Characters] name plate: " + e.Message); }
         }
 
         /// <summary>Every frame, pending portraits up to ~8 ms.</summary>
@@ -703,12 +703,12 @@ namespace CrimeSightRevival.Mods
                         SetSp(sw.d, f, s);
                         sw.done++;
                     }
-                    catch (Exception e) { Warn("fit" + f, "[Personajes] " + f + ": " + e.Message); }
+                    catch (Exception e) { Warn("fit" + f, "[Characters] " + f + ": " + e.Message); }
                 }
                 if (sw.todo.Count == 0)
                 {
                     sw.sprites = true;
-                    Plugin.L.LogInfo($"[Personajes] {sw.key}: {sw.done} retrato(s) {(sw.img != null ? "con la imagen" : "con la silueta")} de {sw.who}");
+                    Plugin.L.LogInfo($"[Characters] {sw.key}: {sw.done} portrait(s) {(sw.img != null ? "with the image" : "with the silhouette")} of {sw.who}");
                 }
                 if (sw0.ElapsedMilliseconds >= 8) return;
             }
@@ -783,7 +783,7 @@ namespace CrimeSightRevival.Mods
                 _images[path] = t;
                 return t;
             }
-            catch (Exception ex) { Warn("img" + path, "[Personajes] " + path + ": " + ex.Message); return null; }
+            catch (Exception ex) { Warn("img" + path, "[Characters] " + path + ": " + ex.Message); return null; }
         }
 
         // ------------------------------------------------------------ background of the result photos
@@ -837,11 +837,11 @@ namespace CrimeSightRevival.Mods
                             UnityEngine.Object.Destroy(t);
                         }
                         catch { }
-                        Plugin.L.LogInfo($"[Personajes] fondo de {field} rehecho ({all.Count} fotos del juego)");
+                        Plugin.L.LogInfo($"[Characters] {field} background rebuilt ({all.Count} game pictures)");
                     }
                 }
             }
-            catch (Exception e) { Warn("under" + field, "[Personajes] fondo de " + field + ": " + e.Message); bg = null; }
+            catch (Exception e) { Warn("under" + field, "[Characters] " + field + " background: " + e.Message); bg = null; }
             _under[key] = bg;
             return bg;
         }
@@ -1091,7 +1091,7 @@ namespace CrimeSightRevival.Mods
             string key = name + "|" + w + "|" + h;
             if (_panels.TryGetValue(key, out var have)) return have;
             if (!_panelAsked.Add(key)) return null;
-            var go = new GameObject("CSR_Placa");
+            var go = new GameObject("CSR_NamePlate");
             go.layer = Rig.Layer;
             var t = go.AddComponent<TextMeshPro>();
             var font = ModOffer.GameFont();
@@ -1175,7 +1175,7 @@ namespace CrimeSightRevival.Mods
                     var m = Regex.Match(sp.name, @"^talk_chara_pawn0([1-6])$");
                     if (!m.Success) continue;
                     string key = Pawns[m.Groups[1].Value[0] - '1'];
-                    if (!File.Exists(ColorPath(key)) && SaveSprite(sp, ColorPath(key))) Plugin.L.LogInfo("[Personajes] retrato en color de " + key + " para el Selector");
+                    if (!File.Exists(ColorPath(key)) && SaveSprite(sp, ColorPath(key))) Plugin.L.LogInfo("[Characters] colour portrait of " + key + " for the Character Selection");
                 }
             if (!File.Exists(FacePath(Traitor)) && !_traitorAsked) _traitorAsked = SnapTraitorFace(null);
             // the result photo background, already in the room (so it costs nothing when the match starts)
@@ -1202,7 +1202,7 @@ namespace CrimeSightRevival.Mods
                 UnityEngine.Object.Destroy(t);
                 return true;
             }
-            catch (Exception e) { Warn("save" + path, "[Personajes] " + Path.GetFileName(path) + ": " + e.Message); return false; }
+            catch (Exception e) { Warn("save" + path, "[Characters] " + Path.GetFileName(path) + ": " + e.Message); return false; }
         }
 
         /// <summary>The traitor's face, taken from its 3D model (saved for the next time).</summary>
@@ -1210,8 +1210,8 @@ namespace CrimeSightRevival.Mods
         {
             return SnapChar(Traitor, null, 400, 440, 0.2f, PortraitBg, tex =>
             {
-                try { File.WriteAllBytes(FacePath(Traitor), ImageConversion.EncodeToPNG(tex)); Plugin.L.LogInfo("[Personajes] cara del traidor para el Selector"); }
-                catch (Exception e) { Warn("cachet", "[Personajes] cara del traidor: " + e.Message); }
+                try { File.WriteAllBytes(FacePath(Traitor), ImageConversion.EncodeToPNG(tex)); Plugin.L.LogInfo("[Characters] traitor's face for the Character Selection"); }
+                catch (Exception e) { Warn("cachet", "[Characters] traitor's face: " + e.Message); }
                 then?.Invoke(tex);
             });
         }
@@ -1236,7 +1236,7 @@ namespace CrimeSightRevival.Mods
                     if (t?.threatTypeData != null) BakeOne(t.threatTypeData.name, t.gameObject);
                 }
             }
-            catch (Exception e) { Warn("bakes", "[Personajes] reposo: " + e.Message); }
+            catch (Exception e) { Warn("bakes", "[Characters] idle pose: " + e.Message); }
         }
 
         static readonly HashSet<string> _bakeTried = new();
@@ -1261,7 +1261,7 @@ namespace CrimeSightRevival.Mods
                 }
                 if (clip == null)
                 {
-                    Warn("noidle" + key, "[Personajes] " + key + ": no encuentro su animacion de reposo (tiene: " + string.Join(", ", seen) + ")");
+                    Warn("noidle" + key, "[Characters] " + key + ": cannot find its idle animation (it has: " + string.Join(", ", seen) + ")");
                     return;
                 }
             }
@@ -1338,19 +1338,19 @@ namespace CrimeSightRevival.Mods
                     tex.Apply();
                     RenderTexture.active = prev;
                 }
-                catch (Exception e) { Warn("snapread", "[Personajes] foto: " + e.Message); }
+                catch (Exception e) { Warn("snapread", "[Characters] picture: " + e.Message); }
                 try { _job.cleanup?.Invoke(); } catch { }
                 _snapRig.Clear();
                 if (_job.made != null) foreach (var o in _job.made) if (o != null) UnityEngine.Object.Destroy(o);
                 var j = _job; _job = null;
                 _snapRig.cam.enabled = false;
-                if (tex != null) try { j.done(tex); } catch (Exception e) { Warn("snapdone", "[Personajes] " + e.Message); }
+                if (tex != null) try { j.done(tex); } catch (Exception e) { Warn("snapdone", "[Characters] " + e.Message); }
                 return;
             }
             if (_jobs.Count == 0) return;
             _job = _jobs.Dequeue();
             if (_job.content == null) { _job = null; return; }
-            if (_snapRig == null || _snapRig.root == null) _snapRig = Rig.Make("CSR_Fotos", new Vector3(0, -6000, 0));
+            if (_snapRig == null || _snapRig.root == null) _snapRig = Rig.Make("CSR_Snapshots", new Vector3(0, -6000, 0));
             _snapRig.Size(_job.w, _job.h, _job.bg);
             _job.content.SetActive(true);
             _snapRig.Show(_job.content, _job.frac);
@@ -1373,7 +1373,7 @@ namespace CrimeSightRevival.Mods
             var r = new Rig { root = new GameObject(name) };
             UnityEngine.Object.DontDestroyOnLoad(r.root);
             r.root.transform.position = at;
-            var cgo = new GameObject("Camara");
+            var cgo = new GameObject("CSR_SnapCamera");
             cgo.transform.SetParent(r.root.transform, false);
             r.cam = cgo.AddComponent<Camera>();
             r.cam.enabled = false;
@@ -1383,14 +1383,14 @@ namespace CrimeSightRevival.Mods
             r.cam.allowHDR = false;
             r.cam.allowMSAA = false;
             r.cam.depth = -50;
-            var lgo = new GameObject("Luz");
+            var lgo = new GameObject("CSR_SnapLight");
             lgo.transform.SetParent(r.root.transform, false);
             lgo.transform.rotation = Quaternion.LookRotation(new Vector3(0.35f, -0.55f, -1f));
             var l = lgo.AddComponent<Light>();
             l.type = LightType.Directional;
             l.intensity = 1.15f;
             l.cullingMask = 1 << Layer;
-            var lgo2 = new GameObject("Relleno");
+            var lgo2 = new GameObject("CSR_SnapFill");
             lgo2.transform.SetParent(r.root.transform, false);
             lgo2.transform.rotation = Quaternion.LookRotation(new Vector3(-0.6f, 0.1f, -1f));
             var l2 = lgo2.AddComponent<Light>();

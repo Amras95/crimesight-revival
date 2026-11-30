@@ -22,7 +22,7 @@ namespace CrimeSightRevival.Mods
             try
             {
                 var m = AccessTools.DeclaredMethod(typeof(CharaTalkDialogue), "LateUpdate");
-                if (m == null) { Plugin.L.LogWarning("[Omitir] CharaTalkDialogue.LateUpdate no existe"); return; }
+                if (m == null) { Plugin.L.LogWarning("[Skip] CharaTalkDialogue.LateUpdate does not exist"); return; }
                 h.Patch(m, postfix: new HarmonyMethod(typeof(TalkSkip).GetMethod(nameof(AfterLateUpdate),
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
                 var c = AccessTools.DeclaredMethod(typeof(CharaTalkDialogue), "OnDialogueClose");
@@ -30,7 +30,7 @@ namespace CrimeSightRevival.Mods
                     h.Patch(c, postfix: new HarmonyMethod(typeof(TalkSkip).GetMethod(nameof(AfterClose),
                         System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Omitir] " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Skip] " + e.Message); }
         }
 
         /// <summary>The character dialogue that can be skipped right now (not the menu tips).</summary>
@@ -56,7 +56,7 @@ namespace CrimeSightRevival.Mods
                 _byUser = false;
                 return true;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Omitir] " + e.Message); return false; }
+            catch (Exception e) { Plugin.L.LogWarning("[Skip] " + e.Message); return false; }
         }
 
         // ---------------------------------------------------------------- what is left of the scene, at once
@@ -82,12 +82,12 @@ namespace CrimeSightRevival.Mods
                     _rushing = true;
                     Time.timeScale = Rush;
                     _rushStart = Time.unscaledTime;
-                    Plugin.L.LogInfo("[Omitir] resto de la escena al momento: " + playing);
+                    Plugin.L.LogInfo("[Skip] rest of the scene at once: " + playing);
                 }
                 _rushUntil = Time.unscaledTime + 6f;
                 _noScene = 0f;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Omitir] escena: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Skip] scene: " + e.Message); }
         }
 
         static string PlayingScenes()
@@ -118,7 +118,7 @@ namespace CrimeSightRevival.Mods
                 if (!stop) return;
                 if (Math.Abs(Time.timeScale - Rush) < 0.01f) Time.timeScale = 1f;
                 _rushing = false;
-                Plugin.L.LogInfo($"[Omitir] escena terminada en {Time.unscaledTime - _rushStart:0.0} s");
+                Plugin.L.LogInfo($"[Skip] scene finished in {Time.unscaledTime - _rushStart:0.0} s");
             }
             catch { Time.timeScale = 1f; _rushing = false; }
         }
@@ -147,7 +147,7 @@ namespace CrimeSightRevival.Mods
             }
             catch (Exception e)
             {
-                if (!_warned) { _warned = true; Plugin.L.LogWarning("[Omitir] " + e.Message); }
+                if (!_warned) { _warned = true; Plugin.L.LogWarning("[Skip] " + e.Message); }
             }
         }
     }

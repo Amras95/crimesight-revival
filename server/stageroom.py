@@ -8,16 +8,17 @@ room have it exactly the same: if someone is missing it (or doesn't have the plu
 a normal stage instead, just like it does with "Random". That way nobody is left with a black screen.
 
 A stage is the layout the creator saves (rooms, closed doors, passages,
-wolves, gas and exits): a small JSON. It carries nothing from the game.
+wild dogs, gas and exits): a small JSON. It carries nothing from the game.
 
-While someone is missing the chosen stage, the room doesn't allow starting: the player shows marked
-("loading stage..." while their launcher downloads it, "without the stage" if they can't have it).
+While someone is missing the chosen stage, the room doesn't allow starting: the player is marked
+("loading stage..." while their launcher downloads it, "stage missing" if they can't have it).
 """
 import hashlib, json, os, threading, time
 
 PREFIX = "Stage_CSR_"               # stage name in the game: Stage_CSR_<id>
 MAX_STAGES = 20
 MAX_BYTES = 256 * 1024
+# "wolves" are the wild dog entrances (the game's code calls them wolves too: SpawnWolf, IsThreatWolf)
 FIELDS = ("base", "rooms", "blocked", "byways", "wolves", "gas", "spawns")
 SYNC_GRACE = 30                     # seconds to wait for a launcher to catch up
 

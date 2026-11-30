@@ -8,6 +8,6 @@ pause
 exit /b 0
 :error
 echo.
-echo Algo ha fallado. Revisa el mensaje de arriba.
+echo Something went wrong. Check the message above.
 pause
 exit /b 1

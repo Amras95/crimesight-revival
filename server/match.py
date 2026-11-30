@@ -49,7 +49,7 @@ ITEM_MISS, ITEM_MEMO = 0, 9      # Item.Type in the game (0 miss, 1 food, 2 weap
 forced_roles = None
 ROLE_KEY = {ROLE_DETECTIVE: "detective", ROLE_CRIMINAL: "criminal", ROLE_IRENE: "irene", ROLE_WATSON: "watson"}
 
-INSTRUCT_TARGET = 5          # Pawn.InstructData.InstructType.TARGET -> "Asalto" de Moriarty
+INSTRUCT_TARGET = 5          # Pawn.InstructData.InstructType.TARGET -> Moriarty's "Assault" (Asalto)
 INSTRUCT_SEARCH = 3          # search a piece of furniture: the server decides which item turns up
 INSTRUCT_PICK = 7            # pick up an item from the floor
 FOOD_OPEN_COUNT = 2          # MatchSettings.foodOpenCount: food seen by everyone who is not Moriarty
@@ -126,27 +126,27 @@ CUSTOM_STAGE_PREFIX = "Stage_CSR_"      # stages made with the stage creator (on
 STAGE_WAIT = {
     "ES": ("cargando escenario…", "sin el escenario"),
     "EN": ("loading stage…", "stage missing"),
-    "FR": ("chargement de la carte…", "carte manquante"),
-    "IT": ("caricamento mappa…", "mappa mancante"),
-    "DE": ("Karte wird geladen…", "Karte fehlt"),
+    "FR": ("chargement du scénario…", "scénario manquant"),
+    "IT": ("caricamento scenario…", "scenario mancante"),
+    "DE": ("Szenario wird geladen…", "Szenario fehlt"),
     "PT": ("carregando cenário…", "sem o cenário"),
-    "RU": ("загрузка карты…", "нет карты"),
+    "RU": ("загрузка сценария…", "нет сценария"),
     "JP": ("ステージ読み込み中…", "ステージなし"),
     "KO": ("스테이지 로딩 중…", "스테이지 없음"),
     "CN": ("正在加载场景…", "缺少场景"),
     "TW": ("正在載入場景…", "缺少場景"),
 }
 
-# The game's free stickers the AIs answer with: (type, place in the list, log text).
-# Without the suspicion ones (an AI's sticker must not look like a clue) or the paid ones.
+# The game's free stamps the AIs answer with: (type, place in the list, log text).
+# Without the suspicion ones (an AI's stamp must not look like a clue) or the paid ones.
 BOT_STAMPS = [(28, 0, "hello"), (8, 1, "goodJob"), (37, 2, "justMoment"), (29, 3, "smirk"), (1, 8, "why"),
               (31, 10, "worried"), (2, 11, "noWay"), (4, 12, "relieved"), (5, 13, "frightened"), (32, 14, "scream"),
               (34, 15, "please"), (0, 16, "roger")]
 _BOT_STAMP = {st[0]: st for st in BOT_STAMPS}
-# What an AI answers each sticker with (by type: it works for all its versions, the normal one, each
+# What an AI answers each stamp with (by type: it works for all its versions, the normal one, each
 # character's and the paid ones). If there are two, it picks one at random.
-BOT_REPLIES = {28: (28,),        # Hola -> Hola
-               8: (8,),          # Bien -> Bien
+BOT_REPLIES = {28: (28,),        # Hello -> Hello
+               8: (8,),          # Good -> Good
                0: (8,),          # Understood -> Good ("Understood" is not answered with "Understood")
                1: (37,),         # Why? -> Just a moment
                2: (2, 5),        # It can't be! -> It can't be! or Scared
@@ -158,36 +158,36 @@ BOT_REPLIES = {28: (28,),        # Hola -> Hola
                37: (0,),         # Just a moment -> Got it
                29: (29, 1),      # Sly smile -> Sly smile or Why?
                30: (1,)}         # Suspicious -> Why?
-# A mod's sticker is only answered if its mod says which game sticker it stands for ("means" in mod.json);
+# A mod's stamp is only answered if its mod says which game stamp it stands for ("means" in mod.json);
 # otherwise nobody answers: nobody knows what it says and any answer might not fit.
-# Killer/victim suspicion (24-27) and Irene's "Here's your killer!" (38): only an AI on the sender's side answers
+# Killer/target suspicion (24-27) and Irene's "Here is your villain!" (38): only an AI on the sender's side answers
 # "Understood" (the other side reacting would look like a clue)
 TEAM_ROGER_STAMPS = {24, 25, 26, 27, 38}
-BOT_STAMP_CHANCE = 0.7          # probability that some AI replies to a sticker
+BOT_STAMP_CHANCE = 0.7          # probability that some AI replies to a stamp
 BOT_STAMP_QUIET = 2.5           # seconds without answering after doing it (so the screen doesn't fill up)
-ROOM_STAMP_ROW = 92.5           # in the room, how far down the sticker goes per row of the player list
+ROOM_STAMP_ROW = 92.5           # in the room, how far down the stamp goes per row of the player list
 
 # Pings a player uses to say "I'm handling this character": their side's AI leaves it alone and answers
-# "Understood" (Pawn/Move/Search and Irene's same ones, which only Moriarty sees; Irene4 = "here's your killer").
+# "Understood" (Pawn/Move/Search and Irene's same ones, which only Moriarty sees; Irene4 = "Here is your villain!").
 CLAIM_PINGS = {1, 4, 7, 26, 27, 28, 30}
 # Automatic pings when giving an order ("X orders Y..."): the AI also leaves that character, without answering.
 ORDER_PINGS = set(range(13, 26)) | {31}
 ROGER_STAMP = (0, 16, "roger")
 # Solo matches (a single person against AIs) with Irene or Watson: help for the support role
-IRENE_PICK_PINGS = {27, 28, 29}   # Irene's pings on a character ("Here's your killer!", move,
+IRENE_PICK_PINGS = {27, 28, 29}   # Irene's pings on a character ("Here is your villain!", move,
                                   # search): the Moriarty AI will move it this turn
 IRENE_PLACE_PINGS = {26, 27, 28, 30}   # then, an Irene ping on the floor: where it takes it
-IRENE_KILLER_STAMP = 38         # Irene's "Here's your killer!" sticker (it is a sticker, not a ping)
-# Irene and Moriarty's private channel: the top row of both their pings (26-30, IRENE_1-5), the stickers that
-# answer them and Irene's sticker are only seen by Moriarty's side. NO_PING: pingType of a sticker that doesn't
+IRENE_KILLER_STAMP = 38         # Irene's "Here is your villain!" stamp (it is a stamp, not a ping)
+# Irene and Moriarty's private channel: the top row of both their pings (26-30, IRENE_1-5), the stamps that
+# answer them and Irene's stamp are only seen by Moriarty's side. NO_PING: pingType of a stamp that doesn't
 # answer a ping.
 IRENE_PINGS = range(26, 31)
 NO_PING = 34
 IRENE_MAX_PICKS = 2
-# Watson: "I suspect they're the killer" (ping 9 or its sticker) or "Danger" (ping 2) on someone -> the Sherlock AI
-# watches them and accuses them at the end; "I don't think they're the killer" (ping 10 or its sticker) -> it forgets
+# Watson: "I suspect they are the villain" (ping 9 or its stamp) or "Danger" (ping 2) on someone -> the Sherlock AI
+# watches them and accuses them at the end; "I don't think they are the villain" (ping 10 or its stamp) -> it forgets
 # them.
-# Watson hardly ever has the suspicion pings at hand: the usual thing is to use the stickers (Stamp.Type 25/24) or
+# Watson hardly ever has the suspicion pings at hand: the usual thing is to use the stamps (Stamp.Type 25/24) or
 # "Danger".
 WATSON_SUSPECT_PINGS, WATSON_CLEAR_PINGS = {9, 2}, {10}
 PING_SEARCH = 7   # Ping.Type.SEARCH ("Search"): the Watson AI puts it on the food it discovers
@@ -309,7 +309,7 @@ class Hub:
                 continue
             kept = [p for p, m in room.members.items() if m.get("suspended")]
             if kept:
-                await room.forfeit(kept[0], reason="no vuelve: el servidor se cierra", quitters=kept)
+                await room.forfeit(kept[0], reason="does not come back: the server is closing", quitters=kept)
                 ended += 1
         return ended
 
@@ -370,7 +370,7 @@ class Hub:
                 try:
                     data = json.loads(cscrypto.decrypt(raw, "upstream"))
                 except Exception as e:  # noqa: BLE001
-                    log.warning("WS trama ilegible: %s", e)
+                    log.warning("WS: unreadable frame: %s", e)
                     continue
                 log.debug("WS <- %s %s", sess.player_id, json.dumps(data, ensure_ascii=False)[:400])
                 if not (len(data) > 5 and isinstance(data[5], dict) and data[5].get("tag") == "cursor"):
@@ -378,12 +378,12 @@ class Hub:
                 try:
                     await self.dispatch(sess, data)
                 except Exception:  # noqa: BLE001
-                    log.exception("Error procesando %s", str(data)[:300])
+                    log.exception("Error processing %s", str(data)[:300])
         finally:
             self.sessions.discard(sess)
             if sess.room:
                 await sess.room.leave(sess, disconnected=True)
-            log.info("WS desconectado %s", sess.player_id)
+            log.info("WS disconnected %s", sess.player_id)
 
     async def dispatch(self, sess, m):
         t = m[0]
@@ -395,7 +395,7 @@ class Hub:
                 await sess.send([ABORT, {}, "wamp.error.not_authorized"])
                 return
             sess.name = self.api.s.user(sess.player_id).get("name", "")
-            log.info("WAMP sesion de %s (%s)", sess.name, sess.player_id)
+            log.info("WAMP session for %s (%s)", sess.name, sess.player_id)
             await sess.send([WELCOME, sess.id, {"roles": {"broker": {}, "dealer": {}}}])
         elif t == GOODBYE:
             if sess.room:
@@ -420,7 +420,7 @@ class Hub:
         elif t == PUBLISH:
             await self.publish(sess, m)
         else:
-            log.info("WAMP mensaje no soportado %s", m[:3])
+            log.info("WAMP: unsupported message %s", m[:3])
 
     async def publish(self, sess, m):
         opts = m[2] if len(m) > 2 and isinstance(m[2], dict) else {}
@@ -481,7 +481,7 @@ class Hub:
                 log.info("%-26s %s -> %s", proc, json.dumps(p, ensure_ascii=False)[:160], json.dumps(res, ensure_ascii=False)[:160])
                 return res
         if fn is None:
-            log.warning("PROCEDIMIENTO SIN IMPLEMENTAR %s %s", proc, json.dumps(p, ensure_ascii=False)[:300])
+            log.warning("PROCEDURE NOT IMPLEMENTED %s %s", proc, json.dumps(p, ensure_ascii=False)[:300])
             return rc({})
         res = await fn(sess, p)
         log.info("%-26s %s -> %s", proc, json.dumps(p, ensure_ascii=False)[:160], json.dumps(res, ensure_ascii=False)[:160])
@@ -494,7 +494,7 @@ class Hub:
             if room is keep or not room.members.get(pid, {}).get("suspended"):
                 continue
             room.members[pid].pop("suspended", None)
-            log.info("Rejoin: %s no vuelve a la sala %s: deja la partida", pid, room.id)
+            log.info("Rejoin: %s does not come back to room %s: leaves the match", pid, room.id)
             gone = types.SimpleNamespace(player_id=pid, subs={}, room=None, sub_for=lambda topic: None)
             await room.leave(gone)
 
@@ -514,7 +514,7 @@ class Hub:
             return rc({"not_found": True, "success": False})
         comeback = bool(room.members.get(sess.player_id, {}).get("suspended"))
         if comeback:
-            log.info("Rejoin: %s vuelve a la sala %s (fase %s, turno %s)", sess.player_id, room.id, room.phase,
+            log.info("Rejoin: %s comes back to room %s (phase %s, turn %s)", sess.player_id, room.id, room.phase,
                      room.turn)
             room.members[sess.player_id].pop("suspended", None)
             room.members[sess.player_id].pop("kept_until", None)       # back in time: the seat isn't given up
@@ -531,7 +531,7 @@ class Hub:
         res.update({"success": True, "subscribed": {room.topic: sid}})
         if comeback and sess.player_id in room.replay_log:
             sess.replay = {"i": 0, "wait": None, "early": []}
-            log.info("Rejoin: empieza la puesta al dia de %s: %s mensajes grabados", sess.player_id,
+            log.info("Rejoin: catch-up for %s starts: %s recorded messages", sess.player_id,
                      len(room.replay_log[sess.player_id]))
             asyncio.ensure_future(room.replay_run(sess))
             return rc(res)
@@ -606,7 +606,7 @@ class Room:
         self.turn_spray_rooms = set()  # rooms gassed with the spray this turn (it also injures)
         self.turn_potion_scored = set()  # heal orders that already scored when given (not written again at the end)
         self.turn_attack_orders = {}   # uniqId attacked this turn -> the order (for the match log)
-        self.candidates = {}       # character -> (can be the killer, can be the victim) the last time it was checked
+        self.candidates = {}       # character -> (can be the killer, can be the target) the last time it was checked
         self.critical = {}         # character -> was in critical state (isBlind) the last time it was checked
         self.pending_success = []  # actions that only count if they succeed: (player, action, type, leak/character, room/square, dark, info for the match log)
         self.clashed = set()       # characters where Moriarty has already clashed with a Sherlock order
@@ -640,7 +640,7 @@ class Room:
         self.taking_orders = False # between StartCommandPhase and StartActionPhase (AI orders for this turn are ready)
         self.vote = None           # surrender vote running: {"from", "waiting", "message", "task"}
         self.stage_sig = {}        # players being waited for because of the stage (what the variables say)
-        self.stamp_quiet = 0       # until when the AIs don't answer any more stickers
+        self.stamp_quiet = 0       # until when the AIs don't answer any more stamps
         self.stamp_seq = 0
 
     # ---- members and variables
@@ -721,9 +721,9 @@ class Room:
             await self.bot_say("endWaitInstruct")
 
     async def bot_stamp(self, sess, kw, eligible=None):
-        """A player sends a sticker: sometimes an AI (rarely two) answers, so it doesn't feel like
-        you're playing alone, with whatever fits according to BOT_REPLIES (always a free sticker). Whoever saw the
-        player's sticker sees it. A mod sticker counts as the game sticker it stands for; if it stands for
+        """A player sends a stamp: sometimes an AI (rarely two) answers, so it doesn't feel like
+        you're playing alone, with whatever fits according to BOT_REPLIES (always a free stamp). Whoever saw the
+        player's stamp sees it. A mod stamp counts as the game stamp it stands for; if it stands for
         none, it is not answered."""
         try:
             stamp, ping = int(kw.get("type", -1)), int(kw.get("pingType", NO_PING))
@@ -765,7 +765,7 @@ class Room:
             idx = self.member_index(pid)
             typ, data_index, text = _BOT_STAMP[random.choice(replies)]
             msg = dict(kw, id=idx, type=typ, setIndex=0, dataIndex=data_index)
-            if "createId" in kw:            # in a match: the sticker shows next to the player's and in the log
+            if "createId" in kw:            # in a match: the stamp shows next to the player's and in the log
                 self.stamp_seq += 1
                 msg.update(createId=(4000 + self.stamp_seq) * 16 + idx, parentCreateId=0, responseMsgId="",
                            name=self.members[pid]["name"], logMsgId="ctg_name_log_stamp_" + text)
@@ -776,18 +776,18 @@ class Room:
             await self.hub.emit(self.topic, msg, var=self.vars, eligible=targets)
 
     def mod_means(self, stamp):
-        """Type of the game sticker a mod sticker stands for (its own type if it isn't from a mod or
+        """Type of the game stamp a mod stamp stands for (its own type if it isn't from a mod or
         stands for none)."""
         room = getattr(self.hub, "mod_room", None)
         if room is None or stamp in BOT_REPLIES or stamp in TEAM_ROGER_STAMPS:
             return stamp
-        means = next((s.get("means") for s in room.rs.get("stickers", []) if s.get("type") == stamp), None)
+        means = next((s.get("means") for s in room.rs.get("stamps", []) if s.get("type") == stamp), None)
         return modpack.MEANS.get(means, stamp)
 
     def private_team(self, sess, kw):
         """Side that can see a private message, or None if everyone sees it. Only private to Moriarty's
-        side: the top row of Moriarty's and Irene's pings (Order, Move, Search, "Here's your killer!"),
-        Irene's "Here's your killer!" sticker and the stickers that answer those pings."""
+        side: the top row of Moriarty's and Irene's pings (Order, Move, Search, "Here is your villain!"),
+        Irene's "Here is your villain!" stamp and the stamps that answer those pings."""
         try:
             typ, ping = int(kw.get("type", -1)), int(kw.get("pingType", NO_PING))
         except (TypeError, ValueError):
@@ -823,7 +823,7 @@ class Room:
         new = pawn not in claims
         claims.add(pawn)
         if new and any(o.get("pawnId") == pawn for b in mates for o in self.bot_orders.get(b, [])):
-            log.info("Sala %s turno %s: %s se queda con el personaje %s; la IA de su bando cambia de plan",
+            log.info("Room %s turn %s: %s keeps character %s; the AI on their side changes plan",
                      self.id, self.turn, self.members[sess.player_id]["name"], pawn)
             self.plan_bots(self.turn_ref)
             asyncio.ensure_future(self.bot_announce(0.3))
@@ -844,11 +844,11 @@ class Room:
 
     async def solo_command(self, sess, kw, eligible=None):
         """Solo, Irene and Watson direct their side's AI with their pings:
-        - Irene: "Here's your killer!" on a character -> the Moriarty AI will move it this turn (up to
+        - Irene: "Here is your villain!" on a character -> the Moriarty AI will move it this turn (up to
           two); then, a ping of hers on the floor -> where to. If it is the armed killer and she takes it to the
-          victim's square, it attacks.
-        - Watson: "I suspect they're the killer" on someone -> the Sherlock AI moves whoever is in their room
-          away from them (every turn); "I don't think they're the killer" on the same one -> it forgets them.
+          target's square, it attacks.
+        - Watson: "I suspect they are the villain" on someone -> the Sherlock AI moves whoever is in their room
+          away from them (every turn); "I don't think they are the villain" on the same one -> it forgets them.
         Returns True if the ping was one of these orders."""
         if self.phase not in IN_MATCH or not self.solo() or sess.player_id not in self.members:
             return False
@@ -864,8 +864,8 @@ class Room:
         if role not in (ROLE_IRENE, ROLE_WATSON):
             return False
         if pawn < 0 and tag == "stamp":
-            pawn = self.pawn_near(x, z)          # stickers don't say who they point at: the closest one
-        log.info("Sala %s turno %s: %s %s de %s sobre %r/%s en (%.0f, %.0f)", self.id, self.turn, tag, typ,
+            pawn = self.pawn_near(x, z)          # stamps don't say who they point at: the closest one
+        log.info("Room %s turn %s: %s %s from %s on %r/%s at (%.0f, %.0f)", self.id, self.turn, tag, typ,
                  ROLE_KEY[role], obj, pawn, x, z)
         if role == ROLE_IRENE:
             mor = [b for b in self.bots() if self.members[b]["role"] == ROLE_CRIMINAL]
@@ -882,7 +882,7 @@ class Room:
                 self.claims["moriarty"].discard(pawn)
             else:
                 return False
-            log.info("Sala %s turno %s: Irene pide a Moriarty IA %s", self.id, self.turn, self.irene_cmds)
+            log.info("Room %s turn %s: Irene asks AI Moriarty for %s", self.id, self.turn, self.irene_cmds)
             self.plan_bots(self.turn_ref)
             asyncio.ensure_future(self.bot_roger(mor[0], sess, kw, eligible))
             return True
@@ -904,7 +904,7 @@ class Room:
                 self.watson_suspect = None
             else:
                 return False
-            log.info("Sala %s turno %s: Watson sospecha de %s", self.id, self.turn, self.watson_suspect)
+            log.info("Room %s turn %s: Watson suspects %s", self.id, self.turn, self.watson_suspect)
             self.plan_bots(self.turn_ref)
             asyncio.ensure_future(self.bot_roger(det[0], sess, kw, eligible))
             return True
@@ -960,7 +960,7 @@ class Room:
         return (guard + [o for o in orders if o["pawnId"] not in mine])[:n]
 
     async def bot_roger(self, pid, sess, kw, eligible=None):
-        """An AI answers "Understood" with a sticker next to where the ping pointed."""
+        """An AI answers "Understood" with a stamp next to where the ping pointed."""
         await asyncio.sleep(random.uniform(0.7, 1.6))
         if self.hub.rooms.get(self.id) is not self or pid not in self.members:
             return
@@ -1014,7 +1014,7 @@ class Room:
                    "callposposX": cx, "callposposY": 0, "callposposZ": cz,
                    "name": self.members[bot]["name"], "obj": "", "ignore": 0}
             await self.hub.emit(self.topic, msg, var=self.vars, eligible=self.bot_ping_audience(bot, PING_SEARCH))
-            log.info("Sala %s turno %s: Watson IA senala la comida del mueble %s", self.id, self.turn, obj)
+            log.info("Room %s turn %s: AI Watson points at the food in furniture %s", self.id, self.turn, obj)
             self.bot_new_food.pop(bot, None)       # pinged once: not again if the AI announces again this turn
             await asyncio.sleep(random.uniform(0.4, 0.9))
         for bot, orders in list((self.bot_orders or {}).items()):
@@ -1080,14 +1080,14 @@ class Room:
             if disconnected:
                 m["suspended"] = True
                 self.keep_seat(pid)
-                log.info("Sala %s: %s desconectado otra vez; la IA sigue con su papel", self.id, pid)
+                log.info("Room %s: %s disconnected again; the AI keeps their role", self.id, pid)
                 return
             # they give the seat up for good: the AI keeps the role until the end, as when someone leaves
             m.pop("covering", None)
             m.pop("suspended", None)
             m["replaced"] = True
             self.record_quitter(pid)
-            log.info("Sala %s: %s no vuelve; la IA se queda con su papel", self.id, pid)
+            log.info("Room %s: %s does not come back; the AI takes over their role", self.id, pid)
             self.refresh_vars()
             return
         if disconnected and self.phase not in ("lobby", "ended") and not self.recorded \
@@ -1099,7 +1099,7 @@ class Room:
             self.hub.unsubscribe(sess, self.topic)
             if sess.room is self:
                 sess.room = None
-            log.info("Sala %s: %s desconectado, asiento guardado (fase %s, turno %s)",
+            log.info("Room %s: %s disconnected, seat kept (phase %s, turn %s)",
                      self.id, pid, self.phase, self.turn)
             # The loss is saved now, so it reaches their PC with the launcher's sync and survives a server restart;
             # if they come back and finish the match, its real result replaces it
@@ -1116,7 +1116,7 @@ class Room:
                 return
             # Leaves mid-match (closes the game, loses the connection...) and nobody else is left: it counts
             # as surrendering. Their side loses and the other one wins.
-            await self.forfeit(pid, reason="sale de la partida")
+            await self.forfeit(pid, reason="leaves the match")
         name = self.members.pop(pid)["name"]
         self.sessions.pop(pid, None)
         self.hub.unsubscribe(sess, self.topic)
@@ -1126,7 +1126,7 @@ class Room:
             self.hub.rooms.pop(self.id, None)
             if self.bot_task:
                 self.bot_task.cancel()
-            log.info("Sala %s cerrada", self.id)
+            log.info("Room %s closed", self.id)
             return
         if self.owner == pid:
             self.owner = self.humans()[0]
@@ -1208,7 +1208,7 @@ class Room:
                 sess.replay = None
                 return
             if rp["i"] >= len(entries):
-                log.info("Rejoin: %s puesto al dia (%s mensajes)", sess.player_id, rp["i"])
+                log.info("Rejoin: %s caught up (%s messages)", sess.player_id, rp["i"])
                 sess.replay = None
                 m = self.members.get(sess.player_id, {})
                 if m.get("covering") and self.taking_orders and rp.get("last") == "StartCommandPhase":
@@ -1218,7 +1218,7 @@ class Room:
                     await self.hand_back(sess.player_id)
                     if rp.get("orders") is not None:
                         # their game already gave this phase's orders while the replay was finishing
-                        log.info("Rejoin: %s ya dio sus ordenes de este turno durante la puesta al dia: van a la partida",
+                        log.info("Rejoin: %s already gave this turn's orders during catch-up: they go to the match",
                                  sess.player_id)
                         await self.p_SetActionPhase(sess, rp["orders"])
                 elif m.get("covering"):
@@ -1226,7 +1226,7 @@ class Room:
                     # for the next command phase (covered_call). Their game stays fast until then: at normal speed it
                     # would finish this action phase well after the others and never be ready in time again.
                     m["handover"] = True
-                    log.info("Rejoin: %s sigue rapido hasta la proxima fase de ordenes", sess.player_id)
+                    log.info("Rejoin: %s fast-forwards to the next orders phase", sess.player_id)
                 else:
                     await self.catch_up_signal(sess, False)
                 return
@@ -1258,7 +1258,7 @@ class Room:
         someone mid-match would shift everyone's place in it); they are taken out back in the lobby."""
         pid = sess.player_id
         m = self.members[pid]
-        log.info("Sala %s: %s se va a mitad de partida; una IA lleva su papel", self.id, m["name"])
+        log.info("Room %s: %s leaves mid-match; an AI plays their role", self.id, m["name"])
         self.record_quitter(pid)
         tag = ai.BOT_NAMES.get(str(self.owner_lang() or "").upper(), ai.BOT_NAMES["EN"])[0]
         m["human_name"] = m["name"]
@@ -1304,7 +1304,7 @@ class Room:
         if (m is None or self.hub.rooms.get(self.id) is not self or not m.get("suspended")
                 or m.get("kept_until") != until or self.phase in ("lobby", "ended") or self.recorded):
             return          # back, gone, given up or a newer drop (with its own time)
-        log.info("Sala %s: %s no ha vuelto en %s min: pierde el asiento", self.id, pid, KEPT_SECONDS // 60)
+        log.info("Room %s: %s has not come back in %s min: loses the seat", self.id, pid, KEPT_SECONDS // 60)
         m.pop("suspended", None)
         m.pop("kept_until", None)
         if m.get("covering"):
@@ -1322,7 +1322,7 @@ class Room:
         """A player drops out mid-match while other people are playing. An AI plays their role, as when
         someone leaves, but the seat stays theirs: if they come back they get the role again (hand_back)."""
         m = self.members[pid]
-        log.info("Sala %s: %s se desconecta a mitad de partida; una IA lleva su papel hasta que vuelva", self.id, m["name"])
+        log.info("Room %s: %s disconnects mid-match; an AI plays their role until they come back", self.id, m["name"])
         tag = ai.BOT_NAMES.get(str(self.owner_lang() or "").upper(), ai.BOT_NAMES["EN"])[0]
         m["human_name"] = m["name"]
         m["name"] = f"{m['human_name']} ({tag})"
@@ -1369,7 +1369,7 @@ class Room:
             self.pending.setdefault("turnend", {})[sess.player_id] = p
             await self.check_phase_complete()
             return rc({})
-        log.info("Rejoin: %s de %s ignorada: la IA lleva su papel", name, sess.player_id)
+        log.info("Rejoin: %s from %s ignored: the AI plays their role", name, sess.player_id)
         return rc({})
 
     async def hand_back(self, pid):
@@ -1380,7 +1380,7 @@ class Room:
         for k in ("bot", "covering", "handover", "suspended", "slot", "difficulty"):
             m.pop(k, None)
         m["name"] = m.pop("human_name", m["name"])
-        log.info("Sala %s: %s vuelve a llevar su papel", self.id, m["name"])
+        log.info("Room %s: %s takes their role back", self.id, m["name"])
         self.log_call("rejoined", self.turn, pid)
         self.refresh_vars()
         others = [p for p in self.sessions if p != pid]
@@ -1399,8 +1399,8 @@ class Room:
         pts = stats.record_match(u, role, "abandon", [], self.current_stage or self.settings.get("stage", ""),
                                  match_id=getattr(self, "match_id", None), level=self.level(), finish="abandon",
                                  provisional=provisional)
-        log.info("Sala %s: %s (%s) ABANDONA%s, +%s puntos -> %s", self.id, m["name"], ROLE_KEY.get(role, role),
-                 " (provisional: puede volver)" if provisional else "", pts, stats.summary(u))
+        log.info("Room %s: %s (%s) QUITS%s, +%s points -> %s", self.id, m["name"], ROLE_KEY.get(role, role),
+                 " (provisional: may come back)" if provisional else "", pts, stats.summary(u))
         self.log_call("awarded", pid, "abandon", [], pts)
         self.hub.api.s.save()
 
@@ -1456,7 +1456,7 @@ class Room:
                         # the roles are locked during the countdown (they were dealt when it started): the change
                         # is ignored and everyone gets the room's roles again; cancelling the countdown unlocks them
                         if self.members[k[5:]]["role"] != int(val):
-                            log.info("Sala %s: cambio de rol durante la cuenta atras: ignorado", self.id)
+                            log.info("Room %s: role change during the countdown: ignored", self.id)
                             self.redealt = True
                         continue
                     self.members[k[5:]]["role"] = int(val)
@@ -1588,7 +1588,7 @@ class Room:
             return
         cap, irene, watson = random.choice(QUICK_MODES)
         self.settings.update({"capacity": cap, "irene_count": irene, "watson_count": watson})
-        log.info("Sala %s: partida rapida sin preferencia -> %s jugadores (Irene %s, Watson %s)",
+        log.info("Room %s: quick match with no preference -> %s players (Irene %s, Watson %s)",
                  self.id, cap, irene, watson)
 
     async def p_ChangeCapacity(self, sess, p):
@@ -1657,7 +1657,7 @@ class Room:
             m.pop("lobby_difficulty", None)
             m["difficulty"] = diff
             m["name"] = ai.bot_name(m["slot"], diff, self.owner_lang())
-        log.info("Sala %s: IA %s -> %s", self.id, "todas" if everyone else pid, diff)
+        log.info("Room %s: AI %s -> %s", self.id, "all" if everyone else pid, diff)
         self.refresh_vars()
         await self.control("ChangeSettings", None)
         return rc({})
@@ -1723,7 +1723,7 @@ class Room:
         k = k if k is not None and k < self.pawn_count else None
         t = t if t is not None and t < self.pawn_count and t != k else None
         if k is None and t is None:
-            log.info("Sala %s: [dev] no pude poner el asesino/objetivo elegido (%s)", self.id, want)
+            log.info("Room %s: [dev] could not set the chosen killer/target (%s)", self.id, want)
             return
         killer = k if k is not None else self.killer
         target = t if t is not None else self.target
@@ -1734,7 +1734,7 @@ class Room:
             else:
                 target = random.choice(others)
         self.killer, self.target = killer, target
-        log.info("Sala %s: [dev] asesino %s, objetivo %s (elegidos: %s)", self.id, self.killer, self.target, want)
+        log.info("Room %s: [dev] killer %s, target %s (chosen: %s)", self.id, self.killer, self.target, want)
 
     def draw_roster(self, must=()):
         """Which character is seen in each place in this match (the room's new characters, at random among the
@@ -1747,16 +1747,16 @@ class Room:
             if before is not None:
                 before()            # the host's latest Character Selection (set by the launcher)
         except Exception:  # noqa: BLE001
-            log.exception("No pude leer el Selector de personajes")
+            log.exception("Could not read the Character Selection")
         try:
             r = mr.draw(self.disabled, must)
             self.hub.roster_seq = getattr(self.hub, "roster_seq", 0) + 1
             r["id"] = "%s-%d" % (self.id, self.hub.roster_seq)
             self.roster = r
             if any(r["positions"].values()) or r["traitor"]:
-                log.info("Sala %s: reparto de personajes %s, traidor %s", self.id, r["positions"], r["traitor"])
+                log.info("Room %s: character cast %s, traitor %s", self.id, r["positions"], r["traitor"])
         except Exception:  # noqa: BLE001  (the draw must never stop a match)
-            log.exception("No pude sortear los personajes")
+            log.exception("Could not draw the characters")
 
     def pick_stage(self):
         """Real stage of this match: the chosen one, or a random one if it is "Random" (or unknown).
@@ -1773,7 +1773,7 @@ class Room:
         if stage in EXTRA_STAGES or stage.startswith(CUSTOM_STAGE_PREFIX):
             if not self.stage_wait(starting=True):
                 return stage
-            log.info("Escenario %s: no lo tienen todos los jugadores; se juega uno normal", stage)
+            log.info("Stage %s: not every player has it; playing a normal one", stage)
         return random.choice(STAGES)
 
     async def p_CancelCountDown(self, sess, p):
@@ -1801,20 +1801,20 @@ class Room:
                                           self.current_stage or self.settings.get("stage", ""), self.settings,
                                           self.members, self.killer, self.target, ROLE_KEY)
         except Exception:  # noqa: BLE001  (the log must never stop a match)
-            log.exception("No pude empezar el registro de la partida")
+            log.exception("Could not start the match log")
             self.mlog = None
         self.profiles = {"moriarty": None, "sherlock": None}
         if any(m.get("difficulty") == "nightmare" for m in self.members.values() if m.get("bot")):
             try:
                 recs = matchlog.read_all(os.path.dirname(self.hub.api.s.path))
                 self.profiles = profiles.for_room(recs, self.members, ROLE_KEY)
-                log.info("Sala %s: IA Pesadilla con %s partidas guardadas; perfiles: Moriarty %s, Sherlock %s",
+                log.info("Room %s: Nightmare AI with %s saved matches; profiles: Moriarty %s, Sherlock %s",
                          self.id, len(recs),
-                         (self.profiles["moriarty"] or {}).get("matches", "sin datos"),
-                         (self.profiles["sherlock"] or {}).get("matches", "sin datos"))
+                         (self.profiles["moriarty"] or {}).get("matches", "no data"),
+                         (self.profiles["sherlock"] or {}).get("matches", "no data"))
             except Exception:  # noqa: BLE001
-                log.exception("No pude leer los perfiles para la IA Pesadilla")
-        log.info("Sala %s: empieza la partida (asesino %s, victima %s, roles %s)", self.id, self.killer, self.target,
+                log.exception("Could not read the profiles for the Nightmare AI")
+        log.info("Room %s: match starts (killer %s, target %s, roles %s)", self.id, self.killer, self.target,
                  {m["name"]: m["role"] for m in self.members.values()})
         await self.control("StartMatch", None)
         if self.bots():
@@ -1955,7 +1955,7 @@ class Room:
         self.critical = {}
         self.pending_success = []
         self.clashed = set()
-        log.info("Sala %s: %s objetos repartidos (%s comida, %s armas)", self.id, n, food, weapons)
+        log.info("Room %s: %s items placed (%s food, %s weapons)", self.id, n, food, weapons)
 
     def bot_knowledge(self, pid):
         """Where an AI knows there are weapons and food: the same as a person in its role (role_data).
@@ -2064,15 +2064,15 @@ class Room:
                         kinds = {}
                         for t in self.item_types:
                             kinds[t] = kinds.get(t, 0) + 1
-                        log.info("Sala %s: lista de objetos %s (tipo: cuantos; 0 = vacio, 9 = nota), %s muebles en el "
-                                 "escenario", self.id, dict(sorted(kinds.items())), len(self.furniture))
+                        log.info("Room %s: item list %s (type: count; 0 = empty, 9 = note), %s pieces of furniture on the "
+                                 "stage", self.id, dict(sorted(kinds.items())), len(self.furniture))
                 except (TypeError, ValueError):
                     pass
 
     def read_reference(self, text):
         """Unreadable turn summary: the furniture map the plugin adds ("searchMap") is removed and it is
         tried again, so that a broken map never leaves the match without data (the AI would stop playing)."""
-        log.warning("Sala %s: resumen del turno ilegible, se intenta sin el mapa de muebles", self.id)
+        log.warning("Room %s: unreadable turn summary, trying without the furniture map", self.id)
         key = text.find('"searchMap"')
         if key < 0:
             return None
@@ -2114,7 +2114,7 @@ class Room:
         return all(pid in got for pid in who)
 
     def detect_kill(self, ref):
-        """The client's GameManager.CheckKill: armed killer on the victim's square and no
+        """The client's GameManager.CheckKill: armed killer on the target's square and no
         witness awake in the room. In a blackout only those in a lit room
         or on the same square see. Some threats also count as witnesses."""
         pawns = {int(p["pawnId"]): p for p in ref.get("pawns", []) if isinstance(p, dict) and "pawnId" in p}
@@ -2150,7 +2150,7 @@ class Room:
             "irene_player": ire[0], "irene_name": ire[1], "watson_player": wat[0], "watson_name": wat[1]}})
 
     async def end_by_kill(self):
-        log.info("Sala %s turno %s: la victima ha muerto", self.id, self.turn)
+        log.info("Room %s turn %s: the target has died", self.id, self.turn)
         self.log_call("killed", self.turn, self.assault)
         await self.send_result(True)
         self.conclude("moriarty", {ROLE_CRIMINAL: [ACT_ASSAIL_KILL] if self.assault else []})
@@ -2184,7 +2184,7 @@ class Room:
         if not late or g["over"]:
             return False
         if g["task"] is None:
-            log.info("Sala %s: esperando hasta %s s a %s (%s) para devolverle su papel", self.id, HANDOVER_GRACE, late,
+            log.info("Room %s: waiting up to %s s for %s (%s) to give their role back", self.id, HANDOVER_GRACE, late,
                      phase)
             g["task"] = asyncio.ensure_future(self._handover_grace(phase))
         return True
@@ -2214,7 +2214,7 @@ class Room:
                 self.score_critical(self.turn_ref)
                 self.score_success(None, self.turn_ref, final=True)
             except Exception:  # noqa: BLE001 - action points must never stop the match
-                log.exception("Sala %s turno %s: fallo mirando los descartes", self.id, self.turn)
+                log.exception("Room %s turn %s: failed checking the discards", self.id, self.turn)
             self.claims = {"sherlock": set(), "moriarty": set()}
             self.irene_cmds = []
             self.plan_bots(self.turn_ref)
@@ -2239,7 +2239,7 @@ class Room:
             try:
                 self.score_turn_end(ref)
             except Exception:  # noqa: BLE001 - action points must never stop the match
-                log.exception("Sala %s turno %s: fallo mirando las acciones del final del turno", self.id, self.turn)
+                log.exception("Room %s turn %s: failed checking the end-of-turn actions", self.id, self.turn)
             self.log_call("turn_end", self.turn, ref)
             if self.detect_kill(ref):
                 # Online, the server decides the murder (the client doesn't check it on its own)
@@ -2247,8 +2247,8 @@ class Room:
             else:
                 if int(ref.get("isLastTurn", 0) or 0):
                     # It was the final turn after the killer was found out (failed Assault or deduction) and the
-                    # victim is still alive: result ARREST_SUCCESS, Sherlock's side wins.
-                    log.info("Sala %s turno %s: fin del turno final sin asesinato, detenido el asesino", self.id, self.turn)
+                    # target is still alive: result ARREST_SUCCESS, Sherlock's side wins.
+                    log.info("Room %s turn %s: last turn ends with no murder: the killer is arrested", self.id, self.turn)
                     await self.send_result(False)
                     self.conclude("sherlock", {ROLE_DETECTIVE: [ACT_DEDUCED], ROLE_WATSON: [ACT_DEDUCED]})
                 else:
@@ -2259,8 +2259,8 @@ class Room:
             await self.finish_answers()
 
     def watson_reveal(self):
-        """Watson's ability: at the start of each turn she discovers a piece of furniture with food she didn't know yet
-        (the game highlights it, adds it to her list and Watson comments on it). When there is none left, she is told once.
+        """Watson's ability: at the start of each turn he discovers a piece of furniture with food he didn't know about yet
+        (the game highlights it, adds it to his list and Watson comments on it). When there is none left, he is told once.
         GameManager.CommandPhaseCallback reads it from the "watson" data (only in Watson's game)."""
         if not any(self.members[p]["role"] == ROLE_WATSON for p in self.humans()):
             return None
@@ -2272,7 +2272,7 @@ class Room:
             return {"nextTargetId": -1}
         o = random.choice(hidden)
         self.watson_food.add(o)
-        log.info("Sala %s turno %s: Watson descubre comida en el mueble %s", self.id, self.turn, o)
+        log.info("Room %s turn %s: Watson finds food in furniture %s", self.id, self.turn, o)
         return {"nextTargetId": o, "nextItemId": self.object_items[o]}
 
     def plan_bots(self, ref, only=None):
@@ -2338,7 +2338,7 @@ class Room:
                 orders = []
             taken[team] |= {o["pawnId"] for o in orders}
             self.bot_orders[pid] = orders
-            log.info("Sala %s turno %s: %s (%s, %s) -> %s", self.id, view.turn, m["name"], m["role"],
+            log.info("Room %s turn %s: %s (%s, %s) -> %s", self.id, view.turn, m["name"], m["role"],
                      diff, [(o["pawnId"], o["type"], o["grid"], o["targetId"]) for o in orders])
 
     def build_action_data(self, payloads):
@@ -2401,7 +2401,7 @@ class Room:
             det = from_detective.get(k)
             c["isBatting"] = bool(k in from_criminal and det is not None and not same_order(det, by_pawn[k]))
             if c["isBatting"]:
-                log.info("Sala %s turno %s: Moriarty pisa la orden de Sherlock sobre %s", self.id, self.turn, k)
+                log.info("Room %s turn %s: Moriarty overrides Sherlock's order on %s", self.id, self.turn, k)
             commands.append(c)
         # Characters nobody ordered act on their own; decided before the points so that a heal on a square only
         # counts for whoever is really there (someone who wanders off isn't healed)
@@ -2409,7 +2409,7 @@ class Room:
         try:
             self.score_actions(commands, owner)
         except Exception:  # noqa: BLE001 - action points must never stop the match
-            log.exception("Sala %s turno %s: fallo mirando las acciones del turno", self.id, self.turn)
+            log.exception("Room %s turn %s: failed checking the turn's actions", self.id, self.turn)
         self.remember(commands, set(from_detective))
         sides = {p: ("M" if o == GHOST_CRIMINAL or self.side(o) == "moriarty" else "S") for p, o in owner.items()}
         who = {p: ("criminal" if o == GHOST_CRIMINAL else ROLE_KEY.get(self.members.get(o, {}).get("role")), o)
@@ -2553,7 +2553,7 @@ class Room:
     def score_turn_end(self, end):
         """Actions with points that are only seen comparing the snapshot of the start of the turn with the end one
         (reference_data, GameManager.CreateServerReferenceData): characters ruled out as killer or
-        victim, dogs (and other threats) that die, and people injured by a dog or by a gas leak."""
+        target, dogs (and other threats) that die, and people injured by a dog or by a gas leak."""
         start = self.turn_ref or {}
 
         def by(ref, key, ident):
@@ -2691,7 +2691,7 @@ class Room:
         self.pending_success = keep
 
     def score_critical(self, ref):
-        """Action "A character who is not the killer became critical" (for Moriarty's side): with 2 or more
+        """Action "A character who is not the villain became critical" (for Moriarty's side): with 2 or more
         ailments (hunger, injuries...) a character becomes critical and can barely see (Sherlock's tutorial); the game marks it
         with isBlind. Checked at the end of each turn and at the start of the next one, like the rule-outs."""
         now = {int(x["pawnId"]): bool(x.get("isBlind")) for x in ref.get("pawns") or []
@@ -2704,7 +2704,7 @@ class Room:
         self.critical.update(now)
 
     def score_ruled_out(self, ref):
-        """Characters ruled out as killer or victim since the last check. Checked at the end
+        """Characters ruled out as killer or target since the last check. Checked at the end
         of each turn and at the start of the next one: sometimes they are ruled out between the two (it happened in an online
         match: 6 possible killers at the end of turn 3 and 4 at the start of turn 4)."""
         def flag(x, key):
@@ -2748,14 +2748,14 @@ class Room:
         mem = self.ai_mem
         ref = self.turn_ref or {}
         pawns = {int(x["pawnId"]): x for x in ref.get("pawns", []) if isinstance(x, dict) and "pawnId" in x}
-        victims = [q for q, x in pawns.items() if x.get("isTargetCandidate", 1)]
+        targets = [q for q, x in pawns.items() if x.get("isTargetCandidate", 1)]
         for c in commands:
             p = int(c["pawnId"])
             if c.get("isBatting"):
                 mem["moriarty"].add(p)
             if p in ordered_by_sherlock or int(c.get("type", 0)) not in (2, 3, 4, 5):
                 continue
-            # What draws attention: running (nobody runs on their own) or getting close to a possible victim
+            # What draws attention: running (nobody runs on their own) or getting close to a possible target
             ran = bool(int(c.get("isRun", 0) or 0)) or int(c.get("type", 0)) in (4, 5)
             if int(c.get("type", 0)) == 3:
                 mem.setdefault("search", {})[p] = mem["search"].get(p, 0) + 1
@@ -2768,7 +2768,7 @@ class Room:
             if dest is not None:
                 before = {int(o.get("pawnId", -1)): int(o.get("distance", 99)) for o in me.get("pawnList") or []}
                 after = dest.get("pawnDistance") or []
-                for v in victims:
+                for v in targets:
                     if v != p and v < len(after) and after[v] < before.get(v, 99) and after[v] <= 2:
                         score += 1
                         mem.setdefault("approach", {})[p] = mem["approach"].get(p, 0) + 1
@@ -2789,7 +2789,7 @@ class Room:
         view.food_objects = set(self.objects_with(self.food_items))
         orders, _ = ai.plan_moriarty(view, -1, self.killer, self.target, 2, "normal", random.Random())
         if orders:
-            log.info("Sala %s turno %s: Moriarty sin jugador -> %s", self.id, self.turn,
+            log.info("Room %s turn %s: Moriarty with no player -> %s", self.id, self.turn,
                      [(o["pawnId"], o["type"], o["grid"], o["targetId"]) for o in orders])
         return orders
 
@@ -2808,7 +2808,7 @@ class Room:
             if o:
                 out.append(dict(self.resolve_item(o), isBatting=False))
         if out:
-            log.info("Sala %s turno %s: actuan por su cuenta %s", self.id, self.turn,
+            log.info("Room %s turn %s: acting on their own %s", self.id, self.turn,
                      [(o["pawnId"], o["type"], o["grid"], o["targetId"]) for o in out])
         return out
 
@@ -2841,8 +2841,8 @@ class Room:
         used = {int(x.get("spawnLocateIndex", -1)) for x in active}
         free = [i for i in range(locates) if i not in used] or list(range(locates))
         idx = random.choice(free)
-        log.info("Sala %s turno %s: aparece %s en el punto %s", self.id, turn,
-                 "una amenaza" if kind == "threat" else "un escape de gas", idx)
+        log.info("Room %s turn %s: %s appears at point %s", self.id, turn,
+                 "a threat" if kind == "threat" else "a gas leak", idx)
         return idx
 
     def memo_reveal(self, c, found_at):
@@ -2857,12 +2857,12 @@ class Room:
         cands = [o for o, i in self.object_items.items()
                  if i in wanted and o not in self.searched and o != found_at and o not in self.disabled_objects]
         if not cands:
-            log.info("Sala %s: nota en el mueble %s, pero no queda ningun mueble con arma o comida", self.id, found_at)
+            log.info("Room %s: note in furniture %s, but no furniture with a weapon or food is left", self.id, found_at)
             return
         o = random.choice(cands)
         c["memoTargetId"], c["memoItemId"] = o, self.object_items[o]
-        log.info("Sala %s: nota en el mueble %s: senala el mueble %s (%s)", self.id, found_at, o,
-                 "arma" if self.object_items[o] in self.weapon_items else "comida")
+        log.info("Room %s: note in furniture %s: points at furniture %s (%s)", self.id, found_at, o,
+                 "weapon" if self.object_items[o] in self.weapon_items else "food")
 
     def resolve_item(self, c):
         """Search/pick up: the server says which item the character gets (the same for everyone)."""
@@ -2872,9 +2872,9 @@ class Room:
         if kind == INSTRUCT_SEARCH and target >= 0:
             if target not in self.searched:
                 self.searched[target] = self.object_items.get(target, -1)
-                log.info("Sala %s: mueble %s -> objeto %s (%s)", self.id, target, self.searched[target],
-                         "arma" if self.searched[target] in self.weapon_items else
-                         "comida" if self.searched[target] in self.food_items else "otro")
+                log.info("Room %s: furniture %s -> item %s (%s)", self.id, target, self.searched[target],
+                         "weapon" if self.searched[target] in self.weapon_items else
+                         "food" if self.searched[target] in self.food_items else "other")
                 item = self.searched[target]
                 self.log_call("found", self.turn, target, item,
                               "weapon" if item in self.weapon_items else "food" if item in self.food_items
@@ -2902,7 +2902,7 @@ class Room:
         return c
 
     def is_danger(self):
-        """Night hint: killer and victim 3 squares apart or less (data the client itself works out)."""
+        """Night hint: killer and target 3 squares apart or less (data the client itself works out)."""
         for ref in self.reference.values():
             for pawn in ref.get("pawns", []) if isinstance(ref, dict) else []:
                 if int(pawn.get("pawnId", -1)) != self.killer:
@@ -2929,7 +2929,7 @@ class Room:
         """If some game doesn't arrive (it froze or left), the deduction starts anyway."""
         await asyncio.sleep(SELECTION_WAIT)
         if "selection" in self.pending and self.phase not in ("selection", "ended"):
-            log.info("Sala %s: no todos han llegado a la deduccion final; empieza igual", self.id)
+            log.info("Room %s: not everyone has reached the final deduction; starting anyway", self.id)
             await self.start_selection()
 
     async def start_selection(self):
@@ -2956,7 +2956,7 @@ class Room:
     async def _selection_timeout(self):
         await asyncio.sleep(SELECTION_SECONDS + 5)
         if self.phase == "selection" and "answer" in self.pending:
-            log.info("Sala %s: fin del tiempo de deduccion", self.id)
+            log.info("Room %s: deduction time is over", self.id)
             await self.finish_answers()
 
     async def p_SetAnswerPhase(self, sess, p):
@@ -2967,7 +2967,7 @@ class Room:
             # another answer arrived). Late or repeated ones are not forwarded.
             if self.phase != "selection":
                 self.pending.pop("answer", None)
-            log.info("Sala %s: respuesta de %s ignorada (repetida o fuera de tiempo)", self.id, sess.player_id)
+            log.info("Room %s: answer from %s ignored (repeated or too late)", self.id, sess.player_id)
             return rc({})
         answers[sess.player_id] = int(p.get("killer", -1))
         await self.control("SelectionData", {"Data": {"player_id": sess.player_id, "killer": int(p.get("killer", -1)),
@@ -3015,19 +3015,19 @@ class Room:
         self.record_result(selections)
 
     def log_call(self, name, *args):
-        """Writes something in the match log (matchlog); if it fails, the match goes on the same."""
+        """Writes something in the match log (matchlog); if it fails, the match goes on anyway."""
         ml = getattr(self, "mlog", None)
         if ml is None:
             return
         try:
             getattr(ml, name)(*args)
         except Exception:  # noqa: BLE001
-            log.exception("Fallo apuntando la partida (%s)", name)
+            log.exception("Failed recording the match (%s)", name)
 
     def record_result(self, selections):
         """End by deduction: if someone on Sherlock's side (Sherlock or Watson) is right, their side wins and Moriarty
         loses; if nobody is right, it is a draw (there was no murder). Each of them gets their own result, as the
-        game's end screen shows it: whoever accused the villain wins, a teammate who accused someone else draws (seen
+        game's end screen shows it: whoever accused the killer wins, a teammate who accused someone else draws (seen
         in a 4-player match). Accusing right also gives the action's points to whoever got it."""
         self.log_call("accusations", [(s["player_id"], s["killer"], self.members.get(s["player_id"], {}).get("bot"))
                                       for s in selections])
@@ -3072,8 +3072,8 @@ class Room:
             u = self.hub.api.s.user(pid)
             pts = stats.record_match(u, role, outcome, acts, self.current_stage or self.settings.get("stage", ""),
                                      match_id=getattr(self, "match_id", None), level=self.level(), finish=reason)
-            log.info("Sala %s: %s (%s) %s, +%s puntos -> %s", self.id, m["name"], ROLE_KEY.get(role, role),
-                     {"win": "GANA", "lose": "PIERDE", "draw": "EMPATA", "abandon": "ABANDONA"}[outcome],
+            log.info("Room %s: %s (%s) %s, +%s points -> %s", self.id, m["name"], ROLE_KEY.get(role, role),
+                     {"win": "WINS", "lose": "LOSES", "draw": "DRAWS", "abandon": "QUITS"}[outcome],
                      pts, stats.summary(u))
             given = [] if outcome == "abandon" else list(dict.fromkeys(a for a in acts if a in stats.ACTIONS))
             self.log_call("awarded", pid, outcome, given, pts)
@@ -3097,7 +3097,7 @@ class Room:
         if mates:
             await self.start_vote(sess.player_id, mates, message)
         else:
-            await self.forfeit(sess.player_id, message=message, reason="se rinde")
+            await self.forfeit(sess.player_id, message=message, reason="surrenders")
         return rc({})
 
     # ---- surrender vote: with a person on your team, they must agree before your side forfeits
@@ -3109,7 +3109,7 @@ class Room:
             return
         self.vote = {"from": pid, "waiting": set(mates), "message": message or "{}",
                      "task": asyncio.ensure_future(self._vote_timeout())}
-        log.info("Sala %s: %s quiere rendirse; se pregunta a %s", self.id, self.members[pid]["name"],
+        log.info("Room %s: %s wants to surrender; asking %s", self.id, self.members[pid]["name"],
                  [self.members[x]["name"] for x in mates])
         await self.control_to(mates, "CsrSurrenderVote", {"PlayerId": pid, "PlayerName": self.members[pid]["name"],
                                                           "Seconds": SURRENDER_VOTE_SECONDS})
@@ -3119,7 +3119,7 @@ class Room:
         v = self.vote
         if not v or pid not in v["waiting"]:
             return
-        log.info("Sala %s: %s %s rendirse", self.id, self.members[pid]["name"], "acepta" if yes else "no quiere")
+        log.info("Room %s: %s %s to surrender", self.id, self.members[pid]["name"], "agrees" if yes else "does not want")
         if not yes:
             await self.end_vote("no", pid)
             return
@@ -3158,7 +3158,7 @@ class Room:
         if not v:
             return
         team = [h for h in self.humans() if self.side(h) == self.side(v["from"])]
-        await self.forfeit(v["from"], message=v["message"], reason="se rinde (votacion del equipo)",
+        await self.forfeit(v["from"], message=v["message"], reason="surrenders (team vote)",
                            quitters=set(team) | {v["from"]})
 
     async def forfeit(self, pid, message="", reason="", quitters=None):
@@ -3167,7 +3167,7 @@ class Room:
         self.cancel_vote()
         self.phase = "ended"
         role = self.members.get(pid, {}).get("role")
-        log.info("Sala %s: %s %s", self.id, self.members.get(pid, {}).get("name", pid), reason)
+        log.info("Room %s: %s %s", self.id, self.members.get(pid, {}).get("name", pid), reason)
         winner = "moriarty" if role in (ROLE_DETECTIVE, ROLE_WATSON) else "sherlock"
         self.conclude(winner, quitter=quitters or pid)
         crim = self.players_by_role([ROLE_CRIMINAL])

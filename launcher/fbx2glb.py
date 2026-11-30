@@ -74,7 +74,7 @@ def _read_binary(data):
             if (array("i", [1]).tobytes()[0] != 1):
                 a.byteswap()
             return a, o + clen
-        raise ValueError("propiedad FBX desconocida %r" % t)
+        raise ValueError("unknown FBX property %r" % t)
 
     def node(o):
         end, nprops, _plen, nlen = struct.unpack_from(hdr, data, o)
@@ -501,7 +501,7 @@ def convert(path, notes=None):
     order = sorted(bone_list, key=lambda o: _depth(o))
     names = {}
     for o in order:                                                  # unique names
-        nm = o.name or "hueso"
+        nm = o.name or "bone"
         k = 1
         while nm in names.values():
             k += 1; nm = "%s.%d" % (o.name, k)
@@ -956,7 +956,7 @@ def _mesh(geo_obj, model, mats, clusters, bidx, bind_global, g, geometric, axis,
                     "uv": pr["uv"] if len(pr["uv"]) * 3 == len(pr["pos"]) * 2 else None,
                     "j": pr["j"], "w": pr["w"], "idx": pr["idx"],
                     "mat": mats[mi] if 0 <= mi < len(mats) else (mats[0] if mats else None)})
-    return {"name": model.name or "malla", "prims": out, "skinned": skinned}
+    return {"name": model.name or "mesh", "prims": out, "skinned": skinned}
 
 
 # ------------------------------------------------------------------------------------------ writing the .glb
@@ -1088,5 +1088,5 @@ if __name__ == "__main__":
     with open(sys.argv[2], "wb") as f:
         f.write(glb)
     for x in msgs:
-        print("aviso:", x[0], x[1])
+        print("warning:", x[0], x[1])
     print("ok", len(glb), "bytes")

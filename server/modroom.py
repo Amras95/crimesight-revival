@@ -47,7 +47,7 @@ class ModRoom:
         rs = modpack.room_set(loaded)
         self._pack = None
         if rs["hash"]:
-            log.info("Mods de la sala: %d stickers y %d avatares (%s)", len(rs["stickers"]), len(rs["avatars"]),
+            log.info("Room mods: %d stamps and %d avatars (%s)", len(rs["stamps"]), len(rs["avatars"]),
                      ", ".join(m["name"] for m in rs["mods"]))
         return rs
 
@@ -85,7 +85,7 @@ class ModRoom:
         mods = [modpack.load_mod(f) for f in folders]
         with self.lock:
             have = {m["uid"] for m in self.rs["mods"]}
-            mods = [m for m in mods if m["uid"] not in have and (m["stickers"] or m["avatars"])]
+            mods = [m for m in mods if m["uid"] not in have and (m["stamps"] or m["avatars"])]
             if not mods:
                 shutil.rmtree(folder, ignore_errors=True)
                 return "known"
@@ -97,7 +97,7 @@ class ModRoom:
                 self.rs = self._build()
                 return "accepted"
             self.pending[oid] = entry
-            log.info("%s ofrece %d stickers y %d avatares", entry["player"], summary["stickers"], summary["avatars"])
+            log.info("%s offers %d stamps and %d avatars", entry["player"], summary["stamps"], summary["avatars"])
             return "pending"
 
     def reset_players(self):

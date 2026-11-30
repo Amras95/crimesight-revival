@@ -44,7 +44,7 @@ namespace CrimeSightRevival.Mods
                 foreach (var name in new[] { nameof(Hud.SetPlayersInfoRoleAll), nameof(Hud.SetPlayersInfoRoleOwn) })
                 {
                     var m = AccessTools.DeclaredMethod(typeof(Hud), name);
-                    if (m == null) { Plugin.L.LogWarning("[Watson] Hud." + name + " no existe"); continue; }
+                    if (m == null) { Plugin.L.LogWarning("[Watson] Hud." + name + " does not exist"); continue; }
                     h.Patch(m, postfix: post);
                 }
             }
@@ -133,7 +133,7 @@ namespace CrimeSightRevival.Mods
                 if (def != null) h.Patch(def, postfix: Hm(nameof(AfterDefault)));
                 h.Patch(AccessTools.Method(typeof(RoomSettings), nameof(RoomSettings.GetParam)), postfix: Hm(nameof(AfterGetParam)));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Watson] ajuste: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Watson] setting: " + e.Message); }
         }
 
         static HarmonyMethod Hm(string n) => new HarmonyMethod(typeof(PartnerSetting).GetMethod(n,
@@ -166,7 +166,7 @@ namespace CrimeSightRevival.Mods
                 Build(__instance);
                 Show();
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Watson] ajuste: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Watson] setting: " + e.Message); }
         }
 
         static Transform Tr(Component c) => c != null ? c.transform : null;
@@ -194,13 +194,13 @@ namespace CrimeSightRevival.Mods
             var offT = Tr(w.QuickModeOffToggle);
             var onT = Tr(w.QuickModeOnToggle);
             var above = Tr(w.GaspipeCountTitleTMP);
-            if (title == null || offT == null || onT == null) { Plugin.L.LogWarning("[Watson] ajuste: no encuentro la fila de velocidad"); return; }
+            if (title == null || offT == null || onT == null) { Plugin.L.LogWarning("[Watson] setting: cannot find the speed row"); return; }
 
             // the row: the object that holds the title and both buttons, if it holds nothing else of the window
             var row = Common(title, Common(offT, onT, w.transform) ?? offT, w.transform);
             if (row == null || row == w.transform || (above != null && Holds(row, above)))
             {
-                Plugin.L.LogWarning("[Watson] ajuste: la fila de velocidad no tiene objeto propio");
+                Plugin.L.LogWarning("[Watson] setting: the speed row has no object of its own");
                 return;
             }
             var copy = UnityEngine.Object.Instantiate(row.gameObject, row.parent, false);
@@ -236,7 +236,7 @@ namespace CrimeSightRevival.Mods
             _on = FindToggle(copy.transform, onT.name);
             if (_off == null || _on == null)
             {
-                Plugin.L.LogWarning("[Watson] ajuste: los botones de la fila no son Toggle");
+                Plugin.L.LogWarning("[Watson] setting: the row's buttons are not Toggles");
                 UnityEngine.Object.Destroy(copy);
                 _row = null;
                 return;
@@ -275,7 +275,7 @@ namespace CrimeSightRevival.Mods
                             try { AudioManager.PlayOutGameMouseOverButton(); } catch { }
                     }));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Watson] ajuste: sonido: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Watson] setting: sound: " + e.Message); }
         }
 
         /// <summary>Sherlock's diamond icon instead of the copied speed icon.</summary>
@@ -294,14 +294,14 @@ namespace CrimeSightRevival.Mods
                 }
                 if (best == null)                              // not loaded yet: tried again a few times while the window is open
                 {
-                    if (++_iconTries >= 10) { _iconSet = true; Plugin.L.LogWarning("[Watson] ajuste: no encuentro " + IconSprite); }
+                    if (++_iconTries >= 10) { _iconSet = true; Plugin.L.LogWarning("[Watson] setting: cannot find " + IconSprite); }
                     return;
                 }
                 _icon.sprite = best;
                 _icon.preserveAspect = true;
                 _iconSet = true;
             }
-            catch (Exception e) { _iconSet = true; Plugin.L.LogWarning("[Watson] ajuste: icono: " + e.Message); }
+            catch (Exception e) { _iconSet = true; Plugin.L.LogWarning("[Watson] setting: icon: " + e.Message); }
         }
 
         static T Find<T>(Transform root, string name) where T : Component
@@ -365,7 +365,7 @@ namespace CrimeSightRevival.Mods
             }
             catch (Exception e)
             {
-                if (!_warned) { _warned = true; Plugin.L.LogWarning("[Watson] ajuste: " + e.Message); }
+                if (!_warned) { _warned = true; Plugin.L.LogWarning("[Watson] setting: " + e.Message); }
             }
         }
 
@@ -383,7 +383,7 @@ namespace CrimeSightRevival.Mods
                 if (__result.ContainsKey("partner_icons")) __result["partner_icons"] = boxed;
                 else __result.Add("partner_icons", boxed);
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Watson] ajuste: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Watson] setting: " + e.Message); }
         }
     }
 
@@ -400,7 +400,7 @@ namespace CrimeSightRevival.Mods
             try
             {
                 var m = AccessTools.DeclaredMethod(typeof(TextManager), nameof(TextManager.SetMacroText));
-                if (m == null) { Plugin.L.LogWarning("[Watson] TextManager.SetMacroText no existe"); return; }
+                if (m == null) { Plugin.L.LogWarning("[Watson] TextManager.SetMacroText does not exist"); return; }
                 h.Patch(m, postfix: new HarmonyMethod(typeof(WatsonFoodPing).GetMethod(nameof(AfterMacro),
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
             }
@@ -469,11 +469,11 @@ namespace CrimeSightRevival.Mods
             try
             {
                 var m = AccessTools.DeclaredMethod(typeof(GameManager), nameof(GameManager.CreateServerReferenceData));
-                if (m == null) { Plugin.L.LogWarning("[Mapa] GameManager.CreateServerReferenceData no existe"); return; }
+                if (m == null) { Plugin.L.LogWarning("[Map] GameManager.CreateServerReferenceData does not exist"); return; }
                 h.Patch(m, postfix: new HarmonyMethod(typeof(SearchMap).GetMethod(nameof(After),
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Mapa] " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Map] " + e.Message); }
         }
 
         static void After(NetworkManager.JsonStringBuilder __result)
@@ -527,7 +527,7 @@ namespace CrimeSightRevival.Mods
             }
             catch (Exception e)
             {
-                if (!_warned) { _warned = true; Plugin.L.LogWarning("[Mapa] " + e.Message); }
+                if (!_warned) { _warned = true; Plugin.L.LogWarning("[Map] " + e.Message); }
             }
         }
     }

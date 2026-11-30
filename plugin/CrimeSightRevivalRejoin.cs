@@ -524,23 +524,23 @@ namespace CrimeSightRevival.Mods
         // Simplified Chinese, Traditional Chinese.
         static readonly string[] Title =
         {
-            "進行中のマッチ", "Match in progress", "Partie en cours", "Partita in corso", "Laufendes Spiel",
-            "Partida en curso", "Partida em andamento", "Матч продолжается", "진행 중인 매치", "比赛进行中", "比賽進行中",
+            "進行中の対戦", "Match in progress", "Partie en cours", "Partita in corso", "Laufendes Spiel",
+            "Partida en curso", "Partida em andamento", "Партия продолжается", "진행 중인 대전", "对战进行中", "對戰進行中",
         };
 
         static readonly string[] Body =
         {
-            "まだ続いているマッチから抜けています。復帰しますか？\n復帰しない場合、マッチは放棄扱いになります。",
+            "まだ続いている対戦から抜けています。復帰しますか？\n復帰しない場合、対戦は放棄扱いになります。",
             "You left a match that is still going on. Do you want to rejoin it?\nIf you don't, it counts as abandoned.",
             "Vous avez quitté une partie qui continue. Voulez-vous la rejoindre ?\nSinon, elle comptera comme abandonnée.",
             "Hai lasciato una partita ancora in corso. Vuoi rientrare?\nAltrimenti conterà come abbandonata.",
             "Du hast ein Spiel verlassen, das noch läuft. Möchtest du wieder beitreten?\nSonst zählt es als abgebrochen.",
             "Saliste de una partida que sigue en marcha. ¿Quieres volver a ella?\nSi no, contará como abandonada.",
             "Você saiu de uma partida que ainda está em andamento. Quer voltar?\nSe não voltar, ela contará como abandonada.",
-            "Вы покинули матч, который ещё идёт. Хотите вернуться?\nИначе он будет засчитан как покинутый.",
-            "아직 진행 중인 매치에서 나갔습니다. 다시 참가하시겠습니까?\n참가하지 않으면 포기로 처리됩니다.",
-            "你离开了一场仍在进行的比赛。要重新加入吗？\n如果不加入，将视为放弃。",
-            "你離開了一場仍在進行的比賽。要重新加入嗎？\n如果不加入，將視為放棄。",
+            "Вы покинули партию, которая ещё идёт. Хотите вернуться?\nИначе он будет засчитан как покинутый.",
+            "아직 진행 중인 대전에서 나갔습니다. 다시 참가하시겠습니까?\n참가하지 않으면 포기로 처리됩니다.",
+            "你离开了一场仍在进行的对战。要重新加入吗？\n如果不加入，将视为放弃。",
+            "你離開了一場仍在進行的對戰。要重新加入嗎？\n如果不加入，將視為放棄。",
         };
 
         static readonly string[] Yes =
@@ -557,9 +557,9 @@ namespace CrimeSightRevival.Mods
 
         static readonly string[] CatchUp =
         {
-            "マッチに追いついています…", "Catching up with the match…", "Rattrapage de la partie…",
+            "対戦に追いついています…", "Catching up with the match…", "Rattrapage de la partie…",
             "Recupero della partita…", "Spiel wird aufgeholt…", "Poniéndote al día con la partida…",
-            "Recuperando a partida…", "Догоняем матч…", "매치를 따라잡는 중…", "正在追赶比赛进度…", "正在追趕比賽進度…",
+            "Recuperando a partida…", "Догоняем партию…", "대전을 따라잡는 중…", "正在追赶对战进度…", "正在追趕對戰進度…",
         };
     }
 }

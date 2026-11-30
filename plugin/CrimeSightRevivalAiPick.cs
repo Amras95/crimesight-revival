@@ -54,9 +54,9 @@ namespace CrimeSightRevival.Mods
                     "想得更深、不作弊：預判你的指令並使用誘餌。" },
             new[] { "エキスパート＋あなたの過去の対戦から学習。", "Like Expert, but learns from your previous matches.",
                     "Comme Expert, mais apprend de vos parties précédentes.", "Come Esperto, ma impara dalle tue partite precedenti.",
-                    "Wie Experte, lernt aber aus deinen bisherigen Partien.", "Como Experto, pero aprende de tus partidas anteriores.",
-                    "Como Especialista, mas aprende com suas partidas anteriores.", "Как Эксперт, но учится на ваших прошлых матчах.",
-                    "전문가와 같지만 이전 대전에서 학습함.", "与专家相同，但会从你以前的对局中学习。", "與專家相同，但會從你以前的對局中學習。" },
+                    "Wie Experte, lernt aber aus deinen bisherigen Spielen.", "Como Experto, pero aprende de tus partidas anteriores.",
+                    "Como Especialista, mas aprende com suas partidas anteriores.", "Как Эксперт, но учится на ваших прошлых партиях.",
+                    "전문가와 같지만 이전 대전에서 학습함.", "与专家相同，但会从你以前的对战中学习。", "與專家相同，但會從你以前的對戰中學習。" },
         };
         static readonly string[] Title = { "{0}の難易度", "Difficulty for {0}", "Difficulté de {0}", "Difficoltà di {0}",
             "Schwierigkeit von {0}", "Dificultad de {0}", "Dificuldade de {0}", "Сложность: {0}", "{0} 난이도", "{0} 的难度", "{0} 的難度" };
@@ -95,11 +95,11 @@ namespace CrimeSightRevival.Mods
             try
             {
                 var m = AccessTools.Method(typeof(OutGameRoomPopupKickConfirm), "Open");
-                if (m == null) { Plugin.L.LogWarning("[IA] no encuentro la ventana de expulsar"); return; }
+                if (m == null) { Plugin.L.LogWarning("[AI] cannot find the kick window"); return; }
                 h.Patch(m, prefix: new HarmonyMethod(typeof(AiPicker).GetMethod(nameof(BeforeOpen),
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[IA] " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[AI] " + e.Message); }
         }
 
         // Kick on a Revival server AI (ids "bot0001"...): our window instead of the game's
@@ -114,7 +114,7 @@ namespace CrimeSightRevival.Mods
                 Show(id, name);
                 return _root == null;          // if it couldn't be shown, the game's (the usual cycle)
             }
-            catch (Exception e) { Plugin.L.LogWarning("[IA] " + e.Message); return true; }
+            catch (Exception e) { Plugin.L.LogWarning("[AI] " + e.Message); return true; }
         }
 
         static int FromName(string name)
@@ -160,7 +160,7 @@ namespace CrimeSightRevival.Mods
                 {
                     UpdateDesc(_current >= 0 ? _current : 1);
                     Sfx(AudioManager.PlayOutGameWindowOpen);
-                    Plugin.L.LogInfo("[IA] elegir dificultad de " + botId + " (ahora " + (_current >= 0 ? Keys[_current] : "?") + ")");
+                    Plugin.L.LogInfo("[AI] choose difficulty for " + botId + " (now " + (_current >= 0 ? Keys[_current] : "?") + ")");
                     return;
                 }
                 var panel = _sk.MakePanel(_root.transform, new Vector2(1120, 490)).transform;
@@ -183,11 +183,11 @@ namespace CrimeSightRevival.Mods
                 _allBase = _allImg.color; _freeBase = _freeImg.color; _cancelBase = _cancelImg.color;
                 UpdateDesc(_current >= 0 ? _current : 1);
                 Sfx(AudioManager.PlayOutGameWindowOpen);
-                Plugin.L.LogInfo("[IA] elegir dificultad de " + botId + " (ahora " + (_current >= 0 ? Keys[_current] : "?") + ")");
+                Plugin.L.LogInfo("[AI] choose difficulty for " + botId + " (now " + (_current >= 0 ? Keys[_current] : "?") + ")");
             }
             catch (Exception e)
             {
-                Plugin.L.LogWarning("[IA] no pude ensenar la ventana: " + e.Message);
+                Plugin.L.LogWarning("[AI] could not show the window: " + e.Message);
                 Close();
             }
         }
@@ -326,11 +326,11 @@ namespace CrimeSightRevival.Mods
                 if (nm == null || string.IsNullOrEmpty(id)) return;
                 nm.Kick(id + "#" + choice,
                     Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(new Action(() =>
-                        Plugin.L.LogInfo("[IA] " + id + " -> " + choice))),
+                        Plugin.L.LogInfo("[AI] " + id + " -> " + choice))),
                     Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<Il2CppSystem.Action<string, NetworkManager.ErrorCode>>(
-                        new Action<string, NetworkManager.ErrorCode>((m, c) => Plugin.L.LogWarning("[IA] el servidor no acepto el cambio: " + m))));
+                        new Action<string, NetworkManager.ErrorCode>((m, c) => Plugin.L.LogWarning("[AI] the server did not accept the change: " + m))));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[IA] " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[AI] " + e.Message); }
         }
 
         static void Close()
@@ -342,7 +342,7 @@ namespace CrimeSightRevival.Mods
                 // buttons
                 // (Confirm and Back) release it this way; otherwise, the room doesn't respond until Options is opened
                 try { OutGameManager.ResetAddPhaseRoot(); }
-                catch (Exception e) { Plugin.L.LogWarning("[IA] no pude liberar la sala: " + e.Message); }
+                catch (Exception e) { Plugin.L.LogWarning("[AI] could not free the seat: " + e.Message); }
             }
             _root = null; _allRect = _freeRect = _cancelRect = null; _allImg = _freeImg = _cancelImg = null;
             _desc = _allLabel = _freeLabel = _cancelLabel = null;

@@ -12,7 +12,7 @@ blackout count at the start of each turn, to explain a point that doesn't come. 
 nothing about anyone's PC or account, and it stays on the computer of whoever runs the server.
 
 With this, later on, the AI can learn each player's habits (who they usually pick as the killer, on which
-turn they attack, who they watch...). If something fails while writing, the match goes on the same.
+turn they attack, who they watch...). If something fails while writing, the match goes on anyway.
 """
 import json, logging, os, time
 
@@ -88,7 +88,7 @@ class MatchLog:
         self._turn(turn).setdefault("found", []).append([furniture, item, kind])
 
     def turn_end(self, turn, ref):
-        """How the turn ends: characters [id, room, can be the killer, can be the victim, injuries,
+        """How the turn ends: characters [id, room, can be the killer, can be the target, injuries,
         injured, critical, hunger], threats (dogs...) [id, room, dead] and rooms with a gas leak."""
         def num(x, key, default=0):
             try:
@@ -153,7 +153,7 @@ class MatchLog:
             with open(path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(self.rec, ensure_ascii=False, separators=(",", ":")) + "\n")
         except OSError as e:
-            log.warning("No pude guardar el registro de la partida: %s", e)
+            log.warning("Could not save the match log: %s", e)
 
     def _turn(self, turn):
         turns = self.rec["turns"]

@@ -24,7 +24,7 @@
 //   Wherever the settings cog (or the match's wrench) shows:  D-pad up
 //   A character's dialogue (Sherlock...): B  Skip (CrimeSightRevivalTalk.cs)
 //
-// In the match B is "Cancel" (Esc; if the sticker window is open, it closes it), Start "End turn",
+// In the match B is "Cancel" (Esc; if the stamp window is open, it closes it), Start "End turn",
 // Back the log and LB/RB turn the camera. Outside the match B is the right click wherever it does nothing else.
 // The buttons are really pressed (the cursor goes over them, clicks and comes back), like with the mouse.
 // The icons only show while the gamepad is in use (they go away as soon as the mouse or the keyboard is touched).
@@ -53,7 +53,7 @@ namespace CrimeSightRevival.Mods
         static float _minusUntil, _minusNext;
         static RectTransform _uiTalkClose;                       // "Close" of a character's dialogue
         static bool _gearInGame;                                 // the cog is the match's wrench
-        static PingStampMenuBase _stampMenu;                     // sticker window open when B was pressed
+        static PingStampMenuBase _stampMenu;                     // stamp window open when B was pressed
         static int _stampCloseAt = -1;
         static string _uiWhere = "";
         static bool _uiPicker;                                   // an AI's difficulty window (AiPicker)
@@ -68,9 +68,9 @@ namespace CrimeSightRevival.Mods
         const float Faded = 0.35f;
         static readonly HashSet<string> _overRoom = new()
         {
-            "aviso", "dificultad de la IA", "expulsar (confirmar)", "aviso de plazas", "confirmacion",
-            "ajustes del sistema", "ajustes del sistema (confirmar)", "opciones", "creditos revival", "abandonar sala",
-            "ajustes del juego", "ajustes (confirmar)", "cuenta atras", "sala (ventana encima)",
+            "notice", "AI difficulty", "kick (confirm)", "seats notice", "confirmation",
+            "system settings", "system settings (confirm)", "options", "revival credits", "leave room",
+            "game settings", "settings (confirm)", "countdown", "room (window on top)",
         };
         static bool _bConsumed, _gearHeld, _xTaken, _yTaken, _arrowHeld;
         static bool _uiWarned;
@@ -164,34 +164,34 @@ namespace CrimeSightRevival.Mods
             _bgRoom = false;
             _bgB = _bgStart = _bgBack = _bgKick = _bgPlus = _bgMinus = null;
             string where = "";
-            try { where = Contexts(); } catch (Exception e) { Warn("sala: " + e.Message); }
-            try { RoomBehind(where); } catch (Exception e) { Warn("sala detras: " + e.Message); }
+            try { where = Contexts(); } catch (Exception e) { Warn("room: " + e.Message); }
+            try { RoomBehind(where); } catch (Exception e) { Warn("room behind: " + e.Message); }
             try { if (!_uiPicker && _uiB == null) _uiTalkClose = TalkClose(); } catch { }
-            if (where != _uiWhere) { _uiWhere = where; if (where != "") Log("pantalla: " + where); }
+            if (where != _uiWhere) { _uiWhere = where; if (where != "") Log("screen: " + where); }
             try { _uiGear = Gear(); } catch { }
             Labels();
         }
 
-        static void Warn(string m) { if (!_uiWarned) { _uiWarned = true; Plugin.L.LogWarning("[Mando] " + m); } }
+        static void Warn(string m) { if (!_uiWarned) { _uiWarned = true; Plugin.L.LogWarning("[Pad] " + m); } }
 
         static string Contexts()
         {
             // from the topmost window to the bottom one: the first one that is visible wins
-            try { if (ErrorMessageManager.IsDisplayErrorMessage()) { _uiError = true; return "aviso"; } } catch { }
-            if (Rejoin.Asking) { _uiRejoin = true; return "volver a la partida"; }
-            if (AiPicker.IsOpen) { _uiPicker = true; return "dificultad de la IA"; }
-            if (RevivalCredits.IsOpen && RevivalCredits.CloseButton != null) { _uiB = RevivalCredits.CloseButton; _uiStart = RevivalCredits.JoinButton; return "creditos revival"; }
+            try { if (ErrorMessageManager.IsDisplayErrorMessage()) { _uiError = true; return "notice"; } } catch { }
+            if (Rejoin.Asking) { _uiRejoin = true; return "back to the match"; }
+            if (AiPicker.IsOpen) { _uiPicker = true; return "AI difficulty"; }
+            if (RevivalCredits.IsOpen && RevivalCredits.CloseButton != null) { _uiB = RevivalCredits.CloseButton; _uiStart = RevivalCredits.JoinButton; return "revival credits"; }
             var kick = Find<OutGameRoomPopupKickConfirm>();
-            if (kick != null && Shown(kick.BackButton)) { _uiB = kick.BackButton; _uiStart = kick.ConfirmButton; return "expulsar (confirmar)"; }
+            if (kick != null && Shown(kick.BackButton)) { _uiB = kick.BackButton; _uiStart = kick.ConfirmButton; return "kick (confirm)"; }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameRoomPopupNoticeChangeCapacity>()))
             {
                 var n = o?.TryCast<OutGameRoomPopupNoticeChangeCapacity>();
-                if (n != null && Shown(n.BackButton)) { _uiB = _uiStart = n.BackButton; return "aviso de plazas"; }
+                if (n != null && Shown(n.BackButton)) { _uiB = _uiStart = n.BackButton; return "seats notice"; }
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameErrorEnterRoom>()))
             {
                 var n = o?.TryCast<OutGameErrorEnterRoom>();
-                if (n != null && Shown(n.BackButton)) { _uiB = _uiStart = n.BackButton; return "no se pudo entrar"; }
+                if (n != null && Shown(n.BackButton)) { _uiB = _uiStart = n.BackButton; return "could not join"; }
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<ConfirmUI>()))
             {
@@ -201,57 +201,57 @@ namespace CrimeSightRevival.Mods
                 if (!on || (!Shown(c.confirmButton) && !Shown(c.denyButton))) continue;
                 if (Shown(c.confirmButton)) _uiStart = c.confirmButton;
                 if (Shown(c.denyButton)) _uiB = c.denyButton;
-                return "confirmacion";
+                return "confirmation";
             }
             // system settings (the cog, and the wrench in the match)
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<SystemSettingController>()))
             {
                 var c = o?.TryCast<SystemSettingController>();
                 if (c == null || !c.gameObject.activeInHierarchy) continue;
-                if (Shown(c.DestroyCancelButton)) { _uiB = c.DestroyCancelButton; _uiStart = c.DestroyConfirmButton; return "ajustes del sistema (confirmar)"; }
+                if (Shown(c.DestroyCancelButton)) { _uiB = c.DestroyCancelButton; _uiStart = c.DestroyConfirmButton; return "system settings (confirm)"; }
                 var back = Btn(c.BackTButton);
                 if (!Shown(back)) continue;
                 _uiB = back; _uiStart = Btn(c.ApplyTButton); _uiBack = Btn(c.DefaultTButton);
                 if (!Shown(_uiStart)) _uiStart = SettingsAction();             // tabs without "Apply": Penalty, Quit...
                 Tabs(c.tabParentObject != null ? c.tabParentObject.transform : c.transform);
-                return "ajustes del sistema";
+                return "system settings";
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<SystemSetting>()))
             {
                 var c = o?.TryCast<SystemSetting>();
                 if (c == null || !c.gameObject.activeInHierarchy) continue;
-                if (Shown(c.DestroyCancelButton)) { _uiB = c.DestroyCancelButton; _uiStart = c.DestroyConfirmButton; return "ajustes del sistema (confirmar)"; }
+                if (Shown(c.DestroyCancelButton)) { _uiB = c.DestroyCancelButton; _uiStart = c.DestroyConfirmButton; return "system settings (confirm)"; }
                 var back = Btn(c.BackTButton);
                 if (!Shown(back)) continue;
                 _uiB = back; _uiStart = Btn(c.ApplyTButton); _uiBack = Btn(c.DefaultTButton);
                 if (!Shown(_uiStart)) _uiStart = SettingsAction();             // tabs without "Apply": Penalty, Quit...
                 Tabs(c.transform);
-                return "ajustes del sistema";
+                return "system settings";
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameOptionMainPopup>()))
             {
                 var c = o?.TryCast<OutGameOptionMainPopup>();
-                if (c != null && c.gameObject.activeInHierarchy && Shown(c.BackButton)) { _uiB = c.BackButton; return "opciones"; }
+                if (c != null && c.gameObject.activeInHierarchy && Shown(c.BackButton)) { _uiB = c.BackButton; return "options"; }
             }
             var leave = Find<OutGameRoomPopupLeaveRoom>();
-            if (leave != null && Shown(leave.BackButton)) { _uiB = leave.BackButton; _uiStart = leave.ConfirmButton; return "abandonar sala"; }
+            if (leave != null && Shown(leave.BackButton)) { _uiB = leave.BackButton; _uiStart = leave.ConfirmButton; return "leave room"; }
             var set = Find<OutGameRoomPopupRoomSetting>();
             if (set != null)
             {
-                if (Shown(set.DestroyCancelButton)) { _uiB = set.DestroyCancelButton; _uiStart = set.DestroyConfirmButton; return "ajustes (confirmar)"; }
-                if (Shown(set.BackButton)) { _uiB = set.BackButton; _uiStart = set.ApplyButton; _uiBack = set.DefaultButton; return "ajustes del juego"; }
+                if (Shown(set.DestroyCancelButton)) { _uiB = set.DestroyCancelButton; _uiStart = set.DestroyConfirmButton; return "settings (confirm)"; }
+                if (Shown(set.BackButton)) { _uiB = set.BackButton; _uiStart = set.ApplyButton; _uiBack = set.DefaultButton; return "game settings"; }
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameRoomPopupCountdown>()))
             {
                 var c = o?.TryCast<OutGameRoomPopupCountdown>();
-                if (c != null && c.gameObject.activeInHierarchy && Shown(c.BackButton)) { _uiB = c.BackButton; return "cuenta atras"; }
+                if (c != null && c.gameObject.activeInHierarchy && Shown(c.BackButton)) { _uiB = c.BackButton; return "countdown"; }
             }
             var rematch = Find<OutGameRematchPopup>();
             if (rematch != null && (Shown(rematch.ConfirmButton) || Shown(rematch.BackButton)))
             {
                 if (Shown(rematch.ConfirmButton)) _uiStart = rematch.ConfirmButton;
                 if (Shown(rematch.BackButton)) _uiB = rematch.BackButton;
-                return "revancha";
+                return "rematch";
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameResult>()))
             {
@@ -261,7 +261,7 @@ namespace CrimeSightRevival.Mods
                 if (!Shown(close) && !Shown(page)) continue;
                 if (Shown(close)) _uiStart = close;
                 if (Shown(page)) _uiB = page;
-                return "resultado";
+                return "result";
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameTips>()))
             {
@@ -275,7 +275,7 @@ namespace CrimeSightRevival.Mods
                 if (prev) { _uiTabPrev = tp.prevButton; _tagOnly.Add((tp.prevButton, "lb")); _hintAbove.Add(tp.prevButton.GetInstanceID()); }
                 if (next) { _uiTabNext = tp.nextButton; _tagOnly.Add((tp.nextButton, "rb")); _hintAbove.Add(tp.nextButton.GetInstanceID()); }
                 _uiTabs = true;
-                return "consejos / guia";
+                return "tips / guide";
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameProfile>()))
             {
@@ -285,7 +285,7 @@ namespace CrimeSightRevival.Mods
                 if (Shown(pr.ResultButton)) _uiBack = pr.ResultButton;
                 if (Shown(pr.CursorAvatarButton)) _uiY = pr.CursorAvatarButton;
                 try { var cb = pr.CloseButtonObj != null ? pr.CloseButtonObj.GetComponentInChildren<Button>() : null; if (Shown(cb)) _uiB = cb; } catch { }
-                return "perfil";
+                return "profile";
             }
             // create room before the waiting room: the room can be loaded (and "active") behind
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameCreateRoomMenu>()))
@@ -296,7 +296,7 @@ namespace CrimeSightRevival.Mods
                 if (!Shown(ok) && !Shown(no)) continue;
                 if (Shown(ok)) _uiStart = ok;
                 if (Shown(no)) _uiB = no;
-                return "crear sala";
+                return "create room";
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameRoomWaitingMenuVer2>()))
             {
@@ -308,7 +308,7 @@ namespace CrimeSightRevival.Mods
                 if (!Shown(back) && !Shown(start)) continue;              // loaded but it isn't the one being seen
                 bool cover;
                 try { cover = room.IsOverlaySomeUI(); } catch { cover = false; }
-                if (cover) return "sala (ventana encima)";             // friend list, stickers...: as usual
+                if (cover) return "room (window on top)";             // friend list, stamps...: as usual
                 if (Shown(back)) _uiB = back;
                 if (Shown(start)) _uiStart = start;
                 if (Shown(room.ChangeRoomSettingButton)) _uiBack = room.ChangeRoomSettingButton;
@@ -316,7 +316,7 @@ namespace CrimeSightRevival.Mods
                 _uiRB = PlusButton();
                 _uiDown = MinusButton();
                 _uiRoom = true;
-                return "sala de espera";
+                return "waiting room";
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<Home>()))
             {
@@ -347,7 +347,7 @@ namespace CrimeSightRevival.Mods
                 if (!Shown(play)) HomeTag(h.uiPlayButton, h.playButton, "start");
                 if (!Shown(prof)) HomeTag(h.uiProfileButton, h.profileButton, "back");
                 _slow = true;                                                // the home screen's diamonds need the cursor on them for a while
-                return "inicio";
+                return "home";
             }
             var hud = GetHud();
             if (hud != null && hud.gameObject.activeInHierarchy)
@@ -357,7 +357,7 @@ namespace CrimeSightRevival.Mods
                 else if (Shown(hud.skipActionPhaseButton)) _uiStart = hud.skipActionPhaseButton;
                 try { var lw = InGameLogManager.Instance?.logWindow; if (lw != null && Shown(lw.rootButton)) _tagOnly.Add((lw.rootButton, "back")); } catch { }
                 try { _pawnPanel = hud.pawnsPanelSum; } catch { }
-                return "partida";
+                return "match";
             }
             return "";
         }
@@ -485,7 +485,7 @@ namespace CrimeSightRevival.Mods
             return null;
         }
 
-        /// <summary>B in the match is Cancel (Esc); if the sticker window is still open a moment later, it is
+        /// <summary>B in the match is Cancel (Esc); if the stamp window is still open a moment later, it is
         /// closed.</summary>
         static void StampClose()
         {
@@ -496,7 +496,7 @@ namespace CrimeSightRevival.Mods
             }
             if (_stampMenu == null || Time.frameCount < _stampCloseAt) return;
             try { if (_stampMenu.IsActive()) _stampMenu.SetActive(false); }
-            catch (Exception e) { Warn("stickers: " + e.Message); }
+            catch (Exception e) { Warn("stamps: " + e.Message); }
             _stampMenu = null;
         }
 
@@ -525,7 +525,7 @@ namespace CrimeSightRevival.Mods
                 try { sig = (t.TabImage != null ? t.TabImage.color.ToString() + (t.TabImage.sprite != null ? t.TabImage.sprite.name : "") : "") + "/" + (t.TabText != null ? t.TabText.color.ToString() : ""); } catch { }
                 tabs.Add((t.TabButton, sig, false));
             }
-            if (tabs.Count < 2) { TabLog($"pestanas: solo {tabs.Count}"); return; }
+            if (tabs.Count < 2) { TabLog($"tabs: only {tabs.Count}"); return; }
             tabs.Sort((a, b) => ScreenPos(a.b).x.CompareTo(ScreenPos(b.b).x));
             int cur = tabs.FindIndex(t => t.on);
             if (cur < 0)
@@ -535,8 +535,8 @@ namespace CrimeSightRevival.Mods
                     foreach (var g in tabs) if (g.sig == tabs[i].sig) same++;
                     if (same == 1 && tabs[i].sig != "") { cur = i; break; }      // the only different one
                 }
-            if (cur < 0) { TabLog($"pestanas: {tabs.Count}, no se cual esta elegida"); return; }
-            TabLog($"pestanas: {tabs.Count}, elegida la {cur + 1}");
+            if (cur < 0) { TabLog($"tabs: {tabs.Count}, cannot tell which one is selected"); return; }
+            TabLog($"tabs: {tabs.Count}, number {cur + 1} selected");
             for (int i = cur - 1; i >= 0; i--) if (tabs[i].b.IsInteractable()) { _uiTabPrev = tabs[i].b; break; }
             for (int i = cur + 1; i < tabs.Count; i++) if (tabs[i].b.IsInteractable()) { _uiTabNext = tabs[i].b; break; }
             if (_uiTabPrev != null) _tagOnly.Add((_uiTabPrev, "lb"));
@@ -565,7 +565,7 @@ namespace CrimeSightRevival.Mods
             if (Rejoin.HoldPlay(home, () =>
             {
                 try { string n = "Home_221B00_mgame_chess"; home.CallMenu(ref n); }
-                catch (Exception e) { Warn("inicio: " + e.Message); }
+                catch (Exception e) { Warn("home: " + e.Message); }
             })) return true;
             return HomeMenu("Home_221B00_mgame_chess");
         }
@@ -580,7 +580,7 @@ namespace CrimeSightRevival.Mods
                 _uiNext = 0;
                 return true;
             }
-            catch (Exception e) { Warn("inicio: " + e.Message); return false; }
+            catch (Exception e) { Warn("home: " + e.Message); return false; }
         }
 
         // The D-pad goes through the portraits as they are seen (the game reorders them every turn), and it skips
@@ -678,10 +678,10 @@ namespace CrimeSightRevival.Mods
             try
             {
                 var hud = GetHud();
-                string D(Button b) => b == null ? "null" : $"{b.gameObject.name} activo={b.gameObject.activeInHierarchy} interactuable={b.IsInteractable()} visible={Shown(b)}";
-                Log("cruceta arriba: no encuentro la llave. OptionButton: " + D(hud?.OptionButton) + " | SystemSettingButton: " + D(hud?.SystemSettingButton));
+                string D(Button b) => b == null ? "null" : $"{b.gameObject.name} active={b.gameObject.activeInHierarchy} interactable={b.IsInteractable()} visible={Shown(b)}";
+                Log("d-pad up: cannot find the wrench. OptionButton: " + D(hud?.OptionButton) + " | SystemSettingButton: " + D(hud?.SystemSettingButton));
             }
-            catch (Exception e) { Log("cruceta arriba: " + e.Message); }
+            catch (Exception e) { Log("d-pad up: " + e.Message); }
         }
 
         /// <summary>Every frame from Frame, before the clicks. Whatever it presses here doesn't do the
@@ -710,7 +710,7 @@ namespace CrimeSightRevival.Mods
                 bool b = Pressed(B), st = Pressed(START);
                 if (b || st)
                 {
-                    try { ErrorMessageManager.Instance.ClickCloseButton(); } catch (Exception e) { Warn("aviso: " + e.Message); }
+                    try { ErrorMessageManager.Instance.ClickCloseButton(); } catch (Exception e) { Warn("notice: " + e.Message); }
                     if (b) _bConsumed = true;
                     if (st) startDone = true;
                     _uiNext = 0;
@@ -741,7 +741,7 @@ namespace CrimeSightRevival.Mods
                 if (_inGame && !_uiRoom && _uiLB == null && _uiRB == null && (Pressed(DLEFT) || Pressed(DRIGHT)))
                 {
                     _arrowHeld = true;
-                    try { CyclePawn(Pressed(DRIGHT) ? 1 : -1); } catch (Exception e) { Warn("elegir personaje: " + e.Message); }
+                    try { CyclePawn(Pressed(DRIGHT) ? 1 : -1); } catch (Exception e) { Warn("choose character: " + e.Message); }
                 }
                 if (Pressed(Y) && Press(_uiY)) _yTaken = true;
                 else if (_uiRoom && Pressed(Y) && _kickCount > 0)
@@ -840,8 +840,8 @@ namespace CrimeSightRevival.Mods
                 catch (Exception e) { Warn("iconos: " + e.Message); }
             }
             GearHint();
-            try { ButtonHints(noText); } catch (Exception e) { Warn("iconos sueltos: " + e.Message); }
-            try { PortraitHints(); } catch (Exception e) { Warn("iconos de los retratos: " + e.Message); }
+            try { ButtonHints(noText); } catch (Exception e) { Warn("loose icons: " + e.Message); }
+            try { PortraitHints(); } catch (Exception e) { Warn("portrait icons: " + e.Message); }
             try { OverlaySync(); } catch (Exception e) { Warn("iconos 3D: " + e.Message); }
             try
             {
@@ -857,7 +857,7 @@ namespace CrimeSightRevival.Mods
                     _errTmp = et; _errTag = tag;
                 }
             }
-            catch (Exception e) { Warn("icono del aviso: " + e.Message); }
+            catch (Exception e) { Warn("notice icon: " + e.Message); }
             try
             {
                 bool room = Active && !_uiPicker;
@@ -867,7 +867,7 @@ namespace CrimeSightRevival.Mods
                 SideHint(ref _downHint, room && _uiDown != null ? _uiDown : bg ? _bgMinus : null, new[] { "dpad_down" }, bg && !(room && _uiDown != null));
                 SideHint(ref _yHint, room ? _uiY : null, new[] { "y" });
             }
-            catch (Exception e) { Warn("iconos de expulsar/anadir: " + e.Message); }
+            catch (Exception e) { Warn("kick/add icons: " + e.Message); }
         }
 
         static GameObject _kickHint, _plusHint, _downHint, _yHint;
@@ -1088,9 +1088,9 @@ namespace CrimeSightRevival.Mods
                 }
                 if (_gearHint != null && _gearHint.activeSelf != show) _gearHint.SetActive(show);
             }
-            catch (Exception e) { Warn("icono de la rueda: " + e.Message); }
+            catch (Exception e) { Warn("wheel icon: " + e.Message); }
             try { ManualGap(show && !_gearInGame ? _uiGear : null); } catch (Exception e) { Warn("manual online: " + e.Message); }
-            try { BoxGap(show && _gearInGame ? _uiGear : null); } catch (Exception e) { Warn("caja de la llave: " + e.Message); }
+            try { BoxGap(show && _gearInGame ? _uiGear : null); } catch (Exception e) { Warn("wrench box: " + e.Message); }
         }
 
         static bool _gearHintGame;
@@ -1129,7 +1129,7 @@ namespace CrimeSightRevival.Mods
             Rect W = ScreenRect(grt), H = ScreenRect(hrt);
             if (W.width <= 0 || H.width <= 0)
             {
-                if (!_boxLogged) { _boxLogged = true; Log($"llave: no puedo medirla ({W} / {H})"); }
+                if (!_boxLogged) { _boxLogged = true; Log($"wrench: cannot measure it ({W} / {H})"); }
                 return;
             }
             float d = H.width + W.width * 0.12f;
@@ -1173,7 +1173,7 @@ namespace CrimeSightRevival.Mods
             }
             if (targets.Count == 0)
             {
-                if (!_boxLogged) { _boxLogged = true; Log("llave: no encuentro la caja"); }
+                if (!_boxLogged) { _boxLogged = true; Log("wrench: cannot find the box"); }
                 _boxRetry = Time.unscaledTime + 3f;
                 return;
             }

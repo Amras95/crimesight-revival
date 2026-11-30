@@ -44,7 +44,7 @@
 
   <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(GameDir)\BepInEx\interop')"
-           Text="Can't find '$(GameDir)\BepInEx\interop'. Pass the game folder with -p:GameDir=&quot;...&quot; (or CRIMESIGHT_DIR), and start the game once with BepInEx so it generates the DLLs. / No encuentro esa carpeta: pasa la del juego con -p:GameDir y abre el juego una vez con BepInEx." />
+           Text="Can't find '$(GameDir)\BepInEx\interop'. Pass the game folder with -p:GameDir=&quot;...&quot; (or CRIMESIGHT_DIR), and start the game once with BepInEx so it generates the DLLs." />
   </Target>
 
   <Target Name="CopyPlugin" AfterTargets="Build">
