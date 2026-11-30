@@ -113,9 +113,9 @@ Con el botón **«Tu progreso»** del lanzador puedes:
   partidas que falten, así que nunca duplica nada.
 - Activar la **copia automática** en una carpeta de OneDrive, Google Drive o Dropbox: se guarda una copia
   al terminar cada sesión y, en otro PC, tu progreso vuelve solo al elegir la misma carpeta.
-- **Reiniciar perfil…** borra todas tus partidas, victorias y puntos y empieza de cero. Los servidores y
-  los PC de tus amigos descartan tu perfil antiguo la próxima vez que se sincronizan contigo, así que no
-  vuelve nunca. No se puede deshacer.
+- **Reiniciar perfil…** borra todas tus partidas, victorias, puntos y el progreso del tutorial, y empieza
+  de cero. Los servidores y los PC de tus amigos descartan tu perfil antiguo la próxima vez que se
+  sincronizan contigo, así que no vuelve nunca. No se puede deshacer.
 
 Steam Cloud no se usa porque el espacio en la nube de cada juego lo controla su editora.
 
