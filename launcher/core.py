@@ -1096,10 +1096,11 @@ def built_glb(name, src, issues):
     if src.lower().endswith(".glb"):
         issues[name] = None
         return src
+    import fbx2glb
     d = os.path.join(app_dir(), "models_cache")
     os.makedirs(d, exist_ok=True)
     b = os.path.join(d, hashlib.sha1(os.path.abspath(src).encode("utf-8")).hexdigest()[:10] + ".glb")
-    sig = _file_sig(src)
+    sig = "%s|fbx2glb %d" % (_file_sig(src), fbx2glb.VERSION)     # a newer converter converts it again
     try:
         with open(b + ".src", encoding="utf-8") as f:
             if f.read() == sig and os.path.isfile(b):
@@ -1107,7 +1108,6 @@ def built_glb(name, src, issues):
     except OSError:
         pass
     try:
-        import fbx2glb
         notes = []
         data = fbx2glb.convert(src, notes)
         with open(b + ".part", "wb") as f:

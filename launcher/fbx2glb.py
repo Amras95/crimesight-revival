@@ -8,6 +8,10 @@ skeleton stays as it comes: the plugin recognises it and adapts it to the game's
 import io, json, math, os, struct, zlib
 from array import array
 
+# Raise it when the converted .glb changes for the same .fbx (the launcher converts its cached models again).
+# 2: see-through materials (Opacity).
+VERSION = 2
+
 # ------------------------------------------------------------------------------------------ notices
 # Notices and errors go as (key, data) so the launcher translates them (i18n: models_<key>).
 class FbxError(ValueError):
@@ -188,10 +192,7 @@ def _read_ascii(text):
         j = text.find(":", i)
         if j < 0:
             break
-        i_before = i
-        nodes = block_one = None
         # the top level is read as a block without braces
-        i = i_before
         root = block()
         break
     ver = 7400
@@ -538,9 +539,17 @@ def convert(path, notes=None):
                 prim["color"] = [1.0, 1.0, 1.0, 1.0]
                 if mat is not None:
                     dc = mat.props.get("DiffuseColor") or mat.props.get("Diffuse")
+                    # Opacity (1 = solid): see-through parts (glass, veils...). 0 is taken as "not set": a fully
+                    # invisible material in a character makes no sense, and some exporters write 0 meaning solid
+                    try:
+                        alpha = float(mat.props.get("Opacity", 1.0))
+                    except (TypeError, ValueError):
+                        alpha = 1.0
+                    alpha = alpha if 0.0 < alpha < 1.0 else 1.0
                     if isinstance(dc, list) and len(dc) >= 3:
-                        prim["color"] = [float(dc[0]), float(dc[1]), float(dc[2]), 1.0]
-                    op = mat.props.get("Opacity")
+                        prim["color"] = [float(dc[0]), float(dc[1]), float(dc[2]), alpha]
+                    else:
+                        prim["color"][3] = alpha
                     tex = _texture_for(mat)
                     if tex is not None:
                         key = tex.id
@@ -551,7 +560,7 @@ def convert(path, notes=None):
                                 images.append(img)
                         prim["image"] = image_of[key]
                         if prim["image"] >= 0:
-                            prim["color"] = [1.0, 1.0, 1.0, 1.0]
+                            prim["color"] = [1.0, 1.0, 1.0, alpha]
             meshes.append(m)
     # bone nodes (bind pose, already in glTF axes and metres)
     ax_inv = mat_inv(axis)
@@ -798,7 +807,7 @@ def _to_web_image(raw, name, notes):
         out = io.BytesIO()
         im.save(out, "PNG")
         return ("image/png", out.getvalue())
-    except Exception as e:                                           # noqa: BLE001
+    except Exception:                                                # noqa: BLE001
         note(notes, "tex_bad", name=os.path.basename(name.replace("\\", "/")) or "?")
         return None
 
@@ -889,7 +898,7 @@ def _mesh(geo_obj, model, mats, clusters, bidx, bind_global, g, geometric, axis,
 
     # corners -> unique vertices by (point, normal, uv, material)
     prims = {}
-    poly, corner, start = 0, 0, 0
+    poly, start = 0, 0
     n = len(pvi)
     while start < n:
         end = start
@@ -1012,6 +1021,8 @@ def _write_glb(order, names, node_glob, meshes, images, notes, anims=()):
                 mat = {"name": "mat%d" % len(materials), "pbrMetallicRoughness": {"baseColorFactor": p["color"], "metallicFactor": 0.0}}
                 if p["image"] >= 0:
                     mat["pbrMetallicRoughness"]["baseColorTexture"] = {"index": p["image"]}
+                if p["color"][3] < 1.0:
+                    mat["alphaMode"] = "BLEND"       # see-through (the game draws it as a fine dot pattern)
                 mat_of[key] = len(materials); materials.append(mat)
             attr = {"POSITION": add_acc(p["pos"], "f", 5126, "VEC3", 34962, True)}
             if p["nrm"]:
