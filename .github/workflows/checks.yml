@@ -1,0 +1,33 @@
+# Every pull request (and every new push to one): checks the code before it can reach main, where each push
+# publishes a release (release.yml). It publishes nothing; the pull request shows a green check or a red cross.
+# Locally: python -m compileall -q launcher server tools && python -m unittest discover -s tests -v
+name: Comprobar
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"      # the same one the releases are built with
+          cache: pip
+
+      - name: Dependencias
+        run: python -m pip install -r requirements.txt
+
+      # Every Python file must compile (syntax errors, broken indentation...), also the ones the build doesn't load
+      - name: Compilar
+        run: python -m compileall -q launcher server tools
+
+      - name: Pruebas
+        run: python -m unittest discover -s tests -v
