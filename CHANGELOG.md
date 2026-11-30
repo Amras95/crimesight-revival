@@ -114,13 +114,13 @@ actualización.
 ### English
 
 - **New AI difficulty: Expert** (above Hard; you pick it in the room, with the window below or by kicking the AI). It plays with the same information a person would have, no cheating, but thinks harder:
-  - **Sherlock / Watson**: sharper suspicion (running without Sherlock's order gives it away, since characters acting on their own never run; so do overridden orders, getting close to possible victims and carrying a weapon). They move the clear suspect away from every victim first, never bring them back to the group, and go all-in on protection in the last turns.
-  - **Moriarty**: predicts Sherlock's orders and doesn't give its killer orders that would clash and give it away. If its killer is already the main suspect, it lies low and makes an innocent run towards another possible victim to frame them. In the last turns it hunts for the kill using that prediction, and on the final one it goes for it.
+  - **Sherlock / Watson**: sharper suspicion (running without Sherlock's order gives it away, since characters acting on their own never run; so do overridden orders, getting close to possible targets and carrying a weapon). They move the clear suspect away from every possible target first, never bring them back to the group, and go all-in on protection in the last turns.
+  - **Moriarty**: predicts Sherlock's orders and doesn't give its villain orders that would clash and give it away. If its villain is already the main suspect, it lies low and makes an innocent run towards another possible target to frame them. In the last turns it hunts for the kill using that prediction, and on the final one it goes for it.
   - **Irene**: lures witnesses towards hazards and, if there's nothing better, frames an innocent.
   - Beating the Expert AI gives 1000 points. Playing solo as Irene or Watson against Expert rivals, your AI partner is Expert too.
 - **New difficulty: Nightmare** (after Expert in the cycle). It's the Expert AI, but it learns from your previous matches on that server, like an opponent who has already played against you:
-  - **Against your Moriarty**: it learns what gives your killer away (whether it tends to run, search, get close to victims…) by comparing it with how innocents move, and on which turns you usually strike; on those turns it goes all-in on protection.
-  - **Against your Sherlock or Watson**: it learns whether you fall for decoys (whether you accuse the innocent who ran) and whether you watch the killer with your orders. If you fall for them, Moriarty uses decoys almost always; if not, hardly ever, and it hides its killer earlier if you watch it. It also hunts for the kill from four turns before the end.
+  - **Against your Moriarty**: it learns what gives your villain away (whether it tends to run, search, get close to possible targets…) by comparing it with how innocents move, and on which turns you usually strike; on those turns it goes all-in on protection.
+  - **Against your Sherlock or Watson**: it learns whether you fall for decoys (whether you accuse the innocent who ran) and whether you watch the villain with your orders. If you fall for them, Moriarty uses decoys almost always; if not, hardly ever, and it hides its villain earlier if you watch it. It also hunts for the kill from four turns before the end.
   - It needs at least 3 of your matches in that role; until then it plays like Expert, a bit more aggressive. Beating it gives 1200 points.
 - **Pick the AI difficulty from a window** (with the BepInEx plugin): in the room, clicking "Kick" on an AI opens a window with all five difficulties in view (hover to see what each one does), the option to apply it to every AI in the room and to free the seat. Works with mouse, controller and Esc to cancel. Without the plugin, kicking still cycles the difficulty like before.
 - **Mixed-up stamps in the room when another player joins with mods**: when their stamps arrived, your room stamp wheel (usually closed) kept the old positions, so using "your" stamp showed someone else's until the match started. Now closed wheels are recalculated too and, just in case, each wheel when it opens.
@@ -131,12 +131,12 @@ actualización.
 ### Español
 
 - **Nueva dificultad de la IA: Experto** (por encima de Difícil; se elige en la sala, con la ventana de abajo o expulsando a la IA). Juega con lo mismo que vería una persona, sin trampas, pero piensa más:
-  - **Sherlock / Watson**: sospechan con más criterio (correr sin que lo mande Sherlock delata, porque quien va por su cuenta nunca corre; también las órdenes pisadas, acercarse a las posibles víctimas y llevar arma). Alejan primero al sospechoso claro de todas las víctimas, nunca lo acercan al grupo, y en los últimos turnos lo dan todo por proteger.
-  - **Moriarty**: prevé lo que va a ordenar Sherlock y no le da a su asesino órdenes que chocarían y le delatarían. Si su asesino ya es el principal sospechoso, se esconde y hace correr a un inocente hacia otra posible víctima para que parezca el culpable. En los últimos turnos busca el asesinato con lo previsto, y en el último se la juega.
+  - **Sherlock / Watson**: sospechan con más criterio (correr sin que lo mande Sherlock delata, porque quien va por su cuenta nunca corre; también las órdenes pisadas, acercarse a los posibles objetivos y llevar arma). Alejan primero al sospechoso claro de todos los posibles objetivos, nunca lo acercan al grupo, y en los últimos turnos lo dan todo por proteger.
+  - **Moriarty**: prevé lo que va a ordenar Sherlock y no le da a su asesino órdenes que chocarían y le delatarían. Si su asesino ya es el principal sospechoso, se esconde y hace correr a un inocente hacia otro posible objetivo para que parezca el culpable. En los últimos turnos busca el asesinato con lo previsto, y en el último se la juega.
   - **Irene**: aparta testigos hacia los peligros y, si no hay nada mejor, hace parecer culpable a un inocente.
   - Ganar contra la IA Experta da 1000 puntos. En solitario con Irene o Watson, si los rivales son Expertos, tu compañero IA también lo es.
 - **Nueva dificultad: Pesadilla** (después de Experto en el ciclo). Es la Experta, pero aprende de tus partidas anteriores en ese servidor, como haría un rival que ya ha jugado contra ti:
-  - **Contra tu Moriarty**: aprende qué delata a tu asesino (si suele correr, registrar, acercarse a las víctimas…) comparándolo con cómo se mueven los inocentes, y en qué turnos sueles atacar; en esos turnos lo da todo por proteger.
+  - **Contra tu Moriarty**: aprende qué delata a tu asesino (si suele correr, registrar, acercarse a los posibles objetivos…) comparándolo con cómo se mueven los inocentes, y en qué turnos sueles atacar; en esos turnos lo da todo por proteger.
   - **Contra tu Sherlock o Watson**: aprende si te tragas los señuelos (si acusas al inocente que corrió) y si vigilas al asesino con tus órdenes. Si te los tragas, Moriarty usa señuelos casi siempre; si no, casi nunca, y esconde antes a su asesino si le vigilas. Además busca el asesinato desde cuatro turnos antes del final.
   - Necesita al menos 3 partidas tuyas en ese papel; hasta entonces juega como Experta, algo más agresiva. Ganarle da 1200 puntos.
 - **Elegir la dificultad de la IA con una ventana** (con el plugin de BepInEx): en la sala, al pulsar «Expulsar» sobre una IA sale una ventana con las cinco dificultades a la vista (al pasar el ratón explica qué hace cada una), la opción de aplicarla a todas las IA de la sala y la de dejar el hueco libre. Funciona con ratón, mando y Esc para cancelar. Sin el plugin, expulsar sigue cambiando la dificultad en ciclo como antes.
@@ -153,14 +153,14 @@ actualización.
   1. Put Irene's **"Here is your villain!"** stamp on a character. The AI Moriarty moves it this turn and answers "Understood". If the stamp doesn't land right on top, the nearest character counts.
   2. Right after, put Irene's **"Move"** ping on the floor where you want it to go. If you don't, Moriarty moves it its own way.
   3. You can do it with **two characters per turn**: stamp and "Move" for the first one, then the same for the second.
-  4. **To kill**: stamp on the killer and "Move" on the victim's tile. If the killer is armed and can get there this turn, it attacks. Make sure there are no witnesses: Moriarty does what you ask even if there are.
+  4. **To kill**: stamp on the villain and "Move" on the target's tile. If the villain is armed and can get there this turn, it attacks. Make sure there are no witnesses: Moriarty does what you ask even if there are.
   5. If you don't give orders, Moriarty plays on its own and attacks when it can do it unseen (before, once you asked for two characters it never attacked).
   6. **"I'll command…"** on a character = Moriarty leaves it alone this turn.
 - **Your teammate's replies**: when you direct it, only it answers (before, any AI answered with a random stamp).
 - **Your AI teammate, "(Hard)"**: when playing solo as Irene or Watson it's called that in the match, which is how it plays. Back in the room it returns to its difficulty.
 - **AI pings**: the AIs ping which characters they're going to move again, and respect your "I'll command…" for the whole match (they stopped after the first order).
 - **Reply stamps**: the AIs answer your stamp with the same one ("Hello" → "Hello"). If it's a paid or modded one, with a random free one.
-- **Solo training** (game menu): the game no longer closes when you start it, and Moriarty now moves the killer and kills, like in the original (nothing happened during the whole match before).
+- **Solo training** (game menu): the game no longer closes when you start it, and Moriarty now moves the villain and kills, like in the original (nothing happened during the whole match before).
 - **Leaving a match**: if you're the only person in the room (against AIs or in training), the match settings (the wrench) always have the **"Surrender"** button, with any role and from the first turn. It takes you to the results and back to the room (counts as a loss). With more people in the room it stays as in the original game: Moriarty only, from turn 4.
 - **Avatars**: no more gaps in any frame. If the image is cut off on one side (like a bust's clothes), it's continued to the edge of the frame without distorting the face. Images no longer get holes when the "background" is removed. No need to add your avatars again.
 - **Guests' stamps**: when you join a room with your own stamps, the launcher waits for the host to accept them before opening the game. Also, stamps cut from a sheet with a long file name got different ids in the room than on your PC and didn't show up. Before, you only saw the host's.
@@ -189,7 +189,7 @@ actualización.
   1. Pon el sticker de Irene **«¡Aquí tienes a tu asesino!»** sobre un personaje. Moriarty IA lo mueve este turno y te contesta «Entendido». Si el sticker no cae justo encima, cuenta el personaje más cercano.
   2. Justo después, pon el ping de Irene **«Moverse»** en el suelo, donde quieras que vaya. Si no pones ninguno, Moriarty lo mueve a su manera.
   3. Puedes hacerlo con **dos personajes por turno**: sticker y «Moverse» para el primero, y luego lo mismo para el segundo.
-  4. **Para matar**: sticker sobre el asesino y «Moverse» en la casilla de la víctima. Si el asesino lleva arma y llega este turno, ataca. Asegúrate de que no hay testigos: Moriarty hace lo que le pides aunque los haya.
+  4. **Para matar**: sticker sobre el asesino y «Moverse» en la casilla del objetivo. Si el asesino lleva arma y llega este turno, ataca. Asegúrate de que no hay testigos: Moriarty hace lo que le pides aunque los haya.
   5. Si no le das órdenes, Moriarty juega solo y ataca cuando puede hacerlo sin que le vean (antes, si le pedías dos personajes, ya no atacaba nunca).
   6. **«Yo controlaré a…»** sobre un personaje = Moriarty no lo toca este turno.
 - **Respuestas de tu compañero**: cuando lo diriges, solo contesta él (antes contestaba cualquier IA con un sticker al azar).
@@ -227,17 +227,17 @@ actualización.
 - **Sharing scenarios**: export and import scenarios as `.csrstage` files, and turn on or off the ones you want (up to 20 at once).
 - **Scenarios in the room**: everyone gets the host's scenarios. The match doesn't start until everyone has the selected one.
 - **AI replies**: the AI players answer your stamps with a random one.
-- **You can play with a controller** (Xbox, DualSense, DualShock, Switch, Steam Deck…): left stick for the cursor, A/B to click, right stick, triggers and bumpers for the camera, and Start to commit your turn. The help bar shows your controller's buttons (Xbox, PlayStation or Switch). With rumble: when you select a character and give an order, a heartbeat when the killer and someone else are left alone (until they talk, or until the blow if it's an execution) and when Sherlock makes his deduction. Needs hot reload.
+- **You can play with a controller** (Xbox, DualSense, DualShock, Switch, Steam Deck…): left stick for the cursor, A/B to click, right stick, triggers and bumpers for the camera, and Start to commit your turn. The help bar shows your controller's buttons (Xbox, PlayStation or Switch). With rumble: when you select a character and give an order, a heartbeat when the villain and someone else are left alone (until they talk, or until the blow if it's an execution) and when Sherlock makes his deduction. Needs hot reload.
 - **Custom avatars**: they're no longer cut into a circle; they fill the frame and take the shape of the frame you pick in the game. Avatars you had already imported need to be added again.
 - **Watson**: now discovers a piece of furniture with food every turn, like in the original game.
 - **"I'll control…"**: if you ping that you're taking a character, the AI on your side leaves it to you and answers "Understood". Irene can now play with an AI Moriarty without it overriding her orders.
 - **Pings from your AI teammates**: they ping which characters they're going to move each turn.
 - **Irene**: sees where all the food is from the start, as she says at the beginning.
 - **Solo with Irene or Watson** (you against AIs): your AI teammate plays on "Hard" and you can direct it:
-  - Irene: "Here's your killer!" on a character, then a ping on the floor ("Move") = Moriarty takes that character there (up to two per turn). If it's the armed killer and you send it to the victim's tile, it attacks.
-  - Watson: "I suspect they're the killer" on someone = Sherlock moves everyone in their room away from them; "I don't think they're the killer" = forgets it.
+  - Irene: "Here is your villain!" on a character, then a ping on the floor ("Move") = Moriarty takes that character there (up to two per turn). If it's the armed villain and you send it to the target's tile, it attacks.
+  - Watson: "I suspect they are the villain" on someone = Sherlock moves everyone in their room away from them; "I don't think they are the villain" = forgets it.
 - **Walking through the void**: after playing a custom scenario, characters can no longer walk through the void in the next one.
-- **Frozen turn**: fixed a bug in the game itself that sometimes left the killer walking endlessly and froze the turn.
+- **Frozen turn**: fixed a bug in the game itself that sometimes left the villain walking endlessly and froze the turn.
 - **Updates**: the launcher no longer updates by itself; it shows you what's new and you decide when.
 
 ### Español
@@ -253,7 +253,7 @@ actualización.
 - **Pings de tus compañeros IA**: te avisan con un ping de qué personajes van a mover cada turno.
 - **Irene**: ve dónde está toda la comida desde el principio, como dice ella al empezar.
 - **En solitario con Irene o Watson** (tú contra IAs): tu compañero IA juega en «Difícil» y puedes dirigirlo:
-  - Irene: «¡Aquí tienes a tu asesino!» sobre un personaje y luego un ping en el suelo («Moverse») = Moriarty lleva a ese personaje allí (hasta dos por turno). Si es el asesino armado y lo mandas a la casilla de la víctima, ataca.
+  - Irene: «¡Aquí tienes a tu asesino!» sobre un personaje y luego un ping en el suelo («Moverse») = Moriarty lleva a ese personaje allí (hasta dos por turno). Si es el asesino armado y lo mandas a la casilla del objetivo, ataca.
   - Watson: «Sospecho que es el asesino» sobre alguien = Sherlock aparta de él a quien esté en su habitación; «No creo que sea el asesino» = lo olvida.
 - **Andar por el vacío**: tras jugar un escenario personalizado, en el siguiente los personajes ya no pueden andar por el vacío.
 - **Turno colgado**: arreglado un fallo del propio juego que a veces dejaba al asesino andando sin parar y colgaba el turno.
