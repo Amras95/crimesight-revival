@@ -7,6 +7,26 @@ mensaje del commit.
 
 The first block (from the first `## ` to the next one) is what the launcher shows when it offers an update.
 
+## 1.3 (actualización) · Reiniciar perfil y menú de Mods / Reset profile and Mods menu
+
+### Español
+
+- **Reiniciar perfil** (en «Tu progreso»): empieza de cero, sin partidas, victorias ni puntos. Los servidores y los PC de tus amigos descartan tu perfil antiguo la próxima vez que se sincronizan contigo, así que no vuelve nunca. No se puede deshacer.
+- **El menú de Mods, más ordenado**: sus pestañas ahora son Ajustes, Stickers y avatares, y Modelos. El cursor propio está en Ajustes, y los stickers y los avatares tienen cada uno su interruptor.
+- **Puntos en solitario**: jugando como Irene o Watson, tu compañero IA juega en Difícil para ayudarte, pero ya no hace que la victoria cuente como de Difícil. Cuenta el nivel de las IA del otro bando.
+- **Modelos 3D transparentes**: el cristal, las lentes y otras partes transparentes de los modelos `.fbx` se ven transparentes en el juego.
+- **Selección de personajes**: los modelos sin esqueleto ya se ven bien en la vista previa (antes la cámara quedaba dentro del modelo).
+- **Perfil**: los puntos totales de Watson quedan alineados como los de los demás papeles.
+
+### English
+
+- **Reset profile** (in "Your progress"): start from zero, with no matches, wins or points. Servers and friends' PCs drop your old profile the next time they sync with you, so it never comes back. It can't be undone.
+- **A tidier Mods menu**: its tabs are now Settings, Stamps & avatars, and Models. The custom cursor is in Settings, and stamps and avatars each have their own switch.
+- **Solo points**: as Irene or Watson, your AI teammate plays on Hard to help you, but that no longer makes the win count as a Hard win. The level of the AIs on the other side counts.
+- **Transparent 3D models**: glass, lenses and other see-through parts of `.fbx` models stay see-through in the game.
+- **Character Selection**: models without a skeleton now show properly in the preview (the camera used to end up inside the model).
+- **Profile**: Watson's points total lines up like the other roles'.
+
 ## 1.3 (actualización) · Personajes nuevos y Selector de personajes / New characters and Character selector
 
 ### Español
