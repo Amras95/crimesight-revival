@@ -310,6 +310,9 @@ así que un servidor sin contraseña permitiría a cualquiera hacerse pasar por 
 - Cada vez que se sube algo a `main`, GitHub Actions compila el `.exe` en Windows y publica una release
   (`.github/workflows/release.yml`). Los lanzadores instalados la descargan, comprueban su huella
   SHA-256 y se sustituyen solos.
+- `tests/`: pruebas automáticas (puntos, fusión de perfiles, los textos del lanzador en todos los idiomas).
+  Cada pull request las pasa y comprueba que todo el código Python compila
+  (`.github/workflows/checks.yml`). Para pasarlas tú: `python -m unittest discover -s tests -v`.
 - Scripts sin lanzador: `1_preparar.bat` (dependencias, claves y redirección), `2_servidor.bat` y
   `3_restaurar_juego_original.bat`.
 

@@ -307,6 +307,9 @@ without a password would let anyone pretend to be another player.
 - Every push to `main` makes GitHub Actions build the `.exe` on Windows and publish a release
   (`.github/workflows/release.yml`). Installed launchers download it, check its SHA-256 hash and
   replace themselves.
+- `tests/`: automated tests (points, profile merging, the launcher's texts in every language). Every pull
+  request runs them, and checks that all the Python code compiles (`.github/workflows/checks.yml`). To run
+  them yourself: `python -m unittest discover -s tests -v`.
 - Scripts without the launcher: `1_preparar.bat` (dependencies, keys and redirect), `2_servidor.bat` and
   `3_restaurar_juego_original.bat`.
 
