@@ -769,13 +769,44 @@ def mod_owner():
 
 
 def my_mods(cfg):
-    """Your mod (the mods folder), in a list like a room's."""
+    """Your mod (the mods folder), in a list like a room's. "stickers_on" / "avatars_on": each kind's switch."""
     import modpack
     d = mods_dir()
     m = modpack.load_mod(d, mod_owner())
     m["name"] = t("mods_root")
-    m["enabled"] = os.path.basename(d) not in set(cfg.get("mods_disabled", []))
+    off = mods_off(cfg)
+    for kind in MOD_KINDS:
+        m[kind + "_on"] = kind not in off
     return [m]
+
+
+MOD_KINDS = ("stickers", "avatars")      # the kinds of your mods with their own switch (Mods > Stamps / Avatars)
+
+
+def mods_off(cfg=None):
+    """The kinds of your mods switched off ("stickers", "avatars"): they aren't used or shared with your room.
+    Your models, animations and new characters have no switch: they follow what you give each character.
+    Before there was one switch for the whole mods folder ("mods" in mods_disabled), which also turned the models
+    off: it is read as both kinds off."""
+    cfg = cfg if cfg is not None else load_config()
+    off = {k for k in cfg.get("mods_off") or [] if k in MOD_KINDS}
+    if "mods" in (cfg.get("mods_disabled") or []):
+        off |= set(MOD_KINDS)
+    return off
+
+
+def set_mod_kind(cfg, kind, on):
+    """The switch of one kind of your mods (Mods > Stamps / Avatars)."""
+    if kind not in MOD_KINDS:
+        raise ValueError(t("err_unexpected", err=kind))
+    off = mods_off(cfg)
+    if on:
+        off.discard(kind)
+    else:
+        off.add(kind)
+    cfg["mods_off"] = sorted(off)
+    cfg.pop("mods_disabled", None)       # the old whole-folder switch, now carried over into mods_off
+    save_config(cfg)
 
 
 def mod_folder(name):
@@ -786,17 +817,10 @@ def mod_folder(name):
     raise ValueError(t("err_unexpected", err=name))
 
 
-def mods_enabled(cfg=None):
-    """The switch of your mods folder in the launcher ("Main folder" in Mods > General). When it is off, nothing in
-    the folder is used or shared: no stickers or avatars, and no models, animations or new characters either (they
-    live in its models/ subfolder; before, only the stickers and avatars followed the switch)."""
-    cfg = cfg if cfg is not None else load_config()
-    return "mods" not in set(cfg.get("mods_disabled", []))
-
-
 def my_room_set(cfg):
+    """Your stamps and avatars as installed in the game and shared with your room: only the kinds switched on."""
     import modpack
-    return modpack.room_set([m for m in my_mods(cfg) if m["enabled"]])
+    return modpack.room_set([dict(m, **{k: [] for k in MOD_KINDS if not m[k + "_on"]}) for m in my_mods(cfg)])
 
 
 def install_mods(game_dir, rs, log=None):
@@ -1096,10 +1120,11 @@ def built_glb(name, src, issues):
     if src.lower().endswith(".glb"):
         issues[name] = None
         return src
+    import fbx2glb
     d = os.path.join(app_dir(), "models_cache")
     os.makedirs(d, exist_ok=True)
     b = os.path.join(d, hashlib.sha1(os.path.abspath(src).encode("utf-8")).hexdigest()[:10] + ".glb")
-    sig = _file_sig(src)
+    sig = "%s|fbx2glb %d" % (_file_sig(src), fbx2glb.VERSION)     # a newer converter converts it again
     try:
         with open(b + ".src", encoding="utf-8") as f:
             if f.read() == sig and os.path.isfile(b):
@@ -1107,7 +1132,6 @@ def built_glb(name, src, issues):
     except OSError:
         pass
     try:
-        import fbx2glb
         notes = []
         data = fbx2glb.convert(src, notes)
         with open(b + ".part", "wb") as f:
@@ -1501,9 +1525,8 @@ def install_models(game_dir):
         copied = _sync_files(os.path.join(d, "anims"), set(asrc), asrc, anim_issues) or copied
         copied = _install_roster(d, room_models, room_roster) or copied
     else:
-        on = mods_enabled()                             # your mods folder switched off: the game's own models
-        swaps = model_swaps() if on else {}
-        anims = anim_swaps() if on else {}
+        swaps = model_swaps()
+        anims = anim_swaps()
         copied = _install_custom_models(game_dir, swaps)    # before models.json: the plugin reads the file when it sees it
         want = {n for kinds in anims.values() for n in kinds.values()}
         copied = _sync_files(os.path.join(d, "anims"), want, anim_sources(), anim_issues) or copied
@@ -1565,8 +1588,6 @@ def my_model_set():
     Sherlock and Moriarty (developer mode) are not shared."""
     import modelpack
     ms = modelpack.empty()
-    if not mods_enabled():                  # your mods folder is switched off: nothing to share
-        return ms
     slots = {k for k, _ in MODEL_SLOTS}
     msrc, asrc = custom_sources(), anim_sources()
 
@@ -2741,6 +2762,48 @@ def import_save(steam_id, path):
     stats.merge_into(user, data["profile"])
     st.save()
     return len(user.get("history") or []) - before
+
+
+def reset_profile(cfg, steam_id):
+    """The "Reset profile" button: wipes that account's profile on this PC (every match, the stats, tutorial progress
+    and settings; reset_profile in stats) and every trace of it on this PC: all the match logs, the server's text
+    logs and the profile backups in the data folder. The automatic backup is rewritten with the empty profile and the
+    community servers get the reset straight away; any other copy (friends' PCs, a server that can't be reached now)
+    drops the old profile the next time it syncs with this one (the reset date travels with the profile).
+    Returns {"synced": n servers, "failed": [server names]}."""
+    import stats
+    if not steam_id:
+        raise ValueError(t("err_no_steam"))
+    st = _store()
+    user = _local_user(st, steam_id)
+    stats.reset_profile(user)
+    st.save()
+    d = data_dir()
+    # Match logs: all of them (every match hosted on this PC; the Nightmare AI starts learning from zero)
+    shutil.rmtree(os.path.join(d, "match_logs"), ignore_errors=True)
+    # The server's text logs mention the player on almost every line; the profile backups hold the old profile
+    for name in os.listdir(d):
+        path = os.path.join(d, name)
+        if name in ("server.log", "ws_full.log") or (name.startswith("db.") and name != "db.json"):
+            try:
+                os.remove(path)
+            except OSError:              # still open (a server ran in this launcher): emptied instead
+                try:
+                    open(path, "w").close()
+                except OSError:
+                    logging.getLogger("crimesight").warning("No pude borrar %s", path)
+    try:
+        backup_now(cfg, steam_id)        # the automatic backup gets the empty profile (and its old copy is dropped)
+    except ValueError:
+        logging.getLogger("crimesight").warning("No pude reescribir la copia automatica tras reiniciar el perfil")
+    synced, failed = 0, []
+    for s in [s for s in server_list(cfg) if s.get("official")]:
+        try:
+            sync_profile(normalize_address(s.get("address", "")), steam_id, s.get("password", ""))
+            synced += 1
+        except (ValueError, OSError):
+            failed.append(s.get("name") or s.get("address"))
+    return {"synced": synced, "failed": failed}
 
 
 def backup_path(folder, steam_id):

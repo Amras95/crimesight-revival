@@ -27,22 +27,13 @@ Play CRIMESIGHT (Konami, 2022) again after its official servers shut down.
 ---
 
 > [!NOTE]
-> **Tested and working:** solo matches against the AI and matches between two people (host and friend),
-> including over Radmin VPN.
->
-> **Stamp and avatar mods:** tested solo, with and without hot reload. Downloading the host's mods when
-> joining their room is tested locally, not yet between two people.
->
-> **Scenario Creator:** tested solo. Sharing scenarios with the room hasn't been tested between two people
-> yet.
->
-> **3D models, new characters and Character Selection:** tested solo. Sharing them with the room hasn't
-> been tested between two people yet.
+> **Tested and working:** solo matches against the AI, and matches between people in every role (Watson and
+> Irene included), over Radmin VPN or on your own server on a VPS. Sharing stamp and avatar mods,
+> scenarios, 3D models, new characters and Character Selection with the room is tested between people too.
 >
 > **Linux / Steam Deck:** new build, still being tested.
 >
-> **Not tested with people yet:** matches with **Watson** or **Irene** (3 or 4 players) and own servers on
-> a VPS. They should work, but if you run into any problem, please report it in
+> If you run into any problem, please report it in
 > [Issues](https://github.com/Amras95/crimesight-revival/issues) and I'll fix it.
 
 - Community project, unofficial and non-profit. Not affiliated with Konami.
@@ -93,6 +84,18 @@ itself (UPnP); if your router doesn't allow it:
 - Use a free private network such as **Radmin VPN** (the simplest), **Tailscale** or **ZeroTier**, and give your friend
   the IP that network assigns you (for example `100.64.1.2:18080`).
 
+### If you drop out of a match
+
+If your game closes, crashes or loses its connection mid-match, your seat is kept for **15 minutes** (needs
+hot reload):
+
+- **Hosting or playing solo:** the session stays open and the launcher shows **Reopen game**. If other
+  people are playing, an AI plays your role meanwhile; solo, the match waits for you.
+- **In a friend's room:** join their session again.
+- Press **Play** in the game: a window asks whether to **rejoin** the match or abandon it. The match plays
+  back quickly up to where it is now, and you take your role back.
+- After 15 minutes, the AI keeps your role until the end (solo, the match ends) and it counts as a loss.
+
 ### Your progress
 
 Your matches, wins and points are saved **on your PC** (`%APPDATA%\CrimeSightRevival`), not in the game
@@ -106,6 +109,8 @@ With the launcher's **"Your progress"** button you can:
   you're missing, so nothing is ever duplicated.
 - Turn on **automatic backup** to a OneDrive, Google Drive or Dropbox folder: a copy is saved after every
   session and, on another PC, your progress comes back by itself when you choose the same folder.
+- **Reset profile…** deletes all your matches, wins and points and starts from zero. Servers and friends'
+  PCs drop your old profile the next time they sync with you, so it never comes back. It can't be undone.
 
 Steam Cloud isn't used, because each game's cloud storage is controlled by its publisher.
 
@@ -136,10 +141,10 @@ mods\
   (a cropped bust, a photo) go inside a circle so they fit every frame.
 - **The stamp's message** (what shows in the log: "Amras: Good night!") is the file name; a number at the
   start (`01_`) only sets the order. To use characters Windows doesn't allow in file names (`? : " *`), type
-  it in **Mods → Messages**. It's saved in `mod.json`.
+  it in **Mods → Stamps & avatars → Messages**. It's saved in `mod.json`.
 - **Counts as…:** for each stamp, choose which of the game's stamps it counts as, so the AI players can
   reply to it. If you leave it empty, they don't reply.
-- **Turn your mods on or off** from the Mods window.
+- **Turn your stamps or avatars on or off** with their switch in **Mods → Stamps & avatars**.
 - **In another player's room**, before joining you get a notice with their mods: **Download and join** or
   **Don't join**. They're downloaded as temporary mods (`<id>+temp`), your own mods are paused during the
   match, and when you leave the temporary ones are deleted and yours come back. If the room has no mods, you
@@ -164,7 +169,7 @@ custom cursor, 3D models, new characters, custom scenarios, controller support a
   on/off, it shows up in the game within seconds. If you're the host, your room gets it too; if you're in
   someone else's room, you get their changes.
 - Changes are never applied mid-match (they wait for the menu), so everyone keeps the same list.
-- **Mods → General → Remove BepInEx** (or "Restore original game") deletes everything and the game is back
+- **Mods → Settings → Remove BepInEx** (or "Restore original game") deletes everything and the game is back
   to normal. After removing it, the launcher doesn't reinstall it until you click **Turn on**.
 
 ## 3D models
@@ -176,6 +181,7 @@ Give the characters your own 3D models and animations, from **Mods → Models**.
   fitted to the character automatically, and the game's animations play on them.
 - **Your own animations:** replace any character's idle, walk or run with an `.fbx` or `.glb` animation
   (for example from Mixamo). It works on the game's models and on yours.
+- Transparent materials (glass, lenses…) stay see-through, in `.fbx` models too.
 - For a perfect fit, the launcher makes one skeleton per character from your copy of the game. The
   `README.txt` in the models folder explains how to use it in Blender.
 - **Shared with the room:** in your room everyone sees your models. If you join someone else's room with
@@ -200,8 +206,8 @@ A model can also be a **new character** (**Mods → Models → New characters**)
 
 ## Custom cursor
 
-**Mods → Custom cursor → Choose image…** turns any image into the game's mouse cursor; then pick its click
-point (tip or centre). Only you see it, and it needs hot reload.
+**Mods → Settings → Cursor → Choose image…** turns any image into the game's mouse cursor; then pick its
+click point (tip or centre). Only you see it, and it needs hot reload.
 
 ## Scenario Creator
 
@@ -223,13 +229,17 @@ new one. The original scenarios are never changed. Playing them needs hot reload
 ## What works
 
 - Sign-in, profile, tutorial, settings and level.
-- Rooms for 2 to 4 players mixing people and AI (tested with 2 people; with human Watson/Irene,
-  **not tested yet**). AI for all four roles (Sherlock, Moriarty, Watson and Irene), with five difficulty
-  levels, from Easy to Nightmare.
+- Rooms for 2 to 4 players mixing people and AI (tested with people in every role). AI for all four roles
+  (Sherlock, Moriarty, Watson and Irene), with five difficulty levels, from Easy to Nightmare.
+- **Quick Match:** with "No preference", one of the game's modes is picked at random and AIs fill the
+  free seats.
+- **Rejoining a match** you dropped out of (if others are playing, an AI covers your role meanwhile): see
+  [If you drop out of a match](#if-you-drop-out-of-a-match).
 - Full matches: items, wild dogs, gas leaks, the Assail, final turn, murder, arrest and final deduction,
   with the right cutscene for each side.
 - Wins, draws, losses and points. A win gives 200 against Easy AI, 400 on Normal, 800 on Hard, 1000 on
   Expert, 1200 on Nightmare and 1000 against other people; a draw or loss gives half; quitting gives 0.
+  Against the AI, what counts is the level of the AIs on the other side.
 - Action bonuses, each counted once per match:
   - **Sherlock's side:** naming the villain (+100, as Sherlock or Watson), tear gas on the villain (+100),
     repairing the fuse box (+50), finding a fuse box (+50, and +50 more if before Moriarty), finding food

@@ -52,6 +52,7 @@ namespace CrimeSightRevival.Mods
             RoleLock.Init(h);
             ResultNames.Init(h);
             Rejoin.Init(h);
+            ProfileText.Init(h);
             L.LogInfo("Mods en caliente activos. Carpeta: " + LiveMods.LiveDir);
         }
     }

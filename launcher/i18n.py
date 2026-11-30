@@ -23,7 +23,7 @@ def _add(lang, **kw):
 
 
 _add("en",
-     progress_btn='Your progress', progress_title='Your progress', progress_desc="Your matches, wins and points are saved on this PC. You can move them to another PC or keep a backup so you never lose them.", export_btn='Export to a file', import_btn='Import a file', backup_label='Automatic backup', backup_off='Off', backup_pick='Choose folder', backup_remove='Turn off', backup_hint="Tip: pick your OneDrive, Google Drive or Dropbox folder. A copy is saved after every session, and on another PC your progress is restored automatically when you pick the same folder.", close='Close', exported='Progress saved to {path}', imported='Done: {n} new matches added to your progress.', import_nothing="That file had no matches you didn't already have.", err_save_bad="That file isn't a CRIMESIGHT Revival progress file.", err_save_other='That file belongs to another Steam account.', err_save_write="Couldn't save the file ({err}).", backup_set='Automatic backup turned on.', backup_removed='Automatic backup turned off.', backup_restored="Progress restored from your backup: {n} new matches.", backup_saved='Progress backed up.', backup_failed="Couldn't make the backup ({err}).", err_backup_missing='Backup folder not found: {path}',
+     progress_btn='Your progress', progress_title='Your progress', progress_desc="Your matches, wins and points are saved on this PC. You can move them to another PC or keep a backup so you never lose them.", export_btn='Export to a file', import_btn='Import a file', backup_label='Automatic backup', backup_off='Off', backup_pick='Choose folder', backup_remove='Turn off', backup_hint="Tip: pick your OneDrive, Google Drive or Dropbox folder. A copy is saved after every session, and on another PC your progress is restored automatically when you pick the same folder.", close='Close', exported='Progress saved to {path}', imported='Done: {n} new matches added to your progress.', import_nothing="That file had no matches you didn't already have.", err_save_bad="That file isn't a CRIMESIGHT Revival progress file.", err_save_other='That file belongs to another Steam account.', err_save_write="Couldn't save the file ({err}).", backup_set='Automatic backup turned on.', backup_removed='Automatic backup turned off.', backup_restored="Progress restored from your backup: {n} new matches.", backup_saved='Progress backed up.', backup_failed="Couldn't make the backup ({err}).", err_backup_missing='Backup folder not found: {path}', reset_label='Reset profile', reset_btn='Reset profile…', reset_hint='Start from zero: deletes all your matches, stats and tutorial progress, here and everywhere your profile syncs.', reset_title='Reset your profile?', reset_text="This deletes everything: all your matches, wins, points, action points and tutorial progress, plus your match logs, server logs and profile backups on this PC. Servers and your friends' PCs drop your old profile the next time they sync with you. Progress files you exported yourself aren't deleted, but importing one won't bring anything back. This can't be undone.", reset_yes='Reset everything', reset_no='Cancel', reset_done='Profile reset: everything starts from zero.', reset_sync_failed="Couldn't reach {servers} right now: it gets the reset the next time you connect.", err_reset_busy='Close the game and end the session before resetting your profile.',
      updating='Updating the launcher to version {v}…', update_failed="Couldn't update ({err}). Using the current version for now.", kofi='Support me on Ko-fi',
      loading="Preparing the launcher…",
      tagline="Community server for people who already own the game · no Konami files included",
@@ -74,7 +74,7 @@ _add("en",
      ev_gas="A gas leak appears", ev_synced="Profile synced")
 
 _add("es",
-     progress_btn='Tu progreso', progress_title='Tu progreso', progress_desc='Tus partidas, victorias y puntos se guardan en este PC. Puedes llevártelos a otro PC o guardar una copia para no perderlos nunca.', export_btn='Exportar a un archivo', import_btn='Importar un archivo', backup_label='Copia automática', backup_off='Desactivada', backup_pick='Elegir carpeta', backup_remove='Desactivar', backup_hint='Consejo: elige tu carpeta de OneDrive, Google Drive o Dropbox. Se guarda una copia al terminar cada sesión, y en otro PC tu progreso vuelve solo al elegir la misma carpeta.', close='Cerrar', exported='Progreso guardado en {path}', imported='Hecho: {n} partidas nuevas añadidas a tu progreso.', import_nothing='Ese archivo no tenía partidas que no tuvieras ya.', err_save_bad='Ese archivo no es un progreso de CRIMESIGHT Revival.', err_save_other='Ese archivo es de otra cuenta de Steam.', err_save_write='No se pudo guardar el archivo ({err}).', backup_set='Copia automática activada.', backup_removed='Copia automática desactivada.', backup_restored='Progreso recuperado de tu copia: {n} partidas nuevas.', backup_saved='Copia del progreso guardada.', backup_failed='No se pudo hacer la copia ({err}).', err_backup_missing='No encuentro la carpeta de copia: {path}',
+     progress_btn='Tu progreso', progress_title='Tu progreso', progress_desc='Tus partidas, victorias y puntos se guardan en este PC. Puedes llevártelos a otro PC o guardar una copia para no perderlos nunca.', export_btn='Exportar a un archivo', import_btn='Importar un archivo', backup_label='Copia automática', backup_off='Desactivada', backup_pick='Elegir carpeta', backup_remove='Desactivar', backup_hint='Consejo: elige tu carpeta de OneDrive, Google Drive o Dropbox. Se guarda una copia al terminar cada sesión, y en otro PC tu progreso vuelve solo al elegir la misma carpeta.', close='Cerrar', exported='Progreso guardado en {path}', imported='Hecho: {n} partidas nuevas añadidas a tu progreso.', import_nothing='Ese archivo no tenía partidas que no tuvieras ya.', err_save_bad='Ese archivo no es un progreso de CRIMESIGHT Revival.', err_save_other='Ese archivo es de otra cuenta de Steam.', err_save_write='No se pudo guardar el archivo ({err}).', backup_set='Copia automática activada.', backup_removed='Copia automática desactivada.', backup_restored='Progreso recuperado de tu copia: {n} partidas nuevas.', backup_saved='Copia del progreso guardada.', backup_failed='No se pudo hacer la copia ({err}).', err_backup_missing='No encuentro la carpeta de copia: {path}', reset_label='Reiniciar perfil', reset_btn='Reiniciar perfil…', reset_hint='Empieza de cero: borra todas tus partidas, estadísticas y el progreso del tutorial, aquí y en todos los sitios donde se sincroniza tu perfil.', reset_title='¿Reiniciar tu perfil?', reset_text='Esto lo borra todo: todas tus partidas, victorias, puntos, puntos de acción y el progreso del tutorial, además de tus registros de partidas, los registros del servidor y las copias del perfil en este PC. Los servidores y los PC de tus amigos descartan tu perfil antiguo la próxima vez que se sincronizan contigo. Los archivos de progreso que exportaste tú no se borran, pero importarlos no recupera nada. No se puede deshacer.', reset_yes='Reiniciar todo', reset_no='Cancelar', reset_done='Perfil reiniciado: todo empieza de cero.', reset_sync_failed='No se pudo conectar ahora con {servers}: recibirá el reinicio la próxima vez que te conectes.', err_reset_busy='Cierra el juego y termina la sesión antes de reiniciar tu perfil.',
      updating='Actualizando el lanzador a la versión {v}…', update_failed='No se pudo actualizar ({err}); sigo con la versión actual.', kofi='Apóyame en Ko-fi',
      loading="Preparando el lanzador…",
      tagline="Servidor comunitario para quien ya tiene el juego · sin archivos de Konami",
@@ -125,7 +125,7 @@ _add("es",
      ev_gas="Aparece un escape de gas", ev_synced="Perfil sincronizado")
 
 _add("fr",
-     progress_btn='Ta progression', progress_title='Ta progression', progress_desc='Tes parties, victoires et points sont enregistrés sur ce PC. Tu peux les emporter sur un autre PC ou garder une copie pour ne jamais les perdre.', export_btn='Exporter dans un fichier', import_btn='Importer un fichier', backup_label='Sauvegarde automatique', backup_off='Désactivée', backup_pick='Choisir un dossier', backup_remove='Désactiver', backup_hint='Astuce : choisis ton dossier OneDrive, Google Drive ou Dropbox. Une copie est faite après chaque session, et sur un autre PC ta progression revient toute seule en choisissant le même dossier.', close='Fermer', exported='Progression enregistrée dans {path}', imported='Terminé : {n} nouvelles parties ajoutées à ta progression.', import_nothing="Ce fichier ne contenait aucune partie que tu n'avais pas déjà.", err_save_bad="Ce fichier n'est pas une progression CRIMESIGHT Revival.", err_save_other='Ce fichier appartient à un autre compte Steam.', err_save_write="Impossible d'enregistrer le fichier ({err}).", backup_set='Sauvegarde automatique activée.', backup_removed='Sauvegarde automatique désactivée.', backup_restored='Progression récupérée depuis ta sauvegarde : {n} nouvelles parties.', backup_saved='Progression sauvegardée.', backup_failed='Impossible de faire la sauvegarde ({err}).', err_backup_missing='Dossier de sauvegarde introuvable : {path}',
+     progress_btn='Ta progression', progress_title='Ta progression', progress_desc='Tes parties, victoires et points sont enregistrés sur ce PC. Tu peux les emporter sur un autre PC ou garder une copie pour ne jamais les perdre.', export_btn='Exporter dans un fichier', import_btn='Importer un fichier', backup_label='Sauvegarde automatique', backup_off='Désactivée', backup_pick='Choisir un dossier', backup_remove='Désactiver', backup_hint='Astuce : choisis ton dossier OneDrive, Google Drive ou Dropbox. Une copie est faite après chaque session, et sur un autre PC ta progression revient toute seule en choisissant le même dossier.', close='Fermer', exported='Progression enregistrée dans {path}', imported='Terminé : {n} nouvelles parties ajoutées à ta progression.', import_nothing="Ce fichier ne contenait aucune partie que tu n'avais pas déjà.", err_save_bad="Ce fichier n'est pas une progression CRIMESIGHT Revival.", err_save_other='Ce fichier appartient à un autre compte Steam.', err_save_write="Impossible d'enregistrer le fichier ({err}).", backup_set='Sauvegarde automatique activée.', backup_removed='Sauvegarde automatique désactivée.', backup_restored='Progression récupérée depuis ta sauvegarde : {n} nouvelles parties.', backup_saved='Progression sauvegardée.', backup_failed='Impossible de faire la sauvegarde ({err}).', err_backup_missing='Dossier de sauvegarde introuvable : {path}', reset_label='Réinitialiser le profil', reset_btn='Réinitialiser le profil…', reset_hint='Repartir de zéro : supprime toutes tes parties, statistiques et ta progression du tutoriel, ici et partout où ton profil se synchronise.', reset_title='Réinitialiser ton profil ?', reset_text="Tout sera supprimé : toutes tes parties, victoires, points, points d'action et ta progression du tutoriel, ainsi que tes journaux de parties, les journaux du serveur et les copies du profil sur ce PC. Les serveurs et les PC de tes amis abandonnent ton ancien profil la prochaine fois qu'ils se synchronisent avec toi. Les fichiers de progression que tu as exportés toi-même ne sont pas supprimés, mais les importer ne ramène rien. C'est irréversible.", reset_yes='Tout réinitialiser', reset_no='Annuler', reset_done='Profil réinitialisé : tout repart de zéro.', reset_sync_failed='Impossible de joindre {servers} pour le moment : il recevra la réinitialisation à ta prochaine connexion.', err_reset_busy='Ferme le jeu et termine la session avant de réinitialiser ton profil.',
      updating='Mise à jour du lanceur vers la version {v}…', update_failed='Mise à jour impossible ({err}) ; la version actuelle est conservée.', kofi='Soutenez-moi sur Ko-fi',
      loading="Préparation du lanceur…",
      tagline="Serveur communautaire pour ceux qui possèdent déjà le jeu · aucun fichier de Konami",
@@ -176,7 +176,7 @@ _add("fr",
      ev_gas="Une fuite de gaz apparaît", ev_synced="Profil synchronisé")
 
 _add("it",
-     progress_btn='I tuoi progressi', progress_title='I tuoi progressi', progress_desc='Le tue partite, vittorie e punti sono salvati su questo PC. Puoi portarli su un altro PC o tenerne una copia per non perderli mai.', export_btn='Esporta in un file', import_btn='Importa un file', backup_label='Backup automatico', backup_off='Disattivato', backup_pick='Scegli cartella', backup_remove='Disattiva', backup_hint='Consiglio: scegli la tua cartella di OneDrive, Google Drive o Dropbox. Viene salvata una copia alla fine di ogni sessione e, su un altro PC, i progressi tornano da soli scegliendo la stessa cartella.', close='Chiudi', exported='Progressi salvati in {path}', imported='Fatto: {n} nuove partite aggiunte ai tuoi progressi.', import_nothing='Quel file non conteneva partite che non avessi già.', err_save_bad='Quel file non è un salvataggio di CRIMESIGHT Revival.', err_save_other='Quel file appartiene a un altro account Steam.', err_save_write='Impossibile salvare il file ({err}).', backup_set='Backup automatico attivato.', backup_removed='Backup automatico disattivato.', backup_restored='Progressi recuperati dal backup: {n} nuove partite.', backup_saved='Backup dei progressi salvato.', backup_failed='Impossibile fare il backup ({err}).', err_backup_missing='Cartella di backup non trovata: {path}',
+     progress_btn='I tuoi progressi', progress_title='I tuoi progressi', progress_desc='Le tue partite, vittorie e punti sono salvati su questo PC. Puoi portarli su un altro PC o tenerne una copia per non perderli mai.', export_btn='Esporta in un file', import_btn='Importa un file', backup_label='Backup automatico', backup_off='Disattivato', backup_pick='Scegli cartella', backup_remove='Disattiva', backup_hint='Consiglio: scegli la tua cartella di OneDrive, Google Drive o Dropbox. Viene salvata una copia alla fine di ogni sessione e, su un altro PC, i progressi tornano da soli scegliendo la stessa cartella.', close='Chiudi', exported='Progressi salvati in {path}', imported='Fatto: {n} nuove partite aggiunte ai tuoi progressi.', import_nothing='Quel file non conteneva partite che non avessi già.', err_save_bad='Quel file non è un salvataggio di CRIMESIGHT Revival.', err_save_other='Quel file appartiene a un altro account Steam.', err_save_write='Impossibile salvare il file ({err}).', backup_set='Backup automatico attivato.', backup_removed='Backup automatico disattivato.', backup_restored='Progressi recuperati dal backup: {n} nuove partite.', backup_saved='Backup dei progressi salvato.', backup_failed='Impossibile fare il backup ({err}).', err_backup_missing='Cartella di backup non trovata: {path}', reset_label='Reimposta profilo', reset_btn='Reimposta profilo…', reset_hint='Ricomincia da zero: elimina tutte le tue partite, statistiche e i progressi del tutorial, qui e ovunque il tuo profilo si sincronizza.', reset_title='Reimpostare il tuo profilo?', reset_text='Verrà eliminato tutto: tutte le tue partite, vittorie, punti, punti azione e i progressi del tutorial, oltre ai registri delle partite, ai registri del server e alle copie del profilo su questo PC. I server e i PC dei tuoi amici scartano il tuo vecchio profilo la prossima volta che si sincronizzano con te. I file dei progressi che hai esportato tu non vengono eliminati, ma importarli non riporta indietro nulla. Non si può annullare.', reset_yes='Reimposta tutto', reset_no='Annulla', reset_done='Profilo reimpostato: tutto riparte da zero.', reset_sync_failed='Impossibile raggiungere {servers} ora: riceverà la reimpostazione la prossima volta che ti colleghi.', err_reset_busy='Chiudi il gioco e termina la sessione prima di reimpostare il profilo.',
      updating='Aggiornamento del launcher alla versione {v}…', update_failed='Impossibile aggiornare ({err}); continuo con la versione attuale.', kofi='Sostienimi su Ko-fi',
      loading="Preparazione del launcher…",
      tagline="Server della community per chi possiede già il gioco · nessun file di Konami",
@@ -227,7 +227,7 @@ _add("it",
      ev_gas="Appare una fuga di gas", ev_synced="Profilo sincronizzato")
 
 _add("de",
-     progress_btn='Dein Fortschritt', progress_title='Dein Fortschritt', progress_desc='Deine Partien, Siege und Punkte werden auf diesem PC gespeichert. Du kannst sie auf einen anderen PC mitnehmen oder eine Kopie behalten, damit nichts verloren geht.', export_btn='In Datei exportieren', import_btn='Datei importieren', backup_label='Automatische Sicherung', backup_off='Aus', backup_pick='Ordner wählen', backup_remove='Ausschalten', backup_hint='Tipp: Wähle deinen OneDrive-, Google-Drive- oder Dropbox-Ordner. Nach jeder Sitzung wird eine Kopie gespeichert, und auf einem anderen PC kommt dein Fortschritt von selbst zurück, wenn du denselben Ordner wählst.', close='Schließen', exported='Fortschritt gespeichert unter {path}', imported='Fertig: {n} neue Partien zu deinem Fortschritt hinzugefügt.', import_nothing='Diese Datei enthielt keine Partien, die du nicht schon hattest.', err_save_bad='Diese Datei ist kein CRIMESIGHT-Revival-Fortschritt.', err_save_other='Diese Datei gehört zu einem anderen Steam-Konto.', err_save_write='Datei konnte nicht gespeichert werden ({err}).', backup_set='Automatische Sicherung eingeschaltet.', backup_removed='Automatische Sicherung ausgeschaltet.', backup_restored='Fortschritt aus deiner Sicherung wiederhergestellt: {n} neue Partien.', backup_saved='Fortschritt gesichert.', backup_failed='Sicherung fehlgeschlagen ({err}).', err_backup_missing='Sicherungsordner nicht gefunden: {path}',
+     progress_btn='Dein Fortschritt', progress_title='Dein Fortschritt', progress_desc='Deine Partien, Siege und Punkte werden auf diesem PC gespeichert. Du kannst sie auf einen anderen PC mitnehmen oder eine Kopie behalten, damit nichts verloren geht.', export_btn='In Datei exportieren', import_btn='Datei importieren', backup_label='Automatische Sicherung', backup_off='Aus', backup_pick='Ordner wählen', backup_remove='Ausschalten', backup_hint='Tipp: Wähle deinen OneDrive-, Google-Drive- oder Dropbox-Ordner. Nach jeder Sitzung wird eine Kopie gespeichert, und auf einem anderen PC kommt dein Fortschritt von selbst zurück, wenn du denselben Ordner wählst.', close='Schließen', exported='Fortschritt gespeichert unter {path}', imported='Fertig: {n} neue Partien zu deinem Fortschritt hinzugefügt.', import_nothing='Diese Datei enthielt keine Partien, die du nicht schon hattest.', err_save_bad='Diese Datei ist kein CRIMESIGHT-Revival-Fortschritt.', err_save_other='Diese Datei gehört zu einem anderen Steam-Konto.', err_save_write='Datei konnte nicht gespeichert werden ({err}).', backup_set='Automatische Sicherung eingeschaltet.', backup_removed='Automatische Sicherung ausgeschaltet.', backup_restored='Fortschritt aus deiner Sicherung wiederhergestellt: {n} neue Partien.', backup_saved='Fortschritt gesichert.', backup_failed='Sicherung fehlgeschlagen ({err}).', err_backup_missing='Sicherungsordner nicht gefunden: {path}', reset_label='Profil zurücksetzen', reset_btn='Profil zurücksetzen…', reset_hint='Von vorn beginnen: löscht alle deine Partien, Statistiken und deinen Tutorial-Fortschritt, hier und überall, wo dein Profil synchronisiert wird.', reset_title='Dein Profil zurücksetzen?', reset_text='Damit wird alles gelöscht: alle deine Partien, Siege, Punkte, Aktionspunkte und dein Tutorial-Fortschritt, dazu deine Partieprotokolle, die Serverprotokolle und die Profilsicherungen auf diesem PC. Server und die PCs deiner Freunde verwerfen dein altes Profil, sobald sie sich das nächste Mal mit dir synchronisieren. Fortschrittsdateien, die du selbst exportiert hast, werden nicht gelöscht, aber ein Import bringt nichts zurück. Das kann nicht rückgängig gemacht werden.', reset_yes='Alles zurücksetzen', reset_no='Abbrechen', reset_done='Profil zurückgesetzt: alles beginnt bei null.', reset_sync_failed='{servers} ist gerade nicht erreichbar: das Zurücksetzen kommt dort an, wenn du dich das nächste Mal verbindest.', err_reset_busy='Schließe das Spiel und beende die Sitzung, bevor du dein Profil zurücksetzt.',
      updating='Launcher wird auf Version {v} aktualisiert…', update_failed='Aktualisierung fehlgeschlagen ({err}); die aktuelle Version wird weiter verwendet.', kofi='Unterstütze mich auf Ko-fi',
      loading="Launcher wird vorbereitet…",
      tagline="Community-Server für alle, die das Spiel bereits besitzen · ohne Dateien von Konami",
@@ -278,7 +278,7 @@ _add("de",
      ev_gas="Ein Gasleck tritt auf", ev_synced="Profil synchronisiert")
 
 _add("pt",
-     progress_btn='Seu progresso', progress_title='Seu progresso', progress_desc='Suas partidas, vitórias e pontos ficam salvos neste PC. Você pode levá-los para outro PC ou guardar uma cópia para nunca perdê-los.', export_btn='Exportar para um arquivo', import_btn='Importar um arquivo', backup_label='Cópia automática', backup_off='Desativada', backup_pick='Escolher pasta', backup_remove='Desativar', backup_hint='Dica: escolha sua pasta do OneDrive, Google Drive ou Dropbox. Uma cópia é salva ao fim de cada sessão e, em outro PC, seu progresso volta sozinho ao escolher a mesma pasta.', close='Fechar', exported='Progresso salvo em {path}', imported='Pronto: {n} partidas novas adicionadas ao seu progresso.', import_nothing='Esse arquivo não tinha partidas que você já não tivesse.', err_save_bad='Esse arquivo não é um progresso do CRIMESIGHT Revival.', err_save_other='Esse arquivo é de outra conta Steam.', err_save_write='Não foi possível salvar o arquivo ({err}).', backup_set='Cópia automática ativada.', backup_removed='Cópia automática desativada.', backup_restored='Progresso recuperado da sua cópia: {n} partidas novas.', backup_saved='Cópia do progresso salva.', backup_failed='Não foi possível fazer a cópia ({err}).', err_backup_missing='Pasta de cópia não encontrada: {path}',
+     progress_btn='Seu progresso', progress_title='Seu progresso', progress_desc='Suas partidas, vitórias e pontos ficam salvos neste PC. Você pode levá-los para outro PC ou guardar uma cópia para nunca perdê-los.', export_btn='Exportar para um arquivo', import_btn='Importar um arquivo', backup_label='Cópia automática', backup_off='Desativada', backup_pick='Escolher pasta', backup_remove='Desativar', backup_hint='Dica: escolha sua pasta do OneDrive, Google Drive ou Dropbox. Uma cópia é salva ao fim de cada sessão e, em outro PC, seu progresso volta sozinho ao escolher a mesma pasta.', close='Fechar', exported='Progresso salvo em {path}', imported='Pronto: {n} partidas novas adicionadas ao seu progresso.', import_nothing='Esse arquivo não tinha partidas que você já não tivesse.', err_save_bad='Esse arquivo não é um progresso do CRIMESIGHT Revival.', err_save_other='Esse arquivo é de outra conta Steam.', err_save_write='Não foi possível salvar o arquivo ({err}).', backup_set='Cópia automática ativada.', backup_removed='Cópia automática desativada.', backup_restored='Progresso recuperado da sua cópia: {n} partidas novas.', backup_saved='Cópia do progresso salva.', backup_failed='Não foi possível fazer a cópia ({err}).', err_backup_missing='Pasta de cópia não encontrada: {path}', reset_label='Redefinir perfil', reset_btn='Redefinir perfil…', reset_hint='Recomece do zero: apaga todas as suas partidas, estatísticas e o progresso do tutorial, aqui e em todo lugar onde seu perfil é sincronizado.', reset_title='Redefinir seu perfil?', reset_text='Isso apaga tudo: todas as suas partidas, vitórias, pontos, pontos de ação e o progresso do tutorial, além dos registros de partidas, dos registros do servidor e das cópias do perfil neste PC. Os servidores e os PCs dos seus amigos descartam seu perfil antigo na próxima vez que sincronizarem com você. Os arquivos de progresso que você mesmo exportou não são apagados, mas importá-los não traz nada de volta. Isso não pode ser desfeito.', reset_yes='Redefinir tudo', reset_no='Cancelar', reset_done='Perfil redefinido: tudo recomeça do zero.', reset_sync_failed='Não foi possível alcançar {servers} agora: ele receberá a redefinição na próxima vez que você se conectar.', err_reset_busy='Feche o jogo e encerre a sessão antes de redefinir seu perfil.',
      updating='Atualizando o inicializador para a versão {v}…', update_failed='Não foi possível atualizar ({err}); continuo com a versão atual.', kofi='Me apoie no Ko-fi',
      loading="Preparando o inicializador…",
      tagline="Servidor da comunidade para quem já tem o jogo · sem arquivos da Konami",
@@ -329,7 +329,7 @@ _add("pt",
      ev_gas="Surge um vazamento de gás", ev_synced="Perfil sincronizado")
 
 _add("ru",
-     progress_btn='Ваш прогресс', progress_title='Ваш прогресс', progress_desc='Ваши матчи, победы и очки хранятся на этом ПК. Их можно перенести на другой ПК или сохранить копию, чтобы ничего не потерять.', export_btn='Экспорт в файл', import_btn='Импорт файла', backup_label='Автоматическая копия', backup_off='Выключена', backup_pick='Выбрать папку', backup_remove='Выключить', backup_hint='Совет: выберите папку OneDrive, Google Drive или Dropbox. Копия сохраняется после каждой сессии, а на другом ПК прогресс вернётся сам, если выбрать ту же папку.', close='Закрыть', exported='Прогресс сохранён в {path}', imported='Готово: добавлено новых матчей: {n}.', import_nothing='В этом файле нет матчей, которых у вас ещё нет.', err_save_bad='Это не файл прогресса CRIMESIGHT Revival.', err_save_other='Этот файл принадлежит другому аккаунту Steam.', err_save_write='Не удалось сохранить файл ({err}).', backup_set='Автоматическая копия включена.', backup_removed='Автоматическая копия выключена.', backup_restored='Прогресс восстановлен из копии: новых матчей: {n}.', backup_saved='Копия прогресса сохранена.', backup_failed='Не удалось сделать копию ({err}).', err_backup_missing='Папка для копии не найдена: {path}',
+     progress_btn='Ваш прогресс', progress_title='Ваш прогресс', progress_desc='Ваши матчи, победы и очки хранятся на этом ПК. Их можно перенести на другой ПК или сохранить копию, чтобы ничего не потерять.', export_btn='Экспорт в файл', import_btn='Импорт файла', backup_label='Автоматическая копия', backup_off='Выключена', backup_pick='Выбрать папку', backup_remove='Выключить', backup_hint='Совет: выберите папку OneDrive, Google Drive или Dropbox. Копия сохраняется после каждой сессии, а на другом ПК прогресс вернётся сам, если выбрать ту же папку.', close='Закрыть', exported='Прогресс сохранён в {path}', imported='Готово: добавлено новых матчей: {n}.', import_nothing='В этом файле нет матчей, которых у вас ещё нет.', err_save_bad='Это не файл прогресса CRIMESIGHT Revival.', err_save_other='Этот файл принадлежит другому аккаунту Steam.', err_save_write='Не удалось сохранить файл ({err}).', backup_set='Автоматическая копия включена.', backup_removed='Автоматическая копия выключена.', backup_restored='Прогресс восстановлен из копии: новых матчей: {n}.', backup_saved='Копия прогресса сохранена.', backup_failed='Не удалось сделать копию ({err}).', err_backup_missing='Папка для копии не найдена: {path}', reset_label='Сбросить профиль', reset_btn='Сбросить профиль…', reset_hint='Начать с нуля: удаляет все ваши матчи, статистику и прогресс обучения — здесь и везде, где синхронизируется ваш профиль.', reset_title='Сбросить ваш профиль?', reset_text='Будет удалено всё: все ваши матчи, победы, очки, очки действий и прогресс обучения, а также журналы матчей, журналы сервера и резервные копии профиля на этом ПК. Серверы и ПК ваших друзей удалят ваш старый профиль при следующей синхронизации с вами. Файлы прогресса, которые вы экспортировали сами, не удаляются, но их импорт ничего не вернёт. Это нельзя отменить.', reset_yes='Сбросить всё', reset_no='Отмена', reset_done='Профиль сброшен: всё начинается с нуля.', reset_sync_failed='Сейчас не удалось связаться с {servers}: сброс дойдёт туда при следующем подключении.', err_reset_busy='Закройте игру и завершите сеанс перед сбросом профиля.',
      updating='Обновление лаунчера до версии {v}…', update_failed='Не удалось обновить ({err}); используется текущая версия.', kofi='Поддержать меня на Ko-fi',
      loading="Подготовка лаунчера…",
      tagline="Сервер сообщества для тех, у кого уже есть игра · без файлов Konami",
@@ -380,7 +380,7 @@ _add("ru",
      ev_gas="Появляется утечка газа", ev_synced="Профиль синхронизирован")
 
 _add("ja",
-     progress_btn='進行状況', progress_title='進行状況', progress_desc='試合・勝利・ポイントはこのPCに保存されています。別のPCに移したり、失わないようにコピーを残したりできます。', export_btn='ファイルに書き出す', import_btn='ファイルを読み込む', backup_label='自動バックアップ', backup_off='オフ', backup_pick='フォルダを選ぶ', backup_remove='オフにする', backup_hint='ヒント：OneDrive、Google ドライブ、Dropbox のフォルダを選んでください。セッション終了ごとにコピーが保存され、別のPCでも同じフォルダを選べば進行状況が自動で戻ります。', close='閉じる', exported='進行状況を保存しました：{path}', imported='完了：新しい試合を {n} 件追加しました。', import_nothing='このファイルには新しい試合がありませんでした。', err_save_bad='CRIMESIGHT Revival の進行状況ファイルではありません。', err_save_other='このファイルは別の Steam アカウントのものです。', err_save_write='ファイルを保存できませんでした（{err}）。', backup_set='自動バックアップをオンにしました。', backup_removed='自動バックアップをオフにしました。', backup_restored='バックアップから進行状況を復元しました：新しい試合 {n} 件。', backup_saved='進行状況をバックアップしました。', backup_failed='バックアップできませんでした（{err}）。', err_backup_missing='バックアップ先のフォルダが見つかりません：{path}',
+     progress_btn='進行状況', progress_title='進行状況', progress_desc='試合・勝利・ポイントはこのPCに保存されています。別のPCに移したり、失わないようにコピーを残したりできます。', export_btn='ファイルに書き出す', import_btn='ファイルを読み込む', backup_label='自動バックアップ', backup_off='オフ', backup_pick='フォルダを選ぶ', backup_remove='オフにする', backup_hint='ヒント：OneDrive、Google ドライブ、Dropbox のフォルダを選んでください。セッション終了ごとにコピーが保存され、別のPCでも同じフォルダを選べば進行状況が自動で戻ります。', close='閉じる', exported='進行状況を保存しました：{path}', imported='完了：新しい試合を {n} 件追加しました。', import_nothing='このファイルには新しい試合がありませんでした。', err_save_bad='CRIMESIGHT Revival の進行状況ファイルではありません。', err_save_other='このファイルは別の Steam アカウントのものです。', err_save_write='ファイルを保存できませんでした（{err}）。', backup_set='自動バックアップをオンにしました。', backup_removed='自動バックアップをオフにしました。', backup_restored='バックアップから進行状況を復元しました：新しい試合 {n} 件。', backup_saved='進行状況をバックアップしました。', backup_failed='バックアップできませんでした（{err}）。', err_backup_missing='バックアップ先のフォルダが見つかりません：{path}', reset_label='プロフィールをリセット', reset_btn='プロフィールをリセット…', reset_hint='ゼロからやり直す：すべての対戦、戦績、チュートリアルの進行を、このPCとプロフィールが同期されるすべての場所から削除します。', reset_title='プロフィールをリセットしますか？', reset_text='すべて削除されます：すべての対戦、勝利、ポイント、アクションポイント、チュートリアルの進行に加え、このPC上の対戦ログ、サーバーログ、プロフィールのバックアップも削除されます。サーバーやフレンドのPCは、次にあなたと同期したときに古いプロフィールを破棄します。自分でエクスポートした進行ファイルは削除されませんが、インポートしても何も戻りません。この操作は元に戻せません。', reset_yes='すべてリセット', reset_no='キャンセル', reset_done='プロフィールをリセットしました：すべてゼロからです。', reset_sync_failed='{servers} に今は接続できません：次に接続したときにリセットが反映されます。', err_reset_busy='プロフィールをリセットする前に、ゲームを閉じてセッションを終了してください。',
      updating='ランチャーをバージョン {v} に更新しています…', update_failed='更新できませんでした（{err}）。現在のバージョンを使います。', kofi='Ko-fiで応援する',
      loading="ランチャーを準備しています…",
      tagline="ゲームを持っている人のためのコミュニティサーバー · KONAMIのファイルは含みません",
@@ -430,7 +430,7 @@ _add("ja",
      ev_gas="ガス漏れが発生しました", ev_synced="プロフィールを同期しました")
 
 _add("ko",
-     progress_btn='내 진행 상황', progress_title='내 진행 상황', progress_desc='경기, 승리, 포인트는 이 PC에 저장됩니다. 다른 PC로 옮기거나 잃어버리지 않도록 사본을 보관할 수 있습니다.', export_btn='파일로 내보내기', import_btn='파일 가져오기', backup_label='자동 백업', backup_off='꺼짐', backup_pick='폴더 선택', backup_remove='끄기', backup_hint='팁: OneDrive, Google Drive 또는 Dropbox 폴더를 선택하세요. 세션이 끝날 때마다 사본이 저장되고, 다른 PC에서 같은 폴더를 선택하면 진행 상황이 자동으로 돌아옵니다.', close='닫기', exported='진행 상황을 저장했습니다: {path}', imported='완료: 새 경기 {n}개를 추가했습니다.', import_nothing='이 파일에는 새로운 경기가 없습니다.', err_save_bad='CRIMESIGHT Revival 진행 상황 파일이 아닙니다.', err_save_other='이 파일은 다른 Steam 계정의 것입니다.', err_save_write='파일을 저장할 수 없습니다 ({err}).', backup_set='자동 백업을 켰습니다.', backup_removed='자동 백업을 껐습니다.', backup_restored='백업에서 진행 상황을 복구했습니다: 새 경기 {n}개.', backup_saved='진행 상황을 백업했습니다.', backup_failed='백업할 수 없습니다 ({err}).', err_backup_missing='백업 폴더를 찾을 수 없습니다: {path}',
+     progress_btn='내 진행 상황', progress_title='내 진행 상황', progress_desc='경기, 승리, 포인트는 이 PC에 저장됩니다. 다른 PC로 옮기거나 잃어버리지 않도록 사본을 보관할 수 있습니다.', export_btn='파일로 내보내기', import_btn='파일 가져오기', backup_label='자동 백업', backup_off='꺼짐', backup_pick='폴더 선택', backup_remove='끄기', backup_hint='팁: OneDrive, Google Drive 또는 Dropbox 폴더를 선택하세요. 세션이 끝날 때마다 사본이 저장되고, 다른 PC에서 같은 폴더를 선택하면 진행 상황이 자동으로 돌아옵니다.', close='닫기', exported='진행 상황을 저장했습니다: {path}', imported='완료: 새 경기 {n}개를 추가했습니다.', import_nothing='이 파일에는 새로운 경기가 없습니다.', err_save_bad='CRIMESIGHT Revival 진행 상황 파일이 아닙니다.', err_save_other='이 파일은 다른 Steam 계정의 것입니다.', err_save_write='파일을 저장할 수 없습니다 ({err}).', backup_set='자동 백업을 켰습니다.', backup_removed='자동 백업을 껐습니다.', backup_restored='백업에서 진행 상황을 복구했습니다: 새 경기 {n}개.', backup_saved='진행 상황을 백업했습니다.', backup_failed='백업할 수 없습니다 ({err}).', err_backup_missing='백업 폴더를 찾을 수 없습니다: {path}', reset_label='프로필 초기화', reset_btn='프로필 초기화…', reset_hint='처음부터 다시: 모든 대전, 전적, 튜토리얼 진행을 이 PC와 프로필이 동기화되는 모든 곳에서 삭제합니다.', reset_title='프로필을 초기화할까요?', reset_text='모든 것이 삭제됩니다: 모든 대전, 승리, 포인트, 액션 포인트, 튜토리얼 진행과 함께 이 PC의 대전 기록, 서버 로그, 프로필 백업도 삭제됩니다. 서버와 친구의 PC는 다음에 당신과 동기화할 때 이전 프로필을 버립니다. 직접 내보낸 진행 파일은 삭제되지 않지만, 가져와도 아무것도 복원되지 않습니다. 되돌릴 수 없습니다.', reset_yes='모두 초기화', reset_no='취소', reset_done='프로필이 초기화되었습니다: 모든 것이 처음부터 시작됩니다.', reset_sync_failed='지금은 {servers}에 연결할 수 없습니다: 다음에 접속할 때 초기화가 반영됩니다.', err_reset_busy='프로필을 초기화하기 전에 게임을 닫고 세션을 종료하세요.',
      updating='런처를 {v} 버전으로 업데이트하는 중…', update_failed='업데이트하지 못했습니다({err}). 현재 버전을 계속 사용합니다.', kofi='Ko-fi에서 후원하기',
      loading="런처를 준비하는 중…",
      tagline="게임을 이미 가진 사람을 위한 커뮤니티 서버 · Konami 파일 미포함",
@@ -480,7 +480,7 @@ _add("ko",
      ev_gas="가스 누출이 발생했습니다", ev_synced="프로필을 동기화했습니다")
 
 _add("zh-CN",
-     progress_btn='我的进度', progress_title='我的进度', progress_desc='你的对局、胜场和积分保存在这台电脑上。你可以把它们带到另一台电脑，或保留一份副本以免丢失。', export_btn='导出到文件', import_btn='导入文件', backup_label='自动备份', backup_off='已关闭', backup_pick='选择文件夹', backup_remove='关闭', backup_hint='提示：选择你的 OneDrive、Google 云端硬盘或 Dropbox 文件夹。每次会话结束都会保存一份副本，在另一台电脑上选择同一个文件夹，进度会自动恢复。', close='关闭', exported='进度已保存到 {path}', imported='完成：已添加 {n} 场新对局。', import_nothing='该文件中没有你尚未拥有的对局。', err_save_bad='该文件不是 CRIMESIGHT Revival 进度文件。', err_save_other='该文件属于另一个 Steam 账号。', err_save_write='无法保存文件（{err}）。', backup_set='已开启自动备份。', backup_removed='已关闭自动备份。', backup_restored='已从备份恢复进度：{n} 场新对局。', backup_saved='进度已备份。', backup_failed='无法备份（{err}）。', err_backup_missing='找不到备份文件夹：{path}',
+     progress_btn='我的进度', progress_title='我的进度', progress_desc='你的对局、胜场和积分保存在这台电脑上。你可以把它们带到另一台电脑，或保留一份副本以免丢失。', export_btn='导出到文件', import_btn='导入文件', backup_label='自动备份', backup_off='已关闭', backup_pick='选择文件夹', backup_remove='关闭', backup_hint='提示：选择你的 OneDrive、Google 云端硬盘或 Dropbox 文件夹。每次会话结束都会保存一份副本，在另一台电脑上选择同一个文件夹，进度会自动恢复。', close='关闭', exported='进度已保存到 {path}', imported='完成：已添加 {n} 场新对局。', import_nothing='该文件中没有你尚未拥有的对局。', err_save_bad='该文件不是 CRIMESIGHT Revival 进度文件。', err_save_other='该文件属于另一个 Steam 账号。', err_save_write='无法保存文件（{err}）。', backup_set='已开启自动备份。', backup_removed='已关闭自动备份。', backup_restored='已从备份恢复进度：{n} 场新对局。', backup_saved='进度已备份。', backup_failed='无法备份（{err}）。', err_backup_missing='找不到备份文件夹：{path}', reset_label='重置档案', reset_btn='重置档案…', reset_hint='从零开始：删除你的所有对局、战绩和教程进度，包括本机以及档案同步到的所有地方。', reset_title='要重置你的档案吗？', reset_text='这将删除一切：你的所有对局、胜场、积分、行动积分和教程进度，以及本机上的对局日志、服务器日志和档案备份。服务器和好友的电脑会在下次与你同步时丢弃你的旧档案。你自己导出的进度文件不会被删除，但导入它们也不会恢复任何内容。此操作无法撤销。', reset_yes='全部重置', reset_no='取消', reset_done='档案已重置：一切从零开始。', reset_sync_failed='暂时无法连接 {servers}：下次连接时会收到重置。', err_reset_busy='重置档案前，请先关闭游戏并结束会话。',
      updating='正在将启动器更新到 {v} 版…', update_failed='无法更新（{err}），继续使用当前版本。', kofi='在 Ko-fi 上支持我',
      loading="正在准备启动器…",
      tagline="面向已拥有游戏玩家的社区服务器 · 不含任何 Konami 文件",
@@ -530,7 +530,7 @@ _add("zh-CN",
      ev_gas="发生了燃气泄漏", ev_synced="资料已同步")
 
 _add("zh-TW",
-     progress_btn='我的進度', progress_title='我的進度', progress_desc='你的對局、勝場和積分儲存在這台電腦上。你可以把它們帶到另一台電腦，或保留一份副本以免遺失。', export_btn='匯出到檔案', import_btn='匯入檔案', backup_label='自動備份', backup_off='已關閉', backup_pick='選擇資料夾', backup_remove='關閉', backup_hint='提示：選擇你的 OneDrive、Google 雲端硬碟或 Dropbox 資料夾。每次工作階段結束都會儲存一份副本，在另一台電腦上選擇同一個資料夾，進度會自動恢復。', close='關閉', exported='進度已儲存到 {path}', imported='完成：已新增 {n} 場新對局。', import_nothing='該檔案中沒有你尚未擁有的對局。', err_save_bad='該檔案不是 CRIMESIGHT Revival 進度檔案。', err_save_other='該檔案屬於另一個 Steam 帳號。', err_save_write='無法儲存檔案（{err}）。', backup_set='已開啟自動備份。', backup_removed='已關閉自動備份。', backup_restored='已從備份恢復進度：{n} 場新對局。', backup_saved='進度已備份。', backup_failed='無法備份（{err}）。', err_backup_missing='找不到備份資料夾：{path}',
+     progress_btn='我的進度', progress_title='我的進度', progress_desc='你的對局、勝場和積分儲存在這台電腦上。你可以把它們帶到另一台電腦，或保留一份副本以免遺失。', export_btn='匯出到檔案', import_btn='匯入檔案', backup_label='自動備份', backup_off='已關閉', backup_pick='選擇資料夾', backup_remove='關閉', backup_hint='提示：選擇你的 OneDrive、Google 雲端硬碟或 Dropbox 資料夾。每次工作階段結束都會儲存一份副本，在另一台電腦上選擇同一個資料夾，進度會自動恢復。', close='關閉', exported='進度已儲存到 {path}', imported='完成：已新增 {n} 場新對局。', import_nothing='該檔案中沒有你尚未擁有的對局。', err_save_bad='該檔案不是 CRIMESIGHT Revival 進度檔案。', err_save_other='該檔案屬於另一個 Steam 帳號。', err_save_write='無法儲存檔案（{err}）。', backup_set='已開啟自動備份。', backup_removed='已關閉自動備份。', backup_restored='已從備份恢復進度：{n} 場新對局。', backup_saved='進度已備份。', backup_failed='無法備份（{err}）。', err_backup_missing='找不到備份資料夾：{path}', reset_label='重設檔案', reset_btn='重設檔案…', reset_hint='從零開始：刪除你的所有對局、戰績和教學進度，包括本機以及檔案同步到的所有地方。', reset_title='要重設你的檔案嗎？', reset_text='這將刪除一切：你的所有對局、勝場、積分、行動積分和教學進度，以及本機上的對局紀錄、伺服器紀錄和檔案備份。伺服器和好友的電腦會在下次與你同步時捨棄你的舊檔案。你自己匯出的進度檔案不會被刪除，但匯入它們也不會恢復任何內容。此操作無法復原。', reset_yes='全部重設', reset_no='取消', reset_done='檔案已重設：一切從零開始。', reset_sync_failed='暫時無法連線到 {servers}：下次連線時會收到重設。', err_reset_busy='重設檔案前，請先關閉遊戲並結束工作階段。',
      updating='正在將啟動器更新至 {v} 版…', update_failed='無法更新（{err}），繼續使用目前版本。', kofi='在 Ko-fi 上支持我',
      loading="正在準備啟動器…",
      tagline="為已擁有遊戲的玩家架設的社群伺服器 · 不含任何 Konami 檔案",
@@ -585,7 +585,7 @@ _MODS = {
         mods_btn="Mods", mods_title="Mods",
         mods_desc="Add your own stamps and avatars. They're added as new ones: the game's originals are never changed.",
         mods_how_stickers="Put your stamp images (PNG, JPG…) in the “stamps” folder inside the mods folder. They're added to the game's stamps. Any size works: they're adjusted automatically.", mods_how_avatars="Put your avatar images (PNG, JPG…) in the “avatars” folder inside the mods folder. They're added to the game's avatars, to use as your profile picture. Any size works: they're adjusted automatically.",
-        cursor_none="No custom cursor", cursor_on="Custom cursor on", cursor_off="Custom cursor off", cursor_desc_on="{size} · applied when you open the game from the launcher (or within a few seconds if it's already open). {extra} extra cursor(s).", cursor_desc_none="Choose an image (a transparent PNG works best) to use as the game's cursor. Only you can see it. Requires BepInEx.", cursor_hot_tip="Click point: tip (arrow)", cursor_hot_center="Click point: centre (crosshair)", cursor_hot_custom="Click point: custom", cursor_pick="Choose image…", cursor_folder="Folder", cursor_enable="Turn on", cursor_disable="Turn off", cursor_bad_image="That image can't be read ({err}).", mods_cursor="Custom cursor", mods_open="Open mods folder", mods_reload="Reload", mods_empty="Your mods folder is empty.",
+        cursor_none="No custom cursor", cursor_on="Custom cursor on", cursor_off="Custom cursor off", cursor_desc_on="{size} · applied when you open the game from the launcher (or within a few seconds if it's already open). {extra} extra cursor(s).", cursor_desc_none="Choose an image (a transparent PNG works best) to use as the game's cursor. Only you can see it. Requires BepInEx.", cursor_hot_tip="Click point: tip (arrow)", cursor_hot_center="Click point: centre (crosshair)", cursor_hot_custom="Click point: custom", cursor_pick="Choose image…", cursor_folder="Folder", cursor_enable="Turn on", cursor_disable="Turn off", cursor_bad_image="That image can't be read ({err}).", mods_cursor="Cursor", mods_open="Open mods folder", mods_reload="Reload", mods_empty="Your mods folder is empty.",
         mods_count="{stickers} stamps · {avatars} avatars", mods_on="On", mods_off="Off", mods_by="by {author}",
         mods_bad_images="{n} images couldn't be read",
         mods_restart="Changes apply the next time you open the game from the launcher.",
@@ -602,7 +602,7 @@ _MODS = {
         mods_btn="Mods", mods_title="Mods",
         mods_desc="Añade tus propios stickers y avatares. Son huecos nuevos: los del juego no se tocan nunca.",
         mods_how_stickers="Pon las imágenes de tus stickers (PNG, JPG…) en la carpeta “stamps” de la carpeta de mods. Se añaden a los stickers del juego. Sirve cualquier tamaño: se ajustan solas.", mods_how_avatars="Pon las imágenes de tus avatares (PNG, JPG…) en la carpeta “avatars” de la carpeta de mods. Se añaden a los avatares del juego, para usarlos como imagen de perfil. Sirve cualquier tamaño: se ajustan solas.",
-        cursor_none="Sin cursor propio", cursor_on="Cursor propio activado", cursor_off="Cursor propio desactivado", cursor_desc_on="{size} · se aplica al abrir el juego desde el lanzador (o en unos segundos si ya está abierto). {extra} cursor(es) extra.", cursor_desc_none="Elige una imagen (mejor un PNG con transparencia) y será el cursor del juego. Solo lo ves tú. Necesita BepInEx.", cursor_hot_tip="Clic: punta (flecha)", cursor_hot_center="Clic: centro (mira)", cursor_hot_custom="Clic: personalizado", cursor_pick="Elegir imagen…", cursor_folder="Carpeta", cursor_enable="Activar", cursor_disable="Desactivar", cursor_bad_image="No se puede leer esa imagen ({err}).", mods_cursor="Cursor propio", mods_open="Abrir carpeta de mods", mods_reload="Recargar", mods_empty="Tu carpeta de mods está vacía.",
+        cursor_none="Sin cursor propio", cursor_on="Cursor propio activado", cursor_off="Cursor propio desactivado", cursor_desc_on="{size} · se aplica al abrir el juego desde el lanzador (o en unos segundos si ya está abierto). {extra} cursor(es) extra.", cursor_desc_none="Elige una imagen (mejor un PNG con transparencia) y será el cursor del juego. Solo lo ves tú. Necesita BepInEx.", cursor_hot_tip="Clic: punta (flecha)", cursor_hot_center="Clic: centro (mira)", cursor_hot_custom="Clic: personalizado", cursor_pick="Elegir imagen…", cursor_folder="Carpeta", cursor_enable="Activar", cursor_disable="Desactivar", cursor_bad_image="No se puede leer esa imagen ({err}).", mods_cursor="Cursor", mods_open="Abrir carpeta de mods", mods_reload="Recargar", mods_empty="Tu carpeta de mods está vacía.",
         mods_count="{stickers} stickers · {avatars} avatares", mods_on="Activado", mods_off="Desactivado",
         mods_by="de {author}", mods_bad_images="{n} imágenes no se han podido leer",
         mods_restart="Los cambios se aplican la próxima vez que abras el juego desde el lanzador.",
@@ -619,7 +619,7 @@ _MODS = {
         mods_btn="Mods", mods_title="Mods",
         mods_desc="Ajoutez vos propres stickers et avatars. Ce sont de nouveaux emplacements : ceux du jeu ne sont jamais modifiés.",
         mods_how_stickers="Mettez les images de vos stickers (PNG, JPG…) dans le dossier « stamps » du dossier des mods. Elles s'ajoutent aux stickers du jeu. Toutes les tailles conviennent : elles sont ajustées automatiquement.", mods_how_avatars="Mettez les images de vos avatars (PNG, JPG…) dans le dossier « avatars » du dossier des mods. Elles s'ajoutent aux avatars du jeu, comme image de profil. Toutes les tailles conviennent : elles sont ajustées automatiquement.",
-        cursor_none="Pas de curseur perso", cursor_on="Curseur perso activé", cursor_off="Curseur perso désactivé", cursor_desc_on="{size} · appliqué en ouvrant le jeu depuis le lanceur (ou en quelques secondes s'il est déjà ouvert). {extra} curseur(s) en plus.", cursor_desc_none="Choisissez une image (de préférence un PNG transparent) et ce sera le curseur du jeu. Vous seul le voyez. Nécessite BepInEx.", cursor_hot_tip="Clic : pointe (flèche)", cursor_hot_center="Clic : centre (viseur)", cursor_hot_custom="Clic : personnalisé", cursor_pick="Choisir une image…", cursor_folder="Dossier", cursor_enable="Activer", cursor_disable="Désactiver", cursor_bad_image="Impossible de lire cette image ({err}).", mods_cursor="Curseur perso", mods_open="Ouvrir le dossier des mods", mods_reload="Actualiser", mods_empty="Votre dossier des mods est vide.",
+        cursor_none="Pas de curseur perso", cursor_on="Curseur perso activé", cursor_off="Curseur perso désactivé", cursor_desc_on="{size} · appliqué en ouvrant le jeu depuis le lanceur (ou en quelques secondes s'il est déjà ouvert). {extra} curseur(s) en plus.", cursor_desc_none="Choisissez une image (de préférence un PNG transparent) et ce sera le curseur du jeu. Vous seul le voyez. Nécessite BepInEx.", cursor_hot_tip="Clic : pointe (flèche)", cursor_hot_center="Clic : centre (viseur)", cursor_hot_custom="Clic : personnalisé", cursor_pick="Choisir une image…", cursor_folder="Dossier", cursor_enable="Activer", cursor_disable="Désactiver", cursor_bad_image="Impossible de lire cette image ({err}).", mods_cursor="Curseur", mods_open="Ouvrir le dossier des mods", mods_reload="Actualiser", mods_empty="Votre dossier des mods est vide.",
         mods_count="{stickers} stickers · {avatars} avatars", mods_on="Activé", mods_off="Désactivé",
         mods_by="par {author}", mods_bad_images="{n} images n'ont pas pu être lues",
         mods_restart="Les changements s'appliquent la prochaine fois que vous ouvrez le jeu depuis le lanceur.",
@@ -636,7 +636,7 @@ _MODS = {
         mods_btn="Mod", mods_title="Mod",
         mods_desc="Aggiungi i tuoi sticker e avatar. Sono spazi nuovi: quelli del gioco non vengono mai modificati.",
         mods_how_stickers="Metti le immagini dei tuoi sticker (PNG, JPG…) nella cartella “stamps” della cartella dei mod. Si aggiungono agli sticker del gioco. Va bene qualsiasi dimensione: vengono adattate da sole.", mods_how_avatars="Metti le immagini dei tuoi avatar (PNG, JPG…) nella cartella “avatars” della cartella dei mod. Si aggiungono agli avatar del gioco, da usare come immagine del profilo. Va bene qualsiasi dimensione: vengono adattate da sole.",
-        cursor_none="Nessun cursore personalizzato", cursor_on="Cursore personalizzato attivo", cursor_off="Cursore personalizzato disattivato", cursor_desc_on="{size} · si applica aprendo il gioco dal launcher (o in pochi secondi se è già aperto). {extra} cursore/i extra.", cursor_desc_none="Scegli un'immagine (meglio un PNG trasparente) e diventerà il cursore del gioco. Lo vedi solo tu. Serve BepInEx.", cursor_hot_tip="Clic: punta (freccia)", cursor_hot_center="Clic: centro (mirino)", cursor_hot_custom="Clic: personalizzato", cursor_pick="Scegli immagine…", cursor_folder="Cartella", cursor_enable="Attiva", cursor_disable="Disattiva", cursor_bad_image="Impossibile leggere l'immagine ({err}).", mods_cursor="Cursore personalizzato", mods_open="Apri la cartella dei mod", mods_reload="Ricarica", mods_empty="La tua cartella dei mod è vuota.",
+        cursor_none="Nessun cursore personalizzato", cursor_on="Cursore personalizzato attivo", cursor_off="Cursore personalizzato disattivato", cursor_desc_on="{size} · si applica aprendo il gioco dal launcher (o in pochi secondi se è già aperto). {extra} cursore/i extra.", cursor_desc_none="Scegli un'immagine (meglio un PNG trasparente) e diventerà il cursore del gioco. Lo vedi solo tu. Serve BepInEx.", cursor_hot_tip="Clic: punta (freccia)", cursor_hot_center="Clic: centro (mirino)", cursor_hot_custom="Clic: personalizzato", cursor_pick="Scegli immagine…", cursor_folder="Cartella", cursor_enable="Attiva", cursor_disable="Disattiva", cursor_bad_image="Impossibile leggere l'immagine ({err}).", mods_cursor="Cursore", mods_open="Apri la cartella dei mod", mods_reload="Ricarica", mods_empty="La tua cartella dei mod è vuota.",
         mods_count="{stickers} sticker · {avatars} avatar", mods_on="Attivo", mods_off="Disattivato",
         mods_by="di {author}", mods_bad_images="{n} immagini non sono leggibili",
         mods_restart="Le modifiche si applicano la prossima volta che apri il gioco dal launcher.",
@@ -653,7 +653,7 @@ _MODS = {
         mods_btn="Mods", mods_title="Mods",
         mods_desc="Füge eigene Sticker und Avatare hinzu. Es sind neue Plätze: Die des Spiels werden nie verändert.",
         mods_how_stickers="Lege deine Sticker-Bilder (PNG, JPG…) in den Ordner „stamps“ im Mod-Ordner. Sie kommen zu den Stickern des Spiels dazu. Jede Größe funktioniert: Sie werden automatisch angepasst.", mods_how_avatars="Lege deine Avatar-Bilder (PNG, JPG…) in den Ordner „avatars“ im Mod-Ordner. Sie kommen zu den Avataren des Spiels dazu, als Profilbild. Jede Größe funktioniert: Sie werden automatisch angepasst.",
-        cursor_none="Kein eigener Cursor", cursor_on="Eigener Cursor an", cursor_off="Eigener Cursor aus", cursor_desc_on="{size} · wird beim Start des Spiels über den Launcher angewendet (oder in Sekunden, wenn es schon läuft). {extra} weitere Cursor.", cursor_desc_none="Wähle ein Bild (am besten ein transparentes PNG) und es wird zum Cursor des Spiels. Nur du siehst ihn. Braucht BepInEx.", cursor_hot_tip="Klick: Spitze (Pfeil)", cursor_hot_center="Klick: Mitte (Fadenkreuz)", cursor_hot_custom="Klick: eigener", cursor_pick="Bild wählen…", cursor_folder="Ordner", cursor_enable="Einschalten", cursor_disable="Ausschalten", cursor_bad_image="Das Bild kann nicht gelesen werden ({err}).", mods_cursor="Eigener Cursor", mods_open="Mod-Ordner öffnen", mods_reload="Neu laden", mods_empty="Dein Mod-Ordner ist leer.",
+        cursor_none="Kein eigener Cursor", cursor_on="Eigener Cursor an", cursor_off="Eigener Cursor aus", cursor_desc_on="{size} · wird beim Start des Spiels über den Launcher angewendet (oder in Sekunden, wenn es schon läuft). {extra} weitere Cursor.", cursor_desc_none="Wähle ein Bild (am besten ein transparentes PNG) und es wird zum Cursor des Spiels. Nur du siehst ihn. Braucht BepInEx.", cursor_hot_tip="Klick: Spitze (Pfeil)", cursor_hot_center="Klick: Mitte (Fadenkreuz)", cursor_hot_custom="Klick: eigener", cursor_pick="Bild wählen…", cursor_folder="Ordner", cursor_enable="Einschalten", cursor_disable="Ausschalten", cursor_bad_image="Das Bild kann nicht gelesen werden ({err}).", mods_cursor="Cursor", mods_open="Mod-Ordner öffnen", mods_reload="Neu laden", mods_empty="Dein Mod-Ordner ist leer.",
         mods_count="{stickers} Sticker · {avatars} Avatare", mods_on="An", mods_off="Aus",
         mods_by="von {author}", mods_bad_images="{n} Bilder konnten nicht gelesen werden",
         mods_restart="Änderungen gelten ab dem nächsten Spielstart über den Launcher.",
@@ -670,7 +670,7 @@ _MODS = {
         mods_btn="Mods", mods_title="Mods",
         mods_desc="Adicione seus próprios emojis e avatares. São espaços novos: os do jogo nunca são alterados.",
         mods_how_stickers="Coloque as imagens dos seus emojis (PNG, JPG…) na pasta “stamps” da pasta de mods. Elas se somam aos emojis do jogo. Qualquer tamanho serve: elas são ajustadas sozinhas.", mods_how_avatars="Coloque as imagens dos seus avatares (PNG, JPG…) na pasta “avatars” da pasta de mods. Elas se somam aos avatares do jogo, para usar como foto de perfil. Qualquer tamanho serve: elas são ajustadas sozinhas.",
-        cursor_none="Sem cursor próprio", cursor_on="Cursor próprio ativado", cursor_off="Cursor próprio desativado", cursor_desc_on="{size} · aplicado ao abrir o jogo pelo lançador (ou em segundos se já estiver aberto). {extra} cursor(es) extra.", cursor_desc_none="Escolha uma imagem (de preferência um PNG transparente) e ela será o cursor do jogo. Só você vê. Precisa do BepInEx.", cursor_hot_tip="Clique: ponta (seta)", cursor_hot_center="Clique: centro (mira)", cursor_hot_custom="Clique: personalizado", cursor_pick="Escolher imagem…", cursor_folder="Pasta", cursor_enable="Ativar", cursor_disable="Desativar", cursor_bad_image="Não foi possível ler a imagem ({err}).", mods_cursor="Cursor próprio", mods_open="Abrir pasta de mods", mods_reload="Recarregar", mods_empty="Sua pasta de mods está vazia.",
+        cursor_none="Sem cursor próprio", cursor_on="Cursor próprio ativado", cursor_off="Cursor próprio desativado", cursor_desc_on="{size} · aplicado ao abrir o jogo pelo lançador (ou em segundos se já estiver aberto). {extra} cursor(es) extra.", cursor_desc_none="Escolha uma imagem (de preferência um PNG transparente) e ela será o cursor do jogo. Só você vê. Precisa do BepInEx.", cursor_hot_tip="Clique: ponta (seta)", cursor_hot_center="Clique: centro (mira)", cursor_hot_custom="Clique: personalizado", cursor_pick="Escolher imagem…", cursor_folder="Pasta", cursor_enable="Ativar", cursor_disable="Desativar", cursor_bad_image="Não foi possível ler a imagem ({err}).", mods_cursor="Cursor", mods_open="Abrir pasta de mods", mods_reload="Recarregar", mods_empty="Sua pasta de mods está vazia.",
         mods_count="{stickers} emojis · {avatars} avatares", mods_on="Ativado", mods_off="Desativado",
         mods_by="de {author}", mods_bad_images="{n} imagens não puderam ser lidas",
         mods_restart="As mudanças valem a partir da próxima vez que abrir o jogo pelo launcher.",
@@ -687,7 +687,7 @@ _MODS = {
         mods_btn="Моды", mods_title="Моды",
         mods_desc="Добавляйте свои шаблоны и аватары. Это новые слоты: игровые никогда не меняются.",
         mods_how_stickers="Положите картинки шаблонов (PNG, JPG…) в папку «stamps» в папке модов. Они добавятся к шаблонам игры. Подойдёт любой размер: картинки подгоняются сами.", mods_how_avatars="Положите картинки аватаров (PNG, JPG…) в папку «avatars» в папке модов. Они добавятся к аватарам игры, для фото профиля. Подойдёт любой размер: картинки подгоняются сами.",
-        cursor_none="Свой курсор не задан", cursor_on="Свой курсор включён", cursor_off="Свой курсор выключен", cursor_desc_on="{size} · применяется при запуске игры из лаунчера (или через пару секунд, если она уже открыта). Доп. курсоров: {extra}.", cursor_desc_none="Выберите картинку (лучше PNG с прозрачностью), и она станет курсором игры. Видите только вы. Нужен BepInEx.", cursor_hot_tip="Клик: кончик (стрелка)", cursor_hot_center="Клик: центр (прицел)", cursor_hot_custom="Клик: свой", cursor_pick="Выбрать картинку…", cursor_folder="Папка", cursor_enable="Включить", cursor_disable="Выключить", cursor_bad_image="Не удаётся прочитать картинку ({err}).", mods_cursor="Свой курсор", mods_open="Открыть папку модов", mods_reload="Обновить", mods_empty="Папка модов пуста.",
+        cursor_none="Свой курсор не задан", cursor_on="Свой курсор включён", cursor_off="Свой курсор выключен", cursor_desc_on="{size} · применяется при запуске игры из лаунчера (или через пару секунд, если она уже открыта). Доп. курсоров: {extra}.", cursor_desc_none="Выберите картинку (лучше PNG с прозрачностью), и она станет курсором игры. Видите только вы. Нужен BepInEx.", cursor_hot_tip="Клик: кончик (стрелка)", cursor_hot_center="Клик: центр (прицел)", cursor_hot_custom="Клик: свой", cursor_pick="Выбрать картинку…", cursor_folder="Папка", cursor_enable="Включить", cursor_disable="Выключить", cursor_bad_image="Не удаётся прочитать картинку ({err}).", mods_cursor="Курсор", mods_open="Открыть папку модов", mods_reload="Обновить", mods_empty="Папка модов пуста.",
         mods_count="Шаблоны: {stickers} · аватары: {avatars}", mods_on="Вкл.", mods_off="Выкл.",
         mods_by="автор: {author}", mods_bad_images="Не удалось прочитать изображений: {n}",
         mods_restart="Изменения вступят в силу при следующем запуске игры из лаунчера.",
@@ -704,7 +704,7 @@ _MODS = {
         mods_btn="MOD", mods_title="MOD",
         mods_desc="自分だけのスタンプやアバターを追加できます。新しい枠として追加されるので、ゲーム本来のものは一切変更されません。",
         mods_how_stickers="スタンプの画像（PNG、JPGなど）をMODフォルダの中の「stamps」フォルダに入れてください。ゲームのスタンプに追加されます。サイズは自動で調整されます。", mods_how_avatars="アバターの画像（PNG、JPGなど）をMODフォルダの中の「avatars」フォルダに入れてください。ゲームのアバターに追加され、プロフィール画像に使えます。サイズは自動で調整されます。",
-        cursor_none="カスタムカーソルなし", cursor_on="カスタムカーソル：オン", cursor_off="カスタムカーソル：オフ", cursor_desc_on="{size} · ランチャーからゲームを開くと適用されます（起動中なら数秒で反映）。追加カーソル：{extra}", cursor_desc_none="画像（透過PNGがおすすめ）を選ぶとゲームのカーソルになります。自分にだけ表示されます。BepInExが必要です。", cursor_hot_tip="クリック位置：先端（矢印）", cursor_hot_center="クリック位置：中央（照準）", cursor_hot_custom="クリック位置：カスタム", cursor_pick="画像を選ぶ…", cursor_folder="フォルダ", cursor_enable="オンにする", cursor_disable="オフにする", cursor_bad_image="画像を読み込めません（{err}）。", mods_cursor="カーソル変更", mods_open="MODフォルダを開く", mods_reload="再読み込み", mods_empty="MODフォルダは空です。",
+        cursor_none="カスタムカーソルなし", cursor_on="カスタムカーソル：オン", cursor_off="カスタムカーソル：オフ", cursor_desc_on="{size} · ランチャーからゲームを開くと適用されます（起動中なら数秒で反映）。追加カーソル：{extra}", cursor_desc_none="画像（透過PNGがおすすめ）を選ぶとゲームのカーソルになります。自分にだけ表示されます。BepInExが必要です。", cursor_hot_tip="クリック位置：先端（矢印）", cursor_hot_center="クリック位置：中央（照準）", cursor_hot_custom="クリック位置：カスタム", cursor_pick="画像を選ぶ…", cursor_folder="フォルダ", cursor_enable="オンにする", cursor_disable="オフにする", cursor_bad_image="画像を読み込めません（{err}）。", mods_cursor="カーソル", mods_open="MODフォルダを開く", mods_reload="再読み込み", mods_empty="MODフォルダは空です。",
         mods_count="スタンプ {stickers} · アバター {avatars}", mods_on="オン", mods_off="オフ",
         mods_by="作者：{author}", mods_bad_images="{n} 枚の画像を読み込めませんでした",
         mods_restart="変更は次にランチャーからゲームを起動したときに反映されます。",
@@ -721,7 +721,7 @@ _MODS = {
         mods_btn="모드", mods_title="모드",
         mods_desc="나만의 스탬프와 아바타를 추가하세요. 새 슬롯으로 추가되므로 게임 원래의 것은 절대 바뀌지 않습니다.",
         mods_how_stickers="스탬프 이미지(PNG, JPG 등)를 모드 폴더 안의 “stamps” 폴더에 넣으세요. 게임의 스탬프에 추가됩니다. 크기는 자동으로 맞춰집니다.", mods_how_avatars="아바타 이미지(PNG, JPG 등)를 모드 폴더 안의 “avatars” 폴더에 넣으세요. 게임의 아바타에 추가되어 프로필 이미지로 쓸 수 있습니다. 크기는 자동으로 맞춰집니다.",
-        cursor_none="사용자 커서 없음", cursor_on="사용자 커서 켜짐", cursor_off="사용자 커서 꺼짐", cursor_desc_on="{size} · 런처에서 게임을 열면 적용됩니다(이미 열려 있으면 몇 초 안에). 추가 커서 {extra}개.", cursor_desc_none="이미지(투명 PNG 권장)를 고르면 게임 커서가 됩니다. 나만 보입니다. BepInEx가 필요합니다.", cursor_hot_tip="클릭: 끝(화살표)", cursor_hot_center="클릭: 가운데(조준)", cursor_hot_custom="클릭: 사용자 지정", cursor_pick="이미지 선택…", cursor_folder="폴더", cursor_enable="켜기", cursor_disable="끄기", cursor_bad_image="이미지를 읽을 수 없습니다 ({err}).", mods_cursor="커서 변경", mods_open="모드 폴더 열기", mods_reload="새로고침", mods_empty="모드 폴더가 비어 있습니다.",
+        cursor_none="사용자 커서 없음", cursor_on="사용자 커서 켜짐", cursor_off="사용자 커서 꺼짐", cursor_desc_on="{size} · 런처에서 게임을 열면 적용됩니다(이미 열려 있으면 몇 초 안에). 추가 커서 {extra}개.", cursor_desc_none="이미지(투명 PNG 권장)를 고르면 게임 커서가 됩니다. 나만 보입니다. BepInEx가 필요합니다.", cursor_hot_tip="클릭: 끝(화살표)", cursor_hot_center="클릭: 가운데(조준)", cursor_hot_custom="클릭: 사용자 지정", cursor_pick="이미지 선택…", cursor_folder="폴더", cursor_enable="켜기", cursor_disable="끄기", cursor_bad_image="이미지를 읽을 수 없습니다 ({err}).", mods_cursor="커서", mods_open="모드 폴더 열기", mods_reload="새로고침", mods_empty="모드 폴더가 비어 있습니다.",
         mods_count="스탬프 {stickers} · 아바타 {avatars}", mods_on="켜짐", mods_off="꺼짐",
         mods_by="제작: {author}", mods_bad_images="이미지 {n}개를 읽지 못했습니다",
         mods_restart="변경 사항은 다음에 런처로 게임을 열 때 적용됩니다.",
@@ -738,7 +738,7 @@ _MODS = {
         mods_btn="模组", mods_title="模组",
         mods_desc="添加你自己的表情和头像。它们是新增的栏位，游戏原有的内容永远不会被改动。",
         mods_how_stickers="把表情图片（PNG、JPG 等）放进模组文件夹里的“stamps”文件夹。它们会加入游戏的表情中。任何尺寸都可以，会自动调整。", mods_how_avatars="把头像图片（PNG、JPG 等）放进模组文件夹里的“avatars”文件夹。它们会加入游戏的头像中，可用作个人资料图片。任何尺寸都可以，会自动调整。",
-        cursor_none="未设置自定义光标", cursor_on="自定义光标：开", cursor_off="自定义光标：关", cursor_desc_on="{size} · 从启动器打开游戏时生效（若游戏已打开，几秒内生效）。额外光标：{extra} 个。", cursor_desc_none="选择一张图片（最好是透明 PNG），它就会成为游戏光标。只有你能看到。需要 BepInEx。", cursor_hot_tip="点击点：尖端（箭头）", cursor_hot_center="点击点：中心（准星）", cursor_hot_custom="点击点：自定义", cursor_pick="选择图片…", cursor_folder="文件夹", cursor_enable="开启", cursor_disable="关闭", cursor_bad_image="无法读取该图片（{err}）。", mods_cursor="自定义光标", mods_open="打开模组文件夹", mods_reload="重新加载", mods_empty="你的模组文件夹是空的。",
+        cursor_none="未设置自定义光标", cursor_on="自定义光标：开", cursor_off="自定义光标：关", cursor_desc_on="{size} · 从启动器打开游戏时生效（若游戏已打开，几秒内生效）。额外光标：{extra} 个。", cursor_desc_none="选择一张图片（最好是透明 PNG），它就会成为游戏光标。只有你能看到。需要 BepInEx。", cursor_hot_tip="点击点：尖端（箭头）", cursor_hot_center="点击点：中心（准星）", cursor_hot_custom="点击点：自定义", cursor_pick="选择图片…", cursor_folder="文件夹", cursor_enable="开启", cursor_disable="关闭", cursor_bad_image="无法读取该图片（{err}）。", mods_cursor="光标", mods_open="打开模组文件夹", mods_reload="重新加载", mods_empty="你的模组文件夹是空的。",
         mods_count="表情 {stickers} · 头像 {avatars}", mods_on="已启用", mods_off="已停用",
         mods_by="作者：{author}", mods_bad_images="有 {n} 张图片无法读取",
         mods_restart="更改会在下次从启动器打开游戏时生效。",
@@ -755,7 +755,7 @@ _MODS = {
         mods_btn="模組", mods_title="模組",
         mods_desc="加入你自己的貼圖和頭像。它們是新增的欄位，遊戲原有的內容永遠不會被更動。",
         mods_how_stickers="把貼圖圖片（PNG、JPG 等）放進模組資料夾裡的「stamps」資料夾。它們會加入遊戲的貼圖中。任何尺寸都可以，會自動調整。", mods_how_avatars="把頭像圖片（PNG、JPG 等）放進模組資料夾裡的「avatars」資料夾。它們會加入遊戲的頭像中，可用作個人資料圖片。任何尺寸都可以，會自動調整。",
-        cursor_none="未設定自訂游標", cursor_on="自訂游標：開", cursor_off="自訂游標：關", cursor_desc_on="{size} · 從啟動器開啟遊戲時生效（若遊戲已開啟，幾秒內生效）。額外游標：{extra} 個。", cursor_desc_none="選擇一張圖片（最好是透明 PNG），它就會成為遊戲游標。只有你看得到。需要 BepInEx。", cursor_hot_tip="點擊點：尖端（箭頭）", cursor_hot_center="點擊點：中心（準星）", cursor_hot_custom="點擊點：自訂", cursor_pick="選擇圖片…", cursor_folder="資料夾", cursor_enable="開啟", cursor_disable="關閉", cursor_bad_image="無法讀取該圖片（{err}）。", mods_cursor="自訂游標", mods_open="開啟模組資料夾", mods_reload="重新載入", mods_empty="你的模組資料夾是空的。",
+        cursor_none="未設定自訂游標", cursor_on="自訂游標：開", cursor_off="自訂游標：關", cursor_desc_on="{size} · 從啟動器開啟遊戲時生效（若遊戲已開啟，幾秒內生效）。額外游標：{extra} 個。", cursor_desc_none="選擇一張圖片（最好是透明 PNG），它就會成為遊戲游標。只有你看得到。需要 BepInEx。", cursor_hot_tip="點擊點：尖端（箭頭）", cursor_hot_center="點擊點：中心（準星）", cursor_hot_custom="點擊點：自訂", cursor_pick="選擇圖片…", cursor_folder="資料夾", cursor_enable="開啟", cursor_disable="關閉", cursor_bad_image="無法讀取該圖片（{err}）。", mods_cursor="游標", mods_open="開啟模組資料夾", mods_reload="重新載入", mods_empty="你的模組資料夾是空的。",
         mods_count="貼圖 {stickers} · 頭像 {avatars}", mods_on="已啟用", mods_off="已停用",
         mods_by="作者：{author}", mods_bad_images="有 {n} 張圖片無法讀取",
         mods_restart="變更會在下次從啟動器開啟遊戲時生效。",
@@ -1155,39 +1155,39 @@ for _l, _d in _GUEST.items():
 
 # mods window with tabs
 _MODTABS = {
-    "en": dict(mods_tab_general="General", mods_tab_stickers="Stamps", mods_tab_avatars="Avatars",
+    "en": dict(mods_tab_general="Settings", mods_tab_stickers="Stamps", mods_tab_avatars="Avatars",
                mods_none_stickers="You don't have any stamps yet.", mods_none_avatars="You don't have any avatars yet.",
-               mods_toggle_note="Turning mods on or off affects both your stamps and your avatars."),
-    "es": dict(mods_tab_general="General", mods_tab_stickers="Stickers", mods_tab_avatars="Avatares",
+               mods_n_stickers="{n} stamps", mods_n_avatars="{n} avatars", mods_tab_images="Stamps & avatars"),
+    "es": dict(mods_tab_general="Ajustes", mods_tab_stickers="Stickers", mods_tab_avatars="Avatares",
                mods_none_stickers="Todavía no tienes stickers.", mods_none_avatars="Todavía no tienes avatares.",
-               mods_toggle_note="Activar o desactivar los mods afecta a tus stickers y a tus avatares a la vez."),
-    "fr": dict(mods_tab_general="Général", mods_tab_stickers="Stickers", mods_tab_avatars="Avatars",
+               mods_n_stickers="{n} stickers", mods_n_avatars="{n} avatares", mods_tab_images="Stickers y avatares"),
+    "fr": dict(mods_tab_general="Paramètres", mods_tab_stickers="Stickers", mods_tab_avatars="Avatars",
                mods_none_stickers="Vous n'avez encore aucun sticker.", mods_none_avatars="Vous n'avez encore aucun avatar.",
-               mods_toggle_note="Activer ou désactiver les mods s'applique à la fois à vos stickers et à vos avatars."),
-    "it": dict(mods_tab_general="Generale", mods_tab_stickers="Sticker", mods_tab_avatars="Avatar",
+               mods_n_stickers="{n} stickers", mods_n_avatars="{n} avatars", mods_tab_images="Stickers et avatars"),
+    "it": dict(mods_tab_general="Impostazioni", mods_tab_stickers="Sticker", mods_tab_avatars="Avatar",
                mods_none_stickers="Non hai ancora nessuno sticker.", mods_none_avatars="Non hai ancora nessun avatar.",
-               mods_toggle_note="Attivare o disattivare i mod vale sia per i tuoi sticker sia per i tuoi avatar."),
-    "de": dict(mods_tab_general="Allgemein", mods_tab_stickers="Sticker", mods_tab_avatars="Avatare",
+               mods_n_stickers="{n} sticker", mods_n_avatars="{n} avatar", mods_tab_images="Sticker e avatar"),
+    "de": dict(mods_tab_general="Einstellungen", mods_tab_stickers="Sticker", mods_tab_avatars="Avatare",
                mods_none_stickers="Du hast noch keine Sticker.", mods_none_avatars="Du hast noch keine Avatare.",
-               mods_toggle_note="Mods ein- oder auszuschalten gilt für deine Sticker und deine Avatare zugleich."),
-    "pt": dict(mods_tab_general="Geral", mods_tab_stickers="Emojis", mods_tab_avatars="Avatares",
+               mods_n_stickers="{n} Sticker", mods_n_avatars="{n} Avatare", mods_tab_images="Sticker & Avatare"),
+    "pt": dict(mods_tab_general="Configurações", mods_tab_stickers="Emojis", mods_tab_avatars="Avatares",
                mods_none_stickers="Você ainda não tem emojis.", mods_none_avatars="Você ainda não tem avatares.",
-               mods_toggle_note="Ativar ou desativar os mods vale para seus emojis e seus avatares ao mesmo tempo."),
-    "ru": dict(mods_tab_general="Общее", mods_tab_stickers="Шаблоны", mods_tab_avatars="Аватары",
+               mods_n_stickers="{n} emojis", mods_n_avatars="{n} avatares", mods_tab_images="Emojis e avatares"),
+    "ru": dict(mods_tab_general="Настройки", mods_tab_stickers="Шаблоны", mods_tab_avatars="Аватары",
                mods_none_stickers="У вас пока нет шаблонов.", mods_none_avatars="У вас пока нет аватаров.",
-               mods_toggle_note="Включение и выключение модов действует сразу и на шаблоны, и на аватары."),
-    "ja": dict(mods_tab_general="全般", mods_tab_stickers="スタンプ", mods_tab_avatars="アバター",
+               mods_n_stickers="Шаблоны: {n}", mods_n_avatars="Аватары: {n}", mods_tab_images="Шаблоны и аватары"),
+    "ja": dict(mods_tab_general="設定", mods_tab_stickers="スタンプ", mods_tab_avatars="アバター",
                mods_none_stickers="スタンプはまだありません。", mods_none_avatars="アバターはまだありません。",
-               mods_toggle_note="MODのオン・オフはスタンプとアバターの両方に適用されます。"),
-    "ko": dict(mods_tab_general="일반", mods_tab_stickers="스탬프", mods_tab_avatars="아바타",
+               mods_n_stickers="スタンプ {n}", mods_n_avatars="アバター {n}", mods_tab_images="スタンプとアバター"),
+    "ko": dict(mods_tab_general="설정", mods_tab_stickers="스탬프", mods_tab_avatars="아바타",
                mods_none_stickers="아직 스탬프가 없습니다.", mods_none_avatars="아직 아바타가 없습니다.",
-               mods_toggle_note="모드를 켜거나 끄면 스탬프와 아바타 모두에 적용됩니다."),
-    "zh-CN": dict(mods_tab_general="常规", mods_tab_stickers="表情", mods_tab_avatars="头像",
+               mods_n_stickers="스탬프 {n}", mods_n_avatars="아바타 {n}", mods_tab_images="스탬프와 아바타"),
+    "zh-CN": dict(mods_tab_general="设置", mods_tab_stickers="表情", mods_tab_avatars="头像",
                mods_none_stickers="你还没有表情。", mods_none_avatars="你还没有头像。",
-               mods_toggle_note="开启或关闭模组会同时作用于你的表情和头像。"),
-    "zh-TW": dict(mods_tab_general="一般", mods_tab_stickers="貼圖", mods_tab_avatars="頭像",
+               mods_n_stickers="表情 {n}", mods_n_avatars="头像 {n}", mods_tab_images="表情与头像"),
+    "zh-TW": dict(mods_tab_general="設定", mods_tab_stickers="貼圖", mods_tab_avatars="頭像",
                mods_none_stickers="你還沒有貼圖。", mods_none_avatars="你還沒有頭像。",
-               mods_toggle_note="開啟或關閉模組會同時作用於你的貼圖和頭像。"),
+               mods_n_stickers="貼圖 {n}", mods_n_avatars="頭像 {n}", mods_tab_images="貼圖與頭像"),
 }
 for _l, _d in _MODTABS.items():
     S[_l].update(_d)
@@ -1196,47 +1196,47 @@ for _l, _d in _MODTABS.items():
 _MODELS = {
     "en": dict(mods_tab_models="Models", models_original="Original", models_now="Looks like {name}",
                models_desc="Swap a character's 3D model for another character's from the game (Sherlock and Moriarty too). They keep their own animations and behaviour; only the look changes. Only you see it, and the 2D portraits don't change.",
-               models_need_bep="Requires hot reload (BepInEx), in the General tab.",
+               models_need_bep="Requires hot reload (BepInEx), in the Settings tab.",
                models_survivor="Victim", models_traitor="Traitor"),
     "es": dict(mods_tab_models="Modelos", models_original="Original", models_now="Se ve como {name}",
                models_desc="Cambia el modelo 3D de un personaje por el de otro del juego (también Sherlock y Moriarty). Conserva sus animaciones y su forma de actuar; solo cambia su aspecto. Solo lo ves tú, y los retratos 2D no cambian.",
-               models_need_bep="Necesita la recarga en caliente (BepInEx), en la pestaña General.",
+               models_need_bep="Necesita la recarga en caliente (BepInEx), en la pestaña Ajustes.",
                models_survivor="Víctima", models_traitor="Traidor"),
     "fr": dict(mods_tab_models="Modèles", models_original="Original", models_now="À l'apparence de {name}",
                models_desc="Remplacez le modèle 3D d'un personnage par celui d'un autre personnage du jeu (Sherlock et Moriarty aussi). Il garde ses animations et son comportement ; seule son apparence change. Vous seul le voyez, et les portraits 2D ne changent pas.",
-               models_need_bep="Nécessite le rechargement à chaud (BepInEx), dans l'onglet Général.",
+               models_need_bep="Nécessite le rechargement à chaud (BepInEx), dans l'onglet Paramètres.",
                models_survivor="Victime", models_traitor="Traître"),
     "it": dict(mods_tab_models="Modelli", models_original="Originale", models_now="Ha l'aspetto di {name}",
                models_desc="Sostituisci il modello 3D di un personaggio con quello di un altro personaggio del gioco (anche Sherlock e Moriarty). Mantiene le sue animazioni e il suo comportamento; cambia solo l'aspetto. Lo vedi solo tu e i ritratti 2D non cambiano.",
-               models_need_bep="Serve il ricaricamento a caldo (BepInEx), nella scheda Generale.",
+               models_need_bep="Serve il ricaricamento a caldo (BepInEx), nella scheda Impostazioni.",
                models_survivor="Vittima", models_traitor="Traditore"),
     "de": dict(mods_tab_models="Modelle", models_original="Original", models_now="Sieht aus wie {name}",
                models_desc="Ersetze das 3D-Modell einer Figur durch das einer anderen Figur des Spiels (auch Sherlock und Moriarty). Sie behält ihre Animationen und ihr Verhalten; nur das Aussehen ändert sich. Nur du siehst es, und die 2D-Porträts ändern sich nicht.",
-               models_need_bep="Braucht Hot Reload (BepInEx), im Tab Allgemein.",
+               models_need_bep="Braucht Hot Reload (BepInEx), im Tab Einstellungen.",
                models_survivor="Opfer", models_traitor="Verräter"),
     "pt": dict(mods_tab_models="Modelos", models_original="Original", models_now="Aparece como {name}",
                models_desc="Troque o modelo 3D de um personagem pelo de outro personagem do jogo (Sherlock e Moriarty também). Ele mantém as animações e o comportamento; só muda a aparência. Só você vê, e os retratos 2D não mudam.",
-               models_need_bep="Precisa da recarga a quente (BepInEx), na aba Geral.",
+               models_need_bep="Precisa da recarga a quente (BepInEx), na aba Configurações.",
                models_survivor="Vítima", models_traitor="Traidor"),
     "ru": dict(mods_tab_models="Модели", models_original="Оригинал", models_now="Выглядит как {name}",
                models_desc="Замените 3D-модель персонажа на модель другого персонажа игры (в том числе Шерлока и Мориарти). Анимации и поведение остаются прежними, меняется только внешний вид. Видите это только вы, 2D-портреты не меняются.",
-               models_need_bep="Нужна горячая перезагрузка (BepInEx) на вкладке «Общее».",
+               models_need_bep="Нужна горячая перезагрузка (BepInEx) на вкладке «Настройки».",
                models_survivor="Жертва", models_traitor="Предатель"),
     "ja": dict(mods_tab_models="モデル", models_original="オリジナル", models_now="{name} の見た目",
                models_desc="キャラクターの3Dモデルを、ゲーム内の別のキャラクター（シャーロックやモリアーティも）のものに変更します。アニメーションや行動はそのままで、見た目だけが変わります。見えるのはあなただけで、2Dの肖像は変わりません。",
-               models_need_bep="「全般」タブのホットリロード（BepInEx）が必要です。",
+               models_need_bep="「設定」タブのホットリロード（BepInEx）が必要です。",
                models_survivor="遭難者", models_traitor="トレイター"),
     "ko": dict(mods_tab_models="모델", models_original="원래 모델", models_now="{name}의 모습",
                models_desc="캐릭터의 3D 모델을 게임 속 다른 캐릭터(셜록과 모리아티 포함)의 모델로 바꿉니다. 애니메이션과 행동은 그대로이고 겉모습만 바뀝니다. 나에게만 보이며 2D 초상화는 바뀌지 않습니다.",
-               models_need_bep="'일반' 탭의 핫 리로드(BepInEx)가 필요합니다.",
+               models_need_bep="'설정' 탭의 핫 리로드(BepInEx)가 필요합니다.",
                models_survivor="조난자", models_traitor="배신자"),
     "zh-CN": dict(mods_tab_models="模型", models_original="原样", models_now="外观为 {name}",
                models_desc="把角色的3D模型换成游戏里另一个角色的模型（也包括夏洛克和莫里亚蒂）。动作和行为保持不变，只改变外观。只有你能看到，2D头像不会改变。",
-               models_need_bep="需要“常规”页中的热重载（BepInEx）。",
+               models_need_bep="需要“设置”页中的热重载（BepInEx）。",
                models_survivor="外来受困者", models_traitor="背叛者"),
     "zh-TW": dict(mods_tab_models="模型", models_original="原樣", models_now="外觀為 {name}",
                models_desc="把角色的3D模型換成遊戲裡另一個角色的模型（也包括夏洛克和莫里亞蒂）。動作和行為保持不變，只改變外觀。只有你看得到，2D頭像不會改變。",
-               models_need_bep="需要「一般」頁中的熱重載（BepInEx）。",
+               models_need_bep="需要「設定」頁中的熱重載（BepInEx）。",
                models_survivor="遇難者", models_traitor="背叛者"),
 }
 for _l, _d in _MODELS.items():
@@ -2576,14 +2576,14 @@ Stamps and avatars
  - They're added as new ones: the game's own stamps and avatars are never changed.
  - In your room everyone sees them (in someone else's room you see theirs).
  - A stamp shows no message in the match unless you give it one with the "Messages" button
-   (Mods > Stamps). A number at the start of the file name (01_) only sets the order.
+   (Mods > Stamps & avatars). A number at the start of the file name (01_) only sets the order.
  - Changes appear the next time you open the game from the launcher, or right away with
-   Hot reload (BepInEx) on, in Mods > General.""",
+   Hot reload (BepInEx) on, in Mods > Settings.""",
            """CRIMESIGHT Revival - 3D models
 ==============================
 
 Your own 3D models and animations. You manage them from the launcher, in Mods > Models.
-They need Hot reload (BepInEx) on, in Mods > General.
+They need Hot reload (BepInEx) on, in Mods > Settings.
 
   .fbx / .glb    your models; a subfolder with a model and its textures also works (handy for
                  downloads: unzip them here). The subfolder's name becomes the model's name.
@@ -2637,7 +2637,7 @@ Animations (folder "animations")
            """CRIMESIGHT Revival - custom cursor
 ==================================
 
-Your own mouse cursor. The easiest way is to use the launcher: Mods > Custom cursor >
+Your own mouse cursor. The easiest way is to use the launcher: Mods > Settings > Cursor >
 "Choose image...", then pick the click point. You can also put the files here yourself:
 
   cursor.png     the normal cursor, in menus and in matches. A PNG with a transparent background,
@@ -2650,7 +2650,7 @@ Your own mouse cursor. The easiest way is to use the launcher: Mods > Custom cur
                  "[Cursor] el juego usa el cursor ...".
 
  - Only you see it.
- - It needs Hot reload (BepInEx) on, in Mods > General.
+ - It needs Hot reload (BepInEx) on, in Mods > Settings.
  - It's applied when you open the game from the launcher, or within a few seconds if it's
    already open.
  - To go back to the game's cursor, press "Turn off" in the launcher or empty this folder."""),
@@ -2672,15 +2672,15 @@ Stickers y avatares
  - Se añaden como nuevos: los stickers y avatares del juego no se cambian nunca.
  - En tu sala los ven todos (en la sala de otro ves los suyos).
  - Un sticker no muestra ningún mensaje en la partida salvo que le pongas uno con el botón
-   "Mensajes" (Mods > Stickers). Un número al principio del nombre del archivo (01_) solo sirve
+   "Mensajes" (Mods > Stickers y avatares). Un número al principio del nombre del archivo (01_) solo sirve
    para ordenar.
  - Los cambios se ven la próxima vez que abras el juego desde el lanzador, o al momento con la
-   Recarga en caliente (BepInEx) activada, en Mods > General.""",
+   Recarga en caliente (BepInEx) activada, en Mods > Ajustes.""",
            """CRIMESIGHT Revival - modelos 3D
 ===============================
 
 Tus propios modelos 3D y animaciones. Se gestionan desde el lanzador, en Mods > Modelos.
-Necesitan la Recarga en caliente (BepInEx) activada, en Mods > General.
+Necesitan la Recarga en caliente (BepInEx) activada, en Mods > Ajustes.
 
   .fbx / .glb    tus modelos; también vale una subcarpeta con un modelo y sus texturas (útil para
                  lo que descargues: descomprímelo aquí). El nombre de la subcarpeta es el del modelo.
@@ -2735,7 +2735,7 @@ Animaciones (carpeta "animations")
            """CRIMESIGHT Revival - cursor propio
 ==================================
 
-Tu propio cursor del ratón. Lo más fácil es usar el lanzador: Mods > Cursor propio >
+Tu propio cursor del ratón. Lo más fácil es usar el lanzador: Mods > Ajustes > Cursor >
 "Elegir imagen...", y luego elegir el punto de clic. También puedes poner los archivos aquí tú mismo:
 
   cursor.png     el cursor normal, en los menús y en la partida. Un PNG con fondo transparente,
@@ -2748,7 +2748,7 @@ Tu propio cursor del ratón. Lo más fácil es usar el lanzador: Mods > Cursor p
                  "[Cursor] el juego usa el cursor ...".
 
  - Solo lo ves tú.
- - Necesita la Recarga en caliente (BepInEx) activada, en Mods > General.
+ - Necesita la Recarga en caliente (BepInEx) activada, en Mods > Ajustes.
  - Se aplica al abrir el juego desde el lanzador, o en unos segundos si ya está abierto.
  - Para volver al cursor del juego, pulsa "Desactivar" en el lanzador o vacía esta carpeta."""),
 
@@ -2769,14 +2769,15 @@ Stickers et avatars
  - Ils sont ajoutés en plus : les stickers et avatars du jeu ne sont jamais modifiés.
  - Dans votre salon, tout le monde les voit (dans le salon de quelqu'un d'autre, vous voyez les siens).
  - Un sticker n'affiche aucun message en partie, sauf si vous lui en donnez un avec le bouton
-   « Messages » (Mods > Stickers). Un numéro au début du nom du fichier (01_) sert seulement à l'ordre.
+   « Messages » (Mods > Stickers et avatars). Un numéro au début du nom du fichier (01_) sert
+   seulement à l'ordre.
  - Les changements apparaissent la prochaine fois que vous ouvrez le jeu depuis le lanceur, ou tout
-   de suite avec le Rechargement à chaud (BepInEx) activé, dans Mods > Général.""",
+   de suite avec le Rechargement à chaud (BepInEx) activé, dans Mods > Paramètres.""",
            """CRIMESIGHT Revival - modèles 3D
 ===============================
 
 Vos propres modèles 3D et animations. Ils se gèrent depuis le lanceur, dans Mods > Modèles.
-Ils nécessitent le Rechargement à chaud (BepInEx) activé, dans Mods > Général.
+Ils nécessitent le Rechargement à chaud (BepInEx) activé, dans Mods > Paramètres.
 
   .fbx / .glb    vos modèles ; un sous-dossier avec un modèle et ses textures fonctionne aussi
                  (pratique pour les téléchargements : décompressez-les ici). Le nom du sous-dossier
@@ -2834,7 +2835,7 @@ Animations (dossier « animations »)
            """CRIMESIGHT Revival - curseur personnalisé
 =========================================
 
-Votre propre curseur de souris. Le plus simple est de passer par le lanceur : Mods > Curseur perso >
+Votre propre curseur de souris. Le plus simple est de passer par le lanceur : Mods > Paramètres > Curseur >
 « Choisir une image... », puis choisissez le point de clic. Vous pouvez aussi mettre les fichiers
 ici vous-même :
 
@@ -2848,7 +2849,7 @@ ici vous-même :
                  BepInEx/LogOutput.log, dans les lignes « [Cursor] el juego usa el cursor ... ».
 
  - Vous seul le voyez.
- - Il nécessite le Rechargement à chaud (BepInEx) activé, dans Mods > Général.
+ - Il nécessite le Rechargement à chaud (BepInEx) activé, dans Mods > Paramètres.
  - Il s'applique quand vous ouvrez le jeu depuis le lanceur, ou en quelques secondes s'il est
    déjà ouvert.
  - Pour revenir au curseur du jeu, appuyez sur « Désactiver » dans le lanceur ou videz ce dossier."""),
@@ -2870,15 +2871,15 @@ Sticker e avatar
  - Vengono aggiunti come nuovi: gli sticker e gli avatar del gioco non vengono mai modificati.
  - Nella tua stanza li vedono tutti (nella stanza di un altro vedi i suoi).
  - Uno sticker non mostra nessun messaggio in partita, a meno che tu non gliene assegni uno con il
-   pulsante "Messaggi" (Mod > Sticker). Un numero all'inizio del nome del file (01_) serve solo
+   pulsante "Messaggi" (Mod > Sticker e avatar). Un numero all'inizio del nome del file (01_) serve solo
    per l'ordine.
  - Le modifiche compaiono la prossima volta che apri il gioco dal launcher, o subito con la
-   Ricarica a caldo (BepInEx) attiva, in Mod > Generale.""",
+   Ricarica a caldo (BepInEx) attiva, in Mod > Impostazioni.""",
            """CRIMESIGHT Revival - modelli 3D
 ===============================
 
 I tuoi modelli 3D e animazioni. Si gestiscono dal launcher, in Mod > Modelli.
-Richiedono la Ricarica a caldo (BepInEx) attiva, in Mod > Generale.
+Richiedono la Ricarica a caldo (BepInEx) attiva, in Mod > Impostazioni.
 
   .fbx / .glb    i tuoi modelli; va bene anche una sottocartella con un modello e le sue texture
                  (comodo per i download: estraili qui). Il nome della sottocartella diventa il
@@ -2936,7 +2937,7 @@ Animazioni (cartella "animations")
            """CRIMESIGHT Revival - cursore personalizzato
 ===========================================
 
-Il tuo cursore del mouse. Il modo più semplice è usare il launcher: Mod > Cursore personalizzato >
+Il tuo cursore del mouse. Il modo più semplice è usare il launcher: Mod > Impostazioni > Cursore >
 "Scegli immagine...", poi scegli il punto del clic. Puoi anche mettere i file qui a mano:
 
   cursor.png     il cursore normale, nei menu e in partita. Un PNG con sfondo trasparente,
@@ -2949,7 +2950,7 @@ Il tuo cursore del mouse. Il modo più semplice è usare il launcher: Mod > Curs
                  nelle righe "[Cursor] el juego usa el cursor ...".
 
  - Lo vedi solo tu.
- - Richiede la Ricarica a caldo (BepInEx) attiva, in Mod > Generale.
+ - Richiede la Ricarica a caldo (BepInEx) attiva, in Mod > Impostazioni.
  - Si applica quando apri il gioco dal launcher, o in pochi secondi se è già aperto.
  - Per tornare al cursore del gioco, premi "Disattiva" nel launcher o svuota questa cartella."""),
 
@@ -2970,15 +2971,15 @@ Sticker und Avatare
  - Sie werden als neue hinzugefügt: Die Sticker und Avatare des Spiels werden nie verändert.
  - In deinem Raum sehen sie alle (im Raum eines anderen siehst du seine).
  - Ein Sticker zeigt in der Partie keine Nachricht, es sei denn, du gibst ihm eine über die Schaltfläche
-   "Nachrichten" (Mods > Sticker). Eine Zahl am Anfang des Dateinamens (01_) legt nur die
+   "Nachrichten" (Mods > Sticker & Avatare). Eine Zahl am Anfang des Dateinamens (01_) legt nur die
    Reihenfolge fest.
  - Änderungen erscheinen, wenn du das Spiel das nächste Mal über den Launcher startest, oder sofort
-   mit eingeschaltetem Hot Reload (BepInEx), unter Mods > Allgemein.""",
+   mit eingeschaltetem Hot Reload (BepInEx), unter Mods > Einstellungen.""",
            """CRIMESIGHT Revival - 3D-Modelle
 ===============================
 
 Deine eigenen 3D-Modelle und Animationen. Du verwaltest sie im Launcher unter Mods > Modelle.
-Sie brauchen eingeschaltetes Hot Reload (BepInEx), unter Mods > Allgemein.
+Sie brauchen eingeschaltetes Hot Reload (BepInEx), unter Mods > Einstellungen.
 
   .fbx / .glb    deine Modelle; ein Unterordner mit einem Modell und seinen Texturen klappt auch
                  (praktisch für Downloads: hier entpacken). Der Name des Unterordners wird zum
@@ -3035,7 +3036,7 @@ Animationen (Ordner "animations")
            """CRIMESIGHT Revival - eigener Cursor
 ===================================
 
-Dein eigener Mauszeiger. Am einfachsten geht es im Launcher: Mods > Eigener Cursor >
+Dein eigener Mauszeiger. Am einfachsten geht es im Launcher: Mods > Einstellungen > Cursor >
 "Bild wählen...", dann den Klickpunkt wählen. Du kannst die Dateien auch selbst hier ablegen:
 
   cursor.png     der normale Cursor, in Menüs und in Partien. Ein PNG mit transparentem
@@ -3048,7 +3049,7 @@ Dein eigener Mauszeiger. Am einfachsten geht es im Launcher: Mods > Eigener Curs
                  "[Cursor] el juego usa el cursor ...".
 
  - Nur du siehst ihn.
- - Er braucht eingeschaltetes Hot Reload (BepInEx), unter Mods > Allgemein.
+ - Er braucht eingeschaltetes Hot Reload (BepInEx), unter Mods > Einstellungen.
  - Er wird angewendet, wenn du das Spiel über den Launcher startest, oder nach ein paar Sekunden,
    wenn es schon offen ist.
  - Um zum Cursor des Spiels zurückzukehren, drücke im Launcher "Ausschalten" oder leere diesen
@@ -3071,14 +3072,14 @@ Emojis e avatares
  - Eles são adicionados como novos: os emojis e avatares do jogo nunca são alterados.
  - Na sua sala todos os veem (na sala de outra pessoa, você vê os dela).
  - Um emoji não mostra nenhuma mensagem na partida, a menos que você defina uma com o botão
-   "Mensagens" (Mods > Emojis). Um número no início do nome do arquivo (01_) só define a ordem.
+   "Mensagens" (Mods > Emojis e avatares). Um número no início do nome do arquivo (01_) só define a ordem.
  - As mudanças aparecem na próxima vez que você abrir o jogo pelo launcher, ou na hora com a
-   Recarga instantânea (BepInEx) ativada, em Mods > Geral.""",
+   Recarga instantânea (BepInEx) ativada, em Mods > Configurações.""",
            """CRIMESIGHT Revival - modelos 3D
 ===============================
 
 Seus próprios modelos 3D e animações. Eles são gerenciados pelo launcher, em Mods > Modelos.
-Precisam da Recarga instantânea (BepInEx) ativada, em Mods > Geral.
+Precisam da Recarga instantânea (BepInEx) ativada, em Mods > Configurações.
 
   .fbx / .glb    seus modelos; uma subpasta com um modelo e suas texturas também serve (prático
                  para downloads: descompacte-os aqui). O nome da subpasta vira o nome do modelo.
@@ -3135,7 +3136,7 @@ Animações (pasta "animations")
            """CRIMESIGHT Revival - cursor próprio
 ===================================
 
-Seu próprio cursor do mouse. O jeito mais fácil é usar o launcher: Mods > Cursor próprio >
+Seu próprio cursor do mouse. O jeito mais fácil é usar o launcher: Mods > Configurações > Cursor >
 "Escolher imagem...", e depois escolha o ponto de clique. Você também pode colocar os arquivos
 aqui manualmente:
 
@@ -3149,7 +3150,7 @@ aqui manualmente:
                  "[Cursor] el juego usa el cursor ...".
 
  - Só você o vê.
- - Precisa da Recarga instantânea (BepInEx) ativada, em Mods > Geral.
+ - Precisa da Recarga instantânea (BepInEx) ativada, em Mods > Configurações.
  - É aplicado quando você abre o jogo pelo launcher, ou em poucos segundos se ele já estiver aberto.
  - Para voltar ao cursor do jogo, aperte "Desativar" no launcher ou esvazie esta pasta."""),
 
@@ -3170,14 +3171,14 @@ aqui manualmente:
  - Они добавляются как новые: шаблоны и аватары игры никогда не меняются.
  - В вашей комнате их видят все (в чужой комнате вы видите шаблоны и аватары хозяина).
  - Шаблон не показывает сообщение в матче, если вы не зададите его кнопкой «Сообщения»
-   (Моды > Шаблоны). Число в начале имени файла (01_) задаёт только порядок.
+   (Моды > Шаблоны и аватары). Число в начале имени файла (01_) задаёт только порядок.
  - Изменения появятся, когда вы в следующий раз откроете игру из лаунчера, или сразу, если включена
-   «Горячая перезагрузка» (BepInEx) в разделе Моды > Общее.""",
+   «Горячая перезагрузка» (BepInEx) в разделе Моды > Настройки.""",
            """CRIMESIGHT Revival — 3D-модели
 ==============================
 
 Ваши собственные 3D-модели и анимации. Они настраиваются в лаунчере, в разделе Моды > Модели.
-Им нужна включённая «Горячая перезагрузка» (BepInEx) в разделе Моды > Общее.
+Им нужна включённая «Горячая перезагрузка» (BepInEx) в разделе Моды > Настройки.
 
   .fbx / .glb    ваши модели; подойдёт и подпапка с моделью и её текстурами (удобно для
                  скачанного: распакуйте сюда). Имя подпапки становится именем модели.
@@ -3232,7 +3233,7 @@ aqui manualmente:
            """CRIMESIGHT Revival — свой курсор
 ================================
 
-Ваш собственный курсор мыши. Проще всего сделать это через лаунчер: Моды > Свой курсор >
+Ваш собственный курсор мыши. Проще всего сделать это через лаунчер: Моды > Настройки > Курсор >
 «Выбрать картинку...», затем выберите точку нажатия. Файлы можно положить сюда и вручную:
 
   cursor.png     обычный курсор, в меню и в матче. PNG с прозрачным фоном, лучше 32x32 или
@@ -3245,7 +3246,7 @@ aqui manualmente:
                  «[Cursor] el juego usa el cursor ...».
 
  - Видите его только вы.
- - Нужна включённая «Горячая перезагрузка» (BepInEx) в разделе Моды > Общее.
+ - Нужна включённая «Горячая перезагрузка» (BepInEx) в разделе Моды > Настройки.
  - Применяется, когда вы открываете игру из лаунчера, или через несколько секунд, если игра уже
    открыта.
  - Чтобы вернуть курсор игры, нажмите «Выключить» в лаунчере или очистите эту папку."""),
@@ -3266,15 +3267,15 @@ aqui manualmente:
  - PNG、JPG、WEBP など。サイズは自由で、自動で調整されます。
  - 新しく追加されるので、ゲーム本来のスタンプやアバターは変更されません。
  - 自分の部屋では全員に見えます（他の人の部屋ではその人のものが見えます）。
- - スタンプは「メッセージ」ボタン（MOD > スタンプ）で設定しない限り、試合中にメッセージを
+ - スタンプは「メッセージ」ボタン（MOD > スタンプとアバター）で設定しない限り、試合中にメッセージを
    表示しません。ファイル名の先頭の番号（01_）は並び順にだけ使われます。
- - 変更は次にランチャーからゲームを開いたときに反映されます。MOD > 全般 の
+ - 変更は次にランチャーからゲームを開いたときに反映されます。MOD > 設定 の
    「ホットリロード」（BepInEx）がオンなら、すぐに反映されます。""",
            """CRIMESIGHT Revival - 3Dモデル
 =============================
 
 自作の3Dモデルとアニメーションです。ランチャーの MOD > モデル で管理します。
-MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要があります。
+MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要があります。
 
   .fbx / .glb    モデル。モデルとテクスチャを入れたサブフォルダーでもかまいません（ダウンロード
                  したものはここに展開すると便利です）。サブフォルダーの名前がモデルの名前になります。
@@ -3330,7 +3331,7 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
            """CRIMESIGHT Revival - カーソル変更
 =================================
 
-自分だけのマウスカーソルです。いちばん簡単なのはランチャーを使う方法です：MOD > カーソル変更 >
+自分だけのマウスカーソルです。いちばん簡単なのはランチャーを使う方法です：MOD > 設定 > カーソル >
 「画像を選ぶ...」で画像を選び、クリックする点を選びます。ファイルを自分でここに置くこともできます：
 
   cursor.png     通常のカーソル（メニューと試合中）。背景が透明な PNG で、32x32 か 64x64
@@ -3341,7 +3342,7 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
                  名前は BepInEx/LogOutput.log の "[Cursor] el juego usa el cursor ..." の行に出ます。
 
  - 見えるのは自分だけです。
- - MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要があります。
+ - MOD > 設定 の「ホットリロード」（BepInEx）をオンにする必要があります。
  - ランチャーからゲームを開いたときに反映されます。すでに開いていれば数秒で反映されます。
  - ゲームのカーソルに戻すには、ランチャーで「オフにする」を押すか、このフォルダーを空にしてください。"""),
 
@@ -3361,15 +3362,15 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
  - PNG, JPG, WEBP 등. 크기는 상관없으며 자동으로 맞춰집니다.
  - 새것으로 추가되므로 게임 원래의 스탬프와 아바타는 바뀌지 않습니다.
  - 내 방에서는 모두가 봅니다(다른 사람의 방에서는 그 사람의 것이 보입니다).
- - 스탬프는 "메시지" 버튼(모드 > 스탬프)으로 설정하지 않으면 게임 중에 메시지를 보여 주지
+ - 스탬프는 "메시지" 버튼(모드 > 스탬프와 아바타)으로 설정하지 않으면 게임 중에 메시지를 보여 주지
    않습니다. 파일 이름 앞의 번호(01_)는 순서를 정할 때만 쓰입니다.
- - 변경 사항은 다음에 런처에서 게임을 열 때 반영됩니다. 모드 > 일반의 "실시간 반영"(BepInEx)을
+ - 변경 사항은 다음에 런처에서 게임을 열 때 반영됩니다. 모드 > 설정의 "실시간 반영"(BepInEx)을
    켜 두면 바로 반영됩니다.""",
            """CRIMESIGHT Revival - 3D 모델
 ============================
 
 나만의 3D 모델과 애니메이션입니다. 런처의 모드 > 모델에서 관리합니다.
-모드 > 일반의 "실시간 반영"(BepInEx)을 켜야 합니다.
+모드 > 설정의 "실시간 반영"(BepInEx)을 켜야 합니다.
 
   .fbx / .glb    모델. 모델과 텍스처가 든 하위 폴더도 됩니다(내려받은 파일은 여기에 압축을
                  풀면 편합니다). 하위 폴더의 이름이 모델의 이름이 됩니다.
@@ -3421,7 +3422,7 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
            """CRIMESIGHT Revival - 커서 변경
 ==============================
 
-나만의 마우스 커서입니다. 가장 쉬운 방법은 런처를 쓰는 것입니다: 모드 > 커서 변경 > "이미지 선택..."으로
+나만의 마우스 커서입니다. 가장 쉬운 방법은 런처를 쓰는 것입니다: 모드 > 설정 > 커서 > "이미지 선택..."으로
 이미지를 고르고 클릭 지점을 고르세요. 파일을 직접 여기에 넣을 수도 있습니다:
 
   cursor.png     일반 커서(메뉴와 게임 중). 배경이 투명한 PNG, 32x32 또는 64x64 픽셀 권장.
@@ -3431,7 +3432,7 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
                  BepInEx/LogOutput.log의 "[Cursor] el juego usa el cursor ..." 줄에 나옵니다.
 
  - 나만 볼 수 있습니다.
- - 모드 > 일반의 "실시간 반영"(BepInEx)을 켜야 합니다.
+ - 모드 > 설정의 "실시간 반영"(BepInEx)을 켜야 합니다.
  - 런처에서 게임을 열 때 반영되며, 이미 열려 있으면 몇 초 안에 반영됩니다.
  - 게임 커서로 돌아가려면 런처에서 "끄기"를 누르거나 이 폴더를 비우세요."""),
 
@@ -3451,15 +3452,15 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
  - PNG、JPG、WEBP 等。任何尺寸都可以：会自动调整。
  - 它们会作为新的添加进来：游戏自带的表情和头像永远不会被修改。
  - 在你的房间里所有人都能看到（在别人的房间里你看到的是对方的）。
- - 表情在对局中不会显示消息，除非你用"消息"按钮（模组 > 表情）给它设置一条。
+ - 表情在对局中不会显示消息，除非你用"消息"按钮（模组 > 表情与头像）给它设置一条。
    文件名开头的数字（01_）只用来排序。
- - 更改会在下次从启动器打开游戏时生效；如果在 模组 > 常规 中开启了"热重载"（BepInEx），
+ - 更改会在下次从启动器打开游戏时生效；如果在 模组 > 设置 中开启了"热重载"（BepInEx），
    会立即生效。""",
               """CRIMESIGHT Revival - 3D 模型
 ============================
 
 你自己的 3D 模型和动画。在启动器的 模组 > 模型 中管理。
-需要在 模组 > 常规 中开启"热重载"（BepInEx）。
+需要在 模组 > 设置 中开启"热重载"（BepInEx）。
 
   .fbx / .glb    你的模型；也可以是装有模型及其贴图的子文件夹（下载的东西直接解压到这里很方便）。
                  子文件夹的名字就是模型的名字。
@@ -3508,7 +3509,7 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
               """CRIMESIGHT Revival - 自定义光标
 ===============================
 
-你自己的鼠标光标。最简单的方法是用启动器：模组 > 自定义光标 > "选择图片..."，
+你自己的鼠标光标。最简单的方法是用启动器：模组 > 设置 > 光标 > "选择图片..."，
 然后选择点击位置。你也可以自己把文件放在这里：
 
   cursor.png     普通光标，用于菜单和对局中。背景透明的 PNG，最好是 32x32 或 64x64 像素。
@@ -3518,7 +3519,7 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
                  BepInEx/LogOutput.log 中 "[Cursor] el juego usa el cursor ..." 这几行里看到。
 
  - 只有你自己能看到。
- - 需要在 模组 > 常规 中开启"热重载"（BepInEx）。
+ - 需要在 模组 > 设置 中开启"热重载"（BepInEx）。
  - 从启动器打开游戏时生效；如果游戏已经开着，几秒钟内生效。
  - 要恢复游戏的光标，在启动器中按"关闭"，或清空这个文件夹。"""),
 
@@ -3538,15 +3539,15 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
  - PNG、JPG、WEBP 等。任何尺寸都可以：會自動調整。
  - 它們會作為新的加入：遊戲內建的貼圖和頭像永遠不會被修改。
  - 在你的房間裡所有人都看得到（在別人的房間裡你看到的是對方的）。
- - 貼圖在對局中不會顯示訊息，除非你用「訊息」按鈕（模組 > 貼圖）幫它設定一則。
+ - 貼圖在對局中不會顯示訊息，除非你用「訊息」按鈕（模組 > 貼圖與頭像）幫它設定一則。
    檔名開頭的數字（01_）只用來排序。
- - 變更會在下次從啟動器開啟遊戲時生效；如果在 模組 > 一般 中開啟了「熱重載」（BepInEx），
+ - 變更會在下次從啟動器開啟遊戲時生效；如果在 模組 > 設定 中開啟了「熱重載」（BepInEx），
    會立即生效。""",
               """CRIMESIGHT Revival - 3D 模型
 ============================
 
 你自己的 3D 模型和動畫。在啟動器的 模組 > 模型 中管理。
-需要在 模組 > 一般 中開啟「熱重載」（BepInEx）。
+需要在 模組 > 設定 中開啟「熱重載」（BepInEx）。
 
   .fbx / .glb    你的模型；也可以是裝有模型及其貼圖的子資料夾（下載的東西直接解壓縮到這裡很方便）。
                  子資料夾的名稱就是模型的名稱。
@@ -3595,7 +3596,7 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
               """CRIMESIGHT Revival - 自訂游標
 =============================
 
-你自己的滑鼠游標。最簡單的方法是用啟動器：模組 > 自訂游標 > 「選擇圖片...」，
+你自己的滑鼠游標。最簡單的方法是用啟動器：模組 > 設定 > 游標 > 「選擇圖片...」，
 然後選擇點擊位置。你也可以自己把檔案放在這裡：
 
   cursor.png     一般游標，用於選單和對局中。背景透明的 PNG，最好是 32x32 或 64x64 像素。
@@ -3605,7 +3606,7 @@ MOD > 全般 の「ホットリロード」（BepInEx）をオンにする必要
                  BepInEx/LogOutput.log 中 "[Cursor] el juego usa el cursor ..." 這幾行裡看到。
 
  - 只有你自己看得到。
- - 需要在 模組 > 一般 中開啟「熱重載」（BepInEx）。
+ - 需要在 模組 > 設定 中開啟「熱重載」（BepInEx）。
  - 從啟動器開啟遊戲時生效；如果遊戲已經開著，幾秒鐘內生效。
  - 要恢復遊戲的游標，在啟動器中按「關閉」，或清空這個資料夾。"""),
 }

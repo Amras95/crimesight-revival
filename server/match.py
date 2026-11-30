@@ -2728,14 +2728,18 @@ class Room:
         self.candidates.update(now)
 
     def level(self):
-        """Level of the match for the points: against people "online"; otherwise, the AI's.
+        """Level of the match for the points: against people "online"; otherwise, the level of the AIs on the other
+        side (solo as Irene or Watson, the AI partner plays on Hard to help: it doesn't make the match harder).
         A person the AI replaced or is covering (dropped out, may come back) still counts as a person."""
         def person(m):
             return not m.get("bot") or m.get("replaced") or m.get("covering")
-        if len([m for m in self.members.values() if person(m)]) >= 2:
+        people = [p for p, m in self.members.items() if person(m)]
+        if len(people) >= 2:
             return "online"
         order = ai.RANK
-        diffs = [m.get("difficulty", "normal") for m in self.members.values() if not person(m)]
+        bots = [p for p, m in self.members.items() if not person(m)]
+        rivals = [p for p in bots if not people or self.side(p) != self.side(people[0])] or bots
+        diffs = [self.members[p].get("difficulty", "normal") for p in rivals]
         return max(diffs, key=lambda d: order.get(d, 1)) if diffs else "normal"
 
     def remember(self, commands, ordered_by_sherlock):

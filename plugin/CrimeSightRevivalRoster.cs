@@ -1475,9 +1475,31 @@ namespace CrimeSightRevival.Mods
                     var bones = smr.bones;
                     if (bones != null && bones.Length > 0)
                     {
-                        for (int i = 0; i < bones.Length; i++) if (bones[i] != null) Add(bones[i].position);
-                        skinned = true;
-                        continue;
+                        var bb = new Bounds();
+                        bool bAny = false;
+                        for (int i = 0; i < bones.Length; i++)
+                        {
+                            if (bones[i] == null) continue;
+                            if (!bAny) { bb = new Bounds(bones[i].position, Vector3.zero); bAny = true; }
+                            else bb.Encapsulate(bones[i].position);
+                        }
+                        if (bAny && bb.size.y >= 0.3f)
+                        {
+                            Add(bb.min); Add(bb.max);
+                            skinned = true;
+                            continue;
+                        }
+                        // The bones span almost nothing: a model without a skeleton (every vertex on its root bone).
+                        // Its mesh's own box is right then (else the camera ended up inside the model)
+                        var mesh = smr.sharedMesh;
+                        if (mesh != null)
+                        {
+                            var mb = mesh.bounds;
+                            for (int k = 0; k < 8; k++)
+                                Add(smr.transform.TransformPoint(mb.center + Vector3.Scale(mb.extents,
+                                    new Vector3((k & 1) != 0 ? 1 : -1, (k & 2) != 0 ? 1 : -1, (k & 4) != 0 ? 1 : -1))));
+                            continue;
+                        }
                     }
                 }
                 var rb = r.bounds;

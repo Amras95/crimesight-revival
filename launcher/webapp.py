@@ -361,6 +361,24 @@ class Api:
         msg = t("imported", n=added) if added else t("import_nothing")
         return {"msg": msg, "state": self._state(with_art=False)}
 
+    def reset_profile(self):
+        """The "Reset profile" button (after its confirmation window): see core.reset_profile."""
+        err = self._need_account()
+        if err:
+            return {"msg": err}
+        # a running server or game would write the old profile back (it keeps its own copy in memory)
+        if self._busy or core.game_running() or core.other_launchers():
+            return {"msg": t("err_reset_busy")}
+        try:
+            res = core.reset_profile(self._cfg, self._steam[0])
+        except (OSError, ValueError) as e:
+            return {"msg": str(e)}
+        msg = t("reset_done")
+        if res["failed"]:
+            msg += " " + t("reset_sync_failed", servers=", ".join(res["failed"]))
+        logging.getLogger("crimesight").warning("Perfil reiniciado (servidores avisados: %s)", res["synced"])
+        return {"msg": msg, "state": self._state(with_art=False)}
+
     def pick_backup(self):
         err = self._need_account()
         if err:
@@ -390,7 +408,8 @@ class Api:
             def thumbs(items, n):
                 return ["data:image/png;base64," + base64.b64encode(it["png"]).decode() for it in items[:n]]
             out.append({"folder": os.path.basename(m["folder"]), "name": m["name"], "author": m["author"],
-                        "stickers": len(m["stickers"]), "avatars": len(m["avatars"]), "enabled": m["enabled"],
+                        "stickers": len(m["stickers"]), "avatars": len(m["avatars"]),
+                        "stickers_on": m["stickers_on"], "avatars_on": m["avatars_on"],
                         "errors": len(m["errors"]),
                         "thumbs": thumbs(m["stickers"] + m["avatars"], 5),
                         "sticker_thumbs": thumbs(m["stickers"], 12),     # tabs of the mods window
@@ -425,16 +444,13 @@ class Api:
         except (OSError, ValueError) as e:
             return {"error": str(e)}
 
-    def mods_toggle(self, folder, on):
-        off = [f for f in self._cfg.get("mods_disabled", []) if f != folder]
-        if not on:
-            off.append(folder)
-        self._cfg["mods_disabled"] = off
-        core.save_config(self._cfg)
-        try:                                   # your models follow the folder's switch too
-            core.install_models(self._cfg.get("game_dir") or "")
-        except OSError:
-            pass
+    def mods_toggle(self, kind, on):
+        """The switch of your stamps or your avatars (Mods > Stamps / Avatars): the other kind and your models aren't
+        affected. It applies from the next session, as before."""
+        try:
+            core.set_mod_kind(self._cfg, kind, bool(on))
+        except ValueError as e:
+            return {"error": str(e)}
         return True
 
     def mods_open(self):
