@@ -13,8 +13,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = """Descarga **CrimeSightRevival.exe** y ábrelo. Necesitas tener CRIMESIGHT en tu biblioteca de Steam.
 Download **CrimeSightRevival.exe** and run it. You need to own CRIMESIGHT on Steam.
 
-Si ya lo tienes, el lanzador te la ofrecerá al abrirlo. · If you already have it, the launcher will offer it on launch.
-
 SHA-256: `{sha}`
 
 ## Cambios / Changes
