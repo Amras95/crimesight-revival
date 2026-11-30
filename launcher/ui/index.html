@@ -309,9 +309,7 @@ footer .updpill.on{display:inline-block}
     <p data-t="mods_desc"></p>
     <div class="tabs" id="modtabs">
       <button class="tab" data-tab="general" onclick="modTab('general')" data-t="mods_tab_general"></button>
-      <button class="tab" data-tab="stickers" onclick="modTab('stickers')" data-t="mods_tab_stickers"></button>
-      <button class="tab" data-tab="avatars" onclick="modTab('avatars')" data-t="mods_tab_avatars"></button>
-      <button class="tab" data-tab="cursor" onclick="modTab('cursor')" data-t="mods_cursor"></button>
+      <button class="tab" data-tab="stickers" onclick="modTab('stickers')" data-t="mods_tab_images"></button>
       <button class="tab" data-tab="models" onclick="modTab('models')" data-t="mods_tab_models"></button>
     </div>
     <div class="tabbody">
@@ -332,16 +330,30 @@ footer .updpill.on{display:inline-block}
             </select>
           </div>
         </div>
+        <div class="sub" data-t="mods_cursor"></div>
+        <div class="bep cur" id="cursorbox">
+          <div class="currow">
+            <img id="curimg" alt="" style="width:32px;height:32px;flex:none;display:none">
+            <div class="info"><b id="curstatus"></b><small id="curdesc"></small></div>
+          </div>
+          <div class="curctl">
+            <select id="curhot" class="small" onchange="cursorHot(this.value)" style="display:none">
+              <option value="tip" data-t="cursor_hot_tip"></option><option value="center" data-t="cursor_hot_center"></option>
+              <option value="custom" data-t="cursor_hot_custom" disabled></option>
+            </select>
+            <button class="btn ghost small" onclick="cursorPick()" data-t="cursor_pick"></button>
+            <button class="btn ghost small" id="curtoggle" onclick="cursorToggle()" style="display:none"></button>
+            <button class="btn ghost small" onclick="cursorFolder()" data-t="cursor_folder"></button>
+          </div>
+        </div>
       </div>
       <div class="pane" data-pane="stickers">
+        <div class="sub" data-t="mods_tab_stickers"></div>
         <p data-t="mods_how_stickers"></p>
         <p data-t="mods_text_hint"></p>
-        <p class="note" data-t="mods_toggle_note"></p>
         <div class="mods" id="modlist_stickers"></div>
-      </div>
-      <div class="pane" data-pane="avatars">
+        <div class="sub" data-t="mods_tab_avatars"></div>
         <p data-t="mods_how_avatars"></p>
-        <p class="note" data-t="mods_toggle_note"></p>
         <div class="mods" id="modlist_avatars"></div>
       </div>
       <div class="pane" data-pane="models">
@@ -373,23 +385,6 @@ footer .updpill.on{display:inline-block}
           <button class="btn ghost small" onclick="api('models_anims_open')" data-t="models_anims_open"></button>
           <button class="btn ghost small" onclick="loadModels()">&#x21bb;</button>
         </div></div>
-      </div>
-      <div class="pane" data-pane="cursor">
-        <div class="bep cur" id="cursorbox">
-          <div class="currow">
-            <img id="curimg" alt="" style="width:32px;height:32px;flex:none;display:none">
-            <div class="info"><b id="curstatus"></b><small id="curdesc"></small></div>
-          </div>
-          <div class="curctl">
-            <select id="curhot" class="small" onchange="cursorHot(this.value)" style="display:none">
-              <option value="tip" data-t="cursor_hot_tip"></option><option value="center" data-t="cursor_hot_center"></option>
-              <option value="custom" data-t="cursor_hot_custom" disabled></option>
-            </select>
-            <button class="btn ghost small" onclick="cursorPick()" data-t="cursor_pick"></button>
-            <button class="btn ghost small" id="curtoggle" onclick="cursorToggle()" style="display:none"></button>
-            <button class="btn ghost small" onclick="cursorFolder()" data-t="cursor_folder"></button>
-          </div>
-        </div>
       </div>
     </div>
     <div class="actions">
@@ -593,14 +588,14 @@ async function deleteServer(){const s=await api('delete_server',$('#saved').valu
 
 function renderBackup(){const d=STATE&&STATE.backup_dir;const e=$('#backupdir');
   e.textContent=d||T('backup_off');e.classList.toggle('off',!d);$('#backupclear').style.display=d?'':'none'}
-function askReset(){$('#resetask').classList.add('on')}
-function closeReset(){$('#resetask').classList.remove('on')}
-async function doReset(){closeReset();done(await api('reset_profile'))}
 function openProgress(){renderBackup();$('#progress').classList.add('on')}
 function closeProgress(){$('#progress').classList.remove('on')}
 function done(r){if(!r)return;if(r.state)render(r.state);renderBackup();if(r.msg)toast(r.msg)}
 async function exportProgress(){done(await api('export_progress'))}
 async function importProgress(){done(await api('import_progress'))}
+function askReset(){$('#resetask').classList.add('on')}
+function closeReset(){$('#resetask').classList.remove('on')}
+async function doReset(){closeReset();done(await api('reset_profile'))}
 async function pickBackup(){done(await api('pick_backup'))}
 async function clearBackup(){done(await api('clear_backup'))}
 
@@ -608,12 +603,13 @@ async function clearBackup(){done(await api('clear_backup'))}
 function modCount(m){return m.text||T('mods_count',{stickers:m.stickers,avatars:m.avatars})}
 function modRow(m,kind){
   const th=(kind==='avatars'?m.avatar_thumbs:m.sticker_thumbs)||m.thumbs||[];
-  return `<div class="mod${m.enabled?'':' off'}">
-    <div class="info"><b>${esc(m.name)}</b><small>${esc(modCount(m))}${m.author?' · '+esc(T('mods_by',{author:m.author})):''}</small>
+  const on=m[kind+'_on'];
+  return `<div class="mod${on?'':' off'}">
+    <div class="info"><b>${esc(T(kind==='avatars'?'mods_n_avatars':'mods_n_stickers',{n:m[kind]}))}</b>${m.author?`<small>${esc(T('mods_by',{author:m.author}))}</small>`:''}
       ${m.errors?`<small class="warn"> · ${esc(T('mods_bad_images',{n:m.errors}))}</small>`:''}</div>
     <div class="thumbs big">${th.map(u=>`<img src="${u}">`).join('')}</div>
     ${kind==='stickers'?`<button class="btn ghost small" onclick="openTexts(${esc(JSON.stringify(m.folder))})">${esc(T('mods_texts_btn'))}</button>`:''}
-    <button class="btn ghost small" onclick="toggleMod(${esc(JSON.stringify(m.folder))},${!m.enabled})">${esc(T(m.enabled?'mods_on':'mods_off'))}</button>
+    <button class="btn ghost small" onclick="toggleMod('${kind}',${!on})">${esc(T(on?'mods_on':'mods_off'))}</button>
   </div>`;
 }
 async function loadMods(){
@@ -721,7 +717,7 @@ function modTab(t){
   document.querySelectorAll('#mods .pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===t));
   $('#mods .tabbody').scrollTop=0;
 }
-async function toggleMod(folder,on){await api('mods_toggle',folder,on);loadMods()}
+async function toggleMod(kind,on){const r=await api('mods_toggle',kind,on);if(r&&r.error)toast(r.error);loadMods()}
 let BEP=null;
 async function loadBep(){
   BEP=await api('bep_state');if(!BEP)return;

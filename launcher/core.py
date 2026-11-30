@@ -769,13 +769,44 @@ def mod_owner():
 
 
 def my_mods(cfg):
-    """Your mod (the mods folder), in a list like a room's."""
+    """Your mod (the mods folder), in a list like a room's. "stickers_on" / "avatars_on": each kind's switch."""
     import modpack
     d = mods_dir()
     m = modpack.load_mod(d, mod_owner())
     m["name"] = t("mods_root")
-    m["enabled"] = os.path.basename(d) not in set(cfg.get("mods_disabled", []))
+    off = mods_off(cfg)
+    for kind in MOD_KINDS:
+        m[kind + "_on"] = kind not in off
     return [m]
+
+
+MOD_KINDS = ("stickers", "avatars")      # the kinds of your mods with their own switch (Mods > Stamps / Avatars)
+
+
+def mods_off(cfg=None):
+    """The kinds of your mods switched off ("stickers", "avatars"): they aren't used or shared with your room.
+    Your models, animations and new characters have no switch: they follow what you give each character.
+    Before there was one switch for the whole mods folder ("mods" in mods_disabled), which also turned the models
+    off: it is read as both kinds off."""
+    cfg = cfg if cfg is not None else load_config()
+    off = {k for k in cfg.get("mods_off") or [] if k in MOD_KINDS}
+    if "mods" in (cfg.get("mods_disabled") or []):
+        off |= set(MOD_KINDS)
+    return off
+
+
+def set_mod_kind(cfg, kind, on):
+    """The switch of one kind of your mods (Mods > Stamps / Avatars)."""
+    if kind not in MOD_KINDS:
+        raise ValueError(t("err_unexpected", err=kind))
+    off = mods_off(cfg)
+    if on:
+        off.discard(kind)
+    else:
+        off.add(kind)
+    cfg["mods_off"] = sorted(off)
+    cfg.pop("mods_disabled", None)       # the old whole-folder switch, now carried over into mods_off
+    save_config(cfg)
 
 
 def mod_folder(name):
@@ -786,17 +817,10 @@ def mod_folder(name):
     raise ValueError(t("err_unexpected", err=name))
 
 
-def mods_enabled(cfg=None):
-    """The switch of your mods folder in the launcher ("Main folder" in Mods > General). When it is off, nothing in
-    the folder is used or shared: no stickers or avatars, and no models, animations or new characters either (they
-    live in its models/ subfolder; before, only the stickers and avatars followed the switch)."""
-    cfg = cfg if cfg is not None else load_config()
-    return "mods" not in set(cfg.get("mods_disabled", []))
-
-
 def my_room_set(cfg):
+    """Your stamps and avatars as installed in the game and shared with your room: only the kinds switched on."""
     import modpack
-    return modpack.room_set([m for m in my_mods(cfg) if m["enabled"]])
+    return modpack.room_set([dict(m, **{k: [] for k in MOD_KINDS if not m[k + "_on"]}) for m in my_mods(cfg)])
 
 
 def install_mods(game_dir, rs, log=None):
@@ -1501,9 +1525,8 @@ def install_models(game_dir):
         copied = _sync_files(os.path.join(d, "anims"), set(asrc), asrc, anim_issues) or copied
         copied = _install_roster(d, room_models, room_roster) or copied
     else:
-        on = mods_enabled()                             # your mods folder switched off: the game's own models
-        swaps = model_swaps() if on else {}
-        anims = anim_swaps() if on else {}
+        swaps = model_swaps()
+        anims = anim_swaps()
         copied = _install_custom_models(game_dir, swaps)    # before models.json: the plugin reads the file when it sees it
         want = {n for kinds in anims.values() for n in kinds.values()}
         copied = _sync_files(os.path.join(d, "anims"), want, anim_sources(), anim_issues) or copied
@@ -1565,8 +1588,6 @@ def my_model_set():
     Sherlock and Moriarty (developer mode) are not shared."""
     import modelpack
     ms = modelpack.empty()
-    if not mods_enabled():                  # your mods folder is switched off: nothing to share
-        return ms
     slots = {k for k, _ in MODEL_SLOTS}
     msrc, asrc = custom_sources(), anim_sources()
 
@@ -2785,15 +2806,6 @@ def reset_profile(cfg, steam_id):
     return {"synced": synced, "failed": failed}
 
 
-    return added
-
-
-def public_ip():
-    try:
-        with urllib.request.urlopen("https://api.ipify.org", timeout=5) as r:
-            return r.read().decode().strip()
-    except OSError:
-        return None
 def backup_path(folder, steam_id):
     return os.path.join(folder, f"CrimeSightRevival_{steam_id}{SAVE_EXT}")
 
@@ -2815,3 +2827,12 @@ def backup_now(cfg, steam_id):
         except ValueError:
             logging.getLogger("crimesight").warning("Copia de seguridad ilegible, se sobrescribe: %s", path)
     export_save(steam_id, path)
+    return added
+
+
+def public_ip():
+    try:
+        with urllib.request.urlopen("https://api.ipify.org", timeout=5) as r:
+            return r.read().decode().strip()
+    except OSError:
+        return None

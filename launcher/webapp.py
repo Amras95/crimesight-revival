@@ -408,7 +408,8 @@ class Api:
             def thumbs(items, n):
                 return ["data:image/png;base64," + base64.b64encode(it["png"]).decode() for it in items[:n]]
             out.append({"folder": os.path.basename(m["folder"]), "name": m["name"], "author": m["author"],
-                        "stickers": len(m["stickers"]), "avatars": len(m["avatars"]), "enabled": m["enabled"],
+                        "stickers": len(m["stickers"]), "avatars": len(m["avatars"]),
+                        "stickers_on": m["stickers_on"], "avatars_on": m["avatars_on"],
                         "errors": len(m["errors"]),
                         "thumbs": thumbs(m["stickers"] + m["avatars"], 5),
                         "sticker_thumbs": thumbs(m["stickers"], 12),     # tabs of the mods window
@@ -443,16 +444,13 @@ class Api:
         except (OSError, ValueError) as e:
             return {"error": str(e)}
 
-    def mods_toggle(self, folder, on):
-        off = [f for f in self._cfg.get("mods_disabled", []) if f != folder]
-        if not on:
-            off.append(folder)
-        self._cfg["mods_disabled"] = off
-        core.save_config(self._cfg)
-        try:                                   # your models follow the folder's switch too
-            core.install_models(self._cfg.get("game_dir") or "")
-        except OSError:
-            pass
+    def mods_toggle(self, kind, on):
+        """The switch of your stamps or your avatars (Mods > Stamps / Avatars): the other kind and your models aren't
+        affected. It applies from the next session, as before."""
+        try:
+            core.set_mod_kind(self._cfg, kind, bool(on))
+        except ValueError as e:
+            return {"error": str(e)}
         return True
 
     def mods_open(self):
