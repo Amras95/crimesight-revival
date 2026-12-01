@@ -16,8 +16,9 @@ Rules (community guides + client code):
   act last and go straight for the target; if it fails, both are
   exposed.
 - Watson (Sherlock's side) and Irene (Moriarty's side) give 1 order each. Irene can't
-  assault or give orders to the target. Irene beats Sherlock/Watson without leaving a trace; if
-  Moriarty overrides a different order from Sherlock/Watson, it shows (isBatting).
+  assault or give orders to the target. Irene against Sherlock/Watson on the same character is drawn,
+  and when she wins it leaves no trace; if Moriarty overrides a different order from Sherlock/Watson,
+  it shows (isBatting).
 - Moriarty's side knows which furniture has weapons from the start.
 - Characters without orders act on their own (online the server decides).
 - Hazards: gas leaks injure whoever ends the turn in that room; wild
@@ -943,7 +944,7 @@ def plan_moriarty_expert(view, idx, killer, target, n_orders, rng, taken=(), mem
 
 
 def plan_irene_expert(view, idx, killer, target, rng, taken, memory, frame_first=False):
-    """Expert Irene (beats Sherlock without leaving a trace): moves the target's witness towards a
+    """Expert Irene (when she beats Sherlock it leaves no trace): moves the target's witness towards a
     hazard; if there is none, arms the killer; if it already is, makes an innocent look guilty."""
     used = set(taken) | {target}
     witnesses = [q for q in view.room_mates(target) if q not in used and q != killer and view.grids(q)]
