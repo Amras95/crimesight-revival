@@ -2687,7 +2687,7 @@ def _stage_publish(game_dir, stages, cat=None):
 
 
 def stage_test_active(game_dir):
-    """Name of the layout that will be played in the test stage ("" if it is the copy of 01)."""
+    """Name of the layout that will be played in the test stage ("" if no test is running: the stage is then hidden)."""
     try:
         with open(os.path.join(live_dir(game_dir), STAGE_TEST_FILE), encoding="utf-8") as f:
             lay = json.load(f)

@@ -1557,7 +1557,7 @@ class Room:
         self.pick_quick_mode()
         self.settings.setdefault("campaign_id", 0)
         if not self.settings.get("stage"):
-            self.settings["stage"] = random.choice(STAGES)
+            self.settings["stage"] = "Random"   # the game sends none: new rooms start on "Random"
         self.settings.setdefault("time_limit", 180)
         self.settings.setdefault("max_turn", 10)
         self.clamp_turns()
