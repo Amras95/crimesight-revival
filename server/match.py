@@ -2342,9 +2342,9 @@ class Room:
                      diff, [(o["pawnId"], o["type"], o["grid"], o["targetId"]) for o in orders])
 
     def build_action_data(self, payloads):
-        """Gathers everyone's orders. If several order the same character: Moriarty beats everyone,
-        Irene beats Sherlock/Watson and among the rest it is drawn. If Moriarty overrides a different order from
-        Sherlock/Watson, the order is marked (isBatting) and Sherlock's side notices it.
+        """Gathers everyone's orders. If several order the same character: Moriarty beats everyone and
+        among Irene, Sherlock and Watson it is drawn. If Moriarty overrides a different order from
+        Sherlock/Watson, the order is marked (isBatting) and Sherlock's side notices it; when Irene wins it doesn't show.
         The characters nobody ordered act on their own (online the server decides)."""
         by_pawn, from_criminal, from_detective, kill, owner = {}, set(), {}, False, {}
         criminals = set(self.players_by_role([ROLE_CRIMINAL]))
@@ -2372,10 +2372,9 @@ class Room:
         if ghost:
             payloads[GHOST_CRIMINAL] = {"payload": {"list": ghost}}
             criminals.add(GHOST_CRIMINAL)
-        rank = {ROLE_IRENE: 1, ROLE_CRIMINAL: 2}
         order = list(payloads)
-        random.shuffle(order)
-        for pid in sorted(order, key=lambda x: 2 if x == GHOST_CRIMINAL else rank.get(self.members.get(x, {}).get("role"), 0)):
+        random.shuffle(order)       # Irene, Sherlock and Watson on the same character: drawn
+        for pid in sorted(order, key=lambda x: x in criminals):   # Moriarty last: always wins
             role = self.members.get(pid, {}).get("role")
             pl = payloads[pid].get("payload")
             if isinstance(pl, str):

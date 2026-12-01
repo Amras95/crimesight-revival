@@ -7,6 +7,16 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.3 (update / actualización) · Irene's orders / Órdenes de Irene
+
+### English
+
+- **Irene no longer always beats the detectives**: when Irene and Sherlock or Watson order the same character, which order runs is now drawn at random, as it is between Sherlock and Watson. When Irene's order wins, the detectives still aren't told. Moriarty's orders still win over everyone's.
+
+### Español
+
+- **Irene ya no gana siempre a los detectives**: cuando Irene y Sherlock o Watson dan órdenes al mismo personaje, ahora se sortea qué orden se cumple, como entre Sherlock y Watson. Cuando gana la orden de Irene, los detectives siguen sin enterarse. Las órdenes de Moriarty siguen ganando a las de todos.
+
 ## 1.3 (update / actualización) · New rooms on Random / Salas nuevas en Aleatorio
 
 ### English
