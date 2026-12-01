@@ -3,7 +3,8 @@
 // Adds to the game's stage list:
 //   - one stage per layout saved in the creator (Stage_CSR_<id>, with the name the
 //     player gave it; BepInEx\csr_live\stages.json says which there are and which file each one is in);
-//   - "Test Stage (CSR)" (Stage_Yokn_CSRTest), to test without saving (layout_test.json).
+//   - "Test Stage (CSR)" (Stage_Yokn_CSRTest), to test without saving (layout_test.json); it only
+//     shows in the list while that file exists (the launcher's "Quick test" until "Stop testing").
 // The game's stages are never touched: the changes only apply when playing one of
 // ours. Every player in the room needs the plugin.
 //
@@ -178,7 +179,8 @@ namespace CrimeSightRevival.Mods
             if (!string.IsNullOrEmpty(_title)) Put(TITLE_KEY, _title);
         }
 
-        // the list in the room settings window: the saved stages and the test one, before "Random"
+        // the list in the room settings window: the saved stages and, only while a quick test is
+        // running (layout_test.json exists), the test one; all before "Random"
         static void BeforeStageList(OutGameRoomPopupRoomSetting __instance)
         {
             try
@@ -196,7 +198,8 @@ namespace CrimeSightRevival.Mods
                     if (list[i]?.StageName == "Random") { random = i; break; }
                 foreach (var e in Index())
                     list.Insert(random++, new OutGameRoomPopupRoomSetting.StageData { StageName = e.id });
-                list.Insert(random, new OutGameRoomPopupRoomSetting.StageData { StageName = TEST_STAGE });
+                if (File.Exists(TestFile))
+                    list.Insert(random, new OutGameRoomPopupRoomSetting.StageData { StageName = TEST_STAGE });
             }
             catch (Exception e) { Plugin.L.LogError(e); }
         }

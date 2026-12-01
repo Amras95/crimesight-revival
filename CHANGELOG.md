@@ -7,6 +7,18 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.3 (update / actualización) · New rooms on Random / Salas nuevas en Aleatorio
+
+### English
+
+- **New rooms start on "Random"**: when you create a room, "Random" is selected in the scenario list. A scenario is only drawn when the match starts.
+- **Test stage only while testing**: "Test Stage (CSR)" only appears in the room's scenario list after you click "Quick test" in the Scenario Creator. After "Stop testing" it disappears again.
+
+### Español
+
+- **Las salas nuevas empiezan en «Aleatorio»**: al crear una sala, «Aleatorio» queda elegido en la lista de escenarios. El escenario solo se sortea cuando empieza la partida.
+- **El escenario de pruebas, solo mientras pruebas**: «Escenario de pruebas (CSR)» solo aparece en la lista de escenarios de la sala después de pulsar «Prueba rápida» en el Creador de escenarios. Después de «Dejar de probar» vuelve a desaparecer.
+
 ## 1.3 (update / actualización) · Messages in your language / Mensajes en tu idioma
 
 ### English
