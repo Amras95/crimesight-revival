@@ -7,6 +7,30 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.3 (update / actualización) · Revival Guide update / Guía Revival al día
+
+### English
+
+- **The Revival Guide opens on its first topic**: like the Tutorial list, the guide now opens with "What is Revival?" already selected instead of an empty page.
+- **Up to date with what Revival has now**:
+  - New topic, "3D models and characters": skins, animations, new characters and Character Selection.
+  - "Forfeiting and leaving a match" explains how to rejoin a match after your game closes.
+  - "Launcher" covers "Your progress", "Reset profile" and "Reopen game".
+  - "Room settings" adds "Reveal Partner (Detective Team)", and "Mods" and "Custom scenarios" follow the new Mods tabs.
+- **Easier to read**: every page uses the same text size, with a small gap between bullets. Topics that fit on one page no longer show "1/1".
+- **Page arrows**: the arrows play the game's hover and click sounds, like its other buttons.
+
+### Español
+
+- **La Guía Revival se abre en su primer tema**: como la lista del Tutorial, la guía se abre con «¿Qué es Revival?» ya elegido en vez de una página vacía.
+- **Al día con lo que tiene Revival ahora**:
+  - Tema nuevo, «Modelos 3D y personajes»: skins, animaciones, personajes nuevos y Selección de personajes.
+  - «Rendirse y salir de una partida» explica cómo volver a una partida si se te cierra el juego.
+  - «Lanzador» incluye «Tu progreso», «Reiniciar perfil» y «Reabrir el juego».
+  - «Ajustes de la sala» añade «Revelar compañero (equipo detective)», y «Mods» y «Escenarios propios» siguen las pestañas nuevas del menú de Mods.
+- **Más fácil de leer**: todas las páginas usan el mismo tamaño de letra, con un pequeño espacio entre puntos. Los temas que caben en una página ya no muestran «1/1».
+- **Flechas de página**: las flechas suenan como los demás botones del juego al pasar el ratón y al pulsarlas.
+
 ## 1.3 (update / actualización) · Irene's orders / Órdenes de Irene
 
 ### English
