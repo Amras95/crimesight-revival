@@ -41,11 +41,11 @@ namespace CrimeSightRevival.Mods
         const float MinBodySize = 18f;                                     // only if the text doesn't fit even without the screenshot
         const float Side = 34, Top = 26, Bottom = 26, Gap = 12;            // margins of the page and between screenshot and text
         const float ExtraBelow = 220;                                      // the page goes on below the game's image box (there is room down to "Back")
-        const float PicMinShare = 0.6f;                                    // if the text doesn't fit, the screenshot shrinks down to this share of the height
+        const float PicMinShare = 0.5f;                                    // if the text doesn't fit, the screenshot shrinks down to this share of the height
         static OutGameTips _tips;                                          // the screen where it is shown
         static int _topic = -1;
         static int _pageNo;                                                // topic page (long topics have several)
-        static string _shown;                                              // what _page holds
+        static string _shown;                                              // the page's text (with its gaps)
         static int _lang = 1;
 
         static string SeenFile => Path.Combine(LiveMods.LiveDir, "guide_seen.txt");
@@ -100,8 +100,7 @@ namespace CrimeSightRevival.Mods
         // ------------------------------------------------------------ the "Play" menu button
         // The game has a "Tips" button in the same spot as "Tutorial" (one or the other), and turning it on
         // makes the tutorial's disappear. That is why the guide is a copy of the tutorial's diamond, one diamond
-        // further
-        // along the same diagonal (Training -> Tutorial -> Guide), which opens the tips screen.
+        // further along the same diagonal (Training -> Tutorial -> Guide), which opens the tips screen.
         static OutGameSelectGameMenu _menu;
         static GameObject _src, _btn;
         static TextMeshProUGUI _label;
@@ -119,8 +118,7 @@ namespace CrimeSightRevival.Mods
 
         static float _createAt;
 
-        // The copy is made as soon as the original diamond is seen and, every frame, imitates what it does
-        // (animations).
+        // The copy is made as soon as the original diamond is seen and, every frame, imitates what it does (animations).
         static void AfterMenuStart(OutGameSelectGameMenu __instance)
         {
             try
@@ -287,11 +285,10 @@ namespace CrimeSightRevival.Mods
             catch (Exception e) { Plugin.L.LogWarning("[Guide] open: " + e.Message); }
         }
 
-        /// <summary>Every frame (Update and LateUpdate): the diamond follows the tutorial's; and the guide, if it is
-        /// open.</summary>
+        /// <summary>Every frame (Update and LateUpdate): the diamond follows the tutorial's; and the guide, if it is open.</summary>
         public static void Frame(bool late)
         {
-            try { GuideFrame(); } catch (Exception e) { if (!_lateFailed) { _lateFailed = true; Plugin.L.LogWarning("[Guide] guia: " + e); } }
+            try { GuideFrame(); } catch (Exception e) { if (!_lateFailed) { _lateFailed = true; Plugin.L.LogWarning("[Guide] frame: " + e); } }
             Place();
         }
 
@@ -407,15 +404,35 @@ namespace CrimeSightRevival.Mods
         }
 
         // When it opens, the screen selects the first tutorial of the list; with the guide there are no tutorials and
-        // the game
-        // fails (ArgumentOutOfRange) right there, at the end of Open: what gets skipped (opening that tutorial) the
-        // guide doesn't
-        // want, so with the guide that error is silenced. Without the guide, the error goes through as usual.
-        static Exception TipsOpenError(Exception __exception)
+        // the game fails (ArgumentOutOfRange) right there, at the end of Open: what gets skipped (opening that
+        // tutorial) the guide doesn't want, so with the guide that error is silenced. Without the guide, the error
+        // goes through as usual.
+        static Exception TipsOpenError(OutGameTips __instance, Exception __exception)
         {
+            if (Active) { _tips = __instance; _topic = -1; _pageNo = 0; _openedAt = Time.unscaledTime; }   // see SelectFirst
             if (__exception == null || !Active) return __exception;
             if (!__exception.ToString().Contains("ArgumentOutOfRange")) return __exception;
             return null;
+        }
+
+        // Like the tutorial list, the guide opens with its first topic already selected (otherwise only the
+        // empty background shows). It is done as a click on the first entry would; while the screen's entry
+        // animation plays the game may ignore it, so it is tried every frame until the page shows (for a while).
+        static float _openedAt = -100f;
+        const float SelectFirstFor = 3f;
+
+        static void SelectFirst()
+        {
+            if (_topic >= 0 || Time.unscaledTime - _openedAt > SelectFirstFor) return;
+            var list = _tips.instanceTipsListButton;
+            if (list == null) return;
+            foreach (var b in list)
+            {
+                if (b == null || b.dataName == null || !b.dataName.StartsWith("CSR_Guide_")) continue;
+                var name = b.dataName;
+                _tips.OpenTipsButton(ref name);
+                return;
+            }
         }
 
         static void BeforeTipsOpen(OutGameTips __instance)
@@ -431,8 +448,8 @@ namespace CrimeSightRevival.Mods
 
         // The section headers (Tutorial, Tips...) are created by the game the first time it builds each section
         // and are never deleted. With the guide, the ones that aren't its own are hidden (empty ones would still
-        // show); without the guide,
-        // they are shown again and "Tutorial" goes before "Tips", as in the game without mods.
+        // show); without the guide, they are shown again and "Tutorial" goes before "Tips", as in the game without
+        // mods.
         static readonly List<GameObject> _hiddenHeaders = new();
 
         static void FixHeaders(OutGameTips t, int want)
@@ -638,7 +655,7 @@ namespace CrimeSightRevival.Mods
         static void SetPicture(Transform parent, int topic)
         {
             var name = GuideText.Image(topic);
-            var tex = _pageNo > 0 ? null : topic == PadTopic ? ControllerTexture() : name == null ? null : PictureTexture(name);
+            var tex = _pageNo > 0 ? null : IsPad(topic) ? ControllerTexture() : name == null ? null : PictureTexture(name);
             _laidOut = null;
             if (tex == null)
             {
@@ -661,8 +678,7 @@ namespace CrimeSightRevival.Mods
         }
 
         /// <summary>Places the page: the screenshot on top, from side to side; the text below, always at BodySize
-        /// (the
-        /// pages with a screenshot have little text so it fits). Repeated if the page size changes (when
+        /// (the pages with a screenshot have little text so it fits). Repeated if the page size changes (when
         /// opening it may not have it yet) or the text does.</summary>
         static void Layout()
         {
@@ -677,19 +693,16 @@ namespace CrimeSightRevival.Mods
             float w = size.x - 2 * Side, h = size.y + ExtraBelow - Top - Bottom;
             _page.enableAutoSizing = false;
             _page.fontSize = BodySize;
+            if (_page.text != _shown) _page.text = _shown;
             float textH = _page.GetPreferredValues(_shown, w, 0).y;
-
-            float picH = 0;
+            var tex = pic ? _pic.texture : null;
+            float picH = PicHeight(tex, _topic, w, h, textH);
             if (pic)
             {
-                float texAspect = _pic.texture.width / (float)Math.Max(1, _pic.texture.height);
-                float aspect = _topic == PadTopic ? texAspect * PadDiagramWidth : texAspect;   // the gamepad has names on its sides
-                float full = w / aspect;                                 // from side to side (the text goes in what is left)
-                float left = h - textH - Gap;                            // what the text leaves free
-                picH = full <= left ? full : Math.Min(full, Math.Max(left, h * PicMinShare));
+                float texAspect = tex.width / (float)Math.Max(1, tex.height);
                 _pic.rectTransform.anchoredPosition = new Vector2(0, -Top);
                 _pic.rectTransform.sizeDelta = new Vector2(Math.Min(w, picH * texAspect), picH);
-                if (_topic == PadTopic) PadDiagramSize(picH);
+                if (IsPad(_topic)) PadDiagramSize(picH);
             }
             var prt = _page.rectTransform;
             prt.anchorMin = Vector2.zero; prt.anchorMax = Vector2.one;
@@ -724,25 +737,94 @@ namespace CrimeSightRevival.Mods
             return tex;
         }
 
-        /// <summary>Sets the topic's text (again if there are icons or stamps now that weren't there
-        /// before).</summary>
+        /// <summary>Sets the topic's text (again if there are icons or stamps now that weren't there before).</summary>
         static void RefreshPage()
         {
             if (_page == null || _topic < 0) return;
             if (Pad.KeyIcons != null && _page.spriteAsset != Pad.KeyIcons) { _page.spriteAsset = Pad.KeyIcons; _shown = null; }
-            var text = Icons(PageText());
+            var text = Gapped(Icons(PageText()), GapPercent());
             PadDiagram(_topic);                                          // the gamepad of the gamepad page (if the type changes)
             if (text == _shown) { Layout(); return; }
             _page.text = text;
             _shown = text;
+            _laidOut = null;
             Layout();
+        }
+
+        /// <summary>Height of the page's picture (screenshot or gamepad drawing), 0 if none: from side to side, with the
+        /// text in what is left; if the text needs more, the picture shrinks (down to PicMinShare of the height).</summary>
+        static float PicHeight(Texture tex, int topic, float w, float h, float textH)
+        {
+            if (tex == null) return 0;
+            float texAspect = tex.width / (float)Math.Max(1, tex.height);
+            float full = w / (IsPad(topic) ? texAspect * PadDiagramWidth : texAspect);   // the gamepad has names on its sides
+            float left = h - textH - Gap;
+            return full <= left ? full : Math.Min(full, Math.Max(left, h * PicMinShare));
+        }
+
+        // ------------------------------------------------------------ gaps
+        // A small gap line goes between bullets that follow each other, and wherever a text has {GAP} (the gamepad
+        // page's sections and room actions). It is the same size on every page: the biggest of GapSteps with which
+        // every page still fits at BodySize (measured when the guide opens, and again if the page size, language,
+        // gamepad icons or stamps change).
+        static readonly int[] GapSteps = { 40, 35, 30, 25, 20, 15, 10, 0 };   // % of a line
+        static int _gapPct = 40;
+        static string _gapKey;
+
+        /// <summary>The text with its gaps at the given size (0: no gap lines).</summary>
+        static string Gapped(string text, int percent)
+        {
+            text = System.Text.RegularExpressions.Regex.Replace(text, "(?<=[^\n])\n• ", "\n{GAP}• ");
+            return text.Replace("{GAP}", percent > 0 ? $"<size={percent}%>\n</size>" : "");
+        }
+
+        static int GapPercent()
+        {
+            if (_page == null) return _gapPct;
+            var size = _page.transform.parent.GetComponent<RectTransform>().rect.size;
+            if (size.x <= 0 || size.y <= 0) return _gapPct;
+            string key = $"{size.x}x{size.y}|{_lang}|{Pad.PadStyle}|{Pad.KeyIcons != null}|{Stamps.Count}";
+            if (key == _gapKey) return _gapPct;
+            _gapKey = key;
+            float w = size.x - 2 * Side, h = size.y + ExtraBelow - Top - Bottom;
+            bool auto = _page.enableAutoSizing; float fs = _page.fontSize;      // measuring only; the page is left as it was
+            _page.enableAutoSizing = false; _page.fontSize = BodySize;
+            int best = GapSteps[0];
+            string tight = null;
+            try
+            {
+                for (int t = 0; t < GuideText.Count; t++)
+                {
+                    var pages = (GuideText.Page(t, _lang) ?? "").Split(new[] { "{PAGE}" }, StringSplitOptions.None);
+                    for (int n = 0; n < pages.Length; n++)
+                    {
+                        string plain = Icons(pages[n].TrimStart('\r', '\n'));
+                        if (Gapped(plain, 0) == Gapped(plain, 100)) continue;            // no gaps on this page
+                        var tex = n > 0 ? null : IsPad(t) ? ControllerTexture() : GuideText.Image(t) is string img ? PictureTexture(img) : null;
+                        int fit = -1;                                    // the biggest gap this page takes
+                        foreach (int g in GapSteps)
+                        {
+                            if (g > best) continue;                      // another page already needs a smaller one
+                            float th = _page.GetPreferredValues(Gapped(plain, g), w, 0).y;
+                            if (th <= h - (tex != null ? PicHeight(tex, t, w, h, th) + Gap : 0)) { fit = g; break; }
+                        }
+                        // a page that doesn't fit even without gaps shrinks its text anyway: it doesn't decide
+                        if (fit >= 0 && fit < best) { best = fit; tight = $"page {t + 1}" + (pages.Length > 1 ? $".{n + 1}" : ""); }
+                    }
+                }
+            }
+            finally { _page.enableAutoSizing = auto; _page.fontSize = fs; }
+            if (best != _gapPct || tight != null)
+                Plugin.L.LogInfo($"[Guide] gaps: {best}% of a line on every page" + (tight != null ? $" (set by {tight})" : ""));
+            _gapPct = best;
+            return best;
         }
 
         // ------------------------------------------------------------ gamepad drawing ("Gamepad" page)
         // The gamepad page has a drawn gamepad on top (plugin/guide_controller.png, embedded in the DLL; see
         // tools/guide_controller.py). Over its buttons go the icons of the gamepad in use, and at the end of each
         // line what that button does (GuideText.PadLabels). Everything hangs from the image and scales with it.
-        const int PadTopic = 2;
+        static bool IsPad(int topic) => GuideText.Image(topic) == GuideText.PadImage;   // the topic with the drawing
         const float PadLabelCol = 0.34f;                                   // width of each name column (in drawing widths)
         const float PadDiagramWidth = 1f + 2 * (PadLabelCol + 0.012f);   // total width (drawing + names) / drawing width
         const float PadImgW = 928f, PadCrop = 48f;                         // the drawing is cropped 48 px per side (from 1024)
@@ -752,8 +834,7 @@ namespace CrimeSightRevival.Mods
         static readonly List<(TextMeshProUGUI t, float size)> _padIcons = new();   // size of the drawing in pixels (768 tall)
         static readonly List<TextMeshProUGUI> _padLabels = new();
 
-        // button -> centre and size in the original template (1024x768; PadCrop is subtracted for the cropped
-        // drawing)
+        // button -> centre and size in the original template (1024x768; PadCrop is subtracted for the cropped drawing)
         static readonly (string btn, float x, float y, float s)[] PadButtons =
         {
             ("lt", 290, 95, 58), ("rt", 730, 95, 58), ("lb", 272, 192, 46), ("rb", 752, 192, 46),
@@ -769,7 +850,7 @@ namespace CrimeSightRevival.Mods
             try
             {
                 string st = Pad.PadStyle ?? "xbox";
-                string key = topic == PadTopic && _pic != null ? st + "|" + _lang + "|" + _pic.GetInstanceID() : null;
+                string key = IsPad(topic) && _pic != null ? st + "|" + _lang + "|" + _pic.GetInstanceID() : null;
                 if (key == _padKey) return;
                 _padKey = key;
                 foreach (var (t, _) in _padIcons) if (t != null) UnityEngine.Object.Destroy(t.gameObject);
@@ -863,6 +944,8 @@ namespace CrimeSightRevival.Mods
             return p[_pageNo].TrimStart('\r', '\n');
         }
 
+        static readonly HashSet<int> _arrowSound = new();                 // arrows that already have the hover sound
+
         static bool BeforePrevPage() => !Active || !TurnPage(-1);
         static bool BeforeNextPage() => !Active || !TurnPage(1);
 
@@ -874,6 +957,7 @@ namespace CrimeSightRevival.Mods
                 int n = Pages().Length, to = Math.Max(0, Math.Min(n - 1, _pageNo + dir));
                 if (to == _pageNo) return true;
                 _pageNo = to;
+                try { AudioManager.PlayOutGameNormalClick(); } catch { }     // the game's click, like its other buttons
                 _shown = null;
                 var img = _tips.tipsImage;
                 if (img != null) SetPicture(img.transform, _topic);
@@ -889,23 +973,29 @@ namespace CrimeSightRevival.Mods
             if (!Active || _tips == null) return;
             if (Pad.KeyIcons == null) Pad.EnsureIcons();
             Stamps.Ensure();
+            try { SelectFirst(); } catch (Exception e) { _openedAt = -100f; Plugin.L.LogWarning("[Guide] first topic: " + e.Message); }
             RefreshPage();
             int n = _topic >= 0 ? Pages().Length : 1;
-            void Show(Button b, bool on) { if (b != null && b.gameObject.activeSelf != on) b.gameObject.SetActive(on); }
+            void Show(Button b, bool on)
+            {
+                if (b == null) return;
+                if (b.gameObject.activeSelf != on) b.gameObject.SetActive(on);
+                // the game's page arrows have no hover sound (in its tips they go with the character's talk); given once
+                if (on && _arrowSound.Add(b.GetInstanceID())) try { UIScriptingHelper.SetMouseOverSoundEvent(b); } catch { }
+            }
             Show(_tips.prevButton, n > 1 && _pageNo > 0);
             Show(_tips.nextButton, n > 1 && _pageNo < n - 1);
             var title = _tips.tipsTitleText;
             if (title != null && _topic >= 0)
             {
-                string want = GuideText.TopicTitle(_topic, _lang) + $" {_pageNo + 1}/{n}";
+                string want = GuideText.TopicTitle(_topic, _lang) + (n > 1 ? $" {_pageNo + 1}/{n}" : "");
                 if (title.text != want) title.text = want;
             }
         }
 
         static readonly List<GameObject> _hidden = new();
 
-        /// <summary>The "Start the tutorial" button has no place in the guide; it is given back before seeing a
-        /// tutorial.</summary>
+        /// <summary>The "Start the tutorial" button has no place in the guide; it is given back before seeing a tutorial.</summary>
         static void HideTutorialStart(OutGameTips t, bool hide)
         {
             if (hide)
@@ -925,8 +1015,7 @@ namespace CrimeSightRevival.Mods
             return true;
         }
 
-        /// <summary>{A}, {LS}, {START}... -> icons of the gamepad in use (or the Xbox one if there is
-        /// none).</summary>
+        /// <summary>{A}, {LS}, {START}... -> icons of the gamepad in use (or the Xbox one if there is none).</summary>
         static string Icons(string text)
         {
             string st = Pad.PadStyle ?? "xbox";
@@ -948,13 +1037,15 @@ namespace CrimeSightRevival.Mods
     {
         static readonly Dictionary<int, string> _names = new();   // stamp type -> icon name
         static readonly HashSet<int> _wanted = new() { 38, 25, 24 };   // Irene "killer", I suspect, I don't think
-        // 24 and 25 have one version per character (killerSuspicion_I, _M, _S, _W...): the guide uses them on
-        // Watson's page
+        // 24 and 25 have one version per character (killerSuspicion_I, _M, _S, _W...): the guide uses Watson's
         static readonly Dictionary<int, string> _suffix = new() { [24] = "_W", [25] = "_W" };
         static float _nextTry;
 
         /// <summary>The stamp's icon for TextMeshPro, or nothing if it isn't there yet.</summary>
         public static string Tag(int type) => _names.TryGetValue(type, out var n) ? $"<sprite name=\"{n}\">" : "";
+
+        /// <summary>How many stamps are ready (the guide measures its pages again when this changes).</summary>
+        public static int Count => _names.Count;
 
         public static void Ensure()
         {
@@ -986,8 +1077,7 @@ namespace CrimeSightRevival.Mods
             catch (Exception e) { Plugin.L.LogWarning("[Guide] stamps: " + e.Message); _nextTry = float.MaxValue; }
         }
 
-        /// <summary>A game sprite as a TextMeshPro icon (without copying the image: its texture is used as it
-        /// is).</summary>
+        /// <summary>A game sprite as a TextMeshPro icon (without copying the image: its texture is used as it is).</summary>
         static TMP_SpriteAsset Build(TMP_SpriteAsset root, Sprite sp, string name)
         {
             int refIdx = root.GetSpriteIndexFromName("keyboard_ctrl");
