@@ -208,6 +208,14 @@ REPLAY_PACE = {"RoleData": "PrepareMatchData", "StartCommandPhase": "SetCommandP
 REPLAY_INPUT = ("StartActionPhase", "StartAnswerPhase")
 KEPT_SECONDS = 15 * 60      # how long a dropped player's seat is kept for them to come back
 HANDOVER_GRACE = 10         # seconds a command phase waits for a rejoining player's game before starting without them
+# Async matches (room creation toggle, dedicated servers only): each player sends their orders whenever they come
+# back, through the rejoin. Nobody's seat expires and no AI plays for someone away; the only limit is
+# ASYNC_DEADLINE to send what the match waits for (orders, Sherlock's side's accusation).
+ASYNC_MAX_MATCHES = 5               # async matches (lobbies included) a player can be in at once
+ASYNC_DEADLINE = 3 * 24 * 3600      # seconds to send orders before their side forfeits
+ASYNC_CHECK = 60                    # how often the deadlines are checked
+# phase starts: an async match is moving (ASYNC_DEADLINE counts from the last one)
+ASYNC_PROGRESS = {"RoleData", "StartCommandPhase", "StartActionPhase", "StartTransitionPhase", "StartSelectionPhase"}
 GHOST_CRIMINAL = "csr-moriarty"   # Moriarty AI of the training rooms (it is not a player of the room)
 SELECTION_SECONDS = 60
 SELECTION_WAIT = 20             # seconds to wait for everyone to reach the final deduction
@@ -259,6 +267,12 @@ class Hub:
         self.next_sub = 1000
         self.next_pub = 1
         self.deferred = None    # events sent after the RESULT of the current call
+        self.async_enabled = False      # async matches allowed (dedicated server, server.py --no-async turns it off)
+        self.async_task = None          # checks the async matches' deadlines (async_watch)
+        # player id -> how their async matches ended while they were away ({"room", "outcome", "reason"}), until the
+        # plugin shows it on their home screen (async_news). In memory only, like the matches.
+        self.async_ended = {}
+        self.discord = None             # Discord pings (discordping.Discord), if the server has them set up
 
     # ---------------- router helpers
     async def stage_poll(self):
@@ -314,12 +328,84 @@ class Hub:
         return ended
 
     def suspended_room(self, pid):
+        """The live match keeping a dropped player's seat (async matches are not: they are in the room list)."""
         for room in self.rooms.values():
             m = room.members.get(pid, {})
             if m.get("suspended") and room.phase not in ("lobby", "ended") and not room.recorded \
-                    and m.get("kept_until", 0) > time.time():
+                    and not room.is_async and m.get("kept_until", 0) > time.time():
                 return room.id
         return ""
+
+    def async_rooms(self, pid):
+        """The async rooms a player has a seat in (waiting in the lobby or in a match that hasn't ended)."""
+        return [r for r in self.rooms.values() if r.is_async and pid in r.members and not r.recorded
+                and r.phase != "ended" and not r.members[pid].get("bot")]
+
+    def async_left(self, room):
+        """Seconds before ASYNC_DEADLINE ends this async match if nobody moves."""
+        return max(0, int(ASYNC_DEADLINE - (time.time() - room.async_since)))
+
+    def async_news(self, pid):
+        """For the plugin on the home screen: how many async matches wait for this player, the soonest deadline
+        among them, and the matches that ended while they were away (given once)."""
+        mine = [r for r in self.async_rooms(pid) if r.phase not in ("lobby", "starting")]
+        yours = [r for r in mine if r.async_status(pid) == "your_turn"]
+        return {"waiting": len(yours), "left": min((self.async_left(r) for r in yours), default=0),
+                "ended": self.async_ended.pop(pid, [])}
+
+    async def async_forfeit(self, pid, room_id):
+        """Forfeit from the room list (the plugin, on one of your async matches): "ok", or why not: "gone" (no such
+        match of yours in progress), "here" (you are in it: forfeit from the match) or "teammate" (a person plays on
+        your side: you forfeit together from the match, with its vote)."""
+        r = self.rooms.get(str(room_id))
+        if r is None or not r.is_async or pid not in r.members or r.members[pid].get("bot") or r.recorded \
+                or r.phase in ("lobby", "starting", "ended"):
+            return "gone"
+        if pid in r.sessions:
+            return "here"
+        if any(p != pid and r.side(p) == r.side(pid) for p in r.seated()):
+            return "teammate"
+        await r.forfeit(pid, message=pid, reason="forfeits from the room list")
+        # they know how it ended: no notice about it on their home screen
+        left = [e for e in self.async_ended.get(pid, []) if e["room"] != r.id]
+        if left:
+            self.async_ended[pid] = left
+        else:
+            self.async_ended.pop(pid, None)
+        return "ok"
+
+    def async_record(self, room, pid, entry):
+        """An async match ended while that player was away: news for their home screen."""
+        if pid not in room.sessions:
+            self.async_ended.setdefault(pid, []).append(entry)
+
+    def ensure_async_watch(self):
+        if self.async_task is None or self.async_task.done():
+            self.async_task = asyncio.ensure_future(self.async_watch())
+
+    async def async_watch(self):
+        """Ends the async matches that have waited ASYNC_DEADLINE for someone's orders (Room.async_expire), and sends
+        the Discord pings for the others (discordping.Discord.check)."""
+        while any(r.is_async for r in self.rooms.values()):
+            await asyncio.sleep(ASYNC_CHECK)
+            for room in list(self.rooms.values()):
+                if room.is_async and (room.recorded or room.phase == "ended") and not room.humans():
+                    # ended while its players were away: it has nothing more to show (the result is in their profiles)
+                    self.rooms.pop(room.id, None)
+                    log.info("Room %s closed (async match over, nobody there)", room.id)
+                    continue
+                if room.is_async and room.phase not in ("lobby", "starting", "ended") and not room.recorded \
+                        and time.time() - room.async_since >= ASYNC_DEADLINE:
+                    try:
+                        await room.async_expire()
+                    except Exception:  # noqa: BLE001 - one room must never stop the others' checks
+                        log.exception("Room %s: failed ending the async match", room.id)
+                elif self.discord is not None and room.is_async and room.phase not in ("lobby", "starting", "ended") \
+                        and not room.recorded:
+                    try:
+                        self.discord.check(self, room)
+                    except Exception:  # noqa: BLE001
+                        log.exception("Room %s: failed the Discord pings", room.id)
 
     def match_state(self, pid, remote):
         """A player's ongoing match, only if they ask from the same place as their game (so nobody
@@ -491,8 +577,8 @@ class Hub:
         """The player starts something else (creates or enters another room) instead of going back to
         their kept match: that seat is given up, the same as leaving the match for good."""
         for room in list(self.rooms.values()):
-            if room is keep or not room.members.get(pid, {}).get("suspended"):
-                continue
+            if room is keep or room.is_async or not room.members.get(pid, {}).get("suspended"):
+                continue                # an async match waits for them whatever else they play meanwhile
             room.members[pid].pop("suspended", None)
             log.info("Rejoin: %s does not come back to room %s: leaves the match", pid, room.id)
             gone = types.SimpleNamespace(player_id=pid, subs={}, room=None, sub_for=lambda topic: None)
@@ -523,6 +609,11 @@ class Hub:
         if room.members.get(sess.player_id, {}).get("replaced"):
             return rc({"full": True, "success": False})   # left mid-match: an AI plays their role until it ends
         if not room.has_space() and sess.player_id not in room.members:
+            return rc({"full": True, "success": False})
+        if room.is_async and sess.player_id not in room.members \
+                and len(self.async_rooms(sess.player_id)) >= ASYNC_MAX_MATCHES:
+            log.info("Room %s: %s already has %s async matches: cannot join", room.id, sess.player_id,
+                     ASYNC_MAX_MATCHES)
             return rc({"full": True, "success": False})
         if sess.room and sess.room is not room:
             await sess.room.leave(sess)
@@ -642,6 +733,37 @@ class Room:
         self.stage_sig = {}        # players being waited for because of the stage (what the variables say)
         self.stamp_quiet = 0       # until when the AIs don't answer any more stamps
         self.stamp_seq = 0
+        self.async_since = time.time()  # async match: last phase start (ASYNC_DEADLINE counts from it)
+
+    @property
+    def is_async(self):
+        """Async match: chosen when creating the room, it can't change afterwards (p_CreateRoom)."""
+        return bool(self.settings.get("async"))
+
+    def seated(self):
+        """The people playing this match, there or not (an async match waits for all of them)."""
+        return [pid for pid, m in self.members.items() if not m.get("bot")]
+
+    def owes(self, pid):
+        """Async match: what it waits for from this player now: "orders", "accusation" or None."""
+        if pid not in self.seated() or self.recorded or self.phase in ("lobby", "starting", "ended"):
+            return None
+        if self.phase == "selection":
+            if self.members[pid]["role"] in (ROLE_DETECTIVE, ROLE_WATSON) and pid not in self.pending.get("answer", {}):
+                return "accusation"
+            return None
+        if self.taking_orders and pid not in self.pending.get("action", {}):
+            return "orders"
+        return None
+
+    def async_status(self, pid):
+        """For the room list: "your_turn" if the match waits for this player (or for whoever comes back first: the
+        turn is played out by the first game that gets there), "waiting" if it waits for others."""
+        if self.owes(pid):
+            return "your_turn"
+        if not any(self.owes(p) for p in self.seated()) and not self.humans():
+            return "your_turn"
+        return "waiting"
 
     # ---- members and variables
     def authrole(self, pid):
@@ -1041,10 +1163,11 @@ class Room:
                 await asyncio.sleep(random.uniform(0.4, 0.9))
 
     async def _bot_heartbeat(self):
-        """During the match the AIs confirm every few seconds that they are ready."""
+        """During the match the AIs confirm every few seconds that they are ready. In an async match, only while
+        someone is there: otherwise the recording each returning player gets would grow by thousands a day."""
         try:
             while self.phase not in ("lobby", "ended") and self.hub.rooms.get(self.id) is self:
-                if self.bots():
+                if self.bots() and (self.humans() or not self.is_async):
                     await self.bot_say("returnInstruct")
                     await self.bot_say("endWaitInstruct")
                 await asyncio.sleep(3)
@@ -1070,6 +1193,9 @@ class Room:
         if pid not in self.members:
             return
         m = self.members[pid]
+        if self.is_async and self.phase not in ("lobby", "ended") and not self.recorded and not m.get("bot"):
+            await self.step_away(sess)
+            return
         if m.get("covering") and self.phase not in ("lobby", "ended") and not self.recorded:
             # the AI already covers them (they dropped, maybe came back and dropped again)
             self.sessions.pop(pid, None)
@@ -1176,6 +1302,14 @@ class Room:
             rp["early"].append(name)                        # ready before the replay got there: kept for it
         return rc({})
 
+    async def send_only(self, sess, cmd, data):
+        """A Control message to one game only, outside the recording (it isn't part of the match)."""
+        sid = sess.sub_for(self.topic)
+        if sid is None or sess.ws.closed:
+            return
+        self.hub.next_pub += 1
+        await sess.send([EVENT, sid, self.hub.next_pub, {"var": self.vars}, [], {"Control": {cmd: data}}])
+
     async def catch_up_signal(self, sess, on):
         """Tells the returning player's plugin that catching up starts or ends (CrimeSightRevivalRejoin.cs: while it
         runs, dialogue is skipped, the game runs faster and input is blocked). Sent only to them, outside the recording."""
@@ -1218,6 +1352,17 @@ class Room:
                     await self.hand_back(sess.player_id)
                     if rp.get("orders") is not None:
                         # their game already gave this phase's orders while the replay was finishing
+                        log.info("Rejoin: %s already gave this turn's orders during catch-up: they go to the match",
+                                 sess.player_id)
+                        await self.p_SetActionPhase(sess, rp["orders"])
+                elif self.is_async:
+                    await self.catch_up_signal(sess, False)
+                    if self.taking_orders and sess.player_id in self.pending.get("action", {}):
+                        # back during a command phase they already gave their orders for: those stay (the game
+                        # shows the orders screen again; the plugin says they are in)
+                        await self.control_to([sess.player_id], "CsrOrdersIn", {})
+                    elif self.taking_orders and rp.get("last") == "StartCommandPhase" and rp.get("orders") is not None:
+                        # their game already gave this turn's orders while the replay was finishing (its timer)
                         log.info("Rejoin: %s already gave this turn's orders during catch-up: they go to the match",
                                  sess.player_id)
                         await self.p_SetActionPhase(sess, rp["orders"])
@@ -1291,6 +1436,66 @@ class Room:
         self.refresh_vars()
         await self.start_if_prepared()      # if they left while the match was loading
         await self.check_phase_complete()
+
+    async def step_away(self, sess):
+        """Async match: a player leaves (the "Leave for now" button, closing the game, a dropped connection...). The
+        seat stays theirs with no time limit and no AI playing for them: the match waits for their orders, and they
+        come back through the room list (a rejoin). No loss is saved: if they never come back, ASYNC_DEADLINE ends
+        the match (async_expire)."""
+        pid = sess.player_id
+        m = self.members[pid]
+        m["suspended"] = True
+        m.pop("handover", None)
+        self.sessions.pop(pid, None)
+        self.hub.unsubscribe(sess, self.topic)
+        if getattr(sess, "room", None) is self:
+            sess.room = None
+        self.reference.pop(pid, None)       # their turn data is out of date from now on
+        for phase in ("prepare", "command", "turnend", "selection"):
+            self.pending.get(phase, {}).pop(pid, None)  # what their game said it was ready for (not their orders)
+        if self.owner == pid and self.humans():
+            self.owner = self.humans()[0]
+        log.info("Room %s: %s steps away from the async match (phase %s, turn %s)", self.id, pid, self.phase,
+                 self.turn)
+        self.log_call("left", self.turn, pid)
+        if self.vote:
+            if self.vote["from"] == pid:
+                await self.end_vote("cancel", pid)
+            elif pid in self.vote["waiting"]:
+                await self.end_vote("no", pid)
+        await self.start_if_prepared()      # if they left while the match was loading
+        await self.check_phase_complete()   # the others' games may have been waiting for theirs
+
+    async def async_expire(self):
+        """Async match: ASYNC_DEADLINE has gone by since the last phase started. Whoever the match waits for loses:
+        if they are all on one side, that side forfeits (as a surrender); if both sides are missing (or nobody owes
+        anything: no game came back to play the turn out), the match ends with no result."""
+        late = [p for p in self.seated() if self.owes(p)]
+        self.end_why = "deadline"           # for the players told later (async_news)
+        if late and len({self.side(p) for p in late}) == 1:
+            await self.forfeit(late[0], reason=f"has not sent their {self.owes(late[0])} in "
+                                               f"{ASYNC_DEADLINE // 86400} days", quitters=set(late))
+            return
+        log.info("Room %s: async match waited %s days for %s: it ends with no result", self.id,
+                 ASYNC_DEADLINE // 86400, late or "anyone")
+        self.cancel_vote()
+        self.recorded = True                # nothing goes to anyone's profile
+        self.phase = "ended"
+        self.log_call("finish", "none", "expired")
+        for pid in self.seated():
+            self.hub.async_record(self, pid, {"room": self.id, "outcome": "none", "reason": "deadline"})
+        self.discord_result({p: "none" for p in self.seated()}, "deadline")
+        here = [p for p in self.sessions]
+        if here:
+            await self.control_to(here, "CsrAsyncExpired", {})
+            for s in list(self.sessions.values()):
+                await self.send_only(s, "Breakup", None)      # their game goes back to the home screen
+        self.hub.rooms.pop(self.id, None)
+        for s in list(self.sessions.values()):
+            if s.room is self:
+                s.room = None
+            self.hub.unsubscribe(s, self.topic)
+        self.sessions.clear()
 
     def keep_seat(self, pid):
         """A dropped player's seat is kept for KEPT_SECONDS; after that it is given up (_expire_kept)."""
@@ -1472,10 +1677,14 @@ class Room:
         return self.phase == "lobby" and self.countdown_task is not None and not self.countdown_task.done()
 
     async def control(self, cmd, data=None):
+        if cmd in ASYNC_PROGRESS:
+            self.async_since = time.time()
         await self.hub.emit(self.topic, {"Control": {cmd: data}}, var=self.vars)
 
     async def control_to(self, pids, cmd, data=None):
         """Like control(), but only for those players."""
+        if cmd in ASYNC_PROGRESS:
+            self.async_since = time.time()
         await self.hub.emit(self.topic, {"Control": {cmd: data}}, var=self.vars, eligible=set(pids))
 
     def humans(self):
@@ -1552,9 +1761,12 @@ class Room:
 
     # ---- room procedures
     async def p_CreateRoom(self, sess, p):
+        p = dict(p)
+        want_async = p.pop("async", False)
         for k, v in p.items():
             self.settings[k] = v
         self.pick_quick_mode()
+        refused = self.choose_async(sess, want_async)
         self.settings.setdefault("campaign_id", 0)
         if not self.settings.get("stage"):
             self.settings["stage"] = "Random"   # the game sends none: new rooms start on "Random"
@@ -1575,7 +1787,32 @@ class Room:
                 "PlayerId": sess.player_id, "PlayerName": sess.name, "RandomSeed": "random_seed"}}}, var=self.vars)
         else:
             await self.announce_enter(sess)
+        if refused:
+            await self.control_to([sess.player_id], "CsrAsyncRefused", {"Reason": refused,
+                                                                        "Max": str(ASYNC_MAX_MATCHES)})
         return rc(self.settings_result())
+
+    def choose_async(self, sess, want):
+        """The creation window's "Async match" toggle (CrimeSightRevivalAsync.cs). Only on a server that allows them,
+        for rooms with other seats (not the training or Quick Match), and up to ASYNC_MAX_MATCHES per player. Returns
+        why it was refused ("server", "limit"), or None. A refused room is an ordinary one."""
+        on = want.strip().lower() in ("1", "true") if isinstance(want, str) else bool(want)
+        self.settings["async"] = False
+        if not on:
+            return None
+        if not self.hub.async_enabled:
+            log.info("Room %s: async match asked for, but this server doesn't allow them", self.id)
+            return "server"
+        if int(self.settings.get("capacity", 1) or 1) < 2 or self.settings.get("quick"):
+            return None
+        if len(self.hub.async_rooms(sess.player_id)) >= ASYNC_MAX_MATCHES:
+            log.info("Room %s: %s already has %s async matches: an ordinary room", self.id, sess.player_id,
+                     ASYNC_MAX_MATCHES)
+            return "limit"
+        self.settings["async"] = True
+        log.info("Room %s: async match", self.id)
+        self.hub.ensure_async_watch()
+        return None
 
     def pick_quick_mode(self):
         """Quick Match "No preference" asks for a room of any size (capacity 0): the original server put you in
@@ -1600,7 +1837,7 @@ class Room:
         return rc({"changed": True})
 
     async def p_ChangeSettings(self, sess, p):
-        self.settings.update(p)
+        self.settings.update({k: v for k, v in p.items() if k != "async"})     # async is chosen when creating it
         self.clamp_turns()
         self.refresh_vars()
         await self.control("ChangeSettings", None)
@@ -1687,6 +1924,9 @@ class Room:
         self.apply_forced(want)
         self.refresh_vars()
         await self.control("StartCountDown", {"CountDownTimer": COUNTDOWN_SECONDS})
+        # whether this match is async (the plugin shows "Leave for now"); after the countdown, so it is also in what
+        # each player gets when they come back
+        await self.control("CsrAsync", {"On": "1" if self.is_async else "0"})
         self.countdown_task = asyncio.ensure_future(self._countdown())
         return rc({})
 
@@ -1914,9 +2154,11 @@ class Room:
         if "prepare" in self.pending and self._complete("prepare"):
             self.pending.pop("prepare", None)
             self.phase = "playing"
-            await self.send_partner_icons(self.humans())     # before the roles, so the player list is right at once
+            # async: also those who stepped away while it loaded (it goes into what they get when they come back)
+            people = self.seated() if self.is_async else self.humans()
+            await self.send_partner_icons(people)       # before the roles, so the player list is right at once
             # Each player gets what their role knows (GameManager.SelectOpenWeapon/SelectOpenFood)
-            for pid in self.humans():
+            for pid in people:
                 await self.control_to([pid], "RoleData", self.role_data(pid))
 
     def deal_items(self):
@@ -2109,6 +2351,12 @@ class Room:
     def _complete(self, phase):
         got = self.pending.get(phase, {})
         who = self.humans()
+        if self.is_async and phase in ("action", "answer"):
+            # the orders and the accusation wait for everyone, there or not; the rest (their games saying they are
+            # ready) only for whoever is there: the others' games go through it when they come back
+            who = self.seated()
+        elif self.is_async and not who:
+            return False        # nobody's game is there to play it: the first one to come back does
         if phase == "answer":  # only Sherlock's side accuses
             who = [p for p in who if self.members[p]["role"] in (ROLE_DETECTIVE, ROLE_WATSON)]
         return all(pid in got for pid in who)
@@ -2162,8 +2410,14 @@ class Room:
         return rc({})
 
     async def p_SetActionPhase(self, sess, p):
+        if self.is_async and sess.player_id in self.pending.get("action", {}):
+            # async: back in a turn they already gave orders for (the game showed the orders screen again). The first
+            # ones stay: otherwise looking in and letting the timer run out would swap them for empty ones.
+            log.info("Room %s: %s already gave this turn's orders: kept", self.id, sess.player_id)
+            return rc({})
         self._store("action", sess, p)
-        await self.control("SetActionPhase", {"Ready": len(self.pending["action"]), "Playing": len(self.humans())})
+        playing = len(self.seated() if self.is_async else self.humans())     # async: those away count too
+        await self.control("SetActionPhase", {"Ready": len(self.pending["action"]), "Playing": playing})
         await self.check_phase_complete()
         return rc({})
 
@@ -2941,6 +3195,11 @@ class Room:
         self.phase = "selection"
         self.pending["answer"] = {}
         await self.control("StartSelectionPhase", {"CountDownTimer": SELECTION_SECONDS})
+        if self.is_async and any(self.members[x]["role"] in (ROLE_DETECTIVE, ROLE_WATSON) for x in self.seated()):
+            # async: each Sherlock-side player accuses when they come back (the 60 s only run on their screen);
+            # no timeout here and no AI accusing for someone away. ASYNC_DEADLINE still applies.
+            self.selection_task = None
+            return
         if not any(self.members[x]["role"] in (ROLE_DETECTIVE, ROLE_WATSON) for x in self.humans()):
             # Sherlock is played by the AI: it "thinks" for a few seconds and accuses
             self.selection_task = asyncio.ensure_future(self._ai_answer())
@@ -3054,9 +3313,8 @@ class Room:
 
     def _record_players(self, winner, extra, quitter, reason, draws=frozenset()):
         quitters = {quitter} if isinstance(quitter, str) else set(quitter or ())
+        outcomes = {}       # everyone's, AIs included (the async match's Discord message)
         for pid, m in self.members.items():
-            if m.get("bot") and not m.get("covering"):
-                continue
             role = int(m["role"])
             side = "sherlock" if role in (ROLE_DETECTIVE, ROLE_WATSON) else "moriarty"
             outcome = "draw" if winner == "draw" else ("win" if side == winner else "lose")
@@ -3067,6 +3325,9 @@ class Room:
             if m.get("covering") and (pid not in self.sessions or self.sessions[pid].ws.closed):
                 # dropped out and didn't come back: their provisional abandon becomes final
                 outcome = "abandon"
+            outcomes[pid] = outcome
+            if m.get("bot") and not m.get("covering"):
+                continue
             acts = list(extra.get(role, [])) + list(extra.get(pid, [])) + sorted(self.events.get(pid, ()))
             u = self.hub.api.s.user(pid)
             pts = stats.record_match(u, role, outcome, acts, self.current_stage or self.settings.get("stage", ""),
@@ -3076,6 +3337,19 @@ class Room:
                      pts, stats.summary(u))
             given = [] if outcome == "abandon" else list(dict.fromkeys(a for a in acts if a in stats.ACTIONS))
             self.log_call("awarded", pid, outcome, given, pts)
+            if self.is_async:
+                self.hub.async_record(self, pid, {"room": self.id, "outcome": outcome,
+                                                  "reason": getattr(self, "end_why", "") or reason})
+        if self.is_async:
+            self.discord_result(outcomes, getattr(self, "end_why", "") or reason)
+
+    def discord_result(self, outcomes, reason):
+        """The async match's result in the Discord channel, if the server has it set up (never stops the match)."""
+        if self.hub.discord is not None:
+            try:
+                self.hub.discord.result(self, outcomes, reason)
+            except Exception:  # noqa: BLE001
+                log.exception("Room %s: failed the Discord result", self.id)
 
     async def p_Sync(self, sess, p):
         await self.control("Sync", {"Data": p.get("payload") if isinstance(p.get("payload"), dict) else {}})
@@ -3089,6 +3363,14 @@ class Room:
             data = {}
         if isinstance(data, dict) and "csr_vote" in data:       # a teammate answers the surrender vote
             await self.vote_answer(sess.player_id, data.get("csr_vote") == "yes")
+            return rc({})
+        if isinstance(data, dict) and data.get("csr_leave"):
+            # async match, "Leave for now" (CrimeSightRevivalAsync.cs): the seat stays theirs and their game goes back
+            # to the home screen ("Breakup", the game's own end for a room that is gone; only to them, not recorded)
+            if self.is_async and self.phase not in ("lobby", "ended") and not self.recorded \
+                    and sess.player_id in self.sessions:
+                await self.send_only(sess, "Breakup", None)
+                await self.step_away(sess)
             return rc({})
         if self.phase in ("lobby", "ended") or self.recorded:
             return rc({})
@@ -3183,8 +3465,10 @@ class Room:
             "csr_quitter_role": ROLE_KEY.get(role, ""), "csr_reason": "surrender" if message else "left"}})
 
     async def p_Rematch(self, sess, p):
-        gone = {pid: m.get("human_name", m["name"]) for pid, m in self.members.items() if m.get("replaced")}
-        for pid in gone:                   # left mid-match: out of the room now (an AI took their place)
+        gone = {pid: m.get("human_name", m["name"]) for pid, m in self.members.items()
+                if m.get("replaced") or (self.is_async and m.get("suspended"))}
+        for pid in gone:                   # left mid-match (an AI took their place, or away from an async match that
+                                           # ended meanwhile): out of the room now
             self.members.pop(pid)
         self.match_order = []
         self.taking_orders = False
@@ -3198,6 +3482,7 @@ class Room:
         self.searched_now, self.picked_now = {}, {}
         self.disabled_objects = set()
         self.recorded, self.hazard_prob = False, {}
+        self.end_why = ""                  # how the last match ended, for the players told later (async_news)
         self.vars["random_seed"] = random.randint(1, 2**31 - 1)
         await self.control("Rematch", {"RandomSeed": "random_seed"})
         if gone:

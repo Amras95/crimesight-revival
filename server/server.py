@@ -15,6 +15,7 @@ from urllib.parse import unquote
 from aiohttp import web
 
 import cscrypto
+import discordping
 import match
 import modelpack
 import modelroom
@@ -25,6 +26,9 @@ import stats
 
 API_PATH = "/cott/api/index.php"
 WS_PATH = "/ws"
+ASYNC_NEWS = "csr_async"     # the room id the plugin asks ListRooms for to get a player's async news
+ASYNC_FORFEIT = "csr_forfeit:"   # ... and, followed by a room id, to forfeit that async match from the room list
+ASYNC_COUNT = "csr_async_count"  # ... and for how many async matches they are in (the room creation window)
 DATA_DIR = os.environ.get("CSR_DATA_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 log = logging.getLogger("crimesight")
 
@@ -283,9 +287,24 @@ class Api:
         # Going back to a match it dropped out of, the game first asks for that room by id (mid-match and maybe
         # private): only the player whose seat it keeps gets it
         pid = self.s.sessions.get(ssid)
+        if str(p.get("id", "")).startswith(ASYNC_FORFEIT):
+            return self._async_forfeit(pid, str(p["id"])[len(ASYNC_FORFEIT):])
+        if p.get("id") == ASYNC_COUNT:
+            # the room creation window greys out its Async match option when you already have the most you can
+            return {"rooms": [], "csr_async_count": {"mine": len(hub.async_rooms(pid)) if hub and pid else 0,
+                                                     "max": match.ASYNC_MAX_MATCHES}}
+        if p.get("id") == ASYNC_NEWS:
+            # not a room: the plugin asks on the home screen for your async matches' news (CrimeSightRevivalAsync.cs)
+            return {"rooms": [], "csr_async": hub.async_news(pid) if hub and pid and hub.async_enabled else None}
         if hub and p.get("id") and hub.rooms.get(str(p["id"])) is not None \
                 and hub.rooms[str(p["id"])].members.get(pid, {}).get("suspended"):
             found = [hub.rooms[str(p["id"])]]
+        elif not p.get("id"):
+            # your async matches in progress come first (only you see them): the plugin shows where each one is and
+            # turns the click into a rejoin (CrimeSightRevivalAsync.cs)
+            mine = [r for r in (hub.async_rooms(pid) if hub and pid else [])
+                    if r.phase not in ("lobby", "starting") and r.members[pid].get("suspended")]
+            found = mine + [r for r in found if r not in mine]
         for r in found[: int(p.get("limit", 50) or 50)]:
             info = r.settings_result()
             info["capacity"] = int(r.settings.get("capacity", 1))
@@ -293,8 +312,25 @@ class Api:
                          "turn": r.turn, "name": r.members.get(r.owner, {}).get("name", ""),
                          "url": self.ws_url(), "match_count": 0,
                          "members": [{"id": pid, "name": m["name"]} for pid, m in r.members.items()]})
+            if r.is_async and pid in r.members and r.phase not in ("lobby", "starting"):
+                # the game's owner name (not shown in the list): the plugin shows the status in the game's language,
+                # and the players (name, role, what the match waits for from them) when you point at the row
+                players = [{"name": m.get("human_name", m["name"]), "role": match.ROLE_KEY.get(int(m["role"]), ""),
+                            "owes": r.owes(p) or "", "ai": bool(m.get("bot")), "you": p == pid}
+                           for p, m in ((p, r.members[p]) for p in r.ordered_members())]
+                more = {"left": hub.async_left(r), "players": players}
+                info.update({"owner_name": "csr_async:" + r.async_status(pid) + "|" +
+                             json.dumps(more, ensure_ascii=False, separators=(",", ":")), "available": True})
+            elif r.is_async:
+                # an async room still waiting for players: the plugin marks it "Async match" so nobody joins one
+                # without knowing
+                info["owner_name"] = "csr_async:lobby"
             rooms.append(info)
         return {"rooms": rooms}
+
+    async def _async_forfeit(self, pid, room_id):
+        why = await self.hub.async_forfeit(pid, room_id) if self.hub and pid and self.hub.async_enabled else "gone"
+        return {"rooms": [], "csr_forfeit": why}
 
     def match_GetQuickRoom(self, p, ssid):
         hub = self.hub
@@ -342,6 +378,8 @@ async def handle_api(request: web.Request):
         return reply({})
     try:
         res = fn(params, ssid)
+        if asyncio.iscoroutine(res):        # a call that has to wait for the match (forfeit from the room list)
+            res = await res
         log.info("%-36s %s -> %s", cmd, json.dumps(params, ensure_ascii=False)[:200],
                  json.dumps(res, ensure_ascii=False)[:200])
         return reply(res)
@@ -442,7 +480,10 @@ async def handle_roster_select(request):
 
 
 async def handle_info(request):
-    info = {"server": "crimesight-revival", "version": 1, "password": bool(request.app.get("password"))}
+    info = {"server": "crimesight-revival", "version": 1, "password": bool(request.app.get("password")),
+            "async": request.app["hub"].async_enabled}     # async matches (the launcher tells the plugin)
+    if request.app["hub"].discord is not None:
+        info["discord"] = request.app["hub"].discord.client_id      # the launcher's Link Discord button
     rs = request.app["room"].rs
     if rs["hash"]:
         info["mods"] = modpack.summary(rs)
@@ -453,6 +494,41 @@ async def handle_info(request):
     if stages:
         info["stages"] = stages
     return web.json_response(info)
+
+
+async def handle_discord(request):
+    """The launcher's Discord line (Custom server): GET /revival/discord?platform_id=... -> {"linked": name or null};
+    POST {"platform_id", "code", "redirect_uri"} links the account from Discord's sign-in code; POST
+    {"platform_id", "unlink": true} unlinks it. 404 if this server has no Discord pings."""
+    discord = request.app["hub"].discord
+    if discord is None:
+        return web.json_response({"error": "no_discord"}, status=404)
+    if not _password_ok(request):
+        return web.json_response({"error": "password"}, status=403)
+    if request.method == "GET":
+        body = request.query
+    else:
+        try:
+            body = await request.json()
+        except ValueError:
+            return web.json_response({"error": "json"}, status=400)
+    platform_id = str(body.get("platform_id", ""))
+    if not platform_id.isdigit():
+        return web.json_response({"error": "platform_id"}, status=400)
+    pid, _ = derived_ids(3, platform_id)
+    if request.method == "POST":
+        if body.get("unlink"):
+            discord.unlink(pid)
+        else:
+            code, uri = str(body.get("code", "")), str(body.get("redirect_uri", ""))
+            if not code or not uri:
+                return web.json_response({"error": "bad_request"}, status=400)
+            try:
+                await discord.link(pid, code, uri)
+            except Exception as e:  # noqa: BLE001 - Discord said no or can't be reached
+                log.warning("Discord link failed for %s: %s", platform_id, e)
+                return web.json_response({"error": "discord", "detail": str(e)[:200]}, status=502)
+    return web.json_response({"linked": discord.linked(pid)})
 
 
 def _password_ok(request):
@@ -628,10 +704,12 @@ async def _idle_reset(app):
 
 def build_app(password="", public_url=None, ai_difficulty="normal", data_dir=None, mods=None,
               mods_dir=None, owner="", player_mods="ask", mod_names=None, stages=None, stages_dir=None,
-              idle_reset=False):
+              idle_reset=False, async_matches=False, discord=None):
     """player_mods: "ask" (the host decides from the launcher), "accept" (accepted automatically) or
     "ignore" (dedicated server with nobody to answer).
-    idle_reset: standalone server, drop the players' mods when nobody is left."""
+    idle_reset: standalone server, drop the players' mods when nobody is left.
+    async_matches: rooms can be async matches (an always-on server: the launcher's Host / Play solo can't).
+    discord: settings for Discord pings about async matches (discordping.load)."""
     data_dir = data_dir or DATA_DIR
     os.makedirs(data_dir, exist_ok=True)
     cscrypto._keys()  # fails early if there are no keys
@@ -640,10 +718,16 @@ def build_app(password="", public_url=None, ai_difficulty="normal", data_dir=Non
     api = Api(Store(os.path.join(data_dir, "db.json")), public_url)
     match.DEFAULT_AI_DIFFICULTY = ai_difficulty
     api.hub = match.Hub(api)
+    api.hub.async_enabled = async_matches
+    if discord and async_matches:
+        api.hub.discord = discordping.Discord(discord, api.s)
+        log.info("Discord pings on (async matches)")
     app["api"], app["hub"] = api, api.hub
     app.router.add_post(API_PATH, handle_api)
     app.router.add_get(WS_PATH, handle_ws)
     app.router.add_post("/revival/sync", handle_sync)
+    app.router.add_get("/revival/discord", handle_discord)
+    app.router.add_post("/revival/discord", handle_discord)
     app.router.add_get("/revival/info", handle_info)
     app.router.add_get("/revival/match", handle_match)
     app.router.add_get("/revival/mods", handle_mods)
@@ -772,12 +856,20 @@ def main():
                     help="use the mods players bring in rooms (ignored without this)")
     ap.add_argument("--stages-dir", default=None,
                     help="folder with Stage Creator stages (.json) offered to players")
+    ap.add_argument("--no-async", action="store_true",
+                    help="don't allow async matches (players who come back whenever they like to send their orders)")
+    ap.add_argument("--async-deadline", type=float, default=None, metavar="MINUTES",
+                    help="for testing: an async match nobody moves ends after this many minutes instead of 3 days")
+    ap.add_argument("--discord", default=os.environ.get("CSR_DISCORD", ""), metavar="FILE",
+                    help="JSON with the Discord webhook and app (client_id, client_secret) for async match pings")
     a = ap.parse_args()
+    if a.async_deadline:
+        match.ASYNC_DEADLINE = max(60, int(a.async_deadline * 60))
     data_dir = a.data_dir or DATA_DIR
     setup_logging(data_dir, a.debug)
     app = build_app(a.password, a.public_url, a.ai_difficulty, data_dir, mods_dir=a.mods_dir,
                     player_mods="accept" if a.accept_player_mods else "ignore", stages_dir=a.stages_dir,
-                    idle_reset=True)
+                    idle_reset=True, async_matches=not a.no_async, discord=discordping.load(a.discord))
     log.info("CRIMESIGHT Revival listening on http://%s:%d", a.host, a.port)
     web.run_app(app, host=a.host, port=a.port, print=None, access_log=None)
 
