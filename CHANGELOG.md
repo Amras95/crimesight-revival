@@ -7,6 +7,16 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.3 (update / actualización) · Mods kept in async matches / Mods guardados en partidas asíncronas
+
+### English
+
+- **Mods stay while an async match is going**: the server no longer removes players' stamps, avatars and 3D models while everyone is away from an async match. When you come back, the other players' avatars, stamps and characters are still there, even if they haven't come back yet.
+
+### Español
+
+- **Los mods se quedan mientras sigue una partida asíncrona**: el servidor ya no quita los stickers, avatares y modelos 3D de los jugadores mientras todos están fuera de una partida asíncrona. Cuando vuelves, los avatares, stickers y personajes de los demás siguen ahí, aunque ellos aún no hayan vuelto.
+
 ## 1.3 (update / actualización) · Async matches and controller menus / Partidas asíncronas y menús con mando
 
 ### English
