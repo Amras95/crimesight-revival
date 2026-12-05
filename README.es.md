@@ -101,6 +101,28 @@ minutos** (necesita la recarga en caliente):
 - Pasados 15 minutos, la IA se queda con tu papel hasta el final (en solitario, la partida termina) y cuenta
   como derrota.
 
+### Partidas asíncronas
+
+En un servidor de la comunidad (**Servidor propio**), marca **Partida asíncrona** al crear la sala: nadie
+tiene que jugar de una sentada. Cada uno manda sus órdenes cuando tiene tiempo, y la partida le espera
+(necesita la recarga en caliente).
+
+- **Salir por ahora:** en **Ajustes del sistema**, junto a **Penalización**. No cuenta como derrota, y nadie
+  juega por ti mientras no estás.
+- **Volver:** tus partidas asíncronas salen en **Selección de sala**, con **Tu turno** cuando te esperan.
+  Pulsa una: la partida se reproduce rápido hasta donde va y recuperas tu papel.
+- En cada turno, un bando tiene **3 días** para mandar sus órdenes; si no, se rinde. Puedes estar en hasta
+  **5** partidas asíncronas a la vez.
+- **Rendirse desde la lista:** clic derecho en la partida en Selección de sala (**Y** con el mando), si
+  estás solo en tu bando.
+- Al volver a la pantalla de inicio, el juego te dice qué partidas te esperan y cómo acabaron las demás.
+- **Avisos por Discord:** si el servidor los tiene, aparece **Vincular Discord** junto a Guardar / Borrar
+  en el panel de Servidor propio del lanzador. Entra con Discord y el servidor te menciona en su canal de
+  Discord cuando es tu turno y cuando acaba una de tus partidas asíncronas.
+
+Al jugar desde el lanzador (**Ser anfitrión**, **Jugar solo**) no hay partidas asíncronas: el servidor
+tiene que estar encendido durante días.
+
 ### Tu progreso
 
 Tus partidas, victorias y puntos se guardan **en tu PC** (`%APPDATA%\CrimeSightRevival`), no en la carpeta
@@ -241,6 +263,8 @@ como uno nuevo. Los escenarios originales no se tocan. Para jugarlos hace falta 
   los huecos libres.
 - **Volver a una partida** de la que te has caído (si hay más personas jugando, una IA cubre tu papel
   mientras tanto): mira [Si te caes de una partida](#si-te-caes-de-una-partida).
+- **Partidas asíncronas** en servidores de la comunidad, con avisos por Discord: mira
+  [Partidas asíncronas](#partidas-asíncronas).
 - Partidas completas: objetos, perros salvajes, escapes de gas, la orden Atacar, turno final, asesinato,
   detención y deducción final, con la cinemática correcta para cada bando.
 - Victorias, empates, derrotas y puntos. Ganar da 200 contra la IA Fácil, 400 en Normal, 800 en Difícil,
@@ -308,6 +332,14 @@ WINEDLLOVERRIDES="winhttp=n,b" %command%
    carpeta de mods del lanzador; necesita `pip install pillow`).
 5. Opcional: `--stages-dir CARPETA` ofrece a los jugadores los escenarios del creador que haya en esa
    carpeta (los `.json` de `%APPDATA%\CrimeSightRevival\mods\stages`).
+6. Las partidas asíncronas vienen activadas; `--no-async` las desactiva. Se guardan en memoria: reiniciar el
+   servidor las termina.
+7. Opcional, avisos por Discord de las partidas asíncronas: `--discord ARCHIVO`, un JSON que se queda en el
+   servidor (no lo compartas nunca): `{"webhook": "...", "client_id": "...", "client_secret": "..."}`. El
+   webhook es el de tu canal (Ajustes del canal → Integraciones → Webhooks). El ID y el secreto de cliente
+   salen de una aplicación del [Discord Developer Portal](https://discord.com/developers/applications)
+   (OAuth2), con `http://localhost:18089/discord` añadido como redirección. Los jugadores solo comparten con
+   tu servidor el ID y el nombre de su cuenta de Discord.
 
 La contraseña protege la sincronización de perfiles: el juego solo se identifica con su ID de Steam,
 así que un servidor sin contraseña permitiría a cualquiera hacerse pasar por otro jugador.
@@ -338,8 +370,9 @@ Unity 2020.3 con IL2CPP. La dirección del servidor (`https://cott-game.cs.konam
 `global-metadata.dat`. El tráfico va cifrado con AES-256-CBC; las claves están en `resources.assets` del
 propio juego. La API es `POST /cott/api/index.php` y las partidas van por WebSocket con WAMP v2: el
 servidor marca las fases del turno, reparte objetos y decide peligros y asesinatos; la simulación visual
-va en el cliente. Extras del servidor comunitario: `POST /revival/sync` (perfiles), `GET /revival/info` y
-`GET /revival/mods` (paquete de mods de la sala).
+va en el cliente. Extras del servidor comunitario: `POST /revival/sync` (perfiles), `GET /revival/info`,
+`GET /revival/mods` (paquete de mods de la sala) y `GET/POST /revival/discord` (vincular Discord para los
+avisos de las partidas asíncronas).
 
 **Mods (`server/modpack.py`, `server/modimage.py`, `launcher/modinject.py`):**
 
