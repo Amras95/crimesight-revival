@@ -682,14 +682,23 @@ async def _seen(request, handler):
     return await handler(request)
 
 
+def _idle_due(app):
+    """Nobody has been connected for IDLE_RESET and no async match is still going: its players are away, not gone,
+    and when they come back the others' mods and models (their 3D characters in the match) must still be there."""
+    hub = app["hub"]
+    if hub.sessions or time.time() - app["last_seen"][0] < IDLE_RESET:
+        return False
+    return not any(r.is_async and not r.recorded and r.phase != "ended" for r in hub.rooms.values())
+
+
 async def _idle_reset(app):
-    """Standalone server: once nobody has been connected for a while, the players' mods and models go away
-    (when someone hosts from their launcher, they only last for that session anyway)."""
+    """Standalone server: once nobody has been connected for a while (and no async match is going), the players'
+    mods and models go away (when someone hosts from their launcher, they only last for that session anyway)."""
     async def loop():
         while True:
             await asyncio.sleep(15)
             try:
-                if app["hub"].sessions or time.time() - app["last_seen"][0] < IDLE_RESET:
+                if not _idle_due(app):
                     continue
                 mods = app["room"].reset_players()
                 models = app["models"].reset_players()
