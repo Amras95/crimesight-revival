@@ -678,7 +678,7 @@ IDLE_RESET = 120      # seconds with nobody connected before a standalone server
 @web.middleware
 async def _seen(request, handler):
     """Remembers the last time anyone (a game or a launcher) talked to the server."""
-    request.app["last_seen"] = time.time()
+    request.app["last_seen"][0] = time.time()     # (the app itself can't change once it runs: its list can)
     return await handler(request)
 
 
@@ -689,7 +689,7 @@ async def _idle_reset(app):
         while True:
             await asyncio.sleep(15)
             try:
-                if app["hub"].sessions or time.time() - app.get("last_seen", 0) < IDLE_RESET:
+                if app["hub"].sessions or time.time() - app["last_seen"][0] < IDLE_RESET:
                     continue
                 mods = app["room"].reset_players()
                 models = app["models"].reset_players()
@@ -714,7 +714,7 @@ def build_app(password="", public_url=None, ai_difficulty="normal", data_dir=Non
     os.makedirs(data_dir, exist_ok=True)
     cscrypto._keys()  # fails early if there are no keys
     app = web.Application(client_max_size=8 * 1024 * 1024, middlewares=[_seen])
-    app["last_seen"] = time.time()
+    app["last_seen"] = [time.time()]
     api = Api(Store(os.path.join(data_dir, "db.json")), public_url)
     match.DEFAULT_AI_DIFFICULTY = ai_difficulty
     api.hub = match.Hub(api)
