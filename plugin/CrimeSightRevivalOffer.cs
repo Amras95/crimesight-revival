@@ -71,8 +71,22 @@ namespace CrimeSightRevival.Mods
             Hide();
         }
 
+        internal static bool IsOpen => _root != null;
+
+        /// <summary>The gamepad (CrimeSightRevivalPadUi.cs): Start yes, Y always, B no.</summary>
+        internal static void PadAnswer(bool accept, bool always = false)
+        {
+            if (_root == null || (always && _alwaysRect == null)) return;
+            Answer(accept, always);
+        }
+
         static void Clicks()
         {
+            if (Pad.Active)         // the gamepad's buttons
+            {
+                Pad.Beside(_yesRect, "start"); Pad.Beside(_noRect, "b");
+                if (_alwaysRect != null) Pad.Beside(_alwaysRect, "y");
+            }
             Vector2 mouse = Input.mousePosition;
             bool overYes = _yesRect != null && RectTransformUtility.RectangleContainsScreenPoint(_yesRect, mouse, null);
             bool overNo = _noRect != null && RectTransformUtility.RectangleContainsScreenPoint(_noRect, mouse, null);

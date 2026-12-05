@@ -52,6 +52,7 @@ namespace CrimeSightRevival.Mods
             RoleLock.Init(h);
             ResultNames.Init(h);
             Rejoin.Init(h);
+            AsyncMatch.Init(h);
             ProfileText.Init(h);
             L.LogInfo("Hot-reload mods on. Folder: " + LiveMods.LiveDir);
         }
@@ -248,6 +249,7 @@ namespace CrimeSightRevival.Mods
             try { TalkSkip.Frame(); } catch { }
             try { Rejoin.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Rejoin] " + e.Message); }
             try { Team.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Team] " + e.Message); }
+            try { AsyncMatch.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Async] " + e.Message); }
             { long t0 = Perf.T(); try { RosterUi.Frame(); } catch (Exception e) { Plugin.L.LogWarning("[Selector] " + e.Message); } Perf.Done("RosterUi.Frame", t0); }
             if (Time.unscaledTime < _next) return;
             _next = Time.unscaledTime + 1f;

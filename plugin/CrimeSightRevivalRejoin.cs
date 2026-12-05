@@ -147,15 +147,27 @@ namespace CrimeSightRevival.Mods
                 catch (Exception e) { Plugin.L.LogWarning("[Rejoin] Play: " + e.Message); }
                 return;
             }
+            GoBack(_home, _room);
+        }
+
+        /// <summary>The game's own way back to a match (also for the async matches in the room list,
+        /// CrimeSightRevivalAsync.cs). home: the home screen (null: the one that is open).</summary>
+        internal static bool GoBack(Home home, string room)
+        {
             try
             {
+                if (home == null)
+                    foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<Home>()))
+                        if ((home = o?.TryCast<Home>()) != null) break;
+                if (home == null) { Plugin.L.LogWarning("[Rejoin] no home screen to go back from"); return false; }
                 var nm = NetworkManager.Instance;
-                AccessTools.Method(typeof(NetworkManager), "set_SuspendedRoom").Invoke(nm, new object[] { _room });
+                AccessTools.Method(typeof(NetworkManager), "set_SuspendedRoom").Invoke(nm, new object[] { room });
                 AccessTools.Method(typeof(NetworkManager), "set_IsComeback").Invoke(nm, new object[] { true });
-                _home.returningSuspendedMatch = _home.StartCoroutine(_home.ReturntToMatch());
-                Plugin.L.LogInfo("[Rejoin] going back to match " + _room);
+                home.returningSuspendedMatch = home.StartCoroutine(home.ReturntToMatch());
+                Plugin.L.LogInfo("[Rejoin] going back to match " + room);
+                return true;
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Rejoin] going back failed: " + e); }
+            catch (Exception e) { Plugin.L.LogWarning("[Rejoin] going back failed: " + e); return false; }
         }
 
         // In comeback mode the game skips the match opening, and with it the day and turns-left display. The match is
@@ -232,6 +244,7 @@ namespace CrimeSightRevival.Mods
 
         static void Clicks()
         {
+            if (Pad.Active) { Pad.Beside(_yesRect, "start"); Pad.Beside(_noRect, "b"); }      // the gamepad's buttons
             Vector2 mouse = Input.mousePosition;
             bool overYes = _yesRect != null && RectTransformUtility.RectangleContainsScreenPoint(_yesRect, mouse, null);
             bool overNo = _noRect != null && RectTransformUtility.RectangleContainsScreenPoint(_noRect, mouse, null);
@@ -251,10 +264,11 @@ namespace CrimeSightRevival.Mods
         /// blocked.</summary>
         public static bool CatchingUp { get; private set; }
         // Replay speed: 8x (the plugin's rush through scenes, TalkSkip) for the first 3 turns, then 2x faster per turn
-        // more, up to 16x, so a late rejoin doesn't take much longer than an early one
+        // more, so a late rejoin doesn't take much longer than an early one: 16x at turn 7, 32x at turn 15. Unity's
+        // limit is 100x.
         static float Speed = 8f;
-        const float MinSpeed = 8f, MaxSpeed = 16f;
-        const float MaxSeconds = 600f;              // safety: never stuck if the end signal doesn't arrive
+        const float MinSpeed = 8f, MaxSpeed = 100f;
+        const float MaxSeconds = 1800f;             // safety: never stuck if the end signal doesn't arrive
         static float _since, _nextScan;
         static GameObject _cover;
         static readonly List<EventSystem> _paused = new();
@@ -299,7 +313,7 @@ namespace CrimeSightRevival.Mods
 
         // The game counts the time without any key or click (KeySettingManager); past its limit, the next command phase
         // sends empty orders by itself and warns "No input detected" (GameManager.isInstructSkipByKeyIdle). While
-        // catching up nobody can press anything and the game runs up to 16x faster, so that time is reset every frame:
+        // catching up nobody can press anything and the game runs 8x faster or more, so that time is reset every frame:
         // the count starts again when the player gets control back.
         static void NotIdle()
         {
@@ -337,7 +351,7 @@ namespace CrimeSightRevival.Mods
                 var band = ModOffer.Box("Band", _cover.transform, new Vector2(0f, 0f), new Vector2(1f, 0f),
                     new Vector2(0f, 90f), new Vector2(0f, 110f));
                 band.gameObject.AddComponent<Image>().color = new Color(0.05f, 0.06f, 0.12f, 0.85f);
-                ModOffer.Label(band, Text(CatchUp), ModOffer.GameFont(), 38, Vector2.zero, new Vector2(1600f, 90f));
+                ModOffer.Label(band, Text(CatchUp), Skin.WindowFont(), 38, Vector2.zero, new Vector2(1600f, 90f));
             }
             catch (Exception e) { Plugin.L.LogWarning("[Rejoin] catch-up cover: " + e.Message); }
         }
@@ -374,7 +388,7 @@ namespace CrimeSightRevival.Mods
 
         // ---------------------------------------------------------------- music and ambience while catching up
         // The game changes the music (and the ambience, like the blizzard) at every phase: it fades the old loop out and
-        // starts the new one. The sound engine runs in real time, so at 8-16x the old loops weren't stopped in time and
+        // starts the new one. The sound engine runs in real time, so at 8x or more the old loops weren't stopped in time and
         // kept playing under the new ones until the end of the match. While catching up, music and ambience are muted;
         // at the end, every loop the game started and no longer wants is stopped (it wants the last music it asked for
         // and the ambience it hasn't stopped), and the player's volumes come back.
@@ -436,7 +450,7 @@ namespace CrimeSightRevival.Mods
         }
 
         // The match opening switches the blizzard to its loud cutscene mode and back to normal ~3.6 s later. Catching
-        // up (8-16x) they come a fraction of a second apart, the cutscene switch landed after the normal one and the
+        // up (8x or more) they come a fraction of a second apart, the cutscene switch landed after the normal one and the
         // blizzard stayed loud for the rest of the match. While catching up it is skipped (nobody watches that opening).
         static readonly uint CutsceneBlizzard = WwiseId("Set_State_cutscene_blizzard");
 

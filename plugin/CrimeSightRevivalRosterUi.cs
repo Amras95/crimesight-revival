@@ -66,9 +66,6 @@ namespace CrimeSightRevival.Mods
             "3D 모델은 첫 판 이후에 보입니다", "3D 模型在第一局之后显示", "3D 模型在第一局之後顯示" };
         static readonly string[] TLoading = { "読み込み中…", "Loading…", "Chargement…", "Caricamento…", "Wird geladen…", "Cargando…",
             "Carregando…", "Загрузка…", "불러오는 중…", "加载中…", "載入中…" };
-        static readonly string[] TSaved = { "保存しました。次の対戦から有効です。", "Saved: it applies from the next match.", "Enregistré : valable dès la prochaine partie.",
-            "Salvato: vale dalla prossima partita.", "Gespeichert: gilt ab dem nächsten Spiel.", "Guardado: vale desde la próxima partida.",
-            "Salvo: vale a partir da próxima partida.", "Сохранено: действует со следующей партии.", "저장했습니다. 다음 판부터 적용됩니다.", "已保存，从下一局起生效。", "已儲存，從下一局起生效。" };
 
         class Item { public string id, key, role, name, image, model, animFrom; public bool enabled, orig; }
 
@@ -899,8 +896,27 @@ namespace CrimeSightRevival.Mods
 
         static bool Over(RectTransform r, Vector2 m) => r != null && r.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(r, m, null);
 
+        internal static bool IsOpen => _root != null;
+
+        /// <summary>The gamepad (CrimeSightRevivalPadUi.cs): Start saves (the host), B closes, LB / RB change page.</summary>
+        internal static void PadSave() { if (_root != null && _host && _saveRect != null) Save(); }
+        internal static void PadClose() { if (_root != null) { Sfx(AudioManager.PlayOutGameCancel); Close(); } }
+        internal static void PadPage(int dir)
+        {
+            if (_root == null || Pages < 2) return;
+            _page = (_page + dir + Pages) % Pages;
+            Fill();
+            Sfx(AudioManager.PlayOutGameNormalClick);
+        }
+
         static void WindowFrame()
         {
+            if (Pad.Active)         // the gamepad's buttons
+            {
+                if (_host && _saveRect != null) Pad.Beside(_saveRect, "start");
+                Pad.Beside(_cancelRect, "b");
+                if (Pages > 1) { Pad.Beside(_prevRect, "lb"); Pad.Beside(_nextRect, "rb", true); }
+            }
             Vector2 mouse = Input.mousePosition;
             int over = -1;
             for (int k = 0; k < PerPage; k++)
@@ -1061,7 +1077,6 @@ namespace CrimeSightRevival.Mods
             catch (Exception e) { Plugin.L.LogWarning("[Selector] could not save: " + e.Message); SetStatus(e.Message); return; }
             Sfx(AudioManager.PlayOutGameDecideClick);
             Close();
-            Toast(TSaved[_lang]);
         }
 
         static void Close()
@@ -1083,32 +1098,6 @@ namespace CrimeSightRevival.Mods
             _preview = _previewPic = null;
             for (int k = 0; k < PerPage; k++) _cards[k] = null;
             _pics.Clear();
-        }
-
-        // short notice at the top centre
-        static GameObject _toast;
-        static void Toast(string text)
-        {
-            try
-            {
-                if (_toast != null) UnityEngine.Object.Destroy(_toast);
-                _toast = new GameObject("CSR_SelectorToast");
-                UnityEngine.Object.DontDestroyOnLoad(_toast);
-                var canvas = _toast.AddComponent<Canvas>();
-                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                canvas.sortingOrder = 31000;
-                var scaler = _toast.AddComponent<CanvasScaler>();
-                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                scaler.referenceResolution = new Vector2(1920, 1080);
-                scaler.matchWidthOrHeight = 0.5f;
-                var sk = Skin.Get();
-                var box = ModOffer.Box("Background", _toast.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -170), new Vector2(760, 60));
-                box.gameObject.AddComponent<Image>().color = new Color(0.05f, 0.06f, 0.1f, 0.88f);
-                var t = sk.MakeText(box, text, 24, Vector2.zero, new Vector2(740, 52), false);
-                t.color = Color.white;
-                UnityEngine.Object.Destroy(_toast, 4f);
-            }
-            catch { }
         }
 
         // ------------------------------------------------------------ drawings (silhouette, box, tick)
