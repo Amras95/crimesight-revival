@@ -236,12 +236,15 @@ namespace CrimeSightRevival.Mods
 
         static bool Over(RectTransform r, Vector2 m) => r != null && RectTransformUtility.RectangleContainsScreenPoint(r, m, null);
 
-        static bool _tagged, _taggedPad;
-
         public static void Frame()
         {
-            if (_root == null) { _tagged = false; return; }
-            if (!_tagged || _taggedPad != Pad.Active) { _tagged = true; _taggedPad = Pad.Active; try { PadTags(); } catch { } }
+            if (_root == null) return;
+            if (Pad.Active)     // the gamepad icons beside the three bottom buttons
+            {
+                Pad.Beside(_allRect, "y");
+                Pad.Beside(_freeRect, "x");
+                Pad.Beside(_cancelRect, "b");
+            }
             Vector2 mouse = Input.mousePosition;
             int over = -1;
             for (int k = 0; k < 5; k++)
@@ -281,7 +284,7 @@ namespace CrimeSightRevival.Mods
             _all = !_all;
             bool on = _all;
             Sfx(() => AudioManager.PlayToggleCheck(on));
-            string lbl = Pad.Tag("y") + (_all ? AllAis[_lang] : OnlyThis[_lang]);
+            string lbl = _all ? AllAis[_lang] : OnlyThis[_lang];
             if (_gw != null)
             {
                 _gw.SetText(_allLabel, lbl);
@@ -300,20 +303,6 @@ namespace CrimeSightRevival.Mods
         internal static void PadCancel() { if (_root != null) CancelClose(); }
         internal static void PadAll() { if (_root != null) ToggleAll(); }
         internal static void PadFree() { if (_root != null) Send("free"); }
-
-        /// <summary>With a gamepad, its button's icon in front of the text of the three bottom buttons.</summary>
-        static void PadTags()
-        {
-            void Put(TextMeshProUGUI t, string btn, string text)
-            {
-                if (t == null) return;
-                if (Pad.KeyIcons != null) t.spriteAsset = Pad.KeyIcons;
-                if (_gw != null) _gw.SetText(t, Pad.Tag(btn) + text); else t.text = Pad.Tag(btn) + text;
-            }
-            Put(_allLabel, "y", _all ? AllAis[_lang] : OnlyThis[_lang]);
-            Put(_freeLabel, "x", Free[_lang]);
-            Put(_cancelLabel, "b", Cancel[_lang]);
-        }
 
         static void Send(string choice)
         {

@@ -26,10 +26,33 @@ namespace CrimeSightRevival.Mods
 
         static Skin _cached;
 
+        static TMP_FontAsset _windowFont;
+
+        /// <summary>The font of the game's windows and their buttons (its confirmation window's text, or else its error
+        /// window's button): the plugin's own panels, bands and notices use it so they match the game's windows on
+        /// every screen.</summary>
+        public static TMP_FontAsset WindowFont()
+        {
+            if (_windowFont != null) return _windowFont;
+            try
+            {
+                foreach (var o in Resources.FindObjectsOfTypeAll(Il2CppType.Of<OutGameRoomPopupKickConfirm>()))
+                {
+                    var pop = o?.TryCast<OutGameRoomPopupKickConfirm>();
+                    var f = pop?.MainTMP?.font ?? pop?.ConfirmButtonTMP?.font;
+                    if (f != null) { _windowFont = f; break; }
+                }
+                if (_windowFont == null) _windowFont = ErrorMessageManager.Instance?.buttonText?.font;
+            }
+            catch (Exception e) { Plugin.L.LogWarning("[Windows] font: " + e.Message); }
+            if (_windowFont != null) Plugin.L.LogInfo("[Windows] window font: " + _windowFont.name);
+            return _windowFont ?? ModOffer.GameFont();
+        }
+
         public static Skin Get()
         {
             if (_cached != null && _cached.FromGame && _cached.Panel != null && _cached.BtnMain != null) return _cached;
-            _cached = FromKickPopup() ?? new Skin { Font = ModOffer.GameFont() };
+            _cached = FromKickPopup() ?? new Skin { Font = WindowFont() };
             return _cached;
         }
 
@@ -68,7 +91,7 @@ namespace CrimeSightRevival.Mods
                         if (area > best) { best = area; sk.Panel = img.sprite; sk.PanelColor = img.color; }
                     }
                     if (sk.Panel == null) continue;
-                    if (sk.Font == null) sk.Font = ModOffer.GameFont();
+                    if (sk.Font == null) sk.Font = WindowFont();
                     Plugin.L.LogInfo("[Windows] game look: background " + sk.Panel.name + ", button " + sk.BtnMain.name);
                     return sk;
                 }

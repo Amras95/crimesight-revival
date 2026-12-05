@@ -2383,6 +2383,21 @@ def set_rejoin(game_dir, room):
         logging.getLogger("crimesight").warning("Could not update rejoin.json: %s", e)
 
 
+def set_server_features(game_dir, info):
+    """Tells the plugin what the server you play on allows (csr_live/server.json): {"async": async matches}.
+    None removes it (Host / Play solo, or the session is over)."""
+    path = os.path.join(live_dir(game_dir), "server.json")
+    try:
+        if info:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"async": bool(info.get("async"))}, f)
+        elif os.path.exists(path):
+            os.remove(path)
+    except OSError as e:
+        logging.getLogger("crimesight").warning("Could not update server.json: %s", e)
+
+
 def rejoin_pending(game_dir):
     """Whether the plugin has a kept match to ask about (csr_live/rejoin.json)."""
     return os.path.exists(os.path.join(live_dir(game_dir), "rejoin.json"))
@@ -2444,6 +2459,106 @@ def sync_profile(url, steam_id, password=""):
     stats.merge_into(user, remote.get("profile") or {})
     st.save()
     return local_record(steam_id)
+
+
+# ------------------------------------------------------------------ Discord pings (async matches)
+DISCORD_PORT = 18089
+# Registered in the server's Discord app as its redirect: Discord's sign-in page sends the browser back here
+DISCORD_REDIRECT = f"http://localhost:{DISCORD_PORT}/discord"
+
+
+def _discord_call(url, password, body=None, steam_id=""):
+    if body is None:
+        req = urllib.request.Request(f"{url}/revival/discord?platform_id={steam_id}",
+                                     headers={"X-CSR-Password": password or ""})
+    else:
+        req = urllib.request.Request(url + "/revival/discord", json.dumps(body).encode(),
+                                     {"Content-Type": "application/json", "X-CSR-Password": password or ""})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            raise ValueError(t("err_password"))
+        try:
+            detail = json.load(e).get("detail")
+        except ValueError:
+            detail = None
+        raise ValueError(detail or f"HTTP {e.code}")
+    except urllib.error.URLError as e:
+        raise ValueError(t("err_unreachable", url=url, reason=e.reason))
+
+
+def discord_state(address, steam_id, password=""):
+    """None if that server has no Discord pings; otherwise {"client_id", "linked": Discord name or None}."""
+    url = normalize_address(address)
+    info = server_info(url, timeout=4)
+    if not info.get("discord"):
+        return None
+    return {"client_id": info["discord"],
+            "linked": _discord_call(url, password, steam_id=steam_id).get("linked")}
+
+
+def discord_unlink(address, steam_id, password=""):
+    _discord_call(normalize_address(address), password, {"platform_id": steam_id, "unlink": True})
+
+
+def discord_link(address, steam_id, password, client_id, wait=300):
+    """Opens Discord's sign-in page in the browser and waits (up to wait seconds) for it to come back to
+    DISCORD_REDIRECT; the server then links that Discord account. Returns its name, or None if the player said no
+    or didn't finish."""
+    import http.server, secrets, socket, threading, webbrowser
+    from urllib.parse import urlencode, urlparse, parse_qs
+    url = normalize_address(address)
+    state = secrets.token_urlsafe(16)
+    got = {}
+    done = threading.Event()
+
+    class Back(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            u = urlparse(self.path)
+            q = {k: v[0] for k, v in parse_qs(u.query).items()}
+            if u.path != "/discord" or q.get("state") != state:
+                self.send_error(404)
+                return
+            got.update(q)
+            page = t("discord_page") if q.get("code") else t("discord_cancelled")
+            body = (f'<!DOCTYPE html><meta charset="utf-8"><title>CRIMESIGHT Revival</title>'
+                    f'<body style="font:16px sans-serif;background:#111;color:#eee;padding:40px">{page}</body>').encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            done.set()
+
+        def log_message(self, *a):
+            pass
+
+    class Server6(http.server.ThreadingHTTPServer):
+        address_family = socket.AF_INET6
+
+    servers = [http.server.ThreadingHTTPServer(("127.0.0.1", DISCORD_PORT), Back)]
+    try:        # "localhost" may be ::1 in the browser
+        servers.append(Server6(("::1", DISCORD_PORT), Back))
+    except OSError:
+        pass
+    for s in servers:
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+    try:
+        webbrowser.open("https://discord.com/oauth2/authorize?" + urlencode({
+            "client_id": client_id, "response_type": "code", "redirect_uri": DISCORD_REDIRECT,
+            "scope": "identify", "state": state}))
+        if not done.wait(wait):
+            return None
+    finally:
+        for s in servers:
+            s.shutdown()
+            s.server_close()
+    if not got.get("code"):
+        return None
+    r = _discord_call(url, password, {"platform_id": steam_id, "code": got["code"], "redirect_uri": DISCORD_REDIRECT})
+    return r.get("linked")
 
 
 # ------------------------------------------------------------------ stage creator

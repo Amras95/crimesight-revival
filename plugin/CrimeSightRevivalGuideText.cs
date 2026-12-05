@@ -29,6 +29,7 @@ namespace CrimeSightRevival.Mods
             "Irene: dar órdenes a Moriarty",
             "Watson: guiar a Sherlock",
             "Rendirse y salir de una partida",
+            "Partidas asíncronas",
             "Ajustes de la sala",
             "Mods: stickers, avatares y cursor",
             "Modelos 3D y personajes",
@@ -43,6 +44,7 @@ namespace CrimeSightRevival.Mods
             "Irene: giving Moriarty orders",
             "Watson: guiding Sherlock",
             "Forfeiting and leaving a match",
+            "Async matches",
             "Room settings",
             "Mods: stamps, avatars and cursor",
             "3D models and characters",
@@ -92,6 +94,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}Con otra persona en tu equipo{/H}: se le pregunta primero y tiene 20 segundos para aceptar; si no, la partida sigue.\n" +
                 "• {H}Si se te cierra el juego o pierdes la conexión{/H}: tu sitio se guarda 15 minutos y, si quedan otras personas, una IA lleva tu papel. Para volver, pulsa {H}«Reabrir el juego»{/H} en el lanzador (anfitrión o solo) o vuelve a unirte al anfitrión (invitado), y elige {H}«Volver»{/H}: la partida se pone al día y recuperas tu papel.\n" +
                 "• {H}«Abandonar»{/H}, o no volver a tiempo: cuenta como derrota.",
+            "En una {H}partida asíncrona{/H} cada uno manda sus órdenes cuando tiene tiempo, y la partida le espera.\n\n" +
+                "• {H}Crear una{/H}: marca {H}«Partida asíncrona»{/H} al crear la sala, en un servidor de la comunidad que lo permita.\n" +
+                "• {H}Salir por ahora{/H}: en {H}«Ajustes del sistema»{/H}, junto a «Penalización». No cuenta como derrota.\n" +
+                "• {H}Volver{/H}: desde {H}Selección de sala{/H}, donde tus partidas enseñan {H}«Tu turno»{/H}. La partida se pone al día y recuperas tu papel.\n" +
+                "• {H}3 días por turno{/H}, o tu bando se rinde. {H}Hasta 5{/H} partidas a la vez.\n" +
+                "• {H}Rendirse desde la lista{/H}: clic derecho en la partida, o {Y} (si estás solo en tu bando).\n" +
+                "• {H}Discord{/H}: {H}«Vincular Discord»{/H} en el panel de Servidor propio del lanzador, si el servidor lo tiene. Te avisa cuando es tu turno y cuando acaba una partida.",
             "En la sala, {H}«Modificar ajustes del juego»{/H} tiene tres cambios respecto al original:\n\n" +
                 "• {H}Máximo de turnos{/H}: el original lo escondía; ahora se ve, de 1 a 99 (por defecto 10). Útil en mapas grandes y escenarios propios.\n" +
                 "• {H}Límite de tiempo{/H}: de 60 a 999 segundos en cualquier sala (en las públicas antes llegaba solo a 180), para jugar con calma.\n" +
@@ -159,6 +168,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}With another person on your team{/H}: they're asked first and have 20 seconds to agree; otherwise the match goes on.\n" +
                 "• {H}If your game closes or you lose your connection{/H}: your seat is kept for 15 minutes, and if others are still playing, an AI covers your role. To go back, click {H}\"Reopen game\"{/H} in the launcher (host or solo) or join the host again (guest), then choose {H}\"Rejoin\"{/H}: the match catches up and you take your role back.\n" +
                 "• {H}\"Abandon\"{/H}, or not back in time: it counts as a loss.",
+            "In an {H}async match{/H} everyone sends their commands when they have time, and the match waits for them.\n\n" +
+                "• {H}Create one{/H}: tick {H}\"Async match\"{/H} when you create the room, on a community server that allows it.\n" +
+                "• {H}Leave for now{/H}: in {H}\"System Settings\"{/H}, next to \"Forfeit\". It isn't a loss.\n" +
+                "• {H}Come back{/H}: from {H}Room Selection{/H}, where your matches show {H}\"Your turn\"{/H}. The match catches up and you take your role back.\n" +
+                "• {H}3 days per turn{/H}, or your side forfeits. {H}Up to 5{/H} matches at once.\n" +
+                "• {H}Forfeit from the list{/H}: right-click the match, or {Y} (when you're alone on your side).\n" +
+                "• {H}Discord{/H}: {H}\"Link Discord\"{/H} in the launcher's Custom server panel, if the server has it. It pings you when it's your turn and when a match ends.",
             "In the room, {H}\"Edit Game Settings\"{/H} has three changes from the original:\n\n" +
                 "• {H}Max. Turns{/H}: the original hid it; now it's shown, from 1 to 99 (10 by default). Handy for big maps and custom scenarios.\n" +
                 "• {H}Time Limit{/H}: from 60 to 999 seconds in any room (public rooms used to stop at 180), to play at your own pace.\n" +
@@ -236,6 +252,7 @@ namespace CrimeSightRevival.Mods
             "Irene：Moriartyに指示する",
             "Watson：Sherlockを導く",
             "降参と対戦からの退出",
+            "非同期対戦",
             "ルーム設定",
             "MOD：スタンプ・アバター・カーソル",
             "3Dモデルとキャラクター",
@@ -285,6 +302,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}チームに他の人がいる場合{/H}：先にその人に確認し、20秒以内に同意がなければ対戦は続きます。\n" +
                 "• {H}ゲームが閉じたり接続が切れたりした場合{/H}：席は15分間残り、他の人がプレイしていればAIがあなたの役を務めます。戻るには、ランチャーで{H}「ゲームを再度開く」{/H}を押すか（オーナー・ソロ）、もう一度オーナーに参加して（ゲスト）、{H}「復帰する」{/H}を選びます：対戦が追いつき、あなたの役に戻ります。\n" +
                 "• {H}「放棄する」{/H}、または時間内に戻らなかった場合：敗北になります。",
+            "{H}非同期対戦{/H}では、各自が空いた時間にコマンドを送り、対戦はそれを待ちます。\n\n" +
+                "• {H}作り方{/H}：対応しているコミュニティサーバーで、ルーム作成時に{H}「非同期対戦」{/H}にチェック。\n" +
+                "• {H}いったん抜ける{/H}：{H}「システム設定」{/H}の「降参」の隣。敗北にはなりません。\n" +
+                "• {H}戻る{/H}：{H}ルーム選択{/H}から。あなたを待つ対戦には{H}「あなたの番」{/H}と出ます。対戦が追いつき、あなたの役に戻ります。\n" +
+                "• {H}1ターンにつき3日{/H}、過ぎるとその側の降参。{H}同時に5つまで{/H}。\n" +
+                "• {H}一覧から降参{/H}：対戦を右クリック、または{Y}（自分の側にあなたしかいない場合）。\n" +
+                "• {H}Discord{/H}：サーバーが対応していれば、ランチャーの独自サーバー欄の{H}「Discordを連携」{/H}。あなたの番のときと対戦が終わったときに通知します。",
             "ルームの{H}「ゲーム設定変更」{/H}には、オリジナルとの違いが3つあります：\n\n" +
                 "• {H}最大ターン数{/H}：オリジナルでは隠れていましたが、表示されるようになりました。1〜99（標準は10）。広いマップやオリジナルステージに便利です。\n" +
                 "• {H}制限時間{/H}：どのルームでも60〜999秒（以前は公開ルームでは180秒まで）。じっくり遊べます。\n" +
@@ -326,6 +350,7 @@ namespace CrimeSightRevival.Mods
             "Irene : donner des ordres à Moriarty",
             "Watson : guider Sherlock",
             "Abandonner et quitter une partie",
+            "Parties asynchrones",
             "Paramètres du salon",
             "Mods : stickers, avatars et curseur",
             "Modèles 3D et personnages",
@@ -375,6 +400,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}Avec une autre personne dans votre équipe{/H} : on lui demande d'abord, et elle a 20 secondes pour accepter ; sinon, la partie continue.\n" +
                 "• {H}Si votre jeu se ferme ou si vous perdez la connexion{/H} : votre place est gardée 15 minutes et, s'il reste d'autres personnes, une IA tient votre rôle. Pour revenir, cliquez sur {H}\"Rouvrir le jeu\"{/H} dans le lanceur (hôte ou seul) ou rejoignez de nouveau l'hôte (invité), puis choisissez {H}\"Rejoindre\"{/H} : la partie se rattrape et vous reprenez votre rôle.\n" +
                 "• {H}\"Abandonner\"{/H}, ou pas de retour à temps : cela compte comme une défaite.",
+            "Dans une {H}partie asynchrone{/H}, chacun envoie ses ordres quand il a le temps, et la partie l'attend.\n\n" +
+                "• {H}En créer une{/H} : cochez {H}\"Partie asynchrone\"{/H} en créant le salon, sur un serveur communautaire qui l'autorise.\n" +
+                "• {H}Partir pour l'instant{/H} : dans {H}\"Configuration\"{/H}, à côté de \"Abandonner\". Ce n'est pas une défaite.\n" +
+                "• {H}Revenir{/H} : depuis le {H}choix du salon{/H}, où vos parties affichent {H}\"À vous de jouer\"{/H}. La partie se rattrape et vous reprenez votre rôle.\n" +
+                "• {H}3 jours par tour{/H}, sinon votre camp abandonne. {H}Jusqu'à 5{/H} parties à la fois.\n" +
+                "• {H}Abandonner depuis la liste{/H} : clic droit sur la partie, ou {Y} (si vous êtes seul dans votre camp).\n" +
+                "• {H}Discord{/H} : {H}\"Lier Discord\"{/H} dans le panneau Serveur privé du lanceur, si le serveur le propose. Il vous prévient quand c'est à vous et quand une partie se termine.",
             "Dans le salon, {H}\"Modifier les paramètres de partie\"{/H} apporte trois changements par rapport à l'original :\n\n" +
                 "• {H}Tours max{/H} : l'original le cachait ; il est maintenant affiché, de 1 à 99 (10 par défaut). Pratique pour les grandes cartes et les scénarios perso.\n" +
                 "• {H}Limite de temps{/H} : de 60 à 999 secondes dans tous les salons (les salons publics s'arrêtaient à 180), pour jouer à votre rythme.\n" +
@@ -416,6 +448,7 @@ namespace CrimeSightRevival.Mods
             "Irene: dare ordini a Moriarty",
             "Watson: guidare Sherlock",
             "Forfait e uscita da una partita",
+            "Partite asincrone",
             "Impostazioni della stanza",
             "Mod: sticker, avatar e cursore",
             "Modelli 3D e personaggi",
@@ -465,6 +498,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}Con un'altra persona nella tua squadra{/H}: prima viene chiesto a lei, che ha 20 secondi per accettare; altrimenti la partita continua.\n" +
                 "• {H}Se il gioco si chiude o perdi la connessione{/H}: il tuo posto viene tenuto per 15 minuti e, se restano altre persone, un'IA copre il tuo ruolo. Per tornare, premi {H}\"Riapri il gioco\"{/H} nel launcher (host o da solo) o unisciti di nuovo all'host (ospite), poi scegli {H}\"Rientra\"{/H}: la partita si mette in pari e riprendi il tuo ruolo.\n" +
                 "• {H}\"Abbandona\"{/H}, o se non torni in tempo: conta come sconfitta.",
+            "In una {H}partita asincrona{/H} ognuno invia i suoi comandi quando ha tempo, e la partita lo aspetta.\n\n" +
+                "• {H}Crearne una{/H}: spunta {H}\"Partita asincrona\"{/H} quando crei la stanza, su un server della community che lo permette.\n" +
+                "• {H}Esci per ora{/H}: in {H}\"Impostazioni sistema\"{/H}, accanto a \"Forfait\". Non è una sconfitta.\n" +
+                "• {H}Tornare{/H}: da {H}Selezione stanza{/H}, dove le tue partite mostrano {H}\"Tocca a te\"{/H}. La partita si mette in pari e riprendi il tuo ruolo.\n" +
+                "• {H}3 giorni per turno{/H}, altrimenti la tua squadra dichiara forfait. {H}Fino a 5{/H} partite alla volta.\n" +
+                "• {H}Forfait dalla lista{/H}: clic destro sulla partita, o {Y} (se sei solo nella tua squadra).\n" +
+                "• {H}Discord{/H}: {H}\"Collega Discord\"{/H} nel pannello Server privato del launcher, se il server lo offre. Ti avvisa quando tocca a te e quando una partita finisce.",
             "Nella stanza, {H}\"Modifica impostazioni gioco\"{/H} ha tre novità rispetto all'originale:\n\n" +
                 "• {H}Numero max turni{/H}: l'originale lo nascondeva; ora è visibile, da 1 a 99 (10 di base). Utile per mappe grandi e scenari personalizzati.\n" +
                 "• {H}Limite di tempo{/H}: da 60 a 999 secondi in qualsiasi stanza (nelle stanze pubbliche prima si arrivava solo a 180), per giocare con calma.\n" +
@@ -506,6 +546,7 @@ namespace CrimeSightRevival.Mods
             "Irene: Moriarty Befehle geben",
             "Watson: Sherlock lenken",
             "Aufgeben und Spiel verlassen",
+            "Asynchrone Spiele",
             "Raumeinstellungen",
             "Mods: Sticker, Avatare und Cursor",
             "3D-Modelle und Figuren",
@@ -555,6 +596,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}Mit einer anderen Person im Team{/H}: Sie wird zuerst gefragt und hat 20 Sekunden zum Zustimmen; sonst geht das Spiel weiter.\n" +
                 "• {H}Wenn sich dein Spiel schließt oder die Verbindung abbricht{/H}: Dein Platz wird 15 Minuten freigehalten, und wenn noch andere spielen, übernimmt eine KI deine Rolle. Zum Zurückkehren klickst du im Launcher auf {H}„Spiel erneut öffnen“{/H} (Host oder allein) oder trittst dem Host wieder bei (Gast) und wählst {H}„Wieder beitreten“{/H}: Das Spiel holt auf, und du übernimmst wieder deine Rolle.\n" +
                 "• {H}„Aufgeben“{/H} oder nicht rechtzeitig zurück: Es zählt als Niederlage.",
+            "In einem {H}asynchronen Spiel{/H} schickt jeder seine Befehle, wenn er Zeit hat, und das Spiel wartet auf ihn.\n\n" +
+                "• {H}Erstellen{/H}: Hake beim Erstellen des Raums {H}„Asynchrones Spiel“{/H} an, auf einem Community-Server, der es erlaubt.\n" +
+                "• {H}Vorerst verlassen{/H}: in den {H}„Systemeinstellungen“{/H}, neben „Aufgeben“. Das ist keine Niederlage.\n" +
+                "• {H}Zurückkehren{/H}: über {H}„Raum wählen“{/H}, wo deine Spiele {H}„Du bist dran“{/H} zeigen. Das Spiel holt auf, und du übernimmst wieder deine Rolle.\n" +
+                "• {H}3 Tage pro Runde{/H}, sonst gibt deine Seite auf. {H}Bis zu 5{/H} Spiele gleichzeitig.\n" +
+                "• {H}Aus der Liste aufgeben{/H}: Rechtsklick auf das Spiel oder {Y} (wenn du allein auf deiner Seite bist).\n" +
+                "• {H}Discord{/H}: {H}„Discord verknüpfen“{/H} im Bereich Eigener Server des Launchers, falls der Server es anbietet. Er meldet sich, wenn du dran bist und wenn ein Spiel endet.",
             "Im Raum hat {H}„Spieleinstellungen bearbeiten“{/H} drei Änderungen gegenüber dem Original:\n\n" +
                 "• {H}Max. Runden{/H}: Das Original hat sie versteckt; jetzt wird sie angezeigt, 1 bis 99 (Standard: 10). Praktisch für große Karten und eigene Szenarien.\n" +
                 "• {H}Zeitlimit{/H}: 60 bis 999 Sekunden in jedem Raum (öffentliche Räume gingen früher nur bis 180), um in Ruhe zu spielen.\n" +
@@ -596,6 +644,7 @@ namespace CrimeSightRevival.Mods
             "Irene: dar ordens a Moriarty",
             "Watson: guiar Sherlock",
             "Desistir e sair de uma partida",
+            "Partidas assíncronas",
             "Configurações da sala",
             "Mods: emojis, avatares e cursor",
             "Modelos 3D e personagens",
@@ -645,6 +694,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}Com outra pessoa na sua equipe{/H}: ela é consultada primeiro e tem 20 segundos para aceitar; se não, a partida continua.\n" +
                 "• {H}Se o jogo fechar ou você perder a conexão{/H}: seu lugar fica guardado por 15 minutos e, se ainda houver outras pessoas, uma IA cobre o seu papel. Para voltar, clique em {H}\"Reabrir o jogo\"{/H} no launcher (host ou sozinho) ou entre de novo na sala do host (convidado) e escolha {H}\"Voltar\"{/H}: a partida se atualiza e você retoma o seu papel.\n" +
                 "• {H}\"Abandonar\"{/H}, ou não voltar a tempo: conta como derrota.",
+            "Em uma {H}partida assíncrona{/H} cada um envia seus comandos quando tem tempo, e a partida espera.\n\n" +
+                "• {H}Criar uma{/H}: marque {H}\"Partida assíncrona\"{/H} ao criar a sala, em um servidor da comunidade que permita.\n" +
+                "• {H}Sair por enquanto{/H}: em {H}\"Configurações do sistema\"{/H}, ao lado de \"Desistir\". Não conta como derrota.\n" +
+                "• {H}Voltar{/H}: pela {H}Seleção de sala{/H}, onde suas partidas mostram {H}\"Sua vez\"{/H}. A partida se atualiza e você retoma o seu papel.\n" +
+                "• {H}3 dias por rodada{/H}, ou o seu lado desiste. {H}Até 5{/H} partidas ao mesmo tempo.\n" +
+                "• {H}Desistir pela lista{/H}: clique direito na partida, ou {Y} (se você estiver sozinho no seu lado).\n" +
+                "• {H}Discord{/H}: {H}\"Vincular Discord\"{/H} no painel Servidor próprio do launcher, se o servidor tiver. Ele avisa quando é sua vez e quando uma partida termina.",
             "Na sala, {H}\"Editar configurações do jogo\"{/H} tem três mudanças em relação ao original:\n\n" +
                 "• {H}Máximo de rodadas{/H}: o original a escondia; agora ela aparece, de 1 a 99 (10 por padrão). Útil em mapas grandes e cenários próprios.\n" +
                 "• {H}Limite de tempo{/H}: de 60 a 999 segundos em qualquer sala (nas salas públicas ia só até 180), para jogar com calma.\n" +
@@ -686,6 +742,7 @@ namespace CrimeSightRevival.Mods
             "Irene: приказы для Moriarty",
             "Watson: подсказки для Sherlock",
             "Сдаться и выйти из партии",
+            "Асинхронные партии",
             "Настройки комнаты",
             "Моды: шаблоны, аватары, курсор",
             "3D-модели и персонажи",
@@ -735,6 +792,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}Если в вашей команде есть другой человек{/H}: сначала спрашивают его, и у него 20 секунд, чтобы согласиться; иначе партия продолжится.\n" +
                 "• {H}Если игра закрылась или пропала связь{/H}: ваше место сохраняется 15 минут, и если остались другие люди, вашу роль ведет ИИ. Чтобы вернуться, нажмите {H}«Открыть игру снова»{/H} в лаунчере (организатор или один) или снова присоединитесь к организатору (гость) и выберите {H}«Вернуться»{/H}: партия догонится, и вы снова получите свою роль.\n" +
                 "• {H}«Покинуть»{/H} или не успели вернуться: это поражение.",
+            "В {H}асинхронной партии{/H} каждый отправляет команды, когда есть время, и партия его ждет.\n\n" +
+                "• {H}Как создать{/H}: при создании комнаты отметьте {H}«Асинхронная партия»{/H} — на сервере сообщества, где это разрешено.\n" +
+                "• {H}Выйти пока{/H}: в {H}«Системных настройках»{/H}, рядом со «Сдаться». Это не поражение.\n" +
+                "• {H}Вернуться{/H}: через {H}«Выберите комнату»{/H}, где у ваших партий стоит {H}«Ваш ход»{/H}. Партия догонится, и вы снова получите свою роль.\n" +
+                "• {H}3 дня на ход{/H}, иначе ваша сторона сдается. {H}До 5{/H} партий одновременно.\n" +
+                "• {H}Сдаться из списка{/H}: правый клик по партии или {Y} (если вы один на своей стороне).\n" +
+                "• {H}Discord{/H}: {H}«Привязать Discord»{/H} в панели «Свой сервер» лаунчера, если сервер это поддерживает. Он сообщит, когда ваш ход и когда партия закончится.",
             "В комнате в окне {H}«Изменить настройки игры»{/H} три отличия от оригинала:\n\n" +
                 "• {H}Макс. ходов{/H}: в оригинале эта настройка была скрыта; теперь она видна, от 1 до 99 (по умолчанию 10). Удобно для больших карт и своих сценариев.\n" +
                 "• {H}Лимит времени{/H}: от 60 до 999 секунд в любой комнате (в публичных раньше было максимум 180), чтобы играть без спешки.\n" +
@@ -776,6 +840,7 @@ namespace CrimeSightRevival.Mods
             "Irene: Moriarty에게 지시하기",
             "Watson: Sherlock 이끌기",
             "기권과 대전 나가기",
+            "비동기 대전",
             "방 설정",
             "모드: 스탬프, 아바타, 커서",
             "3D 모델과 캐릭터",
@@ -825,6 +890,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}팀에 다른 사람이 있으면{/H}: 먼저 그 사람에게 묻고, 20초 안에 동의하지 않으면 대전은 계속됩니다.\n" +
                 "• {H}게임이 닫히거나 연결이 끊기면{/H}: 자리는 15분 동안 유지되고, 다른 사람이 플레이 중이면 AI가 역할을 맡습니다. 돌아가려면 런처에서 {H}'게임 다시 열기'{/H}를 누르거나(방장·혼자) 방장에게 다시 참가한 뒤(게스트) {H}'다시 참가'{/H}를 고르세요. 대전을 따라잡고 역할을 되찾습니다.\n" +
                 "• {H}'포기'{/H}하거나 제시간에 돌아오지 않으면: 패배로 처리됩니다.",
+            "{H}비동기 대전{/H}에서는 각자 시간이 날 때 지시를 보내고, 대전은 그것을 기다립니다.\n\n" +
+                "• {H}만들기{/H}: 허용하는 커뮤니티 서버에서 방을 만들 때 {H}'비동기 대전'{/H}에 체크.\n" +
+                "• {H}잠시 나가기{/H}: {H}'시스템 설정'{/H}의 '기권' 옆. 패배가 아닙니다.\n" +
+                "• {H}돌아가기{/H}: {H}방 선택{/H}에서. 당신을 기다리는 대전에는 {H}'당신의 차례'{/H}가 뜹니다. 대전을 따라잡고 역할을 되찾습니다.\n" +
+                "• {H}턴마다 3일{/H}, 넘기면 그쪽이 기권. {H}동시에 5개까지{/H}.\n" +
+                "• {H}목록에서 기권{/H}: 대전을 우클릭하거나 {Y}(내 편에 나 혼자일 때).\n" +
+                "• {H}Discord{/H}: 서버가 지원하면 런처 개인 서버 패널의 {H}'Discord 연동'{/H}. 당신의 차례일 때와 대전이 끝날 때 알려 줍니다.",
             "방의 {H}'게임 설정 변경'{/H}에는 원작과 다른 점이 3가지 있습니다:\n\n" +
                 "• {H}최대 턴 수{/H}: 원작에서는 숨겨져 있었지만 이제 표시됩니다. 1~99(기본 10). 큰 맵과 나만의 스테이지에 유용합니다.\n" +
                 "• {H}제한 시간{/H}: 어떤 방에서든 60~999초(예전에는 공개 방에서 180초까지). 여유롭게 플레이할 수 있습니다.\n" +
@@ -866,6 +938,7 @@ namespace CrimeSightRevival.Mods
             "Irene：向Moriarty下令",
             "Watson：引导Sherlock",
             "认输与退出对战",
+            "异步对战",
             "房间设置",
             "模组：表情、头像与光标",
             "3D模型与角色",
@@ -915,6 +988,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}队伍中有其他真人玩家时{/H}：会先询问对方，对方20秒内未同意则对战继续。\n" +
                 "• {H}如果游戏关闭或断线{/H}：你的位置会保留15分钟，若仍有其他真人玩家，AI会接替你的身份。要回来，请在启动器中点击{H}“重新打开游戏”{/H}（房主或单人），或再次加入房主（客人），然后选择{H}“重新加入”{/H}：对战会追上进度，你接回自己的身份。\n" +
                 "• {H}“放弃”{/H}或未及时回来：计为失败。",
+            "在{H}异步对战{/H}中，每个人有空时再发送指令，对战会等他们。\n\n" +
+                "• {H}创建{/H}：在允许的社区服务器上，创建房间时勾选{H}“异步对战”{/H}。\n" +
+                "• {H}暂时离开{/H}：在{H}“系统设置”{/H}中“认输”的旁边。不算失败。\n" +
+                "• {H}回来{/H}：从{H}选择房间{/H}进入，等你的对战会显示{H}“轮到你了”{/H}。对战会追上进度，你接回自己的身份。\n" +
+                "• {H}每回合3天{/H}，超时则该方认输。最多{H}同时5场{/H}。\n" +
+                "• {H}从列表认输{/H}：右键点击对战，或按{Y}（你方只有你一人时）。\n" +
+                "• {H}Discord{/H}：如果服务器支持，点击启动器自建服务器栏中的{H}“关联Discord”{/H}。轮到你时和对战结束时会通知你。",
             "在房间中，{H}“变更游戏设置”{/H}与原版相比有三处变化：\n\n" +
                 "• {H}最大回合数{/H}：原版中被隐藏，现在会显示，可设为1到99（默认10）。适合大地图和自制场景。\n" +
                 "• {H}限制时间{/H}：任何房间都可设为60到999秒（原本公开房间最多只能设到180秒），慢慢玩。\n" +
@@ -956,6 +1036,7 @@ namespace CrimeSightRevival.Mods
             "Irene：對Moriarty下指示",
             "Watson：引導Sherlock",
             "投降與退出對戰",
+            "非同步對戰",
             "房間設定",
             "模組：貼圖、頭像與游標",
             "3D模型與角色",
@@ -1005,6 +1086,13 @@ namespace CrimeSightRevival.Mods
                 "• {H}隊伍中有其他真人玩家時{/H}：會先詢問對方，對方20秒內未同意則對戰繼續。\n" +
                 "• {H}如果遊戲關閉或斷線{/H}：你的位置會保留15分鐘，若還有其他真人玩家，AI會接替你的角色。要回來，請在啟動器中點擊{H}「重新開啟遊戲」{/H}（房主或單人），或再次加入房主（客人），然後選擇{H}「重新加入」{/H}：對戰會追上進度，你接回自己的角色。\n" +
                 "• {H}「放棄」{/H}或未及時回來：記為敗北。",
+            "在{H}非同步對戰{/H}中，每個人有空時再送出指令，對戰會等他們。\n\n" +
+                "• {H}建立{/H}：在允許的社群伺服器上，建立房間時勾選{H}「非同步對戰」{/H}。\n" +
+                "• {H}暫時離開{/H}：在{H}「系統設定」{/H}中「投降」的旁邊。不算敗北。\n" +
+                "• {H}回來{/H}：從{H}選擇房間{/H}進入，等你的對戰會顯示{H}「輪到你了」{/H}。對戰會追上進度，你接回自己的角色。\n" +
+                "• {H}每回合3天{/H}，逾時則該方投降。最多{H}同時5場{/H}。\n" +
+                "• {H}從列表投降{/H}：按右鍵點擊對戰，或按{Y}（己方只有你一人時）。\n" +
+                "• {H}Discord{/H}：如果伺服器支援，點擊啟動器自架伺服器欄中的{H}「連結Discord」{/H}。輪到你時和對戰結束時會通知你。",
             "在房間中，{H}「變更遊戲設定」{/H}與原版相比有三處不同：\n\n" +
                 "• {H}最多回合數{/H}：原版中被隱藏，現在會顯示，可設為1到99（預設10）。適合大地圖與自製場景。\n" +
                 "• {H}限制時間{/H}：任何房間都能設為60到999秒（原本公開房間最多只能設到180秒），慢慢遊玩。\n" +

@@ -154,7 +154,7 @@ namespace CrimeSightRevival.Mods
                 if (m != null) h.Patch(m, postfix: new HarmonyMethod(typeof(Pad).GetMethod(nameof(AfterSpriteMacro),
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
             }
-            catch (Exception e) { Plugin.L.LogWarning("[Pad] iconos: " + e.Message); }
+            catch (Exception e) { Plugin.L.LogWarning("[Pad] icons: " + e.Message); }
             // GetSpriteMacro is private and the game's compiler inlines it into its callers, so
             // the already built text is touched up too: the keyboard/mouse icons are swapped for the gamepad's.
             // (SetKeyMacroColor isn't touched: its colour reaches the plugin wrong and texts came out in odd colours;
@@ -716,12 +716,20 @@ namespace CrimeSightRevival.Mods
                 Aliases();
                 if (_padMode) RefreshHelp();
             }
-            catch (Exception e) { _iconsFailed = true; Plugin.L.LogWarning("[Pad] iconos: " + e); }
+            catch (Exception e) { _iconsFailed = true; Plugin.L.LogWarning("[Pad] icons: " + e); }
         }
 
         static string Sprite(string name) => $"<sprite name=\"csr_{name}\">";
         // for the Revival Guide: the game's icons (with ours as fallback) and the gamepad type
         internal static TMP_SpriteAsset KeyIcons => _src;
+
+        /// <summary>A button's icon to put in a text (whose spriteAsset is KeyIcons), for the controller in use.</summary>
+        internal static string Icon(string btn)
+        {
+            EnsureIcons();
+            string n = btn.StartsWith("dpad") || btn.EndsWith("stick") ? btn : _style + "_" + btn;
+            return $"<sprite name=\"csr_{n}\">";
+        }
         internal static void EnsureIcons() { try { Icons(); } catch { } }   // also without a gamepad connected
         internal static string PadStyle => _style;
         static string Btn(string b) => Sprite(_style + "_" + b);

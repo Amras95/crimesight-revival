@@ -138,12 +138,9 @@ namespace CrimeSightRevival.Mods
                 if (label == null) return;
                 int lang;
                 try { lang = Math.Max(0, Math.Min(10, (int)TextManager.Instance.GetLangType())); } catch { lang = 1; }
-                string want = Pad.Tag("b") + Skip[lang];
-                if (label.text != want)
-                {
-                    if (Pad.Active && Pad.KeyIcons != null && label.spriteAsset != Pad.KeyIcons) label.spriteAsset = Pad.KeyIcons;
-                    label.text = want;
-                }
+                string want = Skip[lang];
+                if (label.text != want) label.text = want;
+                if (Pad.Active) Pad.Beside(cb.transform, "b");      // the gamepad's B beside the button
             }
             catch (Exception e)
             {

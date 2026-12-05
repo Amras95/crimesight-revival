@@ -57,6 +57,7 @@ class Api:
         self._update = None
         self._bep_lock = threading.Lock()
         self._bep_thread = None
+        self._discord_busy = False
 
     # ---------------------------------------------------------------- state
     def init(self):
@@ -904,6 +905,54 @@ class Api:
         finally:
             if shown:
                 core.offer_clear(gd)
+
+    # ---------------------------------------------------------------- Discord pings (Custom server)
+    def discord_state(self, address, password):
+        """The Discord line of the Custom server panel: None (that server has no pings, or doesn't answer) or
+        {"linked": Discord name or None}."""
+        if not self._steam[0] or not (address or "").strip():
+            return None
+        try:
+            st = core.discord_state(address, self._steam[0], password)
+        except (ValueError, OSError):       # (a timeout is an OSError, not a URLError)
+            return None
+        return None if st is None else {"linked": st["linked"]}
+
+    def discord_link(self, address, password):
+        """Link Discord: Discord's sign-in page opens in the browser; the answer comes back with ui.discord()."""
+        if not self._steam[0]:
+            return
+        if self._discord_busy:
+            js("error", t("discord_waiting"))
+            return
+        self._discord_busy = True
+
+        def run():
+            linked, st = None, None
+            try:
+                st = core.discord_state(address, self._steam[0], password)
+                if st is None:
+                    return
+                linked = st["linked"]
+                js("error", t("discord_waiting"))
+                name = core.discord_link(address, self._steam[0], password, st["client_id"])
+                if name:
+                    linked = name
+                else:
+                    js("error", t("discord_cancelled"))
+            except Exception as e:  # noqa: BLE001 - port in use, Discord or the server said no
+                js("error", t("discord_failed", err=e))
+            finally:
+                self._discord_busy = False
+                js("discord", address, {"linked": linked} if st is not None else None)
+        threading.Thread(target=run, daemon=True).start()
+
+    def discord_unlink(self, address, password):
+        try:
+            core.discord_unlink(address, self._steam[0], password)
+        except (ValueError, OSError) as e:
+            js("error", str(e))
+        return self.discord_state(address, password)
 
     def save_server(self, name, address, password):
         name = (name or address or "").strip()

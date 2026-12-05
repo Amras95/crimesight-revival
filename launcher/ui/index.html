@@ -66,8 +66,13 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .c-sherlock{--c:var(--sherlock)} .c-moriarty{--c:var(--moriarty)} .c-watson{--c:var(--watson)} .c-irene{--c:var(--irene)}
 
 /* action panel */
-.panel{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:16px;align-items:center;min-height:86px;backdrop-filter:blur(10px)}
+.panel{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:16px;align-items:center;height:100px;backdrop-filter:blur(10px)}
 .panel .fields{flex:1;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+/* the panel has one height on every card, so the cards never change size: the server row shrinks (the address
+   first) instead of wrapping onto a second line */
+.panel .fields.one{flex-wrap:nowrap;min-width:0}
+.fields.one .field{min-width:0}.fields.one input,.fields.one select{min-width:0;width:100%}
+.fields.one .btn{flex-shrink:0;white-space:nowrap}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 input,select{background:rgba(5,6,20,.7);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;outline:none;min-width:120px}
@@ -85,7 +90,7 @@ input:focus,select:focus{border-color:var(--c,var(--accent))}
 .btn:disabled{opacity:.45;cursor:default;filter:none}
 
 /* session running */
-.session{display:none;gap:16px;align-items:stretch}
+.session{display:none;gap:16px;align-items:stretch;height:auto;min-height:86px}   /* (its log is taller than the cards' panel) */
 .session.on{display:flex}
 .session .status{min-width:260px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 .pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:#7dffb0;margin-right:8px;box-shadow:0 0 0 0 rgba(125,255,176,.7);animation:p 1.6s infinite}
@@ -527,13 +532,14 @@ const PANELS={
     <button class="btn" onclick="start('host')">${esc(T('host_btn'))}</button>`,
   join:()=>`<div class="fields"><div class="field" style="flex:1"><label>${esc(T('friend_addr'))}</label><input id="friend" placeholder="${esc(T('friend_ph'))}" value="${esc(STATE.last_friend||'')}"></div></div>
     <button class="btn" onclick="start('join')">${esc(T('join_btn'))}</button>`,
-  server:()=>`<div class="fields">
-      <div class="field"><label>${esc(T('saved'))}</label><select id="saved" onchange="pickSaved()"><option value="">—</option>${(STATE.servers||[]).map(s=>`<option>${esc(s.name)}</option>`).join('')}</select></div>
-      <div class="field"><label>${esc(T('name'))}</label><input id="sname" style="width:150px"></div>
-      <div class="field" style="flex:1"><label>${esc(T('address'))}</label><input id="saddr" placeholder="${esc(T('server_ph'))}"></div>
-      <div class="field"><label>${esc(T('password'))}</label><input id="spw" type="password" style="width:150px"></div>
+  server:()=>`<div class="fields one">
+      <div class="field" style="flex:0 1 170px"><label>${esc(T('saved'))}</label><select id="saved" onchange="pickSaved()"><option value="">—</option>${(STATE.servers||[]).map(s=>`<option>${esc(s.name)}</option>`).join('')}</select></div>
+      <div class="field" style="flex:0 1 150px"><label>${esc(T('name'))}</label><input id="sname"></div>
+      <div class="field" style="flex:1 1 0;min-width:60px"><label>${esc(T('address'))}</label><input id="saddr" placeholder="${esc(T('server_ph'))}" onchange="discordCheck()"></div>
+      <div class="field" style="flex:0 1 150px"><label>${esc(T('password'))}</label><input id="spw" type="password" onchange="discordCheck()"></div>
       <button class="btn ghost small" onclick="saveServer()">${esc(T('save'))}</button>
-      <button class="btn ghost small" id="sdel" onclick="deleteServer()">${esc(T('delete'))}</button></div>
+      <button class="btn ghost small" id="sdel" onclick="deleteServer()">${esc(T('delete'))}</button>
+      <span id="dline"></span></div>
     <button class="btn" onclick="start('server')">${esc(T('connect_btn'))}</button>`,
 };
 
@@ -579,11 +585,22 @@ let LASTSRV='';   // last server picked or saved, so it stays selected when the 
 function pickSaved(){const n=$('#saved').value;const s=(STATE.servers||[]).find(x=>x.name===n);
   $('#sdel').disabled=!!(s&&s.official);   // community servers come from GitHub: they can't be deleted here
   if(!s)return;LASTSRV=s.name;
-  $('#sname').value=s.name;$('#saddr').value=s.address;$('#spw').value=s.password||''}
+  $('#sname').value=s.name;$('#saddr').value=s.address;$('#spw').value=s.password||'';discordCheck()}
 function autoPickServer(){const L=STATE.servers||[];if(!L.length)return;
   const s=L.find(x=>x.name===LASTSRV)||L.find(x=>x.official)||L[0];$('#saved').value=s.name;pickSaved()}
 async function saveServer(){LASTSRV=($('#sname').value||$('#saddr').value).trim();
   const s=await api('save_server',$('#sname').value,$('#saddr').value,$('#spw').value);if(s){render(s);toast(T('server_saved'))}}
+/* Discord pings for async matches: a button next to Save / Delete, only on servers that have them (what it does
+   is in its tooltip, so the panel keeps its height and the cards their size) */
+let DSEQ=0;
+async function discordCheck(){const a=$('#saddr').value,n=++DSEQ;
+  const st=await api('discord_state',a,$('#spw').value);if(n===DSEQ)discordShow(a,st)}
+function discordShow(a,st){const d=$('#dline');if(!d||a!==$('#saddr').value)return;
+  if(!st){d.innerHTML='';return}
+  d.innerHTML=`<button class="btn ghost small" title="${esc(st.linked?T('discord_on',{name:st.linked}):T('discord_off'))}"
+    onclick="${st.linked?'discordUnlink()':'discordLink()'}">${esc(T(st.linked?'discord_unlink':'discord_link'))}</button>`}
+function discordLink(){api('discord_link',$('#saddr').value,$('#spw').value)}
+async function discordUnlink(){const a=$('#saddr').value;discordShow(a,await api('discord_unlink',a,$('#spw').value))}
 async function deleteServer(){const s=await api('delete_server',$('#saved').value);if(s)render(s)}
 
 function renderBackup(){const d=STATE&&STATE.backup_dir;const e=$('#backupdir');
@@ -808,6 +825,7 @@ window.ui={
   state(s){render(s)},
   loading(msg){if(msg){$('#loadmsg').textContent=msg;$('#loading').classList.remove('off')}else $('#loading').classList.add('off')},
   error(t){toast(t)},
+  discord(a,st){discordShow(a,st)},
   bepProgress(t,pct){
     $('#bepstatus').textContent=t;$('#bepbartxt').textContent=t;
     const b=$('#bepbar'),f=$('#bepbarfill');b.classList.add('on');b.classList.toggle('wait',pct==null);

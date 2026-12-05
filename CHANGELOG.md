@@ -7,6 +7,36 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.3 (update / actualización) · Async matches and controller menus / Partidas asíncronas y menús con mando
+
+### English
+
+- **Async matches**: on a community server, tick "Async match" when you create a room. Nobody has to play in one sitting: everyone sends their commands when they have time, and the match waits for them. No AI takes your role while you're away.
+  - "Leave for now", next to "Forfeit" in System Settings, takes you back to the home screen. It doesn't count as a loss.
+  - Your async matches are listed first in Room Selection, marked "Your turn" when they're waiting for you. Pointing at one shows its players, who it's waiting for and the time left. Click it to go back in.
+  - Each turn, a side has 3 days to send its commands, or it forfeits. You can be in up to 5 async matches at once.
+  - To forfeit from Room Selection, right-click the match (Y on a controller). This works when you're alone on your side.
+  - Back on the home screen, the game tells you which matches are waiting for you and how the ones that ended while you were away went.
+  - Hosting from the launcher ("Host a game", "Play solo") has no async matches, because the server has to stay on for days.
+- **Discord pings**: on servers that have them, "Link Discord" appears in the launcher's Custom server panel. Once you've linked your account, the server mentions you on its Discord channel when an async match is waiting for you and when one ends.
+- **Who's in a room**: in Room Selection, pointing at a room that's waiting for players shows who's in it.
+- **Controller in menus and windows**: each button you can press shows your controller's icon right in front of its text. These windows now work with a controller too: a teammate's forfeit vote, a guest's stamps and avatars, Character Selection and quitting the game. The D-pad icons for switching characters stay at the ends of the character row.
+- **Revival Guide**: new topic, "Async matches".
+
+### Español
+
+- **Partidas asíncronas**: en un servidor de la comunidad, marca «Partida asíncrona» al crear la sala. Nadie tiene que jugar de una sentada: cada uno manda sus órdenes cuando tiene tiempo, y la partida le espera. Ninguna IA ocupa tu papel mientras no estás.
+  - «Salir por ahora», junto a «Penalización» en los Ajustes del sistema, te devuelve a la pantalla de inicio. No cuenta como derrota.
+  - Tus partidas asíncronas salen las primeras en Selección de sala, con «Tu turno» cuando te esperan. Al señalar una ves sus jugadores, a quién espera y el tiempo que queda. Púlsala para volver.
+  - En cada turno, un bando tiene 3 días para mandar sus órdenes, o se rinde. Puedes estar en hasta 5 partidas asíncronas a la vez.
+  - Para rendirte desde Selección de sala, haz clic derecho en la partida (Y con el mando). Funciona cuando estás solo en tu bando.
+  - Al volver a la pantalla de inicio, el juego te dice qué partidas te esperan y cómo acabaron las que terminaron mientras no estabas.
+  - Al jugar desde el lanzador («Ser anfitrión», «Jugar solo») no hay partidas asíncronas, porque el servidor tiene que estar encendido durante días.
+- **Avisos por Discord**: en los servidores que los tienen, aparece «Vincular Discord» en el panel de Servidor propio del lanzador. Cuando vinculas tu cuenta, el servidor te menciona en su canal de Discord cuando una partida asíncrona te espera y cuando acaba una.
+- **Quién está en una sala**: en Selección de sala, al señalar una sala que espera jugadores ves quién está en ella.
+- **Mando en menús y ventanas**: cada botón que puedes pulsar enseña el icono de tu mando justo delante de su texto. Estas ventanas ahora también funcionan con mando: la votación de rendición de tu compañero, los stickers y avatares de un invitado, Selección de personajes y salir del juego. Los iconos de la cruceta para cambiar de personaje se quedan en los extremos de la fila de personajes.
+- **Guía Revival**: tema nuevo, «Partidas asíncronas».
+
 ## 1.3 (update / actualización) · Revival Guide update / Guía Revival al día
 
 ### English

@@ -29,7 +29,7 @@ def _mods(ctx, game_dir, rs):
         ctx.log(t("mods_failed", err=e))
 
 
-def _play(ctx, game_dir, url, rs=None, watch=None, every=3):
+def _play(ctx, game_dir, url, rs=None, watch=None, every=3, server=None):
     if core.game_running():
         # with the game open its files can't be prepared (and it wouldn't connect to this session)
         raise ValueError(t("err_game_open"))
@@ -50,6 +50,7 @@ def _play(ctx, game_dir, url, rs=None, watch=None, every=3):
         log.warning("Could not save the models: %s", e)
     core.set_rejoin(game_dir, None)        # a kept match only counts on its own server: this session's watcher
                                            # (_rejoin_watcher) writes it again if this server keeps one
+    core.set_server_features(game_dir, server)     # what the server allows (async matches): only when joining one
     ctx.log(t("pointing", url=url))
     core.point_game_to(game_dir, url)
     ctx.log(t("opening"))
@@ -402,10 +403,11 @@ def join(ctx, cfg, steam_id, address, password=""):
         _play(ctx, gd, url, rs, watch=_both(_every(3, _room_watcher(ctx, cfg, url, password, rs)),
                                             _every(3, _room_models_watcher(ctx, cfg, url, password, rm, offer)),
                                             roster, stages, _host_gone_watcher(ctx, url, steam_id, password),
-                                            _rejoin_watcher(gd, url, steam_id)), every=3)
+                                            _rejoin_watcher(gd, url, steam_id)), every=3, server=info)
     finally:
         roster.stop()
         core.set_rejoin(gd, None)
+        core.set_server_features(gd, None)
         _models_room_end(gd)                           # your models come back
         core.clear_temp_models()
         try:                                           # your stages come back to the game's list

@@ -44,7 +44,8 @@ namespace CrimeSightRevival.Mods
 
         // ---------------------------------------------------------------- messages from the server
         static readonly string[] Commands = { "CsrSurrenderVote", "CsrSurrenderWait", "CsrSurrenderVoteEnd", "CsrReplaced",
-                                                     "CsrPartnerIcons", "CsrCatchUp", "CsrRejoined" };
+                                                     "CsrPartnerIcons", "CsrCatchUp", "CsrRejoined", "CsrAsync",
+                                                     "CsrAsyncRefused", "CsrOrdersIn", "CsrAsyncExpired" };
         static readonly Queue<(string cmd, Dictionary<string, string> data)> _queue = new();
 
         // The command can come as the first argument, as a key of the dictionary or inside its "Control" entry
@@ -109,10 +110,13 @@ namespace CrimeSightRevival.Mods
                 switch (cmd)
                 {
                     case "CsrSurrenderVote": OpenVote(Get(data, "PlayerName")); break;
-                    case "CsrSurrenderWait": Notify(Text(Waiting)); break;
+                    case "CsrSurrenderWait": Notify(Text(Waiting)); Sound(SoundNotice); break;
                     case "CsrSurrenderVoteEnd": EndVote(Get(data, "Result"), Get(data, "PlayerName")); break;
                     case "CsrPartnerIcons": PartnerIcon.FromServer(Get(data, "Show")); break;
                     case "CsrCatchUp": Rejoin.SetCatchUp(Get(data, "On"), Get(data, "Turns")); break;
+                    case "CsrAsync": case "CsrAsyncRefused": case "CsrOrdersIn": case "CsrAsyncExpired":
+                        AsyncMatch.FromServer(cmd, Get(data, "On"), Get(data, "Reason"), Get(data, "Max"));
+                        break;
                     case "CsrRejoined":
                         // a player the AI covered is back (CrimeSightRevivalRejoin.cs): their own name goes back into
                         // the player list once, and they are no longer taken for an AI
@@ -130,11 +134,15 @@ namespace CrimeSightRevival.Mods
                         break;
                 }
             }
-            if (_vote != null) VoteClicks();
+            if (_vote != null)
+            {
+                VoteClicks();
+                if (Pad.Active) { Pad.Beside(_yesRect, "start"); Pad.Beside(_noRect, "b"); }   // the gamepad's buttons
+            }
             if (_toast != null)
             {
                 float left = _toastUntil - Time.unscaledTime;
-                if (left <= 0f || GameManager.instance == null) HideToast();
+                if (left <= 0f || (GameManager.instance == null && !_toastAnywhere)) HideToast();
                 else _toastGroup.alpha = Mathf.Clamp01(left / 0.6f);          // fades out in the last 0.6 s
             }
             if (GameManager.instance == null)          // out of the match: forget the players taken over by an AI
@@ -186,7 +194,7 @@ namespace CrimeSightRevival.Mods
                 _vote.AddComponent<GraphicRaycaster>();          // the game behind can't be clicked while it's open
                 var dim = ModOffer.Box("Dim", _vote.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
                 dim.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.55f);
-                var sk = new Skin { Font = ModOffer.GameFont() };     // plain dark look (fresh: not the room's)
+                var sk = new Skin { Font = Skin.WindowFont() };     // plain dark look (fresh: not the room's), the windows' font
                 var panel = sk.MakePanel(_vote.transform, new Vector2(860, 440)).transform;
                 sk.MakeText(panel, title, 38, new Vector2(0, 160), new Vector2(780, 60), true);
                 sk.MakeText(panel, body, 26, new Vector2(0, 30), new Vector2(780, 180), false);
@@ -261,6 +269,7 @@ namespace CrimeSightRevival.Mods
                 copy.transform.SetAsLastSibling();
                 _vote = copy;
                 _ownWindow = false;
+                _yesRect = yesB.GetComponent<RectTransform>(); _noRect = noB.GetComponent<RectTransform>();
                 Plugin.L.LogInfo("[Team] vote window: copy of the game's");
                 return true;
             }
@@ -277,6 +286,11 @@ namespace CrimeSightRevival.Mods
             for (var x = t; x != null && x != root; x = x.parent) parts.Insert(0, x.name);
             return string.Join("/", parts);
         }
+
+        internal static bool VoteOpen => _vote != null;
+
+        /// <summary>The gamepad (CrimeSightRevivalPadUi.cs): Start says yes, B no.</summary>
+        internal static void PadAnswer(bool yes) => Click(yes);
 
         static void Click(bool yes)
         {
@@ -309,8 +323,8 @@ namespace CrimeSightRevival.Mods
         static void EndVote(string result, string who)
         {
             CloseVote();
-            if (result == "no") Notify(string.Format(Text(Declined), who));
-            else if (result == "timeout") Notify(string.Format(Text(NoAnswer), who));
+            if (result == "no") { Notify(string.Format(Text(Declined), who)); Sound(SoundNotice); }
+            else if (result == "timeout") { Notify(string.Format(Text(NoAnswer), who)); Sound(SoundNotice); }
         }
 
         static void Answer(bool yes)
@@ -380,11 +394,30 @@ namespace CrimeSightRevival.Mods
         static CanvasGroup _toastGroup;
         static float _toastUntil;
 
-        /// <summary>Shows the text at the top of the screen for a few seconds and also adds it to the in-game log.</summary>
-        static void Notify(string text)
+        // One of the game's sounds for every notice, except someone rejoining or leaving a match: the game's room
+        // entry / exit sounds.
+        internal const string SoundNotice = "Play_sfx_sys_notice_slide_in";
+
+        /// <summary>A notice at the top of the screen, with the notice sound. anywhere: also out of a match (otherwise
+        /// it goes when the match does, and it is also added to the match's log).</summary>
+        internal static void Notice(string text, bool anywhere, string sound = SoundNotice)
         {
-            Log(text);
+            Notify(text, log: !anywhere);      // the match's log may be gone (it stays set out of the match too)
+            _toastAnywhere = anywhere;
+            if (sound != null) Sound(sound);
+        }
+
+        static bool _toastAnywhere;
+
+        internal static bool NoticeShowing => _toast != null;
+
+        /// <summary>Shows the text at the top of the screen for a few seconds and, in a match, adds it to the in-game
+        /// log.</summary>
+        static void Notify(string text, bool log = true)
+        {
+            if (log && GameManager.instance != null) Log(text);
             HideToast();
+            _toastAnywhere = false;
             try
             {
                 _toast = new GameObject("CSR_TeamNotice");
@@ -403,7 +436,9 @@ namespace CrimeSightRevival.Mods
                 var bg = panel.gameObject.AddComponent<Image>();
                 bg.color = new Color(0.04f, 0.05f, 0.09f, 0.88f);
                 bg.raycastTarget = false;
-                ModOffer.Label(panel, text, ModOffer.GameFont(), 30f, Vector2.zero, new Vector2(940f, 88f));
+                // the game windows' font on every screen (ModOffer.GameFont takes the first text it finds, which differs
+                // from screen to screen)
+                ModOffer.Label(panel, text, Skin.WindowFont(), 30f, Vector2.zero, new Vector2(940f, 88f));
                 _toastUntil = Time.unscaledTime + 6f;
             }
             catch (Exception e) { Plugin.L.LogWarning("[Team] notice: " + e.Message); HideToast(); }

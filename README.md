@@ -96,6 +96,29 @@ hot reload):
   back quickly up to where it is now, and you take your role back.
 - After 15 minutes, the AI keeps your role until the end (solo, the match ends) and it counts as a loss.
 
+### Async matches
+
+On a community server (**Custom server**), tick **Async match** when you create a room: nobody has to play
+in one sitting. Everyone sends their commands when they have time, and the match waits for them (needs hot
+reload).
+
+- **Leave for now:** in **System Settings**, next to **Forfeit**. It isn't a loss, and nobody plays for you
+  while you're away.
+- **Come back:** your async matches are listed in **Room Selection**, marked **Your turn** when they're
+  waiting for you. Click one: the match plays back quickly up to where it is and you take your role back.
+- Each turn, a side has **3 days** to send its commands; if it doesn't, it forfeits. You can be in up to
+  **5** async matches at once.
+- **Forfeit from the list:** right-click the match in Room Selection (**Y** on a controller), when you're
+  alone on your side.
+- Back on the home screen, the game tells you which matches are waiting for you and how the ones that ended
+  went.
+- **Discord pings:** if the server has them, **Link Discord** appears next to Save / Delete in the launcher's
+  Custom server panel. Sign in with Discord and the server mentions you on its Discord channel when it's your
+  turn and when one of your async matches ends.
+
+Hosting from the launcher (**Host a game**, **Play solo**) has no async matches: the server has to stay on
+for days.
+
 ### Your progress
 
 Your matches, wins and points are saved **on your PC** (`%APPDATA%\CrimeSightRevival`), not in the game
@@ -236,6 +259,7 @@ new one. The original scenarios are never changed. Playing them needs hot reload
   free seats.
 - **Rejoining a match** you dropped out of (if others are playing, an AI covers your role meanwhile): see
   [If you drop out of a match](#if-you-drop-out-of-a-match).
+- **Async matches** on community servers, with Discord pings: see [Async matches](#async-matches).
 - Full matches: items, wild dogs, gas leaks, the Assail, final turn, murder, arrest and final deduction,
   with the right cutscene for each side.
 - Wins, draws, losses and points. A win gives 200 against Easy AI, 400 on Normal, 800 on Hard, 1000 on
@@ -303,6 +327,14 @@ WINEDLLOVERRIDES="winhttp=n,b" %command%
    folder; needs `pip install pillow`).
 5. Optional: `--stages-dir FOLDER` offers players the Scenario Creator scenarios in that folder (the `.json`
    files from `%APPDATA%\CrimeSightRevival\mods\stages`).
+6. Async matches are on by default; `--no-async` turns them off. They're kept in memory: restarting the
+   server ends them.
+7. Optional, Discord pings for async matches: `--discord FILE`, a JSON file kept on the server (never share
+   it): `{"webhook": "...", "client_id": "...", "client_secret": "..."}`. The webhook is your channel's
+   (Channel settings → Integrations → Webhooks). The client ID and secret come from an application in the
+   [Discord Developer Portal](https://discord.com/developers/applications) (OAuth2), with
+   `http://localhost:18089/discord` added as a redirect. Players only share their Discord account ID and
+   name with your server.
 
 The password protects profile sync: the game only identifies itself with its Steam ID, so a server
 without a password would let anyone pretend to be another player.
@@ -332,8 +364,8 @@ Unity 2020.3 with IL2CPP. The server address (`https://cott-game.cs.konami.net`)
 `global-metadata.dat`. Traffic is encrypted with AES-256-CBC; the keys are in the game's own
 `resources.assets`. The API is `POST /cott/api/index.php` and matches run over WebSocket with WAMP v2:
 the server drives the turn phases, hands out items and decides hazards and murders; the visual
-simulation runs on the client. Community server extras: `POST /revival/sync` (profiles), `GET /revival/info`
-and `GET /revival/mods` (the room's mod pack).
+simulation runs on the client. Community server extras: `POST /revival/sync` (profiles), `GET /revival/info`,
+`GET /revival/mods` (the room's mod pack) and `GET/POST /revival/discord` (linking Discord for async pings).
 
 **Mods (`server/modpack.py`, `server/modimage.py`, `launcher/modinject.py`):**
 

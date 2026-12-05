@@ -1,7 +1,8 @@
 // CRIMESIGHT Revival - gamepad on the screens outside the match (create room, waiting room and their windows).
 //
-// Each screen has its gamepad buttons, and the game button they press shows the gamepad button's icon in front of
-// its text (removed as soon as it stops working):
+// Each screen has its gamepad buttons, and the game button they press shows the gamepad button's icon just in front
+// of its text, over the button (the text is never touched, so it doesn't move; removed as soon as it stops working).
+// The tabs' LB / RB sit at the two ends of the tab bar:
 //
 //   Create room:             Start  Create room          B  Back
 //   Waiting room:            Start  Start match          B  Leave room         Back  Change the game settings
@@ -13,6 +14,7 @@
 //   Profile:                 Back   Result               Y     Change avatar       B  Back
 //   System settings:         Start  Apply                Back  Reset               B  Close
 //                            LB / RB  previous / next tab
+//                            Y  Leave for now (an async match's Forfeit tab, where Start is Forfeit)
 //   Notices (the host changed, errors): B or Start  Close
 //   Match confirmations:                Start  Confirm   B  Cancel
 //   Game settings:           Start  Apply                B  Close              Back  Reset values
@@ -23,6 +25,11 @@
 //   Rematch:                 Start  Rematch              B  Leave
 //   Wherever the settings cog (or the match's wrench) shows:  D-pad up
 //   A character's dialogue (Sherlock...): B  Skip (CrimeSightRevivalTalk.cs)
+//   Quit game (Options):     Start  Quit                 B  Back
+//   Room Selection:          Y  Forfeit the async match pointed at; its question: Start  Yes   B  No
+//   Back to a match (Rejoin), a teammate's forfeit vote (Team):  Start  Yes   B  No
+//   A guest's mods (ModOffer):          Start  Download  Y  Always   B  No thanks
+//   Character Selection (RosterUi):     Start  Save (host)   B  Cancel   LB / RB  previous / next page
 //
 // In the match B is "Cancel" (Esc; if the stamp window is open, it closes it), Start "End turn",
 // Back the log and LB/RB turn the camera. Outside the match B is the right click wherever it does nothing else.
@@ -45,6 +52,9 @@ namespace CrimeSightRevival.Mods
         static readonly List<(TMP_Text tmp, string btn)> _tagText = new();    // interface texts without a button that can be pressed
         static readonly List<(TMP_Text tmp, string btn)> _tag3d = new();      // the scene's 3D texts (the home screen's diamonds)
         static readonly HashSet<int> _hintAbove = new();                        // buttons without text with the icon on top
+        static Button _tabFirst, _tabLast;                                        // the tab bar's ends: LB left, RB right
+        // icons other windows ask for beside their buttons (Beside), for a moment: they ask again every frame
+        static readonly Dictionary<int, (RectTransform rt, string btn, float until, bool right)> _beside = new();
         static readonly List<(Button b, string btn)> _tagOnly = new();        // buttons that only have an icon (something else presses them)
         static bool _uiError, _uiRoom, _slow;
         static Home _home;                                       // home screen (Play / Profile)
@@ -57,6 +67,10 @@ namespace CrimeSightRevival.Mods
         static int _stampCloseAt = -1;
         static string _uiWhere = "";
         static bool _uiPicker;                                   // an AI's difficulty window (AiPicker)
+        static bool _uiOffer;                                    // a guest's mods offer (ModOffer): Start yes, Y always, B no
+        static bool _uiRoster;                                   // the Character Selector (RosterUi): Start save, B close, LB / RB pages
+        static bool _uiVote;                                     // a teammate's surrender vote (Team): Start yes, B no
+        static bool _uiForfeit;                                  // forfeit an async match from the room list: Start yes, B no
         static bool _uiRejoin;                                   // the rejoin window (Rejoin): Start rejoins, B abandons
         static float _uiNext;
 
@@ -77,22 +91,6 @@ namespace CrimeSightRevival.Mods
 
         /// <summary>The gamepad is in use (the last thing touched): only then do its icons show.</summary>
         internal static bool Active => _connected && _padMode;
-
-        /// <summary>A gamepad button's icon to put inside a text ("b", "start", "back", "dpad_up"...).</summary>
-        internal static string Tag(string btn)
-        {
-            if (!Active) return "";
-            string n = btn.StartsWith("dpad") || btn.EndsWith("stick") ? btn : _style + "_" + btn;
-            return $"<sprite name=\"csr_{n}\"> ";
-        }
-
-        /// <summary>The same icon, paler: a room button's that is left behind a window.</summary>
-        static string FadedTag(string btn)
-        {
-            if (!Active) return "";
-            string n = btn.StartsWith("dpad") || btn.EndsWith("stick") ? btn : _style + "_" + btn;
-            return $"<sprite name=\"csr_{n}\" color=#FFFFFF{(int)(Faded * 255):X2}> ";
-        }
 
         /// <summary>It is visible, even if it can't be pressed (active and without a CanvasGroup hiding
         /// it).</summary>
@@ -149,6 +147,7 @@ namespace CrimeSightRevival.Mods
             _uiNext = Time.unscaledTime + 0.15f;
             _uiB = _uiStart = _uiBack = _uiGear = _uiLB = _uiRB = _uiDown = _uiY = null;
             _uiTabPrev = _uiTabNext = null;
+            _tabFirst = _tabLast = null;
             _uiTabs = false;
             _uiError = _uiRoom = _slow = false;
             _home = null;
@@ -161,6 +160,9 @@ namespace CrimeSightRevival.Mods
             _uiTalkClose = null;
             _uiPicker = false;
             _uiRejoin = false;
+            _uiForfeit = false;
+            _uiVote = false;
+            _uiOffer = _uiRoster = false;
             _bgRoom = false;
             _bgB = _bgStart = _bgBack = _bgKick = _bgPlus = _bgMinus = null;
             string where = "";
@@ -178,8 +180,12 @@ namespace CrimeSightRevival.Mods
         {
             // from the topmost window to the bottom one: the first one that is visible wins
             try { if (ErrorMessageManager.IsDisplayErrorMessage()) { _uiError = true; return "notice"; } } catch { }
+            if (Team.VoteOpen) { _uiVote = true; return "surrender vote"; }
             if (Rejoin.Asking) { _uiRejoin = true; return "back to the match"; }
+            if (AsyncMatch.Asking) { _uiForfeit = true; return "forfeit async match"; }
             if (AiPicker.IsOpen) { _uiPicker = true; return "AI difficulty"; }
+            if (ModOffer.IsOpen) { _uiOffer = true; return "mods offer"; }
+            if (RosterUi.IsOpen) { _uiRoster = true; return "character selector"; }
             if (RevivalCredits.IsOpen && RevivalCredits.CloseButton != null) { _uiB = RevivalCredits.CloseButton; _uiStart = RevivalCredits.JoinButton; return "revival credits"; }
             var kick = Find<OutGameRoomPopupKickConfirm>();
             if (kick != null && Shown(kick.BackButton)) { _uiB = kick.BackButton; _uiStart = kick.ConfirmButton; return "kick (confirm)"; }
@@ -213,6 +219,7 @@ namespace CrimeSightRevival.Mods
                 if (!Shown(back)) continue;
                 _uiB = back; _uiStart = Btn(c.ApplyTButton); _uiBack = Btn(c.DefaultTButton);
                 if (!Shown(_uiStart)) _uiStart = SettingsAction();             // tabs without "Apply": Penalty, Quit...
+                LeaveForNow();
                 Tabs(c.tabParentObject != null ? c.tabParentObject.transform : c.transform);
                 return "system settings";
             }
@@ -225,8 +232,14 @@ namespace CrimeSightRevival.Mods
                 if (!Shown(back)) continue;
                 _uiB = back; _uiStart = Btn(c.ApplyTButton); _uiBack = Btn(c.DefaultTButton);
                 if (!Shown(_uiStart)) _uiStart = SettingsAction();             // tabs without "Apply": Penalty, Quit...
+                LeaveForNow();
                 Tabs(c.transform);
                 return "system settings";
+            }
+            foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameOptionQuitPopup>()))
+            {
+                var c = o?.TryCast<OutGameOptionQuitPopup>();       // Options > Quit game: above the options window
+                if (c != null && c.gameObject.activeInHierarchy && Shown(c.BackButton)) { _uiB = c.BackButton; _uiStart = c.ConfirmButton; return "quit game"; }
             }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameOptionMainPopup>()))
             {
@@ -539,12 +552,21 @@ namespace CrimeSightRevival.Mods
             TabLog($"tabs: {tabs.Count}, number {cur + 1} selected");
             for (int i = cur - 1; i >= 0; i--) if (tabs[i].b.IsInteractable()) { _uiTabPrev = tabs[i].b; break; }
             for (int i = cur + 1; i < tabs.Count; i++) if (tabs[i].b.IsInteractable()) { _uiTabNext = tabs[i].b; break; }
-            if (_uiTabPrev != null) _tagOnly.Add((_uiTabPrev, "lb"));
-            if (_uiTabNext != null) _tagOnly.Add((_uiTabNext, "rb"));
+            if (_uiTabPrev != null) _tabFirst = tabs[0].b;                   // LB at the left end of the bar
+            if (_uiTabNext != null) _tabLast = tabs[tabs.Count - 1].b;       // RB at the right end
         }
 
         static string _tabLogged;
         static void TabLog(string m) { if (_tabLogged != m) { _tabLogged = m; Log(m); } }
+
+        /// <summary>An async match's Forfeit tab: Y is "Leave for now" (CrimeSightRevivalAsync.cs).</summary>
+        static void LeaveForNow()
+        {
+            var b = AsyncMatch.LeaveButton;
+            if (b == null || !Shown(b)) return;
+            _uiY = b;
+            _tagOnly.Add((b, "y"));
+        }
 
         /// <summary>The button of the settings tab being seen that has no "Apply" (Penalty, Quit).</summary>
         static Button SettingsAction()
@@ -689,11 +711,39 @@ namespace CrimeSightRevival.Mods
         static void UiButtons(out bool startDone, out bool backDone)
         {
             UiScan();
+            FollowTexts();          // the icons beside texts: every frame (the scan is less often)
             startDone = backDone = false;
             if (_uiRejoin)
             {
                 if (Pressed(START)) { Rejoin.PadAnswer(true); startDone = true; _uiNext = 0; }
                 if (Pressed(B)) { Rejoin.PadAnswer(false); _bConsumed = true; _uiNext = 0; }
+                if (Pressed(BACK)) backDone = true;
+            }
+            else if (_uiOffer)
+            {
+                if (Pressed(START)) { ModOffer.PadAnswer(true); startDone = true; _uiNext = 0; }
+                if (Pressed(Y)) { ModOffer.PadAnswer(true, true); _yTaken = true; _uiNext = 0; }
+                if (Pressed(B)) { ModOffer.PadAnswer(false); _bConsumed = true; _uiNext = 0; }
+                if (Pressed(BACK)) backDone = true;
+            }
+            else if (_uiRoster)
+            {
+                if (Pressed(START)) { RosterUi.PadSave(); startDone = true; _uiNext = 0; }
+                if (Pressed(B)) { RosterUi.PadClose(); _bConsumed = true; _uiNext = 0; }
+                if (Pressed(LB)) RosterUi.PadPage(-1);
+                if (Pressed(RB)) RosterUi.PadPage(1);
+                if (Pressed(BACK)) backDone = true;
+            }
+            else if (_uiVote)
+            {
+                if (Pressed(START)) { Team.PadAnswer(true); startDone = true; _uiNext = 0; }
+                if (Pressed(B)) { Team.PadAnswer(false); _bConsumed = true; _uiNext = 0; }
+                if (Pressed(BACK)) backDone = true;
+            }
+            else if (_uiForfeit)
+            {
+                if (Pressed(START)) { AsyncMatch.PadAnswer(true); startDone = true; _uiNext = 0; }
+                if (Pressed(B)) { AsyncMatch.PadAnswer(false); _bConsumed = true; _uiNext = 0; }
                 if (Pressed(BACK)) backDone = true;
             }
             else if (_uiPicker)
@@ -744,6 +794,7 @@ namespace CrimeSightRevival.Mods
                     try { CyclePawn(Pressed(DRIGHT) ? 1 : -1); } catch (Exception e) { Warn("choose character: " + e.Message); }
                 }
                 if (Pressed(Y) && Press(_uiY)) _yTaken = true;
+                else if (Pressed(Y) && AsyncMatch.PadForfeit()) { _yTaken = true; _uiNext = 0; }
                 else if (_uiRoom && Pressed(Y) && _kickCount > 0)
                 {
                     _kickFocus = (_kickFocus + 1) % _kickCount;
@@ -783,81 +834,56 @@ namespace CrimeSightRevival.Mods
             (_arrowHeld && (id == "LeftArrow" || id == "RightArrow" || id == "DownArrow"));
 
         // ------------------------------------------------------------ icons on the buttons
-        // Buttons with text: the icon goes in front of the text (that way it covers nothing and shows at the font
-        // size).
-        // The cog (no text): a small icon to its left.
-        static readonly Dictionary<int, (TMP_Text tmp, string tag)> _tagged = new();   // by text
+        // Buttons with text: the icon goes just in front of the text, at the font's size (Follow). Without text (the
+        // cog, arrows): a small icon to their left.
         static GameObject _gearHint;
 
         static void Labels()
         {
-            var want = new Dictionary<int, (TMP_Text tmp, string btn)>();
-            var noText = new Dictionary<int, (Button b, string btn)>();
-            var faded = new HashSet<int>();
+            // the icons beside their buttons (or texts): id -> (where, which button, side, paler)
+            var want = new Dictionary<int, Hint>();
             if (Active)
             {
+                void At(Component c, string btn, int side = Left, bool faded = false)
+                {
+                    var rt = c != null ? c.GetComponent<RectTransform>() : null;
+                    if (rt != null && !want.ContainsKey(rt.GetInstanceID())) want[rt.GetInstanceID()] = new Hint(rt, btn, side, faded);
+                }
                 void Add(Button b, string btn)
                 {
                     if (b == null || !Shown(b)) return;
-                    TMP_Text t = _labelFor.TryGetValue(b.GetInstanceID(), out var lf) && lf != null ? lf : Label(b);
-                    if (t != null) want[t.GetInstanceID()] = (t, btn);
-                    else noText[b.GetInstanceID()] = (b, btn);                   // no text: small icon next to it
+                    // the home screen's buttons: next to their name (the button itself is the whole diamond)
+                    if (_labelFor.TryGetValue(b.GetInstanceID(), out var lf) && lf != null) At(lf, btn);
+                    else At(b, btn, _hintAbove.Contains(b.GetInstanceID()) ? Above : Left);
                 }
                 Add(_uiB, "b"); Add(_uiStart, "start"); Add(_uiBack, "back");
                 foreach (var (b, btn) in _tagOnly) Add(b, btn);
-                foreach (var (t, btn) in _tagText) if (t != null) want[t.GetInstanceID()] = (t, btn);
+                foreach (var (t, btn) in _tagText) if (t != null) At(t, btn);
+                if (_tabFirst != null && Shown(_tabFirst)) At(_tabFirst, "lb");
+                if (_tabLast != null && Shown(_tabLast)) At(_tabLast, "rb", Right);
                 // the room behind the window: its icons, paler (only shown; they do nothing)
                 if (_bgRoom)
                 {
-                    void AddBg(Button b, string btn)
-                    {
-                        if (b == null || !Visible(b)) return;
-                        var t = Label(b);
-                        if (t == null || want.ContainsKey(t.GetInstanceID())) return;
-                        want[t.GetInstanceID()] = (t, btn);
-                        faded.Add(t.GetInstanceID());
-                    }
+                    void AddBg(Button b, string btn) { if (b != null && Visible(b)) At(b, btn, Left, true); }
                     AddBg(_bgB, "b"); AddBg(_bgStart, "start"); AddBg(_bgBack, "back");
                 }
-
-            }
-            var drop = new List<int>();
-            foreach (var kv in _tagged)
-                if (!want.ContainsKey(kv.Key)) { Untag(kv.Value.tmp, kv.Value.tag); drop.Add(kv.Key); }
-            foreach (var id in drop) _tagged.Remove(id);
-            foreach (var kv in want)
-            {
                 try
                 {
-                    var tmp = kv.Value.tmp;
-                    string tag = faded.Contains(kv.Key) ? FadedTag(kv.Value.btn) : Tag(kv.Value.btn);
-                    if (_tagged.TryGetValue(kv.Key, out var old) && old.tag != tag) Untag(old.tmp, old.tag);
-                    if (KeyIcons != null && tmp.spriteAsset != KeyIcons) tmp.spriteAsset = KeyIcons;
-                    var text = tmp.text ?? "";
-                    if (!text.StartsWith(tag)) tmp.text = tag + text;       // the game can rewrite the text: it is put back
-                    _tagged[kv.Key] = (tmp, tag);
+                    // the game's notice window: its button
+                    var et = _uiError ? ErrorMessageManager.Instance?.buttonText : null;
+                    var eb = et != null ? et.GetComponentInParent<Button>() : null;
+                    if (eb != null) At(eb, "b"); else if (et != null) At(et, "b");
                 }
-                catch (Exception e) { Warn("iconos: " + e.Message); }
+                catch { }
+                float now = Time.unscaledTime;
+                foreach (var kv in _beside)
+                    if (kv.Value.until >= now && kv.Value.rt != null && kv.Value.rt.gameObject.activeInHierarchy)
+                        At(kv.Value.rt, kv.Value.btn, kv.Value.right ? Right : Left);
             }
             GearHint();
-            try { ButtonHints(noText); } catch (Exception e) { Warn("loose icons: " + e.Message); }
+            try { ButtonHints(want); } catch (Exception e) { Warn("loose icons: " + e.Message); }
             try { PortraitHints(); } catch (Exception e) { Warn("portrait icons: " + e.Message); }
-            try { OverlaySync(); } catch (Exception e) { Warn("iconos 3D: " + e.Message); }
-            try
-            {
-                TextMeshProUGUI et = null;
-                if (_uiError && Active) et = ErrorMessageManager.Instance?.buttonText;
-                if (_errTmp != null && et != _errTmp) { Untag(_errTmp, _errTag); _errTmp = null; }
-                if (et != null)
-                {
-                    string tag = Tag("b");
-                    if (_errTmp == et && _errTag != tag) Untag(et, _errTag);
-                    if (KeyIcons != null && et.spriteAsset != KeyIcons) et.spriteAsset = KeyIcons;
-                    if (!(et.text ?? "").StartsWith(tag)) et.text = tag + et.text;
-                    _errTmp = et; _errTag = tag;
-                }
-            }
-            catch (Exception e) { Warn("notice icon: " + e.Message); }
+            try { OverlaySync(); } catch (Exception e) { Warn("3D icons: " + e.Message); }
             try
             {
                 bool room = Active && !_uiPicker;
@@ -865,18 +891,16 @@ namespace CrimeSightRevival.Mods
                 SideHint(ref _kickHint, room && _uiLB != null ? _uiLB : bg ? _bgKick : null, _kickCount > 1 ? new[] { "y", "dpad_left" } : new[] { "dpad_left" }, bg && !(room && _uiLB != null));
                 SideHint(ref _plusHint, room && _uiRB != null ? _uiRB : bg ? _bgPlus : null, new[] { "dpad_right" }, bg && !(room && _uiRB != null));
                 SideHint(ref _downHint, room && _uiDown != null ? _uiDown : bg ? _bgMinus : null, new[] { "dpad_down" }, bg && !(room && _uiDown != null));
-                SideHint(ref _yHint, room ? _uiY : null, new[] { "y" });
+                SideHint(ref _yHint, room && _uiY != AsyncMatch.LeaveButton ? _uiY : null, new[] { "y" });   // (Leave for now: beside it, like the others)
             }
             catch (Exception e) { Warn("kick/add icons: " + e.Message); }
         }
 
         static GameObject _kickHint, _plusHint, _downHint, _yHint;
-        static readonly Dictionary<int, (GameObject go, string btn)> _btnHints = new();
 
-        // Under the portraits: the D-pad right under the character it would go to and the left one under the
-        // one on the left (with nobody chosen: right under the first one that can be chosen, left under the last
-        // one).
-        // If there is only one left to go to, both arrows go under the same portrait.
+        // The character portraits: D-pad left at the row's left end, D-pad right at its right end, level with
+        // the portraits; they stay there (the choice goes round the row, like a carousel). Hidden when there is
+        // no other character to go to.
         static GameObject _portraitL, _portraitR;
 
         static void PortraitHints()
@@ -885,22 +909,27 @@ namespace CrimeSightRevival.Mods
             if (Active && _pawnPanel != null && _pawnPanel.activeInHierarchy)
             {
                 var row = PawnRow();
-                int next = RowTarget(row, 1), prev = RowTarget(row, -1);
-                if (next >= 0) { if (_portraitR == null) _portraitR = PortraitIcon("dpad_right"); Place(_portraitR, row[next].card); showR = true; }
-                if (prev >= 0) { if (_portraitL == null) _portraitL = PortraitIcon("dpad_left"); Place(_portraitL, row[prev].card); showL = true; }
+                if (row.Count > 0 && RowTarget(row, 1) >= 0)
+                {
+                    if (_portraitL == null) _portraitL = PortraitIcon("dpad_left");
+                    if (_portraitR == null) _portraitR = PortraitIcon("dpad_right");
+                    Place(_portraitL, row[0].card, false);
+                    Place(_portraitR, row[row.Count - 1].card, true);
+                    showL = showR = true;
+                }
             }
             if (_portraitL != null && _portraitL.activeSelf != showL) _portraitL.SetActive(showL);
             if (_portraitR != null && _portraitR.activeSelf != showR) _portraitR.SetActive(showR);
         }
 
-        static void Place(GameObject icon, RectTransform card)
+        static void Place(GameObject icon, RectTransform card, bool right)
         {
             if (icon == null || card == null) return;
             if (icon.transform.parent != card) icon.transform.SetParent(card, false);
             var rt = icon.GetComponent<RectTransform>();
-            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
-            rt.pivot = new Vector2(0.5f, 1f);
-            rt.anchoredPosition = new Vector2(0f, -4f);
+            rt.anchorMin = rt.anchorMax = new Vector2(right ? 1f : 0f, 0.5f);
+            rt.pivot = new Vector2(right ? 0f : 1f, 0.5f);
+            rt.anchoredPosition = new Vector2(right ? 8f : -8f, 0f);
         }
 
         static GameObject PortraitIcon(string btn)
@@ -924,13 +953,23 @@ namespace CrimeSightRevival.Mods
             return go;
         }
 
-        /// <summary>Buttons without text (page arrows, tabs with a drawing...): their icon goes to one
-        /// side.</summary>
-        static void ButtonHints(Dictionary<int, (Button b, string btn)> want)
+        /// <summary>Which side of its button (or its text) an icon goes.</summary>
+        const int Left = 0, Above = 1, Right = 2;
+
+        readonly struct Hint
+        {
+            public readonly RectTransform Rt; public readonly string Btn; public readonly int Side; public readonly bool Faded;
+            public Hint(RectTransform rt, string btn, int side, bool faded) { Rt = rt; Btn = btn; Side = side; Faded = faded; }
+            public string Key => Btn + "/" + Side + "/" + Faded;
+        }
+
+        static readonly Dictionary<int, (GameObject go, string key)> _btnHints = new();
+
+        static void ButtonHints(Dictionary<int, Hint> want)
         {
             var drop = new List<int>();
             foreach (var kv in _btnHints)
-                if (!want.TryGetValue(kv.Key, out var w) || w.btn != kv.Value.btn || kv.Value.go == null)
+                if (!want.TryGetValue(kv.Key, out var w) || w.Key != kv.Value.key || kv.Value.go == null)
                 {
                     try { if (kv.Value.go != null) UnityEngine.Object.Destroy(kv.Value.go); } catch { }
                     drop.Add(kv.Key);
@@ -939,9 +978,26 @@ namespace CrimeSightRevival.Mods
             foreach (var kv in want)
                 if (!_btnHints.ContainsKey(kv.Key))
                 {
-                    var go = MakeIcon(kv.Value.b, new[] { kv.Value.btn }, _hintAbove.Contains(kv.Key));
-                    if (go != null) _btnHints[kv.Key] = (go, kv.Value.btn);
+                    var h = kv.Value;
+                    var go = MakeIcon(h.Rt, new[] { h.Btn }, h.Side);
+                    if (go == null) continue;
+                    if (h.Faded) { var t = go.GetComponent<TextMeshProUGUI>(); if (t != null) t.alpha = Faded; }
+                    _btnHints[kv.Key] = (go, h.Key);
                 }
+        }
+
+        /// <summary>For other windows (the AI difficulty, a character's dialogue): the gamepad icon beside one of
+        /// their buttons; they ask every frame it should show.</summary>
+        internal static void Beside(Component c, string btn, bool right = false)
+        {
+            var rt = c != null ? c.GetComponent<RectTransform>() : null;
+            if (rt == null) return;
+            _beside[rt.GetInstanceID()] = (rt, btn, Time.unscaledTime + 0.25f, right);
+            if (_beside.Count > 32)
+            {
+                float now = Time.unscaledTime;
+                foreach (var k in new List<int>(_beside.Keys)) if (_beside[k].until < now) _beside.Remove(k);
+            }
         }
 
         // The scene's 3D texts (the home screen's "Play" and "Profile" diamonds): their icon goes in a canvas of its
@@ -1043,8 +1099,6 @@ namespace CrimeSightRevival.Mods
         }
 
         static string SpriteName(string btn) => btn.StartsWith("dpad") || btn.EndsWith("stick") ? btn : _style + "_" + btn;
-        static TextMeshProUGUI _errTmp;
-        static string _errTag;
 
         /// <summary>A small icon to the left of a button without text (it moves to whichever button applies at each
         /// moment).</summary>
@@ -1060,19 +1114,6 @@ namespace CrimeSightRevival.Mods
             }
             if (hint != null && !hint.activeSelf) hint.SetActive(true);
             Fade(hint, faded);
-        }
-
-        static TextMeshProUGUI Label(Button b)
-        {
-            TextMeshProUGUI best = null;
-            foreach (var t in b.GetComponentsInChildren<TextMeshProUGUI>(true))
-                if (t != null && !t.gameObject.name.StartsWith("CSR_PadHint") && (best == null || t.fontSize > best.fontSize)) best = t;
-            return best;
-        }
-
-        static void Untag(TMP_Text tmp, string tag)
-        {
-            try { if (tmp != null && tmp.text != null && tmp.text.StartsWith(tag)) tmp.text = tmp.text.Substring(tag.Length); } catch { }
         }
 
         static void GearHint()
@@ -1285,17 +1326,23 @@ namespace CrimeSightRevival.Mods
 
         /// <summary>A loose icon next to a button without text: to its left, or above (in the match, where on the
         /// left there is the clock).</summary>
-        static GameObject MakeIcon(Button b, string[] btns, bool above, float scale = 1f)
+        static GameObject MakeIcon(Button b, string[] btns, bool above, float scale = 1f) =>
+            b == null ? null : MakeIcon(b.GetComponent<RectTransform>(), btns, above ? Above : Left, scale);
+
+        static GameObject MakeIcon(RectTransform brt, string[] btns, int side, float scale = 1f)
         {
             EnsureIcons();
-            var brt = b.GetComponent<RectTransform>();
             if (brt == null) return null;
             var go = new GameObject("CSR_PadHint");
-            go.layer = b.gameObject.layer;
+            go.layer = brt.gameObject.layer;
             var rt = go.AddComponent<RectTransform>();
             rt.SetParent(brt, false);
-            float size = Math.Clamp(brt.rect.height * 0.5f, 22f, 34f) * scale;
-            if (above)
+            // the size of the button's own text (what an icon in front of it looked like), else half its height
+            float size = Math.Clamp(brt.rect.height * 0.5f, 22f, 34f);
+            var own = OwnText(brt);
+            if (own != null && own.fontSize > 1f) size = Math.Clamp(own.fontSize, 16f, 40f);
+            size *= scale;
+            if (side == Above)
             {
                 rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
                 rt.pivot = new Vector2(0.5f, 0f);
@@ -1303,9 +1350,11 @@ namespace CrimeSightRevival.Mods
             }
             else
             {
-                rt.anchorMin = rt.anchorMax = new Vector2(0f, 0.5f);
-                rt.pivot = new Vector2(1f, 0.5f);
-                rt.anchoredPosition = new Vector2(-4f, 0f);
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(side == Right ? 0f : 1f, 0.5f);
+                var f = new Follow(rt, brt, own, side, size * btns.Length + 4f * (btns.Length - 1), size * 0.35f);
+                Place(f);
+                _follow.Add(f);
             }
             rt.sizeDelta = new Vector2(size * btns.Length + 4f * (btns.Length - 1), size);
             var tmp = go.AddComponent<TextMeshProUGUI>();
@@ -1320,16 +1369,71 @@ namespace CrimeSightRevival.Mods
             }
             tmp.text = sb.ToString();
             tmp.fontSize = size;
-            tmp.alignment = above ? TextAlignmentOptions.Center : TextAlignmentOptions.Right;
+            tmp.alignment = side == Above ? TextAlignmentOptions.Center : side == Right ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
             tmp.enableWordWrapping = false;
             tmp.raycastTarget = false;
             return go;
         }
 
+        // An icon beside a button's text: in front of the text as it is drawn (after it, on the right), a small gap
+        // away, kept there every frame (the text may change: another language, another word); the text itself
+        // doesn't move. Where the button has no room for it there (or no text: a drawing), just outside the
+        // button. When the button is the text itself (the home screen's names), always in front of it.
+        sealed class Follow
+        {
+            public readonly RectTransform Rt, Brt; public readonly TMP_Text Own; public readonly int Side;
+            public readonly float Width, Gap;
+            public Follow(RectTransform rt, RectTransform brt, TMP_Text own, int side, float width, float gap)
+            { Rt = rt; Brt = brt; Own = own; Side = side; Width = width; Gap = gap; }
+        }
+
+        static readonly List<Follow> _follow = new();
+
+        static void Place(Follow f)
+        {
+            var r = f.Brt.rect;
+            bool right = f.Side == Right;
+            float x = right ? r.xMax + 4f : r.xMin - 4f, y = r.center.y;
+            var own = f.Own;
+            if (own != null && !string.IsNullOrWhiteSpace(own.text))
+            {
+                var tb = own.textBounds;
+                if (tb.size.x > 0f)
+                {
+                    var lo = f.Brt.InverseTransformPoint(own.rectTransform.TransformPoint(tb.min));
+                    var hi = f.Brt.InverseTransformPoint(own.rectTransform.TransformPoint(tb.max));
+                    float at = right ? hi.x + f.Gap : lo.x - f.Gap;
+                    bool isText = own.transform == f.Brt;
+                    bool fits = right ? at + f.Width <= r.xMax - 4f : at - f.Width >= r.xMin + 4f;
+                    if (isText || fits) { x = at; y = (lo.y + hi.y) * 0.5f; }
+                }
+            }
+            f.Rt.anchoredPosition = new Vector2(x - r.center.x, y - r.center.y);
+        }
+
+        static void FollowTexts()
+        {
+            for (int i = _follow.Count - 1; i >= 0; i--)
+            {
+                var f = _follow[i];
+                if (f.Rt == null || f.Brt == null) { _follow.RemoveAt(i); continue; }
+                if (f.Rt.gameObject.activeInHierarchy) { try { Place(f); } catch { _follow.RemoveAt(i); } }
+            }
+        }
+
+        /// <summary>A button's text: itself if it is one, else the biggest text in it (not our icons).</summary>
+        static TMP_Text OwnText(RectTransform brt)
+        {
+            var own = brt.GetComponent<TMP_Text>();
+            if (own != null) return own;
+            TextMeshProUGUI best = null;
+            foreach (var t in brt.GetComponentsInChildren<TextMeshProUGUI>(true))
+                if (t != null && !t.gameObject.name.StartsWith("CSR_PadHint") && (best == null || t.fontSize > best.fontSize)) best = t;
+            return best;
+        }
+
         static void HideHints()
         {
-            foreach (var kv in _tagged) Untag(kv.Value.tmp, kv.Value.tag);
-            _tagged.Clear();
             try { if (_gearHint != null) _gearHint.SetActive(false); } catch { }
             try { ManualGap(null); } catch { }
             try { BoxGap(null); } catch { }
@@ -1338,7 +1442,7 @@ namespace CrimeSightRevival.Mods
             _tagText.Clear();
             _tag3d.Clear();
             try { OverlaySync(); } catch { }
-            try { ButtonHints(new Dictionary<int, (Button b, string btn)>()); } catch { }
+            try { ButtonHints(new Dictionary<int, Hint>()); } catch { }
             try { if (_portraitL != null) _portraitL.SetActive(false); if (_portraitR != null) _portraitR.SetActive(false); } catch { }
             _uiB = _uiStart = _uiBack = _uiGear = _uiLB = _uiRB = null;
             _uiPicker = false;
