@@ -7,6 +7,20 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.3 (update / actualización) · Shorter turns and a new wiki / Turnos más cortos y una wiki nueva
+
+### English
+
+- **Shorter turns**: Time Limit now goes from 10 to 999 seconds in every room. Before, it couldn't go below 60. The Revival Guide says so too.
+- **Revival Guide**: the Launcher page shows the launcher as it looks now.
+- **New wiki**: the wiki has one page per topic now, in English and Spanish, from getting started to async matches, mods and points. The Wiki link is on the project's GitHub page.
+
+### Español
+
+- **Turnos más cortos**: el Límite de tiempo ahora va de 10 a 999 segundos en cualquier sala. Antes no bajaba de 60. La Guía Revival también lo dice.
+- **Guía Revival**: la página del Lanzador enseña el lanzador tal como es ahora.
+- **Wiki nueva**: la wiki ahora tiene una página por tema, en inglés y español, desde los primeros pasos hasta las partidas asíncronas, los mods y los puntos. El enlace a la wiki está en la página del proyecto en GitHub.
+
 ## 1.3 (update / actualización) · Replays and fewer controller icons / Repeticiones y menos iconos de mando
 
 ### English
