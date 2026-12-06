@@ -335,6 +335,15 @@ footer .updpill.on{display:inline-block}
             </select>
           </div>
         </div>
+        <div class="sub" data-t="presence_title"></div>
+        <div class="bep cur">
+          <div class="currow"><div class="info"><small data-t="presence_desc"></small></div></div>
+          <div class="curctl">
+            <select id="presence" class="small" onchange="presenceSet(this.value)">
+              <option value="1" data-t="presence_show"></option><option value="0" data-t="presence_hide"></option>
+            </select>
+          </div>
+        </div>
         <div class="sub" data-t="mods_cursor"></div>
         <div class="bep cur" id="cursorbox">
           <div class="currow">
@@ -791,7 +800,9 @@ async function saveText(el){
   if(r){el.value=r.text;toast(T('mods_text_saved'))}
 }
 function closeTexts(){closeMeans();$('#modtexts').classList.remove('on')}
-function openMods(){modTab(MODTAB);$('#mods').classList.add('on');loadMods();loadBep();loadCursor();loadGuest();loadModels()}
+function openMods(){modTab(MODTAB);$('#mods').classList.add('on');loadMods();loadBep();loadCursor();loadGuest();loadPresence();loadModels()}
+async function loadPresence(){const r=await api('discord_presence');if(r)$('#presence').value=r.on?'1':'0'}
+async function presenceSet(v){const r=await api('discord_presence',v==='1');if(r)$('#presence').value=r.on?'1':'0'}
 async function loadGuest(){const r=await api('guest_mods');if(r)$('#guestmods').value=r.mode}
 async function guestMods(v){const r=await api('guest_mods',v);if(r)$('#guestmods').value=r.mode}
 let CUR=null;

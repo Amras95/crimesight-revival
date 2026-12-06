@@ -1153,6 +1153,78 @@ _GUEST = {
 for _l, _d in _GUEST.items():
     S[_l].update(_d)
 
+# --- Discord status while the game is open from the launcher (discordrpc.py; never the roles) -------------
+_PRESENCE = {
+    "en": dict(presence_solo="Playing solo", presence_host="Hosting a game", presence_join="Playing online",
+               presence_menu="In the menus", presence_room="In a room", presence_match="In a match",
+               presence_turn="In a match · Turn {turn} of {max}", presence_async="In an async match",
+               presence_title="Discord status", presence_show="Show", presence_hide="Don't show",
+               presence_desc="While the game is open from the launcher, your Discord friends see what you're doing: in a room, in a match and which turn. Never your role. Needs the Discord app open on this PC."),
+    "es": dict(presence_solo="Jugando solo", presence_host="Anfitrión de una partida", presence_join="Jugando en línea",
+               presence_menu="En los menús", presence_room="En una sala", presence_match="En una partida",
+               presence_turn="En una partida · Turno {turn} de {max}", presence_async="En una partida asíncrona",
+               presence_title="Estado de Discord", presence_show="Mostrar", presence_hide="No mostrar",
+               presence_desc="Mientras el juego está abierto desde el lanzador, tus amigos de Discord ven qué haces: en una sala, en una partida y en qué turno. Nunca tu rol. Necesita la app de Discord abierta en este PC."),
+    "fr": dict(presence_solo="Joue en solo", presence_host="Héberge une partie", presence_join="Joue en ligne",
+               presence_menu="Dans les menus", presence_room="Dans un salon", presence_match="En partie",
+               presence_turn="En partie · Tour {turn} sur {max}", presence_async="En partie asynchrone",
+               presence_title="Statut Discord", presence_show="Afficher", presence_hide="Ne pas afficher",
+               presence_desc="Tant que le jeu est ouvert depuis le lanceur, vos amis Discord voient ce que vous faites : dans un salon, en partie et à quel tour. Jamais votre rôle. Nécessite l'application Discord ouverte sur ce PC."),
+    "it": dict(presence_solo="Gioca da solo", presence_host="Ospita una partita", presence_join="Gioca online",
+               presence_menu="Nei menu", presence_room="In una stanza", presence_match="In partita",
+               presence_turn="In partita · Turno {turn} di {max}", presence_async="In una partita asincrona",
+               presence_title="Stato su Discord", presence_show="Mostra", presence_hide="Non mostrare",
+               presence_desc="Mentre il gioco è aperto dal launcher, i tuoi amici su Discord vedono cosa fai: in una stanza, in partita e a che turno. Mai il tuo ruolo. Serve l'app di Discord aperta su questo PC."),
+    "de": dict(presence_solo="Spielt allein", presence_host="Hostet ein Spiel", presence_join="Spielt online",
+               presence_menu="In den Menüs", presence_room="In einem Raum", presence_match="In einem Spiel",
+               presence_turn="In einem Spiel · Runde {turn} von {max}", presence_async="In einem asynchronen Spiel",
+               presence_title="Discord-Status", presence_show="Anzeigen", presence_hide="Nicht anzeigen",
+               presence_desc="Solange das Spiel über den Launcher offen ist, sehen deine Discord-Freunde, was du machst: in einem Raum, in einem Spiel und in welcher Runde. Nie deine Rolle. Die Discord-App muss auf diesem PC offen sein."),
+    "pt": dict(presence_solo="Jogando sozinho", presence_host="Hospedando uma partida", presence_join="Jogando online",
+               presence_menu="Nos menus", presence_room="Em uma sala", presence_match="Em uma partida",
+               presence_turn="Em uma partida · Turno {turn} de {max}", presence_async="Em uma partida assíncrona",
+               presence_title="Status no Discord", presence_show="Mostrar", presence_hide="Não mostrar",
+               presence_desc="Enquanto o jogo está aberto pelo launcher, seus amigos do Discord veem o que você está fazendo: em uma sala, em uma partida e em qual turno. Nunca o seu papel. Precisa do app do Discord aberto neste PC."),
+    "ru": dict(presence_solo="Играет один", presence_host="Организует игру", presence_join="Играет онлайн",
+               presence_menu="В меню", presence_room="В комнате", presence_match="В матче",
+               presence_turn="В матче · Ход {turn} из {max}", presence_async="В асинхронном матче",
+               presence_title="Статус в Discord", presence_show="Показывать", presence_hide="Не показывать",
+               presence_desc="Пока игра открыта из лаунчера, друзья в Discord видят, что вы делаете: в комнате, в матче и какой ход. Вашу роль — никогда. Нужно открытое приложение Discord на этом ПК."),
+    "ja": dict(presence_solo="ひとりで遊んでいます", presence_host="ルームのオーナー", presence_join="オンラインで遊んでいます",
+               presence_menu="メニュー画面", presence_room="ルームで待機中", presence_match="対戦中",
+               presence_turn="対戦中 · ターン {turn}/{max}", presence_async="非同期対戦中",
+               presence_title="Discordのステータス", presence_show="表示する", presence_hide="表示しない",
+               presence_desc="ランチャーからゲームを開いている間、Discordのフレンドにあなたの状況（ルーム、対戦中、何ターン目か）が表示されます。役職は表示されません。このPCでDiscordアプリを開いておく必要があります。"),
+    "ko": dict(presence_solo="혼자 플레이 중", presence_host="방장으로 플레이 중", presence_join="온라인 플레이 중",
+               presence_menu="메뉴에 있음", presence_room="방에 있음", presence_match="대전 중",
+               presence_turn="대전 중 · {max}턴 중 {turn}턴", presence_async="비동기 대전 중",
+               presence_title="Discord 상태", presence_show="표시", presence_hide="표시 안 함",
+               presence_desc="런처에서 게임을 열어 둔 동안 Discord 친구들에게 내가 하는 일이 보입니다: 방에 있는지, 대전 중인지, 몇 번째 턴인지. 역할은 절대 보이지 않습니다. 이 PC에서 Discord 앱이 열려 있어야 합니다."),
+    "zh-CN": dict(presence_solo="单人游玩中", presence_host="正在当主机", presence_join="在线游玩中",
+               presence_menu="在菜单中", presence_room="在房间中", presence_match="对局中",
+               presence_turn="对局中 · 第 {turn}/{max} 回合", presence_async="异步对局中",
+               presence_title="Discord 状态", presence_show="显示", presence_hide="不显示",
+               presence_desc="从启动器打开游戏期间，你的 Discord 好友能看到你在做什么：在房间里、在对局中以及第几回合。绝不会显示你的角色。需要在这台电脑上打开 Discord 应用。"),
+    "zh-TW": dict(presence_solo="單人遊玩中", presence_host="正在擔任主機", presence_join="線上遊玩中",
+               presence_menu="在選單中", presence_room="在房間中", presence_match="對局中",
+               presence_turn="對局中 · 第 {turn}/{max} 回合", presence_async="非同步對局中",
+               presence_title="Discord 狀態", presence_show="顯示", presence_hide="不顯示",
+               presence_desc="從啟動器開啟遊戲期間，你的 Discord 好友能看到你在做什麼：在房間裡、在對局中以及第幾回合。絕不會顯示你的角色。需要在這台電腦上開啟 Discord 應用程式。"),
+}
+for _l, _d in _PRESENCE.items():
+    S[_l].update(_d)
+S['en'].update(invite_unreachable="Discord invite from {name}: their server can't be reached from here. If you play over Radmin VPN, check you're both in the same network.", invite_joining='Discord invite from {name}: joining their server…', invite_room='Discord invite from {name}: the game will offer you their room.', invite_busy='Discord invite from {name}: end your session or close the game first, then accept it again.')
+S['es'].update(invite_unreachable='Invitación de Discord de {name}: no se llega a su servidor desde aquí. Si jugáis por Radmin VPN, comprobad que estáis en la misma red.', invite_joining='Invitación de Discord de {name}: entrando en su servidor…', invite_room='Invitación de Discord de {name}: el juego te ofrecerá su sala.', invite_busy='Invitación de Discord de {name}: termina tu sesión o cierra el juego primero y vuelve a aceptarla.')
+S['fr'].update(invite_unreachable="Invitation Discord de {name} : son serveur est injoignable d'ici. Si vous jouez via Radmin VPN, vérifiez que vous êtes dans le même réseau.", invite_joining='Invitation Discord de {name} : connexion à son serveur…', invite_room='Invitation Discord de {name} : le jeu va vous proposer son salon.', invite_busy="Invitation Discord de {name} : terminez d'abord votre session ou fermez le jeu, puis acceptez-la à nouveau.")
+S['it'].update(invite_unreachable='Invito Discord da {name}: il suo server non è raggiungibile da qui. Se giocate con Radmin VPN, controllate di essere nella stessa rete.', invite_joining='Invito Discord da {name}: entro nel suo server…', invite_room='Invito Discord da {name}: il gioco ti proporrà la sua stanza.', invite_busy='Invito Discord da {name}: prima termina la sessione o chiudi il gioco, poi accettalo di nuovo.')
+S['de'].update(invite_unreachable='Discord-Einladung von {name}: Sein Server ist von hier nicht erreichbar. Wenn ihr über Radmin VPN spielt, prüft, ob ihr im selben Netzwerk seid.', invite_joining='Discord-Einladung von {name}: Verbinde mit dem Server…', invite_room='Discord-Einladung von {name}: Das Spiel bietet dir den Raum an.', invite_busy='Discord-Einladung von {name}: Beende zuerst deine Sitzung oder schließe das Spiel und nimm sie dann erneut an.')
+S['pt'].update(invite_unreachable='Convite do Discord de {name}: não dá para alcançar o servidor daqui. Se vocês jogam pelo Radmin VPN, confiram se estão na mesma rede.', invite_joining='Convite do Discord de {name}: entrando no servidor…', invite_room='Convite do Discord de {name}: o jogo vai te oferecer a sala.', invite_busy='Convite do Discord de {name}: encerre sua sessão ou feche o jogo primeiro e aceite de novo.')
+S['ru'].update(invite_unreachable='Приглашение в Discord от {name}: его сервер отсюда недоступен. Если вы играете через Radmin VPN, проверьте, что вы в одной сети.', invite_joining='Приглашение в Discord от {name}: подключаемся к серверу…', invite_room='Приглашение в Discord от {name}: игра предложит вам комнату.', invite_busy='Приглашение в Discord от {name}: сначала завершите сеанс или закройте игру, затем примите его снова.')
+S['ja'].update(invite_unreachable='{name} からのDiscord招待：ここから相手のサーバーに接続できません。Radmin VPNで遊ぶ場合は、同じネットワークに入っているか確認してください。', invite_joining='{name} からのDiscord招待：サーバーに接続しています…', invite_room='{name} からのDiscord招待：ゲームでルームへの参加を確認します。', invite_busy='{name} からのDiscord招待：先にセッションを終了するかゲームを閉じてから、もう一度承諾してください。')
+S['ko'].update(invite_unreachable='{name} 님의 Discord 초대: 여기에서 상대 서버에 접속할 수 없습니다. Radmin VPN으로 플레이한다면 같은 네트워크에 있는지 확인하세요.', invite_joining='{name} 님의 Discord 초대: 서버에 접속하는 중…', invite_room='{name} 님의 Discord 초대: 게임에서 방 참가를 묻습니다.', invite_busy='{name} 님의 Discord 초대: 먼저 세션을 끝내거나 게임을 닫은 뒤 다시 수락하세요.')
+S['zh-CN'].update(invite_unreachable='来自 {name} 的 Discord 邀请：从这里无法连接其服务器。如果你们通过 Radmin VPN 游玩，请确认你们在同一网络中。', invite_joining='来自 {name} 的 Discord 邀请：正在连接其服务器…', invite_room='来自 {name} 的 Discord 邀请：游戏会询问你是否进入其房间。', invite_busy='来自 {name} 的 Discord 邀请：请先结束当前会话或关闭游戏，然后再次接受。')
+S['zh-TW'].update(invite_unreachable='來自 {name} 的 Discord 邀請：從這裡無法連線至其伺服器。如果你們透過 Radmin VPN 遊玩，請確認你們在同一網路中。', invite_joining='來自 {name} 的 Discord 邀請：正在連線至其伺服器…', invite_room='來自 {name} 的 Discord 邀請：遊戲會詢問你是否進入其房間。', invite_busy='來自 {name} 的 Discord 邀請：請先結束目前的工作階段或關閉遊戲，然後再次接受。')
+
 # mods window with tabs
 _MODTABS = {
     "en": dict(mods_tab_general="Settings", mods_tab_stamps="Stamps", mods_tab_avatars="Avatars",

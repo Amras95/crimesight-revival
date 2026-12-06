@@ -273,6 +273,7 @@ class Hub:
         # plugin shows it on their home screen (async_news). In memory only, like the matches.
         self.async_ended = {}
         self.discord = None             # Discord pings (discordping.Discord), if the server has them set up
+        self.seen = {}                  # player id -> when their game disconnected or their launcher offered mods
 
     # ---------------- router helpers
     async def stage_poll(self):
@@ -467,6 +468,8 @@ class Hub:
                     log.exception("Error processing %s", str(data)[:300])
         finally:
             self.sessions.discard(sess)
+            if sess.player_id:
+                self.seen[sess.player_id] = time.time()
             if sess.room:
                 await sess.room.leave(sess, disconnected=True)
             log.info("WS disconnected %s", sess.player_id)
@@ -1730,6 +1733,14 @@ class Room:
             return None
         return {"role": int(m["role"]), "match_id": getattr(self, "match_id", ""),
                 "stage": self.current_stage or self.settings.get("stage", ""), "level": self.level()}
+
+    def presence(self):
+        """For the player's Discord status (their launcher shows it): what anyone may see about the room. Never
+        the roles: who plays whom is the game's secret."""
+        playing = self.phase not in ("lobby", "ended") and not self.recorded
+        return {"id": self.id, "playing": playing, "async": self.is_async,
+                "players": len(self.seated()) if playing else len(self.humans()), "capacity": self.shown_capacity(),
+                "turn": int(self.turn) if playing else 0, "max_turn": int(self.settings.get("max_turn", 0) or 0)}
 
     def settings_result(self):
         keys = ["campaign_id", "stage", "capacity", "time_limit", "max_turn", "private", "quick", "specify_roles",

@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import core  # noqa: E402
 import art  # noqa: E402
+import discordrpc  # noqa: E402
 import i18n  # noqa: E402
 import sessions  # noqa: E402
 import updater  # noqa: E402
@@ -58,6 +59,8 @@ class Api:
         self._bep_lock = threading.Lock()
         self._bep_thread = None
         self._discord_busy = False
+        self._session_url = None        # the server of the session going on (Join a friend / a server)
+        self._invited = False           # this session follows a Discord invite: the room's mods are downloaded unasked
 
     # ---------------------------------------------------------------- state
     def init(self):
@@ -68,6 +71,8 @@ class Api:
             core.save_config(self._cfg)
         gd = self._cfg.get("game_dir")
         self._update_lang()
+        discordrpc.register(_launch_command())        # Discord can open the launcher to follow an invite
+        discordrpc.PRESENCE.start(self._discord_join)
         self._check_update()
         self._watch_updates()
         try:
@@ -213,12 +218,14 @@ class Api:
         if mode in ("join", "server") and not (args.get("address") or "").strip():
             return {"error": t("err_no_address")}
         self._busy, self._cancel = True, False
+        self._invited = bool(args.get("invited"))
         js("busy", True, t("title_" + mode))
         threading.Thread(target=self._run, args=(mode, args), daemon=True).start()
         return {"ok": True}
 
     def _run(self, mode, args):
         self._mode = mode
+        self._session_url = core.normalize_address(args.get("address", "")) if mode in ("join", "server") else None
         try:
             core.ensure_keys(self._cfg["game_dir"])
             self._bep_ready()
@@ -237,10 +244,43 @@ class Api:
         finally:
             self._busy = False
             self._mode = None
+            self._session_url = None
+            self._invited = False
             self._auto_backup()
             self._update_lang()          # the game may have changed language during the match
             js("state", self._state(with_art=False))
             js("busy", False)
+
+    def _discord_join(self, secret):
+        """You accepted a Discord invite (discordrpc.py): to that server, and the game offers you the room. Already
+        playing (a session, or the game open without the launcher), you're told to finish first; on that same
+        server the game offers the room right away."""
+        inv = discordrpc.parse_secret(secret)
+        if not inv:
+            logging.getLogger("crimesight").warning("Discord: an invite that isn't ours: %r", str(secret)[:40])
+            return
+        gd = self._cfg.get("game_dir")
+        name = inv["inviter"] or "?"
+        if self._busy or core.game_running():
+            if self._busy and self._session_url in {core.normalize_address(a) for a in inv["addresses"]}:
+                core.set_invite(gd, inv)            # already on that server: the game offers the room right away
+                self.log(t("invite_room", name=name))
+            else:
+                js("error", t("invite_busy", name=name))
+            return
+        address = core.first_reachable(inv["addresses"])
+        if not address:
+            js("error", t("invite_unreachable", name=name))
+            return
+        if gd:
+            core.set_invite(gd, inv)
+        r = self.start("join", {"address": address, "password": inv["password"], "invited": True})
+        if r.get("error"):
+            if gd:
+                core.set_invite(gd, None)
+            js("error", r["error"])
+        else:
+            self.log(t("invite_joining", name=name))
 
     def _auto_backup(self):
         try:
@@ -863,6 +903,13 @@ class Api:
             self._set_guest_always(mode == "always")
         return {"mode": "always" if self._cfg.get("guest_mods_always") else "ask"}
 
+    def discord_presence(self, on=None):
+        """Your Discord status while you play (on by default): sessions.py reads it on every check."""
+        if on is not None:
+            self._cfg["discord_presence"] = bool(on)
+            core.save_config(self._cfg)
+        return {"on": self._cfg.get("discord_presence", True)}
+
     # sessions.py context: joining a room with mods / a player brings mods to your room
     def _ask(self, fn, info, poll=None):
         self._mods_answer = None
@@ -878,6 +925,8 @@ class Api:
         return bool(self._mods_answer)
 
     def confirm_mods(self, info):
+        if self._invited:                   # accepting the invite is joining that room: its mods come with it
+            return True
         return self._ask("confirmMods", info)
 
     def confirm_offer(self, info):
@@ -978,6 +1027,16 @@ class _GuiLog(logging.Handler):
         text = i18n.server_event(msg)
         if text:
             js("log", "· " + text, "ok" if " WINS," in msg else None)
+
+
+def _launch_command():
+    """How to open this launcher (Discord uses it to follow an invite while it is closed)."""
+    if getattr(sys, "frozen", False):
+        return f'"{sys.executable}"'
+    exe = sys.executable
+    if exe.lower().endswith("python.exe"):
+        exe = exe[:-len("python.exe")] + "pythonw.exe"
+    return f'"{exe}" "{os.path.abspath(__file__)}"'
 
 
 def main():
