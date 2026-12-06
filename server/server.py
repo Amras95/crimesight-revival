@@ -746,7 +746,8 @@ def build_app(password="", public_url=None, ai_difficulty="normal", data_dir=Non
     data_dir = data_dir or DATA_DIR
     os.makedirs(data_dir, exist_ok=True)
     cscrypto._keys()  # fails early if there are no keys
-    app = web.Application(client_max_size=8 * 1024 * 1024, middlewares=[_seen])
+    # big enough for the largest mod pack a player may offer (modpack checks that limit itself, with a clear answer)
+    app = web.Application(client_max_size=max(8 * 1024 * 1024, modpack.MAX_PACK_BYTES), middlewares=[_seen])
     app["last_seen"] = [time.time()]
     api = Api(Store(os.path.join(data_dir, "db.json")), public_url)
     match.DEFAULT_AI_DIFFICULTY = ai_difficulty

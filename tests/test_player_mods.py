@@ -1,5 +1,6 @@
 """Players' mods and models on a standalone server: each player's go once they are gone (server.py _mods_kept and
 _mods_cleanup), and a player's new offer replaces the one they made before (modroom.py, modelroom.py)."""
+import hashlib
 import io
 import os
 import shutil
@@ -7,8 +8,10 @@ import tempfile
 import time
 import types
 import unittest
+from unittest import mock
 
 import _paths  # noqa: F401
+import core
 import modelpack
 import modelroom
 import modpack
@@ -143,6 +146,47 @@ class EditedMods(unittest.TestCase):
         self.assertEqual(sessions._own_changed(new, modpack.mod_digests(new)), [])        # the same
         self.assertEqual(sessions._own_changed(new, {}), [uid])                           # not in the room
         self.assertEqual(sessions._own_changed(new, {uid: ""}), [])                       # older server: can't tell
+
+
+class RoomModelsAsk(unittest.TestCase):
+    """Joining a room with 3D models asks only when some of their files aren't on this PC yet."""
+    INFO = {"hash": "h", "models": 2, "anims": 1, "bytes": 9_000_000}
+
+    def models(self, missing):
+        ms = {"files": {"a": {"size": 4_000_000}, "b": {"size": 5_000_000}}}
+        with mock.patch.object(core, "room_model_list", return_value=ms),                 mock.patch.object(core, "models_missing", return_value=missing):
+            return sessions._room_model_list("http://x", "", self.INFO)
+
+    def asked(self, models):
+        shown = []
+        ctx = types.SimpleNamespace(confirm_mods=lambda info: shown.append(info) or True, log=lambda *a: None)
+        with mock.patch.object(core, "my_room_set", return_value=modpack.room_set([])):
+            sessions._room_mods(ctx, {}, "http://x", "", None, models)
+        return shown
+
+    def test_all_on_this_pc_no_question(self):
+        self.assertEqual(self.models([])["missing"], 0)
+        self.assertEqual(self.asked(self.models([])), [])
+
+    def test_asks_with_the_size_of_what_downloads(self):
+        [shown] = self.asked(self.models(["b"]))
+        self.assertIn("5.0", shown["mods"][0]["text"])
+
+    def test_files_on_this_pc_are_told_by_contents_not_name(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        kept, other = b"kept model", b"same name, other model"
+        with open(os.path.join(tmp, hashlib.sha256(kept).hexdigest() + ".glb"), "wb") as f:
+            f.write(kept)
+        with open(os.path.join(tmp, hashlib.sha256(other).hexdigest() + ".glb"), "wb") as f:
+            f.write(b"a file with that name but other contents")
+        ms = {"files": {hashlib.sha256(kept).hexdigest(): {}, hashlib.sha256(other).hexdigest(): {}}}
+        with mock.patch.object(core, "temp_models_dir", return_value=tmp),                 mock.patch.object(core, "my_model_set", return_value={"files": {}}):
+            self.assertEqual(core.models_missing(ms), [hashlib.sha256(other).hexdigest()])
+
+    def test_a_room_without_models(self):
+        self.assertIsNone(sessions._room_model_list("http://x", "", {"hash": ""}))
+        self.assertEqual(self.asked(None), [])
 
 
 class ModelRoomPlayers(unittest.TestCase):

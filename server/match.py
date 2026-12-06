@@ -3481,6 +3481,10 @@ class Room:
         for pid in gone:                   # left mid-match (an AI took their place, or away from an async match that
                                            # ended meanwhile): out of the room now
             self.members.pop(pid)
+        if self.owner not in self.members:
+            # the creator stepped away from an async match with nobody else there, so the room still had them as
+            # its owner: whoever asks for the rematch takes the room over
+            self.owner = sess.player_id
         self.match_order = []
         self.taking_orders = False
         self.cancel_vote()
