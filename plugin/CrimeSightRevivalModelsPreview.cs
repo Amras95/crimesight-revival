@@ -162,93 +162,13 @@ namespace CrimeSightRevival.Mods
             });
             return false;
         }
-        internal static GameObject ModelRootOf(GameObject owner) => ModelRoot(owner);
 
         internal sealed class Preview
         {
             public GameObject holder;              // what moves / rotates / is destroyed
             public GameObject animGo;              // where the animation is applied (the Animator's)
             public AnimationClip idle;
-            public Baked baked; public Transform[] bakedBones;
             public int appliedId;                  // custom model assembled over the game's (Late moves it)
-        }
-
-        // ---------------------------------------------------------------- recorded idle
-        // The game characters' animations aren't loaded in the waiting room. In the match their
-        // idle is recorded once (rotations and positions of each bone, by name, at 15 frames per second) in
-        // csr_live/cache/idle_<character>.bin (only on this PC) and the view plays it back.
-        internal sealed class Baked { public string[] bones; public float fps; public int frames; public float[] data; }
-        static readonly Dictionary<string, Baked> _baked = new();
-        internal static string IdlePath(string key) => Path.Combine(LiveMods.LiveDir, "cache", "idle_" + key + ".bin");
-
-        static Baked LoadBaked(string key)
-        {
-            if (_baked.TryGetValue(key, out var have)) return have;
-            Baked b = null;
-            try
-            {
-                string path = IdlePath(key);
-                if (File.Exists(path))
-                {
-                    using var r = new BinaryReader(File.OpenRead(path));
-                    if (r.ReadInt32() == 0x43535231)                           // "CSR1"
-                    {
-                        b = new Baked();
-                        int nb = r.ReadInt32();
-                        b.bones = new string[nb];
-                        for (int i = 0; i < nb; i++) b.bones[i] = r.ReadString();
-                        b.fps = r.ReadSingle();
-                        b.frames = r.ReadInt32();
-                        b.data = new float[b.frames * nb * 7];
-                        for (int i = 0; i < b.data.Length; i++) b.data[i] = r.ReadSingle();
-                    }
-                }
-            }
-            catch (Exception e) { Warn("bakedr" + key, "[Models] recorded idle pose of " + key + ": " + e.Message); b = null; }
-            if (b != null) _baked[key] = b;
-            return b;
-        }
-
-        /// <summary>Records a match character's idle: the animation is put on its bones frame by
-        /// frame, each bone is noted down and everything is left as it was (in the same instant: the player sees
-        /// nothing).</summary>
-        internal static bool BakeIdle(string key, GameObject animGo, AnimationClip clip, GameObject modelRoot)
-        {
-            try
-            {
-                var ts = new List<Transform>();
-                foreach (var t in modelRoot.GetComponentsInChildren<Transform>(true)) if (t != modelRoot.transform) ts.Add(t);
-                var keepR = new Quaternion[ts.Count]; var keepP = new Vector3[ts.Count];
-                for (int i = 0; i < ts.Count; i++) { keepR[i] = ts[i].localRotation; keepP[i] = ts[i].localPosition; }
-                const float fps = 15f;
-                int frames = Math.Max(1, Math.Min(240, (int)Math.Round(clip.length * fps)));
-                var data = new float[frames * ts.Count * 7];
-                for (int f = 0; f < frames; f++)
-                {
-                    clip.SampleAnimation(animGo, f / fps);
-                    for (int i = 0; i < ts.Count; i++)
-                    {
-                        var q = ts[i].localRotation; var v = ts[i].localPosition;
-                        int o = (f * ts.Count + i) * 7;
-                        data[o] = q.x; data[o + 1] = q.y; data[o + 2] = q.z; data[o + 3] = q.w; data[o + 4] = v.x; data[o + 5] = v.y; data[o + 6] = v.z;
-                    }
-                }
-                for (int i = 0; i < ts.Count; i++) { ts[i].localRotation = keepR[i]; ts[i].localPosition = keepP[i]; }
-                Directory.CreateDirectory(Path.GetDirectoryName(IdlePath(key)));
-                using (var w = new BinaryWriter(File.Create(IdlePath(key))))
-                {
-                    w.Write(0x43535231);
-                    w.Write(ts.Count);
-                    foreach (var t in ts) w.Write(t.name);
-                    w.Write(fps);
-                    w.Write(frames);
-                    foreach (var x in data) w.Write(x);
-                }
-                _baked.Remove(key);
-                Plugin.L.LogInfo($"[Models] idle pose of {key} recorded for the Character Selection ({clip.name}, {frames} frames, {ts.Count} bones)");
-                return true;
-            }
-            catch (Exception e) { Warn("bake" + key, "[Models] could not record the idle pose of " + key + ": " + e.Message); return false; }
         }
 
         /// <summary>The idle animation among several (an Animator's); seen notes their names.</summary>
@@ -266,29 +186,6 @@ namespace CrimeSightRevival.Mods
                 if (sc > bestScore) { bestScore = sc; best = c; }
             }
             return best;
-        }
-
-        /// <summary>A match character's idle animation (from its SimpleAnimation).</summary>
-        internal static AnimationClip IdleClip(SimpleAnimation sa)
-        {
-            AnimationClip best = null; int bestScore = -1;
-            void Look(AnimationClip c)
-            {
-                if (c == null) return;
-                string n = c.name.ToLowerInvariant();
-                int sc = n.Contains("_nml_i_idl_lp") ? 4 : n.Contains("_nml_i_idl") ? 3 : n.Contains("_i_idl") ? 2 : n.Contains("idl") ? 1 : -1;
-                if (sc > bestScore) { bestScore = sc; best = c; }
-            }
-            try { var st = sa.m_States; if (st != null) for (int i = 0; i < st.Length; i++) Look(st[i]?.clip); } catch { }
-            if (bestScore < 3)
-                try
-                {
-                    var it = sa.GetStates().GetEnumerator();
-                    var en = it.Cast<Il2CppSystem.Collections.IEnumerator>();
-                    while (en.MoveNext()) Look(it.Current?.clip);
-                }
-                catch { }
-            return bestScore >= 1 ? best : null;
         }
 
         /// <summary>The game character (baseKey: PawnTypeData_X / ThreatTypeData_Traitor) and, if model isn't null, a
@@ -336,8 +233,7 @@ namespace CrimeSightRevival.Mods
                     catch (Exception e) { Warn("pvidle" + baseKey, "[Models] preview: animations of " + baseKey + ": " + e.Message); }
                     pv.idle ??= sa.m_Clip ?? first;
                 }
-                pv.baked = LoadBaked(baseKey);                             // recorded in a match: takes precedence over the rest
-                if (pv.baked == null && pv.idle == null)
+                if (pv.idle == null)
                     foreach (var c in go.GetComponentsInChildren(Il2CppType.Of<Animator>(), true))
                     {
                         var an = c.TryCast<Animator>();
@@ -347,14 +243,6 @@ namespace CrimeSightRevival.Mods
                             if (clip != null && clip.name.ToLowerInvariant().Contains("_i_idl")) { pv.idle = clip; pv.animGo = an.gameObject; break; }
                         if (pv.idle != null) break;
                     }
-                if (pv.baked != null)
-                {
-                    var byName = new Dictionary<string, Transform>();
-                    var mroot = ModelRoot(go) ?? go;
-                    foreach (var t in mroot.GetComponentsInChildren<Transform>(true)) if (!byName.ContainsKey(t.name)) byName[t.name] = t;
-                    pv.bakedBones = new Transform[pv.baked.bones.Length];
-                    for (int i = 0; i < pv.bakedBones.Length; i++) byName.TryGetValue(pv.baked.bones[i], out pv.bakedBones[i]);
-                }
                 foreach (var c in go.GetComponentsInChildren(Il2CppType.Of<MonoBehaviour>(), true))
                 {
                     var mb = c.TryCast<MonoBehaviour>();
@@ -406,7 +294,7 @@ namespace CrimeSightRevival.Mods
                 {
                     int all = 0, on = 0;
                     foreach (var r in holder.GetComponentsInChildren<Renderer>(true)) { all++; if (r.enabled && r.gameObject.activeInHierarchy) on++; }
-                    Plugin.L.LogInfo($"[Models] preview of {model ?? baseKey}: {on}/{all} meshes visible, idle pose {(pv.baked != null ? "recorded" : pv.idle != null ? pv.idle.name : "none (recorded in the first match)")}");
+                    Plugin.L.LogInfo($"[Models] preview of {model ?? baseKey}: {on}/{all} meshes visible, idle pose {(pv.idle != null ? pv.idle.name : "none")}");
                 }
                 return pv;
             }
@@ -420,31 +308,13 @@ namespace CrimeSightRevival.Mods
 
         internal static void PreviewTick(Preview pv, float t)
         {
-            if (pv?.baked != null && pv.bakedBones != null)
-            {
-                var b = pv.baked;
-                float ft = t * b.fps;
-                int f0 = (int)Math.Floor(ft) % b.frames, f1 = (f0 + 1) % b.frames;
-                float a = ft - (float)Math.Floor(ft);
-                int nb = b.bones.Length;
-                for (int i = 0; i < nb; i++)
-                {
-                    var tr = pv.bakedBones[i];
-                    if (tr == null) continue;
-                    int o0 = (f0 * nb + i) * 7, o1 = (f1 * nb + i) * 7;
-                    var d = b.data;
-                    tr.localRotation = Quaternion.Slerp(new Quaternion(d[o0], d[o0 + 1], d[o0 + 2], d[o0 + 3]), new Quaternion(d[o1], d[o1 + 1], d[o1 + 2], d[o1 + 3]), a);
-                    tr.localPosition = Vector3.Lerp(new Vector3(d[o0 + 4], d[o0 + 5], d[o0 + 6]), new Vector3(d[o1 + 4], d[o1 + 5], d[o1 + 6]), a);
-                }
-                return;
-            }
             if (pv?.idle == null || pv.animGo == null) return;
             try
             {
                 float len = pv.idle.length;
                 pv.idle.SampleAnimation(pv.animGo, len > 0f ? t % len : 0f);
             }
-            catch (Exception e) { Warn("pvtick", "[Models] vista: " + e.Message); pv.idle = null; }
+            catch (Exception e) { Warn("pvtick", "[Models] preview: " + e.Message); pv.idle = null; }
         }
 
         internal static void PreviewDestroy(Preview pv)

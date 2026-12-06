@@ -1741,14 +1741,14 @@ class Room:
 
     def clamp_turns(self):
         """Maximum turns: from 1 to 99 (the original game allowed 6 to 15; 10 by default).
-        Time per turn: from 60 to 999 seconds."""
+        Time per turn: from 10 to 999 seconds."""
         try:
             self.settings["max_turn"] = max(1, min(99, int(self.settings.get("max_turn", 10))))
         except (TypeError, ValueError):
             self.settings["max_turn"] = 10
-        # Time per turn: from 60 to 999 seconds (the original: 10-999 in private rooms, 60-180 in public ones)
+        # Time per turn: from 10 to 999 seconds in every room (the original: 10-999 in private rooms, 60-180 in public ones)
         try:
-            self.settings["time_limit"] = max(60, min(999, int(self.settings.get("time_limit", 180))))
+            self.settings["time_limit"] = max(10, min(999, int(self.settings.get("time_limit", 180))))
         except (TypeError, ValueError):
             self.settings["time_limit"] = 180
 

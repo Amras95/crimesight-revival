@@ -1139,7 +1139,6 @@ namespace CrimeSightRevival.Mods
         //   mono_<X>.png  the face from the character's introduction (black and white in the game)
         //   color_<X>.png the same drawing in colour (the one from its dialogues), when the game has it loaded
         //   face_ThreatTypeData_Traitor.png  the traitor's face, taken from its 3D model
-        //   idle_<X>.bin  its idle animation (Models.BakeIdle), recorded in the match
         static float _nextCache;
         static bool _traitorAsked;
         internal static string MonoPath(string key) => Path.Combine(LiveMods.LiveDir, "cache", "mono_" + key + ".png");
@@ -1216,59 +1215,6 @@ namespace CrimeSightRevival.Mods
                 catch (Exception e) { Warn("cachet", "[Characters] traitor's face: " + e.Message); }
                 then?.Invoke(tex);
             });
-        }
-
-        /// <summary>In the match: records the idle of the characters that don't have it yet (for the Selector
-        /// view).</summary>
-        static void BakeIdles()
-        {
-            bool missing = !File.Exists(Models.IdlePath(Traitor));
-            foreach (var k in Pawns) if (!File.Exists(Models.IdlePath(k))) missing = true;
-            if (!missing) return;
-            try
-            {
-                foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<Pawn>()))
-                {
-                    var p = o.TryCast<Pawn>();
-                    if (p?.pawnTypeData != null) BakeOne(p.pawnTypeData.name, p.gameObject);
-                }
-                foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<Threat>()))
-                {
-                    var t = o.TryCast<Threat>();
-                    if (t?.threatTypeData != null) BakeOne(t.threatTypeData.name, t.gameObject);
-                }
-            }
-            catch (Exception e) { Warn("bakes", "[Characters] idle pose: " + e.Message); }
-        }
-
-        static readonly HashSet<string> _bakeTried = new();
-        static void BakeOne(string key, GameObject owner)
-        {
-            if (key != Traitor && Array.IndexOf(Pawns, key) < 0) return;
-            if (File.Exists(Models.IdlePath(key)) || !_bakeTried.Add(key)) return;
-            var sa = owner.GetComponentInChildren<SimpleAnimation>(true);
-            var clip = sa != null ? Models.IdleClip(sa) : null;
-            GameObject animGo = sa != null ? sa.gameObject : null;
-            if (clip == null)
-            {
-                // without SimpleAnimation (the traitor): the animations of its Animator
-                var seen = new List<string>();
-                foreach (var c in owner.GetComponentsInChildren(Il2CppType.Of<Animator>(), true))
-                {
-                    var an = c.TryCast<Animator>();
-                    var rac = an?.runtimeAnimatorController;
-                    if (rac == null) continue;
-                    var best = Models.IdleClip(rac.animationClips, seen);
-                    if (best != null) { clip = best; animGo = an.gameObject; break; }
-                }
-                if (clip == null)
-                {
-                    Warn("noidle" + key, "[Characters] " + key + ": cannot find its idle animation (it has: " + string.Join(", ", seen) + ")");
-                    return;
-                }
-            }
-            var root = Models.ModelRootOf(owner) ?? owner;
-            Models.BakeIdle(key, animGo, clip, root);
         }
 
         internal static Texture2D SpriteToTex(Sprite sp)

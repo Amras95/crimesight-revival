@@ -7,7 +7,7 @@
 // to 1 to 99 turns (the original was 6 to 15).
 //
 // Time per turn: the game allowed 10 to 999 seconds in private rooms and 60 to 180 in public ones.
-// Now it is always 60 to 999, for whoever wants to play calmly.
+// Now it is always 10 to 999, the private rooms' range, in every room.
 using System;
 using HarmonyLib;
 using UnityEngine;
@@ -36,9 +36,9 @@ namespace CrimeSightRevival.Mods
             System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic));
 
         const int MIN = 1, MAX = 99;
-        const int MIN_SEC = 60, MAX_SEC = 999;
+        const int MIN_SEC = 10, MAX_SEC = 999;
 
-        // the game picks the seconds range depending on whether the room is private or public: both become 60-999
+        // the game picks the seconds range depending on whether the room is private or public: both become 10-999
         static void BeforeInit(OutGameRoomPopupRoomSetting __instance)
         {
             try
@@ -66,8 +66,8 @@ namespace CrimeSightRevival.Mods
                         __instance.SecondsInputField.text = v.ToString();
                     }
                 }
-                __instance.SetText();   // "60 - 999 second(s)"
-                if (!_timeLogged) { _timeLogged = true; Plugin.L.LogInfo("[Turns] time per turn: 60-999 s"); }
+                __instance.SetText();   // "10 - 999 second(s)"
+                if (!_timeLogged) { _timeLogged = true; Plugin.L.LogInfo("[Turns] time per turn: 10-999 s"); }
             }
             catch (Exception e) { Plugin.L.LogWarning("[Turns] time: " + e.Message); }
         }
