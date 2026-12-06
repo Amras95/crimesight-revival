@@ -7,7 +7,7 @@ from unittest import mock
 import _paths  # noqa: F401
 import match as M
 import server
-from test_async_matches import FakeStore, hub, run, session
+from test_async_matches import FakeStore, hub, session
 
 
 def room(h):

@@ -13,10 +13,9 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTH, QUALITY, GAP = 1000, 82, 6
-SESSION = "assets/screenshots/launcher_session.jpg"  # launcher with a session open
 # name the plugin uses -> (repo screenshot, [crops (left, top, right, bottom)])
 IMAGES = {
-    "launcher": (SESSION, [(0, 141, 1259, 764)]),   # the four cards, the open session and the bottom bar
+    "launcher": ("assets/screenshots/launcher.jpg", [(0, 141, 1262, 764)]),   # the four cards, the Play panel and the bottom bar
 }
 OUT = os.path.join(ROOT, "plugin", "CrimeSightRevivalGuideImages.cs")
 
