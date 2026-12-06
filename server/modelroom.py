@@ -81,8 +81,9 @@ class ModelRoom:
                     "files": {s: {"kind": f["kind"], "path": f["path"], "name": f.get("name", "")} for s, f in self.ms["files"].items()}}
 
     # ------------------------------------------------------------ the players' models
-    def offer(self, meta, player):
-        """A player offers their models. Returns (state, id, files they have to upload)."""
+    def offer(self, meta, player, pid=""):
+        """A player offers their models. Returns (state, id, files they have to upload).
+        pid: their player id (empty from an older launcher)."""
         if not self.offers_dir:
             return "ignored", "", []
         ms = modelpack.clean(meta)
@@ -98,14 +99,14 @@ class ModelRoom:
             # The same player offering something else (e.g. they left, renamed their character and came back): it
             # replaces what they offered before. Otherwise the old version stayed in the room (its characters were
             # "already in the room") with the old name. If the host had accepted them, the new one is accepted too.
-            was = [k for k, v in self.accepted.items() if v["player"] == player]
-            for k in [k for k, v in self.pending.items() if v["player"] == player]:
+            was = self._mine(self.accepted, player, pid)
+            for k in self._mine(self.pending, player, pid):
                 self.pending.pop(k, None)
             if was:
                 have = self._known_files(ms)                # files already here (also the old offer's) aren't re-sent
                 for k in was:
                     self.accepted.pop(k, None)
-                self.accepted[oid] = {"player": player, "ms": ms, "have": have}
+                self.accepted[oid] = {"player": player, "pid": pid, "ms": ms, "have": have}
                 self.ms = self._build()
                 log.info("%s updates their models (already accepted)", player)
                 return "accepted", oid, self._need(oid)
@@ -114,7 +115,7 @@ class ModelRoom:
                 return "known", oid, []
             if len(self.pending) + len(self.accepted) >= MAX_OFFERS:
                 return "ignored", "", []
-            entry = {"player": player, "ms": ms}
+            entry = {"player": player, "pid": pid, "ms": ms}
             if self.auto_accept:
                 self.accepted[oid] = dict(entry, have=self._known_files(ms))
                 self.ms = self._build()
@@ -123,6 +124,11 @@ class ModelRoom:
             s = modelpack.summary(ms)
             log.info("%s offers %d model(s) and %d animation(s)", entry["player"], s["models"], s["anims"])
             return "pending", oid, []
+
+    @staticmethod
+    def _mine(entries, player, pid):
+        """The offers made by this player (by their id; by their name from an older launcher, which sends none)."""
+        return [k for k, v in entries.items() if (v["pid"] == pid if pid else v["player"] == player)]
 
     def _adds(self, ms):
         if any(cid not in self.ms.get("chars", {}) for cid in ms.get("chars", {})):
@@ -223,13 +229,31 @@ class ModelRoom:
         with self.lock:
             return modelpack.draw(self.ms, self.disabled if disabled is None else disabled, self.rng, must)
 
-    def reset_players(self):
-        """Drops every player's models (standalone server with nobody left). True if there were any."""
+    def owners(self):
+        """The player ids whose models are in the room or waiting for the host ("" for an older launcher's)."""
         with self.lock:
-            if not self.pending and not self.accepted:
-                return False
-            self.pending, self.accepted = {}, {}
-            if self.offers_dir:
-                shutil.rmtree(self.offers_dir, ignore_errors=True)
-            self.ms = self._build()
-            return True
+            return {v["pid"] for v in list(self.pending.values()) + list(self.accepted.values())}
+
+    def drop_players(self, pids):
+        """Drops these players' models (they are gone), and the uploaded files no other offer uses. Returns the
+        names of the players whose models were removed."""
+        with self.lock:
+            oids = [k for k, v in list(self.pending.items()) + list(self.accepted.items()) if v["pid"] in pids]
+            if not oids:
+                return []
+            names = sorted({(self.pending.get(k) or self.accepted[k])["player"] for k in oids})
+            gone = [self.accepted[k] for k in oids if k in self.accepted]
+            for k in oids:
+                self.pending.pop(k, None)
+                self.accepted.pop(k, None)
+            if gone:
+                used = {p for off in self.accepted.values() for p in off["have"].values()}
+                for off in gone:
+                    for path in set(off["have"].values()) - used:
+                        if os.path.dirname(path) == os.path.join(self.offers_dir, "files"):
+                            try:
+                                os.remove(path)
+                            except OSError:
+                                pass
+                self.ms = self._build()
+            return names

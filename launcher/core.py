@@ -11,7 +11,7 @@ Each player's progress lives on THEIR PC (the launcher's data folder). Other peo
 only borrow it: it is uploaded on joining, the new matches are brought back on leaving, and the
 two copies are merged by adding up matches (each one has a unique id, they are never duplicated).
 """
-import hashlib, json, logging, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request
+import hashlib, json, logging, os, re, shutil, socket, subprocess, sys, threading, time, urllib.error, urllib.request
 
 from i18n import t
 import netssl
@@ -1930,7 +1930,7 @@ def roster_answer(game_dir):
         return None
 
 
-def offer_models(url, password, ms, player):
+def offer_models(url, password, ms, player, steam_id=""):
     """Offers your models to the host (only the list). Returns (state, id, files it asks for)."""
     import modelpack
     from urllib.parse import quote
@@ -1939,7 +1939,8 @@ def offer_models(url, password, ms, player):
     body = json.dumps(modelpack.manifest(ms)).encode("utf-8")
     try:
         with _http(url + "/revival/models/offer", password, data=body, method="POST", timeout=30,
-                   headers={"Content-Type": "application/json", "X-CSR-Player": quote(player or "?")}) as r:
+                   headers={"Content-Type": "application/json", "X-CSR-Player": quote(player or "?"),
+                            "X-CSR-Platform-Id": str(steam_id or "")}) as r:
             a = json.loads(r.read())
     except urllib.error.HTTPError as e:
         if e.code == 404:                  # server from an older version
@@ -2253,7 +2254,7 @@ def download_mods(url, password, expected_hash, timeout=60):
     return rs
 
 
-def offer_mods(url, password, rs, player, timeout=60):
+def offer_mods(url, password, rs, player, steam_id="", timeout=60):
     """Offers your mods to the room's host. Returns 'pending', 'accepted', 'known' or 'ignored'."""
     import modpack
     from urllib.parse import quote
@@ -2261,7 +2262,7 @@ def offer_mods(url, password, rs, player, timeout=60):
         return "none"
     req = urllib.request.Request(url + "/revival/mods/offer", data=modpack.pack(rs), method="POST",
                                  headers={"X-CSR-Password": password or "", "X-CSR-Player": quote(player or "?"),
-                                          "Content-Type": "application/zip"})
+                                          "X-CSR-Platform-Id": str(steam_id or ""), "Content-Type": "application/zip"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read()).get("status", "ignored")
@@ -2324,6 +2325,44 @@ def normalize_address(addr):
     return addr
 
 
+def own_addresses(port, public=None):
+    """Where friends may reach a server running on this PC, best first: its public address (only if the router lets
+    them in), the PC's VPN addresses (Radmin VPN...), then its home network ones (only friends in the same house).
+    For a Discord invite: their launcher uses the first one that answers, and the invite only has room for a few."""
+    out = [public] if public else []
+    try:
+        ips = {a[4][0] for a in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)}
+    except OSError:
+        ips = set()
+
+    def home(ip):
+        a, b = (int(x) for x in ip.split(".")[:2])
+        return a == 10 or (a == 172 and 16 <= b <= 31) or (a == 192 and b == 168)
+    for ip in sorted(ips, key=lambda ip: (home(ip), ip)):
+        if not ip.startswith(("127.", "169.254.")) and ip != public:
+            out.append(ip)
+    return [f"{ip}:{port}" for ip in out]
+
+
+def first_reachable(addresses, timeout=5):
+    """The first of these addresses (in their order) with a CRIMESIGHT Revival server that answers, or None.
+    They are all tried at once: an address that doesn't lead anywhere only costs the wait."""
+    found = {}
+
+    def ask(addr):
+        try:
+            server_info(normalize_address(addr), timeout=timeout)
+            found[addr] = True
+        except (ValueError, OSError):
+            pass
+    threads = [threading.Thread(target=ask, args=(a,), daemon=True) for a in addresses]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join(timeout + 1)
+    return next((a for a in addresses if found.get(a)), None)
+
+
 def server_info(url, timeout=6):
     try:
         with urllib.request.urlopen(url + "/revival/info", timeout=timeout) as r:
@@ -2368,6 +2407,12 @@ def kept_match(url, steam_id, timeout=5):
     return _match_info(url, steam_id, timeout).get("kept") or None
 
 
+def room_presence(url, steam_id, timeout=5):
+    """The room you are in on that server, for your Discord status (None: none, or a server without it).
+    ValueError if it doesn't answer."""
+    return _match_info(url, steam_id, timeout).get("room") or None
+
+
 def set_rejoin(game_dir, room):
     """Tells the plugin about a kept match (csr_live/rejoin.json): it asks you whether to go back when you press Play.
     None removes it."""
@@ -2381,6 +2426,21 @@ def set_rejoin(game_dir, room):
             os.remove(path)
     except OSError as e:
         logging.getLogger("crimesight").warning("Could not update rejoin.json: %s", e)
+
+
+def set_invite(game_dir, invite):
+    """A Discord invite you accepted (csr_live/invite.json: {"room", "inviter", "at"}): the plugin hands it to the
+    game's own invitations, which show the room and ask whether to go in. None removes it."""
+    path = os.path.join(live_dir(game_dir), "invite.json")
+    try:
+        if invite:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"room": str(invite["room"]), "inviter": invite.get("inviter") or "", "at": int(time.time())}, f)
+        elif os.path.exists(path):
+            os.remove(path)
+    except OSError as e:
+        logging.getLogger("crimesight").warning("Could not update invite.json: %s", e)
 
 
 def set_server_features(game_dir, info):

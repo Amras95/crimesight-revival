@@ -67,32 +67,39 @@ class ModRoom:
             return self._pack
 
     # ------------------------------------------------------------ the players' mods
-    def offer(self, data, player):
-        """A player offers their mods. Returns 'pending', 'accepted', 'known' or 'ignored'."""
+    def offer(self, data, player, pid=""):
+        """A player offers their mods. Returns 'pending', 'accepted', 'known' or 'ignored'.
+        pid: their player id (empty from an older launcher). A new offer replaces the one they made before."""
         if not self.offers_dir:
             return "ignored"
         oid = hashlib.sha1(data).hexdigest()[:12]
+        player = str(player or "?")[:40]
         with self.lock:
             if oid in self.accepted:
                 return "accepted"
             if oid in self.pending:
                 return "pending"
-            if len(self.pending) + len(self.accepted) >= MAX_OFFERS:
+            mine = len(self._mine(self.pending, player, pid)) + len(self._mine(self.accepted, player, pid))
+            if len(self.pending) + len(self.accepted) - mine >= MAX_OFFERS:
                 return "ignored"
         folder = os.path.join(self.offers_dir, oid)
         shutil.rmtree(folder, ignore_errors=True)
         folders = modpack.unpack(data, folder)          # checks everything (raises ModError if it is not valid)
         mods = [modpack.load_mod(f) for f in folders]
         with self.lock:
-            have = {m["uid"] for m in self.rs["mods"]}
+            old_p, old_a = self._mine(self.pending, player, pid), self._mine(self.accepted, player, pid)
+            have = {m["uid"] for m in self.rs["mods"]} - {u for k in old_a for u in self.accepted[k]["uids"]}
             mods = [m for m in mods if m["uid"] not in have and (m["stamps"] or m["avatars"])]
+            self._drop(old_p + old_a)
             if not mods:
                 shutil.rmtree(folder, ignore_errors=True)
+                if old_a:
+                    self.rs = self._build()
                 return "known"
             summary = modpack.summary(modpack.room_set(mods))
-            entry = {"player": str(player or "?")[:40], "folders": [m["folder"] for m in mods],
-                     "summary": summary}
-            if self.auto_accept:
+            entry = {"player": player, "pid": pid, "folders": [m["folder"] for m in mods],
+                     "uids": [m["uid"] for m in mods], "summary": summary}
+            if self.auto_accept or old_a:        # the host accepted what they brought before: this replaces it
                 self.accepted[oid] = entry
                 self.rs = self._build()
                 return "accepted"
@@ -100,16 +107,34 @@ class ModRoom:
             log.info("%s offers %d stamps and %d avatars", entry["player"], summary["stamps"], summary["avatars"])
             return "pending"
 
-    def reset_players(self):
-        """Drops every player's mods (standalone server with nobody left). True if there were any."""
+    @staticmethod
+    def _mine(entries, player, pid):
+        """The offers made by this player (by their id; by their name from an older launcher, which sends none)."""
+        return [k for k, v in entries.items() if (v["pid"] == pid if pid else v["player"] == player)]
+
+    def _drop(self, oids):
+        for k in oids:
+            self.pending.pop(k, None)
+            self.accepted.pop(k, None)
+            shutil.rmtree(os.path.join(self.offers_dir, k), ignore_errors=True)
+
+    def owners(self):
+        """The player ids whose mods are in the room or waiting for the host ("" for an older launcher's)."""
         with self.lock:
-            if not self.pending and not self.accepted:
-                return False
-            self.pending, self.accepted = {}, {}
-            if self.offers_dir:
-                shutil.rmtree(self.offers_dir, ignore_errors=True)
-            self.rs = self._build()
-            return True
+            return {v["pid"] for v in list(self.pending.values()) + list(self.accepted.values())}
+
+    def drop_players(self, pids):
+        """Drops these players' mods (they are gone). Returns the names of the players whose mods were removed."""
+        with self.lock:
+            oids = [k for k, v in list(self.pending.items()) + list(self.accepted.items()) if v["pid"] in pids]
+            if not oids:
+                return []
+            names = sorted({(self.pending.get(k) or self.accepted[k])["player"] for k in oids})
+            rebuild = any(k in self.accepted for k in oids)
+            self._drop(oids)
+            if rebuild:
+                self.rs = self._build()
+            return names
 
     def pending_list(self):
         with self.lock:

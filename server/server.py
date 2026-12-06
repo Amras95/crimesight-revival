@@ -296,10 +296,16 @@ class Api:
         if p.get("id") == ASYNC_NEWS:
             # not a room: the plugin asks on the home screen for your async matches' news (CrimeSightRevivalAsync.cs)
             return {"rooms": [], "csr_async": hub.async_news(pid) if hub and pid and hub.async_enabled else None}
-        if hub and p.get("id") and hub.rooms.get(str(p["id"])) is not None \
-                and hub.rooms[str(p["id"])].members.get(pid, {}).get("suspended"):
-            found = [hub.rooms[str(p["id"])]]
-        elif not p.get("id"):
+        if p.get("id"):
+            # a room by its id: going back to a match you dropped out of, or one waiting for players (a Discord
+            # invite hands the game its id, and the game's own invitations ask for it this way before offering it;
+            # even a private one: whoever has its id was invited)
+            asked = hub.rooms.get(str(p["id"])) if hub else None
+            ok = asked is not None and (asked.members.get(pid, {}).get("suspended")
+                                        or (asked.phase == "lobby" and asked.has_space()))
+            log.debug("Room asked for by id: %s (%s)", p["id"], "given" if ok else "no")
+            found = [asked] if ok else []
+        else:
             # your async matches in progress come first (only you see them): the plugin shows where each one is and
             # turns the click into a rejoin (CrimeSightRevivalAsync.cs)
             mine = [r for r in (hub.async_rooms(pid) if hub and pid else [])
@@ -426,7 +432,8 @@ async def handle_sync(request):
 
 async def handle_match(request):
     """GET /revival/match?platform_id=... -> {"match": {"role", "match_id", "stage", "level"} or null,
-    "kept": room id of a match they dropped out of and can rejoin, or null}.
+    "kept": room id of a match they dropped out of and can rejoin, or null,
+    "room": the room they are in, for their Discord status (Room.presence), or null}.
     A guest's launcher checks it during the match: if the host disappears midway, it counts
     as a win for whoever stays (the server can't record it because it is gone)."""
     platform_id = str(request.query.get("platform_id", ""))
@@ -434,8 +441,10 @@ async def handle_match(request):
         return web.json_response({"error": "platform_id"}, status=400)
     pid, _ = derived_ids(3, platform_id)
     hub = request.app["hub"]
+    room = hub.room_of(pid, request.remote or "")
     return web.json_response({"match": hub.match_state(pid, request.remote or ""),
-                              "kept": hub.suspended_room(pid) or None})
+                              "kept": hub.suspended_room(pid) or None,
+                              "room": room.presence() if room is not None else None})
 
 
 async def handle_roster(request):
@@ -547,6 +556,16 @@ async def handle_mods(request):
     return web.Response(body=data, content_type="application/zip", headers={"X-CSR-Mods": room.rs["hash"]})
 
 
+def _offer_owner(request):
+    """The player id of whoever offers mods or models (their launcher sends its Steam id; an older one doesn't)."""
+    sid = request.headers.get("X-CSR-Platform-Id", "")
+    if not sid.isdigit():
+        return ""
+    pid = derived_ids(3, sid)[0]
+    request.app["hub"].seen[pid] = time.time()      # their game connects after this: the time to do it counts from here
+    return pid
+
+
 async def handle_mods_offer(request):
     """A player offers their mods to the room; the host decides whether to use them."""
     if not _password_ok(request):
@@ -555,8 +574,9 @@ async def handle_mods_offer(request):
         return web.json_response({"error": "too_big"}, status=413)
     data = await request.read()
     player = unquote(request.headers.get("X-CSR-Player", ""))[:40]
+    pid = _offer_owner(request)
     try:
-        status = await asyncio.get_running_loop().run_in_executor(None, request.app["room"].offer, data, player)
+        status = await asyncio.get_running_loop().run_in_executor(None, request.app["room"].offer, data, player, pid)
     except modpack.ModError as e:
         return web.json_response({"error": str(e)}, status=400)
     return web.json_response({"status": status})
@@ -586,7 +606,8 @@ async def handle_models_offer(request):
         return web.json_response({"error": "password"}, status=403)
     try:
         meta = await request.json()
-        status, oid, need = request.app["models"].offer(meta, unquote(request.headers.get("X-CSR-Player", ""))[:40])
+        status, oid, need = request.app["models"].offer(meta, unquote(request.headers.get("X-CSR-Player", ""))[:40],
+                                                        _offer_owner(request))
     except (ValueError, TypeError) as e:
         return web.json_response({"error": str(e)[:200]}, status=400)
     return web.json_response({"status": status, "id": oid, "need": need})
@@ -672,7 +693,7 @@ async def _stage_watch(app):
     task.cancel()
 
 
-IDLE_RESET = 120      # seconds with nobody connected before a standalone server drops the players' mods
+IDLE_RESET = 120      # seconds a player has been gone before a standalone server drops their mods and models
 
 
 @web.middleware
@@ -682,28 +703,31 @@ async def _seen(request, handler):
     return await handler(request)
 
 
-def _idle_due(app):
-    """Nobody has been connected for IDLE_RESET and no async match is still going: its players are away, not gone,
-    and when they come back the others' mods and models (their 3D characters in the match) must still be there."""
-    hub = app["hub"]
-    if hub.sessions or time.time() - app["last_seen"][0] < IDLE_RESET:
-        return False
-    return not any(r.is_async and not r.recorded and r.phase != "ended" for r in hub.rooms.values())
+def _mods_kept(app, pid):
+    """Whether a player's mods and models stay: their game is connected or left less than IDLE_RESET ago, or they
+    hold a seat in a match that isn't over (async or not: the others still see their stamps and characters there,
+    and they may come back). pid "": an older launcher's offer, with no id; it stays while anyone is around."""
+    hub, now = app["hub"], time.time()
+    if not pid:
+        return bool(hub.sessions) or now - app["last_seen"][0] < IDLE_RESET
+    if any(s.player_id == pid for s in hub.sessions) or now - hub.seen.get(pid, 0) < IDLE_RESET:
+        return True
+    return any(pid in r.members and not r.members[pid].get("bot") and not r.recorded and r.phase != "ended"
+               for r in hub.rooms.values())
 
 
-async def _idle_reset(app):
-    """Standalone server: once nobody has been connected for a while (and no async match is going), the players'
-    mods and models go away (when someone hosts from their launcher, they only last for that session anyway)."""
+async def _mods_cleanup(app):
+    """Standalone server: a player's mods and models go once they are gone (when someone hosts from their launcher,
+    they only last for that session anyway). The server's own (--mods-dir) always stay."""
     async def loop():
         while True:
             await asyncio.sleep(15)
             try:
-                if not _idle_due(app):
-                    continue
-                mods = app["room"].reset_players()
-                models = app["models"].reset_players()
-                if mods or models:
-                    log.info("Nobody connected: players' mods and models removed")
+                owners = app["room"].owners() | app["models"].owners()
+                gone = {p for p in owners if not _mods_kept(app, p)}
+                if gone:
+                    names = set(app["room"].drop_players(gone)) | set(app["models"].drop_players(gone))
+                    log.info("Players gone, their mods and models removed: %s", ", ".join(sorted(names)))
             except Exception:  # noqa: BLE001
                 log.exception("Could not remove the players' mods")
     task = asyncio.ensure_future(loop())
@@ -716,7 +740,7 @@ def build_app(password="", public_url=None, ai_difficulty="normal", data_dir=Non
               idle_reset=False, async_matches=False, discord=None):
     """player_mods: "ask" (the host decides from the launcher), "accept" (accepted automatically) or
     "ignore" (dedicated server with nobody to answer).
-    idle_reset: standalone server, drop the players' mods when nobody is left.
+    idle_reset: standalone server, drop each player's mods once they are gone.
     async_matches: rooms can be async matches (an always-on server: the launcher's Host / Play solo can't).
     discord: settings for Discord pings about async matches (discordping.load)."""
     data_dir = data_dir or DATA_DIR
@@ -762,7 +786,7 @@ def build_app(password="", public_url=None, ai_difficulty="normal", data_dir=Non
         auto_accept=player_mods == "accept")
     api.hub.model_room = app["models"]  # each match draws which characters appear
     if idle_reset:
-        app.cleanup_ctx.append(_idle_reset)
+        app.cleanup_ctx.append(_mods_cleanup)
     return app
 
 

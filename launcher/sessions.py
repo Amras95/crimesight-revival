@@ -7,9 +7,10 @@ ctx has to offer:
   ctx.cancelled()           True if the player pressed "End session"
   ctx.confirm_mods(info)    asks whether to download the room's mods (True = download and join)
 """
-import logging, threading, time
+import hashlib, logging, threading, time
 
 import core
+import discordrpc
 import upnp
 from i18n import t
 
@@ -56,6 +57,7 @@ def _play(ctx, game_dir, url, rs=None, watch=None, every=3, server=None):
     ctx.log(t("opening"))
     core.launch_game()
     stop = threading.Event()
+    watcher = None
     if watch:
         def loop():
             while not stop.wait(every):
@@ -63,11 +65,15 @@ def _play(ctx, game_dir, url, rs=None, watch=None, every=3, server=None):
                     watch()
                 except Exception:  # noqa: BLE001
                     log.exception("Failed watching the mods")
-        threading.Thread(target=loop, daemon=True).start()
+        watcher = threading.Thread(target=loop, daemon=True)
+        watcher.start()
     try:
         core.wait_game(ctx.log, stop_flag=ctx.cancelled, game_dir=game_dir)
     finally:
         stop.set()
+        if watcher is not None:
+            watcher.join(10)                   # a tick in progress would set the Discord status again
+        discordrpc.PRESENCE.clear()            # the game is closed: no status
 
 
 def _own_watcher(ctx, cfg, rs, srv=None):
@@ -268,6 +274,58 @@ def _rejoin_watcher(game_dir, url, steam_id):
     return check
 
 
+def presence_activity(mode, room, since, addresses=(), password="", name=""):
+    """Your Discord status. mode: "solo", "host" or "join"; room: the server's Room.presence (None: not in a room);
+    since: when you entered the room or the match (Discord counts the time from it); addresses: where friends can
+    reach the server, best first (never shown: they tell parties apart and go in the join code with the password
+    and your name)."""
+    act = {"details": t("presence_" + mode), "timestamps": {"start": int(since)}}
+    if not room:
+        act["state"] = t("presence_menu")
+        return act
+    if not room.get("playing"):
+        act["state"] = t("presence_room")
+    elif room.get("async"):
+        act["state"] = t("presence_async")
+    elif room.get("turn") and room.get("max_turn"):
+        act["state"] = t("presence_turn", turn=room["turn"], max=room["max_turn"])
+    else:
+        act["state"] = t("presence_match")
+    cap = int(room.get("capacity") or 0)
+    if mode != "solo" and cap > 1:
+        players = max(1, min(int(room.get("players") or 1), cap))
+        first = addresses[0] if addresses else ""
+        act["party"] = {"id": hashlib.sha1(f"{first}/{room.get('id')}".encode()).hexdigest()[:24],
+                        "size": [players, cap]}
+        # waiting for players: Discord offers "Invite to CRIMESIGHT Revival" in its chats (discordrpc.py)
+        secret = discordrpc.join_secret(addresses, room.get("id"), password, name)
+        if not room.get("playing") and players < cap and secret:
+            act["secrets"] = {"join": secret}
+            act["instance"] = False
+    return act
+
+
+def _presence_watcher(cfg, url, steam_id, mode, addresses=(), password=""):
+    """Your Discord status while the game is open from this session (Mods > Settings > Discord status).
+    addresses: where friends can reach the server, best first (none for Play solo)."""
+    state = {"key": None, "since": time.time()}
+    name = core.steam_account()[1]
+
+    def check():
+        if not cfg.get("discord_presence", True):
+            discordrpc.PRESENCE.clear()
+            return
+        try:
+            room = core.room_presence(url, steam_id)
+        except ValueError:
+            return
+        key = (room or {}).get("id"), (room or {}).get("playing")
+        if key != state["key"]:
+            state["key"], state["since"] = key, time.time()
+        discordrpc.PRESENCE.set(presence_activity(mode, room, state["since"], addresses, password, name))
+    return check
+
+
 def _both(*checks):
     def run():
         for c in checks:
@@ -315,7 +373,7 @@ def solo(ctx, cfg):
         _first(ctx, stages)
         roster = _roster_watcher(ctx, cfg, url, steam_id, srv)
         watch = _both(_own_watcher(ctx, cfg, rs, srv), _host_models_watcher(ctx, cfg, srv), roster, stages,
-                      _rejoin_watcher(gd, url, steam_id))
+                      _rejoin_watcher(gd, url, steam_id), _presence_watcher(cfg, url, steam_id, "solo"))
         _play(ctx, gd, url, rs, watch=watch)
         _while_kept(ctx, srv, steam_id, lambda: _play(ctx, gd, url, None, watch=watch))   # mods already in the game
     finally:
@@ -357,8 +415,9 @@ def host(ctx, cfg, port):
         _first(ctx, stages)
         steam_id = core.steam_account()[0]
         roster = _roster_watcher(ctx, cfg, url, steam_id, srv)
+        reach = [addr] + core.own_addresses(port, ip)          # where friends reach you (Discord invites)
         watch = _both(_host_watcher(ctx, cfg, srv), _host_models_watcher(ctx, cfg, srv), roster, stages,
-                      _rejoin_watcher(gd, url, steam_id))
+                      _rejoin_watcher(gd, url, steam_id), _presence_watcher(cfg, url, steam_id, "host", reach))
         _play(ctx, gd, url, rs, watch=watch)
         # mid-match the guests keep playing (an AI plays for you) and you can come back: the server stays up
         _while_kept(ctx, srv, steam_id, lambda: _play(ctx, gd, url, None, watch=watch))   # mods already in the game
@@ -388,6 +447,11 @@ def join(ctx, cfg, steam_id, address, password=""):
     info = core.server_info(url)
     if info.get("password") and not password:
         raise ValueError(t("need_password"))
+    # where friends can reach this server for a Discord invite: a server on this PC (joined with 127.0.0.1) has to be
+    # reached at one of the PC's addresses
+    reach = [address.strip()]
+    if discordrpc.local_only(address):
+        reach = core.own_addresses(url.rsplit(":", 1)[-1], core.public_ip())
     rs = _room_mods(ctx, cfg, url, password, info.get("mods"), info.get("models"))
     rm = _room_models(ctx, url, password, info.get("models"))
     rs = _offer_own(ctx, cfg, url, password, rs)
@@ -403,10 +467,13 @@ def join(ctx, cfg, steam_id, address, password=""):
         _play(ctx, gd, url, rs, watch=_both(_every(3, _room_watcher(ctx, cfg, url, password, rs)),
                                             _every(3, _room_models_watcher(ctx, cfg, url, password, rm, offer)),
                                             roster, stages, _host_gone_watcher(ctx, url, steam_id, password),
-                                            _rejoin_watcher(gd, url, steam_id)), every=3, server=info)
+                                            _rejoin_watcher(gd, url, steam_id),
+                                            _presence_watcher(cfg, url, steam_id, "join", reach, password)),
+                    every=3, server=info)
     finally:
         roster.stop()
         core.set_rejoin(gd, None)
+        core.set_invite(gd, None)
         core.set_server_features(gd, None)
         _models_room_end(gd)                           # your models come back
         core.clear_temp_models()
@@ -470,8 +537,9 @@ def _offer_own_models(ctx, url, password, room, wait=60):
     own = core.my_model_set()
     if not own["hash"]:
         return room, None
+    steam_id, name = core.steam_account()
     try:
-        status, oid, need = core.offer_models(url, password, own, core.steam_account()[1])
+        status, oid, need = core.offer_models(url, password, own, name, steam_id)
     except ValueError as e:
         ctx.log(f"✗ {e}")
         return room, None
@@ -753,8 +821,9 @@ def _offer_own(ctx, cfg, url, password, room, wait=60):
     have = {m["uid"] for m in room.get("mods", [])}
     if not own["hash"] or all(m["uid"] in have for m in own["mods"]):
         return room
+    steam_id, name = core.steam_account()
     try:
-        status = core.offer_mods(url, password, own, core.steam_account()[1])
+        status = core.offer_mods(url, password, own, name, steam_id)
     except ValueError as e:
         ctx.log(f"✗ {e}")
         return room

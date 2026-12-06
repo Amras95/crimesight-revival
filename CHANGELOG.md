@@ -7,6 +7,22 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.3 (update / actualización) · Discord status, invites and each player's mods / Estado de Discord, invitaciones y los mods de cada jugador
+
+### English
+
+- **Discord status**: while the game is open from the launcher, your Discord friends see "Playing CRIMESIGHT Revival" and what you're doing: in the menus, in a room (with how many players) or in a match and which turn. Your role is never shown. It needs the Discord app open on your PC, and you can turn it off in Mods > Settings > Discord status.
+- **Discord invites**: while your room waits for players, use "Invite to CRIMESIGHT Revival" from the + button in any Discord chat. When your friend accepts, their launcher joins your server, downloads your room's mods without asking and opens the game. Once they're on the home screen, the game shows its own Match Invitation window, the same one a Steam invite shows, and they click Join. Their launcher needs to be open, or Discord opens it on Windows. If they're already playing on another server, or the game is open without the launcher, their launcher asks them to finish first.
+- **Mods leave with their player**: on a community server, a player's stamps, avatars and 3D models are removed 2 minutes after they leave, unless they still have a seat in a match that hasn't ended. Before, everyone's mods stayed until the server was empty, so a busy server could fill up and ignore the mods of players who joined later.
+- **Changed mods replace your old ones**: if you change your stamps or avatars and join again, the server swaps your old ones for the new ones instead of keeping both.
+
+### Español
+
+- **Estado de Discord**: mientras el juego está abierto desde el lanzador, tus amigos de Discord ven «Jugando a CRIMESIGHT Revival» y qué haces: en los menús, en una sala (con cuántos jugadores) o en una partida y en qué turno. Tu rol nunca se muestra. Necesita la app de Discord abierta en tu PC, y puedes desactivarlo en Mods > Ajustes > Estado de Discord.
+- **Invitaciones de Discord**: mientras tu sala espera jugadores, usa «Invitar a CRIMESIGHT Revival» desde el botón + de cualquier chat de Discord. Cuando tu amigo acepta, su lanzador entra en tu servidor, descarga los mods de tu sala sin preguntar y abre el juego. Al llegar a la pantalla principal, el juego muestra su propia ventana de invitación a la partida, la misma que una invitación de Steam, y solo tiene que aceptarla. Su lanzador tiene que estar abierto, o en Windows Discord lo abre. Si ya está jugando en otro servidor, o tiene el juego abierto sin el lanzador, su lanzador le pide que termine primero.
+- **Los mods se van con su jugador**: en un servidor de la comunidad, los stickers, avatares y modelos 3D de un jugador se quitan 2 minutos después de que se va, salvo que aún tenga sitio en una partida que no ha terminado. Antes, los mods de todos se quedaban hasta que el servidor se vaciaba, así que un servidor con mucha gente podía llenarse e ignorar los mods de quien entraba después.
+- **Los mods que cambias sustituyen a los antiguos**: si cambias tus stickers o avatares y vuelves a entrar, el servidor cambia los antiguos por los nuevos en vez de guardar los dos.
+
 ## 1.3 (update / actualización) · Mods kept in async matches / Mods guardados en partidas asíncronas
 
 ### English
