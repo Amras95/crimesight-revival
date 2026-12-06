@@ -87,7 +87,7 @@ Everything else, from the game's rules to each role, is in the
 
 ## License
 
-[GPL-3.0](LICENSE) with [additional terms](ADDITIONAL_TERMS.md) (section 7): attribution to the author
+[GPL-3.0](LICENSE) with [additional terms](ADDITIONAL_TERMS.md) (section 7): attribution to the authors
 must be kept, and modified versions must say so and must not pass themselves off as the original.
 
 ## Credits
