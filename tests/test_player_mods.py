@@ -14,6 +14,7 @@ import modelroom
 import modpack
 import modroom
 import server
+import sessions
 from PIL import Image
 
 GONE = server.IDLE_RESET + 1
@@ -103,6 +104,45 @@ class ModRoomPlayers(unittest.TestCase):
         self.room.answer(self.room.pending_list()[0]["id"], True)
         self.assertEqual(self.room.offer(pack_of(self.tmp, "a1", "a2"), "Ann", "pa"), "accepted")
         self.assertEqual(self.uids(), ["a1", "a2"])
+
+
+class EditedMods(unittest.TestCase):
+    """An edited mod keeps its id (it depends on its folder only): its contents tell it from the room's version."""
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        pack_of(self.tmp, "a1")
+        self.folder = os.path.join(self.tmp, "src", "a1")
+
+    def own(self, text):
+        modpack.set_text(self.folder, "s", text)
+        return modpack.room_set([modpack.load_mod(self.folder, "owner")])
+
+    def test_a_new_message_changes_the_digest_not_the_id(self):
+        old, new = self.own("hello"), self.own("bye")
+        self.assertEqual(list(modpack.mod_digests(old)), list(modpack.mod_digests(new)))
+        self.assertNotEqual(modpack.mod_digests(old), modpack.mod_digests(new))
+        self.assertEqual(modpack.mod_digests(new), modpack.mod_digests(self.own("bye")))
+
+    def test_the_servers_summary_has_the_same_digest(self):
+        room = modroom.ModRoom(offers_dir=os.path.join(self.tmp, "offers"), auto_accept=True)
+        own = self.own("hello")
+        room.offer(modpack.pack(own), "Ann", "pa")
+        self.assertEqual({m["uid"]: m["hash"] for m in modpack.summary(room.rs)["mods"]}, modpack.mod_digests(own))
+
+    def test_the_edited_version_replaces_the_one_in_the_room(self):
+        room = modroom.ModRoom(offers_dir=os.path.join(self.tmp, "offers"), auto_accept=True)
+        room.offer(modpack.pack(self.own("hello")), "Ann", "pa")
+        self.assertEqual(room.offer(modpack.pack(self.own("bye")), "Ann", "pa"), "accepted")
+        self.assertEqual([s["text"] for s in room.rs["stamps"]], ["bye"])
+
+    def test_launcher_sees_what_to_offer(self):
+        old, new = self.own("hello"), self.own("bye")
+        uid = next(iter(modpack.mod_digests(new)))
+        self.assertEqual(sessions._own_changed(new, modpack.mod_digests(old)), [uid])     # changed
+        self.assertEqual(sessions._own_changed(new, modpack.mod_digests(new)), [])        # the same
+        self.assertEqual(sessions._own_changed(new, {}), [uid])                           # not in the room
+        self.assertEqual(sessions._own_changed(new, {uid: ""}), [])                       # older server: can't tell
 
 
 class ModelRoomPlayers(unittest.TestCase):

@@ -72,7 +72,7 @@ def _play(ctx, game_dir, url, rs=None, watch=None, every=3, server=None):
     finally:
         stop.set()
         if watcher is not None:
-            watcher.join(10)                   # a tick in progress would set the Discord status again
+            watcher.join(10)                   # a tick in progress would set the Discord Rich Presence again
         discordrpc.PRESENCE.clear()            # the game is closed: no status
 
 
@@ -275,7 +275,7 @@ def _rejoin_watcher(game_dir, url, steam_id):
 
 
 def presence_activity(mode, room, since, addresses=(), password="", name=""):
-    """Your Discord status. mode: "solo", "host" or "join"; room: the server's Room.presence (None: not in a room);
+    """Your Discord Rich Presence. mode: "solo", "host" or "join"; room: the server's Room.presence (None: not in a room);
     since: when you entered the room or the match (Discord counts the time from it); addresses: where friends can
     reach the server, best first (never shown: they tell parties apart and go in the join code with the password
     and your name)."""
@@ -306,7 +306,7 @@ def presence_activity(mode, room, since, addresses=(), password="", name=""):
 
 
 def _presence_watcher(cfg, url, steam_id, mode, addresses=(), password=""):
-    """Your Discord status while the game is open from this session (Mods > Settings > Discord status).
+    """Your Discord Rich Presence while the game is open from this session (Mods > Settings > Discord Rich Presence).
     addresses: where friends can reach the server, best first (none for Play solo)."""
     state = {"key": None, "since": time.time()}
     name = core.steam_account()[1]
@@ -452,6 +452,7 @@ def join(ctx, cfg, steam_id, address, password=""):
     reach = [address.strip()]
     if discordrpc.local_only(address):
         reach = core.own_addresses(url.rsplit(":", 1)[-1], core.public_ip())
+    info = _offer_changed_first(cfg, url, password, info)
     rs = _room_mods(ctx, cfg, url, password, info.get("mods"), info.get("models"))
     rm = _room_models(ctx, url, password, info.get("models"))
     rs = _offer_own(ctx, cfg, url, password, rs)
@@ -810,6 +811,32 @@ def _host_models_watcher(ctx, cfg, srv):
     return check
 
 
+def _own_changed(own, room_digests):
+    """Your mods the room doesn't have as you have them now: missing, or changed since you brought them (an edited
+    message or image keeps the mod's id). room_digests: {uid: digest} (modpack.mod_digests, or the room's summary;
+    a server that doesn't say "" counts as unchanged)."""
+    import modpack
+    mine = modpack.mod_digests(own)
+    return [uid for uid, d in mine.items() if uid not in room_digests or room_digests[uid] not in ("", d)]
+
+
+def _offer_changed_first(cfg, url, password, info):
+    """Your mods changed since you last brought them to this room (the server keeps a player's mods 2 minutes after
+    they leave): they are offered before looking at the room's mods, so you aren't asked to download your own old
+    version. Returns the server's info again if the room took them right away, else the same info."""
+    room = {m["uid"]: m.get("hash", "") for m in (info.get("mods") or {}).get("mods") or []}
+    own = core.my_room_set(cfg)
+    if not own["hash"] or not [uid for uid in _own_changed(own, room) if uid in room]:
+        return info
+    steam_id, name = core.steam_account()
+    try:
+        if core.offer_mods(url, password, own, name, steam_id) == "accepted":
+            return core.server_info(url)
+    except ValueError:
+        pass
+    return info
+
+
 def _offer_own(ctx, cfg, url, password, room, wait=60):
     """Offers your mods to the host: if they accept them, you all see them in the room. Returns the mods
     the room is joined with.
@@ -817,9 +844,9 @@ def _offer_own(ctx, cfg, url, password, room, wait=60):
     It waits for the host to answer BEFORE opening the game: if the game started with the room's mods
     without yours, not finding your stamps it would remove them from your wheel (and save that), and
     when they arrived later they would no longer be set: you would only see the host's."""
+    import modpack
     own = core.my_room_set(cfg)
-    have = {m["uid"] for m in room.get("mods", [])}
-    if not own["hash"] or all(m["uid"] in have for m in own["mods"]):
+    if not own["hash"] or not _own_changed(own, modpack.mod_digests(room)):
         return room
     steam_id, name = core.steam_account()
     try:

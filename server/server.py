@@ -433,7 +433,7 @@ async def handle_sync(request):
 async def handle_match(request):
     """GET /revival/match?platform_id=... -> {"match": {"role", "match_id", "stage", "level"} or null,
     "kept": room id of a match they dropped out of and can rejoin, or null,
-    "room": the room they are in, for their Discord status (Room.presence), or null}.
+    "room": the room they are in, for their Discord Rich Presence (Room.presence), or null}.
     A guest's launcher checks it during the match: if the host disappears midway, it counts
     as a win for whoever stays (the server can't record it because it is gone)."""
     platform_id = str(request.query.get("platform_id", ""))

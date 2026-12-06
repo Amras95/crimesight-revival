@@ -1735,7 +1735,7 @@ class Room:
                 "stage": self.current_stage or self.settings.get("stage", ""), "level": self.level()}
 
     def presence(self):
-        """For the player's Discord status (their launcher shows it): what anyone may see about the room. Never
+        """For the player's Discord Rich Presence (their launcher shows it): what anyone may see about the room. Never
         the roles: who plays whom is the game's secret."""
         playing = self.phase not in ("lobby", "ended") and not self.recorded
         return {"id": self.id, "playing": playing, "async": self.is_async,
