@@ -904,7 +904,7 @@ class Api:
         return {"mode": "always" if self._cfg.get("guest_mods_always") else "ask"}
 
     def discord_presence(self, on=None):
-        """Your Discord status while you play (on by default): sessions.py reads it on every check."""
+        """Your Discord Rich Presence while you play (on by default): sessions.py reads it on every check."""
         if on is not None:
             self._cfg["discord_presence"] = bool(on)
             core.save_config(self._cfg)

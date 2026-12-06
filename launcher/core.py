@@ -2408,7 +2408,7 @@ def kept_match(url, steam_id, timeout=5):
 
 
 def room_presence(url, steam_id, timeout=5):
-    """The room you are in on that server, for your Discord status (None: none, or a server without it).
+    """The room you are in on that server, for your Discord Rich Presence (None: none, or a server without it).
     ValueError if it doesn't answer."""
     return _match_info(url, steam_id, timeout).get("room") or None
 

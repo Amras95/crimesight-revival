@@ -97,3 +97,20 @@ jobs:
             sleep 20
           done
           exit 1
+
+  # Once the release is complete, its changes go to the Discord updates channel (tools/discord_release.py).
+  # Needs the DISCORD_UPDATES_WEBHOOK secret (the channel's webhook URL); without it this does nothing.
+  discord:
+    needs: [release, linux]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Post the changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_UPDATES_WEBHOOK: ${{ secrets.DISCORD_UPDATES_WEBHOOK }}
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          gh api "repos/${{ github.repository }}/releases/tags/v$VERSION" -q .body > notes.md
+          python3 tools/discord_release.py notes.md "$VERSION" "${{ github.server_url }}/${{ github.repository }}/releases/tag/v$VERSION"

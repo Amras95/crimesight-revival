@@ -501,10 +501,24 @@ def room_set(mods):
             "hash": digest.hexdigest()[:16] if (stamps or avatars) else ""}
 
 
+def mod_digests(rs):
+    """{uid: digest of that mod's images and messages} in a room set. A mod keeps its uid when you change it (it
+    depends on its folder only), so this is what tells an edited mod from the version a room already has."""
+    parts = {}
+    for s in rs["stamps"]:
+        parts.setdefault(s["mod"], []).append(
+            "s" + s["file"] + ":" + hashlib.sha1(s["png"]).hexdigest() + json.dumps(s.get("text"), ensure_ascii=False) +
+            "=" + (s.get("means") or ""))
+    for a in rs["avatars"]:
+        parts.setdefault(a["mod"], []).append("a" + a["file"] + ":" + hashlib.sha1(a["png"]).hexdigest())
+    return {uid: hashlib.sha1("|".join(sorted(p)).encode()).hexdigest()[:16] for uid, p in parts.items()}
+
+
 def summary(rs):
-    """What is shown before joining a room with mods."""
+    """What is shown before joining a room with mods (each mod's "hash": mod_digests)."""
+    digests = mod_digests(rs)
     return {"hash": rs["hash"], "stamps": len(rs["stamps"]), "avatars": len(rs["avatars"]),
-            "mods": [{"uid": m["uid"], "name": m["name"], "author": m["author"],
+            "mods": [{"uid": m["uid"], "name": m["name"], "author": m["author"], "hash": digests.get(m["uid"], ""),
                       "stamps": len(m["stamps"]), "avatars": len(m["avatars"])} for m in rs["mods"]]}
 
 
