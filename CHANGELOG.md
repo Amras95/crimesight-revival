@@ -7,6 +7,20 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.3 (update / actualización) · Fewer questions about 3D models, fixes / Menos preguntas sobre modelos 3D, arreglos
+
+### English
+
+- **Fewer questions about 3D models**: when you join a room with 3D models and animations, the launcher only asks to download them if some aren't on your PC yet, and the size it shows is what will really download. Before, it asked every time, even when the models were all yours or already downloaded.
+- **Rematch after an async match**: if the player who created an async room left it while nobody else was there, pressing Rematch at the end of the match could leave your game waiting forever. Now whoever presses Rematch takes the room over.
+- **Bigger mod sets**: a server now takes stamps and avatars up to 24 MB in all when you bring them to a room. Before, sets over 8 MB failed with an unclear error.
+
+### Español
+
+- **Menos preguntas sobre modelos 3D**: al entrar en una sala con modelos 3D y animaciones, el lanzador solo pregunta si quieres descargarlos cuando alguno aún no está en tu PC, y el tamaño que muestra es lo que de verdad se descarga. Antes preguntaba siempre, aunque los modelos fueran todos tuyos o ya estuvieran descargados.
+- **Revancha tras una partida asíncrona**: si quien creó una sala asíncrona la dejaba sin nadie más dentro, pulsar Revancha al final de la partida podía dejar tu juego esperando para siempre. Ahora quien pulsa Revancha se queda con la sala.
+- **Mods más grandes**: un servidor acepta ahora stickers y avatares de hasta 24 MB en total cuando los llevas a una sala. Antes, los de más de 8 MB fallaban con un error poco claro.
+
 ## 1.3 (update / actualización) · Edited mods reach the room / Los mods editados llegan a la sala
 
 ### English

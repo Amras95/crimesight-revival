@@ -1800,8 +1800,8 @@ def _http(url, password, data=None, method=None, headers=None, timeout=60):
     return urllib.request.urlopen(urllib.request.Request(url, data=data, method=method, headers=h), timeout=timeout)
 
 
-def download_models(url, password, expected_hash, progress=None):
-    """Downloads the room's models (only the files you don't have yet) and returns the local model set."""
+def room_model_list(url, password, expected_hash):
+    """The room's models: the list of their files (by sha256), before downloading any."""
     import modelpack
     try:
         with _http(url + "/revival/models", password, timeout=20) as r:
@@ -1816,12 +1816,17 @@ def download_models(url, password, expected_hash, progress=None):
         raise ValueError(t("models_download_failed", err=e))
     if expected_hash and ms["hash"] != expected_hash:
         raise ValueError(t("models_download_failed", err="hash"))
+    return ms
+
+
+def models_missing(ms):
+    """The room's model files that aren't on this PC (sha256 list). Files downloaded before are kept and checked by
+    their contents; your own (the ones you offer to the room) are copied from this PC, not downloaded again."""
     d = temp_models_dir()
     os.makedirs(d, exist_ok=True)
     missing = [s for s in ms["files"] if not (os.path.isfile(os.path.join(d, s + ".glb")) and
                                                _sha256_file(os.path.join(d, s + ".glb")) == s)]
     if missing:
-        # your own files (the ones you just offered to the room) are copied from this PC, not downloaded again
         try:
             own = {s: f["path"] for s, f in my_model_set()["files"].items() if s in missing}
         except Exception:                                            # noqa: BLE001 (then they are downloaded)
@@ -1834,6 +1839,17 @@ def download_models(url, password, expected_hash, progress=None):
                     missing.remove(sha)
             except OSError:
                 pass
+    return missing
+
+
+def download_models(url, password, expected_hash, progress=None, ms=None):
+    """Downloads the room's models (only the files you don't have yet) and returns the local model set.
+    ms: the room's list if room_model_list already gave it."""
+    import modelpack
+    if ms is None:
+        ms = room_model_list(url, password, expected_hash)
+    d = temp_models_dir()
+    missing = models_missing(ms)
     if missing and progress:
         progress(sum(ms["files"][s]["size"] for s in missing))
     for sha in missing:

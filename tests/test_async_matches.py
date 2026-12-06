@@ -207,6 +207,15 @@ class Waiting(unittest.TestCase):
         self.assertEqual(h.suspended_room("b"), "")
         self.assertEqual(h.async_rooms("b"), [r])
 
+    def test_rematch_without_the_creator_who_stepped_away(self):
+        # "a" created the room and stepped away with nobody else there, so they are still its owner
+        r = room_in_match(hub(), {"a": M.ROLE_CRIMINAL, "b": M.ROLE_DETECTIVE}, here={"b"})
+        r.phase = "ended"
+        res = run(r.p_Rematch(r.sessions["b"], {}))
+        self.assertEqual(res["resultCode"], 200)
+        self.assertEqual(r.owner, "b")
+        self.assertNotIn("a", r.members)
+
 
 class Deduction(unittest.TestCase):
     def test_waits_for_sherlock_away_with_no_ai(self):

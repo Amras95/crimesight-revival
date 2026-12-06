@@ -453,8 +453,9 @@ def join(ctx, cfg, steam_id, address, password=""):
     if discordrpc.local_only(address):
         reach = core.own_addresses(url.rsplit(":", 1)[-1], core.public_ip())
     info = _offer_changed_first(cfg, url, password, info)
-    rs = _room_mods(ctx, cfg, url, password, info.get("mods"), info.get("models"))
-    rm = _room_models(ctx, url, password, info.get("models"))
+    models = _room_model_list(url, password, info.get("models"))
+    rs = _room_mods(ctx, cfg, url, password, info.get("mods"), models)
+    rm = _room_models(ctx, url, password, models)
     rs = _offer_own(ctx, cfg, url, password, rs)
     rm, offer = _offer_own_models(ctx, url, password, rm)
     core.room_models = rm                              # the game sees the room's models (yours, set aside)
@@ -498,20 +499,20 @@ def join(ctx, cfg, steam_id, address, password=""):
 def _room_mods(ctx, cfg, url, password, info, models=None):
     """Mods of the room you join. In someone else's room only theirs count (every
     player must have exactly the same ones), so yours are set aside for a while.
-    If the room also has 3D models, it asks only once about everything."""
+    If the room also has 3D models you don't have yet (models: _room_model_list), it asks only once about everything."""
     import modpack
     need = bool(info and info.get("hash"))
     mine = core.my_room_set(cfg)
     if need and info["hash"] == mine["hash"]:          # the room uses exactly your mods: there is nothing to download
         need = False
-    if need or (models and models.get("hash")):
+    if need or (models and models["missing"]):
         ask = getattr(ctx, "confirm_mods", None)
         shown = dict(info) if need else {"hash": "", "stamps": 0, "avatars": 0, "mods": []}
         shown["mods"] = list(shown.get("mods") or [])
-        if models and models.get("hash"):
+        if models and models["missing"]:
             shown["mods"].append({"name": t("models_room_entry"), "author": "", "stamps": 0, "avatars": 0,
-                                  "text": t("models_room_count", models=models.get("models", 0),
-                                            anims=models.get("anims", 0), mb=_mb(models.get("bytes", 0)))})
+                                  "text": t("models_room_count", models=models["info"].get("models", 0),
+                                            anims=models["info"].get("anims", 0), mb=_mb(models["missing"]))})
         if not ask or not ask(shown):
             raise ValueError(t("mods_declined"))
     if not need:
@@ -524,11 +525,21 @@ def _mb(n):
     return "%.1f" % (max(int(n or 0), 0) / 1e6)
 
 
-def _room_models(ctx, url, password, info):
-    """3D models and animations of the room you join (only the files you don't have are downloaded)."""
+def _room_model_list(url, password, info):
+    """The room's 3D models before asking: {"info": the server's summary, "ms": their file list, "missing": bytes of
+    the files not on this PC (yours and ones downloaded before don't count)}. None if the room has none."""
     if not info or not info.get("hash"):
+        return None
+    ms = core.room_model_list(url, password, info["hash"])
+    return {"info": info, "ms": ms, "missing": sum(ms["files"][s]["size"] for s in core.models_missing(ms))}
+
+
+def _room_models(ctx, url, password, models):
+    """3D models and animations of the room you join (models: _room_model_list; only the files you don't have are
+    downloaded)."""
+    if not models:
         return {"hash": "", "swaps": {}, "anims": {}, "files": {}}
-    return core.download_models(url, password, info["hash"],
+    return core.download_models(url, password, models["info"]["hash"], ms=models["ms"],
                                 progress=lambda n: ctx.log(t("models_downloading", mb=_mb(n))))
 
 
