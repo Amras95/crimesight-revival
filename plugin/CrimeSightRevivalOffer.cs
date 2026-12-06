@@ -84,7 +84,7 @@ namespace CrimeSightRevival.Mods
         {
             if (Pad.Active)         // the gamepad's buttons
             {
-                Pad.Beside(_yesRect, "start"); Pad.Beside(_noRect, "b");
+                Pad.Beside(_yesRect, "start");
                 if (_alwaysRect != null) Pad.Beside(_alwaysRect, "y");
             }
             Vector2 mouse = Input.mousePosition;

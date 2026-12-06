@@ -268,7 +268,10 @@ class Api:
         return {"stats": stats.user_stats(self._me(ssid))}
 
     def user_GetReplay(self, p, ssid):
-        return {"replay_data": []}
+        """The Results screen asks for the match just played: with it, the game shows its Replay button."""
+        pid = self.s.sessions.get(ssid)
+        data = self.hub.replay_of(pid) if self.hub and pid else None
+        return {"replay_data": data or []}
 
     # --- match.* that go over HTTP
     def match_GetUrl(self, p, ssid):

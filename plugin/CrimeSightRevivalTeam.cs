@@ -137,7 +137,7 @@ namespace CrimeSightRevival.Mods
             if (_vote != null)
             {
                 VoteClicks();
-                if (Pad.Active) { Pad.Beside(_yesRect, "start"); Pad.Beside(_noRect, "b"); }   // the gamepad's buttons
+                if (Pad.Active) Pad.Beside(_yesRect, "start");      // the gamepad's button (B, back, has no icon)
             }
             if (_toast != null)
             {

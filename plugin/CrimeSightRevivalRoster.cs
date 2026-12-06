@@ -38,7 +38,8 @@ namespace CrimeSightRevival.Mods
 
         static string File_ => Path.Combine(LiveMods.LiveDir, "roster.json");
         static string _sig = "";
-        static State _cur;
+        static State _state;
+        static State _cur => Replays.Watching ? null : _state;   // a replay: the original characters, at once
         static float _next, _nextSprites, _nextTalk;
 
         // ------------------------------------------------------------ a single line in the introduction
@@ -117,6 +118,7 @@ namespace CrimeSightRevival.Mods
         {
             string sig = "";
             try { var fi = new FileInfo(File_); if (fi.Exists) sig = fi.Length + ":" + fi.LastWriteTimeUtc.Ticks; } catch { }
+            if (Replays.Watching) sig = "";                // a replay is seen with the original characters
             if (sig == _sig) return;
             _sig = sig;
             State st = null;
@@ -138,7 +140,7 @@ namespace CrimeSightRevival.Mods
             RestoreSprites();
             RestoreTalkPics();
             _nextTalk = 0f;
-            _cur = st;
+            _state = st;
             if (st == null) { Plugin.L.LogInfo("[Characters] match with the original characters"); return; }
             var sb = new StringBuilder();
             for (int i = 0; i < 6; i++)

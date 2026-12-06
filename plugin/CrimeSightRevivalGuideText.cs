@@ -30,6 +30,7 @@ namespace CrimeSightRevival.Mods
             "Watson: guiar a Sherlock",
             "Rendirse y salir de una partida",
             "Partidas asíncronas",
+            "Repeticiones",
             "Ajustes de la sala",
             "Mods: stickers, avatares y cursor",
             "Modelos 3D y personajes",
@@ -45,6 +46,7 @@ namespace CrimeSightRevival.Mods
             "Watson: guiding Sherlock",
             "Forfeiting and leaving a match",
             "Async matches",
+            "Replays",
             "Room settings",
             "Mods: stamps, avatars and cursor",
             "3D models and characters",
@@ -62,8 +64,8 @@ namespace CrimeSightRevival.Mods
                 "• Una {H}campana{/H} arriba avisa de una actualización.\n" +
                 "• {H}«Tu progreso»{/H}: partidas, victorias, puntos y {H}«Reiniciar perfil»{/H}.\n" +
                 "• {H}«Reabrir el juego»{/H}: vuelve a tu partida si se cerró el juego.",
-            "{PAGE}Cada botón que puedes usar muestra su icono al lado en la pantalla.\n" +
-                "{GAP}• {H}Menús{/H}: {START} acepta y {B} vuelve o cierra.\n" +
+            "{PAGE}Los botones que puedes usar muestran su icono en pantalla, salvo {B}, que siempre vuelve o cierra.\n" +
+                "{GAP}• {H}Menús{/H}: {START} acepta.\n" +
                 "{GAP}• {H}Sala{/H}:\n" +
                 "<indent=3.3em>{Y} elige jugador.\n" +
                 "{GAP}{DLEFT} lo expulsa (en una IA, cambia su dificultad).\n" +
@@ -101,6 +103,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}3 días por turno{/H}, o tu bando se rinde. {H}Hasta 5{/H} partidas a la vez.\n" +
                 "• {H}Rendirse desde la lista{/H}: clic derecho en la partida, o {Y} (si estás solo en tu bando).\n" +
                 "• {H}Discord{/H}: {H}«Vincular Discord»{/H} en el panel de Servidor propio del lanzador, si el servidor lo tiene. Te avisa cuando es tu turno y cuando acaba una partida.",
+            "Tus 10 últimas partidas se guardan en tu PC. Ábrelas con el botón {H}«Repeticiones»{/H} de este menú.\n\n" +
+                "• Elige una para verla, o {H}«Eliminar»{/H} para borrarla.\n" +
+                "• Mientras la ves, las flechas cambian de turno y {H}«Abandonar»{/H} vuelve.\n\n" +
+                "Las repeticiones muestran el juego original, sin mods.",
             "En la sala, {H}«Modificar ajustes del juego»{/H} tiene tres cambios respecto al original:\n\n" +
                 "• {H}Máximo de turnos{/H}: el original lo escondía; ahora se ve, de 1 a 99 (por defecto 10). Útil en mapas grandes y escenarios propios.\n" +
                 "• {H}Límite de tiempo{/H}: de 60 a 999 segundos en cualquier sala (en las públicas antes llegaba solo a 180), para jugar con calma.\n" +
@@ -136,8 +142,8 @@ namespace CrimeSightRevival.Mods
                 "• A {H}bell{/H} at the top means there's an update.\n" +
                 "• {H}\"Your progress\"{/H}: matches, wins, points and {H}\"Reset profile\"{/H}.\n" +
                 "• {H}\"Reopen game\"{/H}: back to your match if the game closed.",
-            "{PAGE}Every button you can use shows its icon next to it on screen.\n" +
-                "{GAP}• {H}Menus{/H}: {START} accepts and {B} goes back or closes.\n" +
+            "{PAGE}Buttons you can use show their icon on screen, except {B}, which always goes back or closes.\n" +
+                "{GAP}• {H}Menus{/H}: {START} accepts.\n" +
                 "{GAP}• {H}Room{/H}:\n" +
                 "<indent=4.1em>{Y} picks a player.\n" +
                 "{GAP}{DLEFT} kicks them (on an AI, it changes the difficulty).\n" +
@@ -175,6 +181,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}3 days per turn{/H}, or your side forfeits. {H}Up to 5{/H} matches at once.\n" +
                 "• {H}Forfeit from the list{/H}: right-click the match, or {Y} (when you're alone on your side).\n" +
                 "• {H}Discord{/H}: {H}\"Link Discord\"{/H} in the launcher's Custom server panel, if the server has it. It pings you when it's your turn and when a match ends.",
+            "Your last 10 matches are saved on your PC. Open them with the {H}\"Replays\"{/H} button in this menu.\n\n" +
+                "• Pick one to watch it, or {H}\"Delete\"{/H} to remove it.\n" +
+                "• While watching, the arrows change the turn and {H}\"Quit\"{/H} goes back.\n\n" +
+                "Replays show the original game, without mods.",
             "In the room, {H}\"Edit Game Settings\"{/H} has three changes from the original:\n\n" +
                 "• {H}Max. Turns{/H}: the original hid it; now it's shown, from 1 to 99 (10 by default). Handy for big maps and custom scenarios.\n" +
                 "• {H}Time Limit{/H}: from 60 to 999 seconds in any room (public rooms used to stop at 180), to play at your own pace.\n" +
@@ -253,6 +263,7 @@ namespace CrimeSightRevival.Mods
             "Watson：Sherlockを導く",
             "降参と対戦からの退出",
             "非同期対戦",
+            "リプレイ",
             "ルーム設定",
             "MOD：スタンプ・アバター・カーソル",
             "3Dモデルとキャラクター",
@@ -270,8 +281,8 @@ namespace CrimeSightRevival.Mods
                 "• 上の{H}ベル{/H}は更新のお知らせです。\n" +
                 "• {H}「進行状況」{/H}：対戦数、勝利数、ポイントと{H}「プロフィールをリセット」{/H}。\n" +
                 "• {H}「ゲームを再度開く」{/H}：ゲームが閉じたとき、対戦に戻ります。",
-            "{PAGE}画面上の操作できる場所には、使うボタンのアイコンが表示されます。\n" +
-                "{GAP}• {H}メニュー{/H}：{START}で決定、{B}で戻る・閉じる。\n" +
+            "{PAGE}画面上の操作できる場所には、使うボタンのアイコンが表示されます（{B}は常に戻る・閉じるなので表示されません）。\n" +
+                "{GAP}• {H}メニュー{/H}：{START}で決定。\n" +
                 "{GAP}• {H}ルーム{/H}：\n" +
                 "<indent=5.5em>{Y}でプレイヤーを選択。\n" +
                 "{GAP}{DLEFT}でキック（AIなら難易度を変更）。\n" +
@@ -309,6 +320,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}1ターンにつき3日{/H}、過ぎるとその側の降参。{H}同時に5つまで{/H}。\n" +
                 "• {H}一覧から降参{/H}：対戦を右クリック、または{Y}（自分の側にあなたしかいない場合）。\n" +
                 "• {H}Discord{/H}：サーバーが対応していれば、ランチャーの独自サーバー欄の{H}「Discordを連携」{/H}。あなたの番のときと対戦が終わったときに通知します。",
+            "最新10件の対戦がPCに保存されます。このメニューの{H}「リプレイ」{/H}ボタンから開けます。\n\n" +
+                "• 選ぶと再生、{H}「削除」{/H}で消せます。\n" +
+                "• 再生中は矢印でターンを切り替え、{H}「終了」{/H}で戻ります。\n\n" +
+                "リプレイはMODなしの本来のゲームで再生されます。",
             "ルームの{H}「ゲーム設定変更」{/H}には、オリジナルとの違いが3つあります：\n\n" +
                 "• {H}最大ターン数{/H}：オリジナルでは隠れていましたが、表示されるようになりました。1〜99（標準は10）。広いマップやオリジナルステージに便利です。\n" +
                 "• {H}制限時間{/H}：どのルームでも60〜999秒（以前は公開ルームでは180秒まで）。じっくり遊べます。\n" +
@@ -351,6 +366,7 @@ namespace CrimeSightRevival.Mods
             "Watson : guider Sherlock",
             "Abandonner et quitter une partie",
             "Parties asynchrones",
+            "Rediffusions",
             "Paramètres du salon",
             "Mods : stickers, avatars et curseur",
             "Modèles 3D et personnages",
@@ -368,8 +384,8 @@ namespace CrimeSightRevival.Mods
                 "• Une {H}cloche{/H} en haut signale une mise à jour.\n" +
                 "• {H}\"Votre progression\"{/H} : parties, victoires, points et {H}\"Réinitialiser le profil\"{/H}.\n" +
                 "• {H}\"Rouvrir le jeu\"{/H} : retour à votre partie si le jeu s'est fermé.",
-            "{PAGE}Chaque bouton utilisable affiche son icône à côté, à l'écran.\n" +
-                "{GAP}• {H}Menus{/H} : {START} valide et {B} revient ou ferme.\n" +
+            "{PAGE}Les boutons utilisables affichent leur icône à l'écran, sauf {B}, qui revient ou ferme toujours.\n" +
+                "{GAP}• {H}Menus{/H} : {START} valide.\n" +
                 "{GAP}• {H}Salon{/H} :\n" +
                 "<indent=4.3em>{Y} choisit un joueur.\n" +
                 "{GAP}{DLEFT} l'expulse (sur une IA, change sa difficulté).\n" +
@@ -407,6 +423,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}3 jours par tour{/H}, sinon votre camp abandonne. {H}Jusqu'à 5{/H} parties à la fois.\n" +
                 "• {H}Abandonner depuis la liste{/H} : clic droit sur la partie, ou {Y} (si vous êtes seul dans votre camp).\n" +
                 "• {H}Discord{/H} : {H}\"Lier Discord\"{/H} dans le panneau Serveur privé du lanceur, si le serveur le propose. Il vous prévient quand c'est à vous et quand une partie se termine.",
+            "Vos 10 dernières parties sont enregistrées sur votre PC. Ouvrez-les avec le bouton {H}\"Rediffusions\"{/H} de ce menu.\n\n" +
+                "• Choisissez-en une pour la regarder, ou {H}\"Supprimer\"{/H} pour l'effacer.\n" +
+                "• Pendant la rediffusion, les flèches changent de tour et {H}\"Quitter\"{/H} revient.\n\n" +
+                "Les rediffusions montrent le jeu d'origine, sans mods.",
             "Dans le salon, {H}\"Modifier les paramètres de partie\"{/H} apporte trois changements par rapport à l'original :\n\n" +
                 "• {H}Tours max{/H} : l'original le cachait ; il est maintenant affiché, de 1 à 99 (10 par défaut). Pratique pour les grandes cartes et les scénarios perso.\n" +
                 "• {H}Limite de temps{/H} : de 60 à 999 secondes dans tous les salons (les salons publics s'arrêtaient à 180), pour jouer à votre rythme.\n" +
@@ -449,6 +469,7 @@ namespace CrimeSightRevival.Mods
             "Watson: guidare Sherlock",
             "Forfait e uscita da una partita",
             "Partite asincrone",
+            "Replay",
             "Impostazioni della stanza",
             "Mod: sticker, avatar e cursore",
             "Modelli 3D e personaggi",
@@ -466,8 +487,8 @@ namespace CrimeSightRevival.Mods
                 "• Una {H}campanella{/H} in alto segnala un aggiornamento.\n" +
                 "• {H}\"I tuoi progressi\"{/H}: partite, vittorie, punti e {H}\"Reimposta profilo\"{/H}.\n" +
                 "• {H}\"Riapri il gioco\"{/H}: torni alla partita se il gioco si è chiuso.",
-            "{PAGE}Ogni tasto che puoi usare mostra la sua icona accanto, sullo schermo.\n" +
-                "{GAP}• {H}Menu{/H}: {START} conferma e {B} torna indietro o chiude.\n" +
+            "{PAGE}I tasti che puoi usare mostrano la loro icona sullo schermo, tranne {B}, che torna sempre indietro o chiude.\n" +
+                "{GAP}• {H}Menu{/H}: {START} conferma.\n" +
                 "{GAP}• {H}Stanza{/H}:\n" +
                 "<indent=4.6em>{Y} sceglie un giocatore.\n" +
                 "{GAP}{DLEFT} lo espelle (su un'IA, ne cambia la difficoltà).\n" +
@@ -505,6 +526,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}3 giorni per turno{/H}, altrimenti la tua squadra dichiara forfait. {H}Fino a 5{/H} partite alla volta.\n" +
                 "• {H}Forfait dalla lista{/H}: clic destro sulla partita, o {Y} (se sei solo nella tua squadra).\n" +
                 "• {H}Discord{/H}: {H}\"Collega Discord\"{/H} nel pannello Server privato del launcher, se il server lo offre. Ti avvisa quando tocca a te e quando una partita finisce.",
+            "Le tue ultime 10 partite vengono salvate sul tuo PC. Aprile con il pulsante {H}\"Replay\"{/H} di questo menu.\n\n" +
+                "• Scegline uno per guardarlo, oppure {H}\"Elimina\"{/H} per cancellarlo.\n" +
+                "• Durante il replay, le frecce cambiano turno ed {H}\"Esci\"{/H} torna indietro.\n\n" +
+                "I replay mostrano il gioco originale, senza mod.",
             "Nella stanza, {H}\"Modifica impostazioni gioco\"{/H} ha tre novità rispetto all'originale:\n\n" +
                 "• {H}Numero max turni{/H}: l'originale lo nascondeva; ora è visibile, da 1 a 99 (10 di base). Utile per mappe grandi e scenari personalizzati.\n" +
                 "• {H}Limite di tempo{/H}: da 60 a 999 secondi in qualsiasi stanza (nelle stanze pubbliche prima si arrivava solo a 180), per giocare con calma.\n" +
@@ -547,6 +572,7 @@ namespace CrimeSightRevival.Mods
             "Watson: Sherlock lenken",
             "Aufgeben und Spiel verlassen",
             "Asynchrone Spiele",
+            "Wiederholungen",
             "Raumeinstellungen",
             "Mods: Sticker, Avatare und Cursor",
             "3D-Modelle und Figuren",
@@ -564,8 +590,8 @@ namespace CrimeSightRevival.Mods
                 "• Eine {H}Glocke{/H} oben zeigt ein Update an.\n" +
                 "• {H}„Dein Fortschritt“{/H}: Spiele, Siege, Punkte und {H}„Profil zurücksetzen“{/H}.\n" +
                 "• {H}„Spiel erneut öffnen“{/H}: zurück in dein Spiel, wenn es sich geschlossen hat.",
-            "{PAGE}Jede Taste, die du benutzen kannst, zeigt daneben auf dem Bildschirm ihr Symbol.\n" +
-                "{GAP}• {H}Menüs{/H}: {START} bestätigt, {B} geht zurück oder schließt.\n" +
+            "{PAGE}Tasten, die du benutzen kannst, zeigen ihr Symbol auf dem Bildschirm, außer {B}: Sie geht immer zurück oder schließt.\n" +
+                "{GAP}• {H}Menüs{/H}: {START} bestätigt.\n" +
                 "{GAP}• {H}Raum{/H}:\n" +
                 "<indent=4.0em>{Y} wählt einen Spieler.\n" +
                 "{GAP}{DLEFT} wirft ihn raus (bei einer KI: ändert die Schwierigkeit).\n" +
@@ -603,6 +629,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}3 Tage pro Runde{/H}, sonst gibt deine Seite auf. {H}Bis zu 5{/H} Spiele gleichzeitig.\n" +
                 "• {H}Aus der Liste aufgeben{/H}: Rechtsklick auf das Spiel oder {Y} (wenn du allein auf deiner Seite bist).\n" +
                 "• {H}Discord{/H}: {H}„Discord verknüpfen“{/H} im Bereich Eigener Server des Launchers, falls der Server es anbietet. Er meldet sich, wenn du dran bist und wenn ein Spiel endet.",
+            "Deine letzten 10 Spiele werden auf deinem PC gespeichert. Öffne sie mit der Schaltfläche {H}„Wiederholungen“{/H} in diesem Menü.\n\n" +
+                "• Wähle eine aus, um sie anzusehen, oder {H}„Löschen“{/H}, um sie zu entfernen.\n" +
+                "• Beim Ansehen wechseln die Pfeile die Runde, und {H}„Beenden“{/H} geht zurück.\n\n" +
+                "Wiederholungen zeigen das Originalspiel, ohne Mods.",
             "Im Raum hat {H}„Spieleinstellungen bearbeiten“{/H} drei Änderungen gegenüber dem Original:\n\n" +
                 "• {H}Max. Runden{/H}: Das Original hat sie versteckt; jetzt wird sie angezeigt, 1 bis 99 (Standard: 10). Praktisch für große Karten und eigene Szenarien.\n" +
                 "• {H}Zeitlimit{/H}: 60 bis 999 Sekunden in jedem Raum (öffentliche Räume gingen früher nur bis 180), um in Ruhe zu spielen.\n" +
@@ -645,6 +675,7 @@ namespace CrimeSightRevival.Mods
             "Watson: guiar Sherlock",
             "Desistir e sair de uma partida",
             "Partidas assíncronas",
+            "Replays",
             "Configurações da sala",
             "Mods: emojis, avatares e cursor",
             "Modelos 3D e personagens",
@@ -662,8 +693,8 @@ namespace CrimeSightRevival.Mods
                 "• Um {H}sino{/H} no topo avisa de uma atualização.\n" +
                 "• {H}\"Seu progresso\"{/H}: partidas, vitórias, pontos e {H}\"Redefinir perfil\"{/H}.\n" +
                 "• {H}\"Reabrir o jogo\"{/H}: volta à sua partida se o jogo fechou.",
-            "{PAGE}Cada botão que você pode usar mostra seu ícone ao lado, na tela.\n" +
-                "{GAP}• {H}Menus{/H}: {START} confirma e {B} volta ou fecha.\n" +
+            "{PAGE}Os botões que você pode usar mostram seu ícone na tela, exceto {B}, que sempre volta ou fecha.\n" +
+                "{GAP}• {H}Menus{/H}: {START} confirma.\n" +
                 "{GAP}• {H}Sala{/H}:\n" +
                 "<indent=3.3em>{Y} escolhe um jogador.\n" +
                 "{GAP}{DLEFT} o expulsa (em uma IA, muda a dificuldade).\n" +
@@ -701,6 +732,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}3 dias por rodada{/H}, ou o seu lado desiste. {H}Até 5{/H} partidas ao mesmo tempo.\n" +
                 "• {H}Desistir pela lista{/H}: clique direito na partida, ou {Y} (se você estiver sozinho no seu lado).\n" +
                 "• {H}Discord{/H}: {H}\"Vincular Discord\"{/H} no painel Servidor próprio do launcher, se o servidor tiver. Ele avisa quando é sua vez e quando uma partida termina.",
+            "Suas 10 últimas partidas ficam salvas no seu PC. Abra-as pelo botão {H}\"Replays\"{/H} deste menu.\n\n" +
+                "• Escolha um para assistir, ou {H}\"Excluir\"{/H} para apagá-lo.\n" +
+                "• Durante o replay, as setas mudam a rodada e {H}\"Sair\"{/H} volta.\n\n" +
+                "Os replays mostram o jogo original, sem mods.",
             "Na sala, {H}\"Editar configurações do jogo\"{/H} tem três mudanças em relação ao original:\n\n" +
                 "• {H}Máximo de rodadas{/H}: o original a escondia; agora ela aparece, de 1 a 99 (10 por padrão). Útil em mapas grandes e cenários próprios.\n" +
                 "• {H}Limite de tempo{/H}: de 60 a 999 segundos em qualquer sala (nas salas públicas ia só até 180), para jogar com calma.\n" +
@@ -743,6 +778,7 @@ namespace CrimeSightRevival.Mods
             "Watson: подсказки для Sherlock",
             "Сдаться и выйти из партии",
             "Асинхронные партии",
+            "Повторы",
             "Настройки комнаты",
             "Моды: шаблоны, аватары, курсор",
             "3D-модели и персонажи",
@@ -760,8 +796,8 @@ namespace CrimeSightRevival.Mods
                 "• {H}Колокольчик{/H} вверху сообщает об обновлении.\n" +
                 "• {H}«Ваш прогресс»{/H}: партии, победы, очки и {H}«Сбросить профиль»{/H}.\n" +
                 "• {H}«Открыть игру снова»{/H}: возврат в партию, если игра закрылась.",
-            "{PAGE}Рядом с каждой кнопкой, которую можно нажать, на экране видна ее иконка.\n" +
-                "{GAP}• {H}Меню{/H}: {START} подтверждает, {B} возвращает назад или закрывает.\n" +
+            "{PAGE}У кнопок, которые можно нажать, на экране видна иконка, кроме {B}: она всегда возвращает назад или закрывает.\n" +
+                "{GAP}• {H}Меню{/H}: {START} подтверждает.\n" +
                 "{GAP}• {H}Комната{/H}:\n" +
                 "<indent=5.6em>{Y} выбирает игрока.\n" +
                 "{GAP}{DLEFT} выгоняет его (у ИИ — меняет сложность).\n" +
@@ -799,6 +835,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}3 дня на ход{/H}, иначе ваша сторона сдается. {H}До 5{/H} партий одновременно.\n" +
                 "• {H}Сдаться из списка{/H}: правый клик по партии или {Y} (если вы один на своей стороне).\n" +
                 "• {H}Discord{/H}: {H}«Привязать Discord»{/H} в панели «Свой сервер» лаунчера, если сервер это поддерживает. Он сообщит, когда ваш ход и когда партия закончится.",
+            "Ваши последние 10 партий сохраняются на ПК. Откройте их кнопкой {H}«Повторы»{/H} в этом меню.\n\n" +
+                "• Выберите повтор, чтобы посмотреть его, или {H}«Удалить»{/H}, чтобы стереть.\n" +
+                "• Во время просмотра стрелки меняют ход, а {H}«Выйти»{/H} возвращает назад.\n\n" +
+                "Повторы показывают оригинальную игру, без модов.",
             "В комнате в окне {H}«Изменить настройки игры»{/H} три отличия от оригинала:\n\n" +
                 "• {H}Макс. ходов{/H}: в оригинале эта настройка была скрыта; теперь она видна, от 1 до 99 (по умолчанию 10). Удобно для больших карт и своих сценариев.\n" +
                 "• {H}Лимит времени{/H}: от 60 до 999 секунд в любой комнате (в публичных раньше было максимум 180), чтобы играть без спешки.\n" +
@@ -841,6 +881,7 @@ namespace CrimeSightRevival.Mods
             "Watson: Sherlock 이끌기",
             "기권과 대전 나가기",
             "비동기 대전",
+            "리플레이",
             "방 설정",
             "모드: 스탬프, 아바타, 커서",
             "3D 모델과 캐릭터",
@@ -858,8 +899,8 @@ namespace CrimeSightRevival.Mods
                 "• 위쪽의 {H}종{/H}은 업데이트 알림입니다.\n" +
                 "• {H}'내 진행 상황'{/H}: 대전 수, 승리, 포인트와 {H}'프로필 초기화'{/H}.\n" +
                 "• {H}'게임 다시 열기'{/H}: 게임이 닫혔을 때 대전으로 돌아갑니다.",
-            "{PAGE}화면에서 조작할 수 있는 곳에는 사용할 버튼의 아이콘이 표시됩니다.\n" +
-                "{GAP}• {H}메뉴{/H}: {START}로 결정, {B}로 뒤로 가기·닫기.\n" +
+            "{PAGE}화면에서 조작할 수 있는 곳에는 사용할 버튼의 아이콘이 표시됩니다({B}는 항상 뒤로 가기·닫기라서 표시되지 않습니다).\n" +
+                "{GAP}• {H}메뉴{/H}: {START}로 결정.\n" +
                 "{GAP}• {H}방{/H}:\n" +
                 "<indent=2.4em>{Y}로 플레이어 선택.\n" +
                 "{GAP}{DLEFT}로 추방(AI는 난이도 변경).\n" +
@@ -897,6 +938,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}턴마다 3일{/H}, 넘기면 그쪽이 기권. {H}동시에 5개까지{/H}.\n" +
                 "• {H}목록에서 기권{/H}: 대전을 우클릭하거나 {Y}(내 편에 나 혼자일 때).\n" +
                 "• {H}Discord{/H}: 서버가 지원하면 런처 개인 서버 패널의 {H}'Discord 연동'{/H}. 당신의 차례일 때와 대전이 끝날 때 알려 줍니다.",
+            "최근 10개의 대전이 PC에 저장됩니다. 이 메뉴의 {H}'리플레이'{/H} 버튼으로 엽니다.\n\n" +
+                "• 하나를 골라 보거나, {H}'삭제'{/H}로 지웁니다.\n" +
+                "• 보는 중에는 화살표로 턴을 바꾸고, {H}'종료'{/H}로 돌아갑니다.\n\n" +
+                "리플레이는 모드 없이 원래 게임으로 재생됩니다.",
             "방의 {H}'게임 설정 변경'{/H}에는 원작과 다른 점이 3가지 있습니다:\n\n" +
                 "• {H}최대 턴 수{/H}: 원작에서는 숨겨져 있었지만 이제 표시됩니다. 1~99(기본 10). 큰 맵과 나만의 스테이지에 유용합니다.\n" +
                 "• {H}제한 시간{/H}: 어떤 방에서든 60~999초(예전에는 공개 방에서 180초까지). 여유롭게 플레이할 수 있습니다.\n" +
@@ -939,6 +984,7 @@ namespace CrimeSightRevival.Mods
             "Watson：引导Sherlock",
             "认输与退出对战",
             "异步对战",
+            "回放",
             "房间设置",
             "模组：表情、头像与光标",
             "3D模型与角色",
@@ -956,8 +1002,8 @@ namespace CrimeSightRevival.Mods
                 "• 顶部的{H}铃铛{/H}表示有更新。\n" +
                 "• {H}“我的进度”{/H}：对战数、胜场、积分和{H}“重置档案”{/H}。\n" +
                 "• {H}“重新打开游戏”{/H}：游戏关闭后回到对战。",
-            "{PAGE}屏幕上可操作的地方会显示对应按钮的图标。\n" +
-                "{GAP}• {H}菜单{/H}：{START}确认，{B}返回或关闭。\n" +
+            "{PAGE}屏幕上可操作的地方会显示对应按钮的图标（{B}始终是返回或关闭，因此不显示）。\n" +
+                "{GAP}• {H}菜单{/H}：{START}确认。\n" +
                 "{GAP}• {H}房间{/H}：\n" +
                 "<indent=4.4em>{Y}选择玩家。\n" +
                 "{GAP}{DLEFT}踢出（对AI则更改难度）。\n" +
@@ -995,6 +1041,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}每回合3天{/H}，超时则该方认输。最多{H}同时5场{/H}。\n" +
                 "• {H}从列表认输{/H}：右键点击对战，或按{Y}（你方只有你一人时）。\n" +
                 "• {H}Discord{/H}：如果服务器支持，点击启动器自建服务器栏中的{H}“关联Discord”{/H}。轮到你时和对战结束时会通知你。",
+            "最近10场对战会保存在你的电脑上。可从本菜单的{H}“回放”{/H}按钮打开。\n\n" +
+                "• 选择一场即可观看，{H}“删除”{/H}可将其删除。\n" +
+                "• 观看时，箭头切换回合，{H}“结束”{/H}返回。\n\n" +
+                "回放显示的是原版游戏，不含模组。",
             "在房间中，{H}“变更游戏设置”{/H}与原版相比有三处变化：\n\n" +
                 "• {H}最大回合数{/H}：原版中被隐藏，现在会显示，可设为1到99（默认10）。适合大地图和自制场景。\n" +
                 "• {H}限制时间{/H}：任何房间都可设为60到999秒（原本公开房间最多只能设到180秒），慢慢玩。\n" +
@@ -1037,6 +1087,7 @@ namespace CrimeSightRevival.Mods
             "Watson：引導Sherlock",
             "投降與退出對戰",
             "非同步對戰",
+            "重播",
             "房間設定",
             "模組：貼圖、頭像與游標",
             "3D模型與角色",
@@ -1054,8 +1105,8 @@ namespace CrimeSightRevival.Mods
                 "• 上方的{H}鈴鐺{/H}表示有更新。\n" +
                 "• {H}「我的進度」{/H}：對戰數、勝場、點數與{H}「重設檔案」{/H}。\n" +
                 "• {H}「重新開啟遊戲」{/H}：遊戲關閉後回到對戰。",
-            "{PAGE}畫面上可操作的地方會顯示對應按鈕的圖示。\n" +
-                "{GAP}• {H}選單{/H}：{START}確認，{B}返回或關閉。\n" +
+            "{PAGE}畫面上可操作的地方會顯示對應按鈕的圖示（{B}一律是返回或關閉，因此不顯示）。\n" +
+                "{GAP}• {H}選單{/H}：{START}確認。\n" +
                 "{GAP}• {H}房間{/H}：\n" +
                 "<indent=4.4em>{Y}選擇玩家。\n" +
                 "{GAP}{DLEFT}踢出（對AI則變更難度）。\n" +
@@ -1093,6 +1144,10 @@ namespace CrimeSightRevival.Mods
                 "• {H}每回合3天{/H}，逾時則該方投降。最多{H}同時5場{/H}。\n" +
                 "• {H}從列表投降{/H}：按右鍵點擊對戰，或按{Y}（己方只有你一人時）。\n" +
                 "• {H}Discord{/H}：如果伺服器支援，點擊啟動器自架伺服器欄中的{H}「連結Discord」{/H}。輪到你時和對戰結束時會通知你。",
+            "最近10場對戰會保存在你的電腦上。可從本選單的{H}「重播」{/H}按鈕開啟。\n\n" +
+                "• 選擇一場即可觀看，{H}「刪除」{/H}可將其刪除。\n" +
+                "• 觀看時，箭頭切換回合，{H}「結束」{/H}返回。\n\n" +
+                "重播顯示的是原版遊戲，不含模組。",
             "在房間中，{H}「變更遊戲設定」{/H}與原版相比有三處不同：\n\n" +
                 "• {H}最多回合數{/H}：原版中被隱藏，現在會顯示，可設為1到99（預設10）。適合大地圖與自製場景。\n" +
                 "• {H}限制時間{/H}：任何房間都能設為60到999秒（原本公開房間最多只能設到180秒），慢慢遊玩。\n" +

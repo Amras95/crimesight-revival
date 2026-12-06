@@ -520,6 +520,20 @@ namespace CrimeSightRevival.Mods
             return true;
         }
 
+        /// <summary>Puts the cursor over something (without clicking): the stick and A go on from there.</summary>
+        static void PointAt(RectTransform rt)
+        {
+            if (rt == null || !rt.gameObject.activeInHierarchy || _clickStage != 0) return;
+            Camera cam = null;
+            var canvas = rt.GetComponentInParent<Canvas>();
+            if (canvas != null) { canvas = canvas.rootCanvas; if (canvas.renderMode != RenderMode.ScreenSpaceOverlay) cam = canvas.worldCamera; }
+            var sp = RectTransformUtility.WorldToScreenPoint(cam, rt.TransformPoint(rt.rect.center));
+            var p = new Point { x = (int)sp.x, y = Screen.height - (int)sp.y };
+            ClientToScreen(GetActiveWindow(), ref p);
+            _lastInjected = Time.unscaledTime;
+            SetCursorPos(p.x, p.y);
+        }
+
         // one step per frame: over -> press -> release -> go back
         static void ClickStep()
         {

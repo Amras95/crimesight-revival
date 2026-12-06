@@ -18,7 +18,6 @@ import updater  # noqa: E402
 from i18n import t  # noqa: E402
 from version import VERSION  # noqa: E402
 
-KOFI = "https://ko-fi.com/amrasmithandir95"
 SAVE_FILTER = "CRIMESIGHT Revival (*.csrsave)"
 STAGE_FILTER = "CRIMESIGHT Revival (*.csrstage)"
 ALL_FILTER = "All files (*.*)"
@@ -197,7 +196,7 @@ class Api:
               "record": core.local_record(sid) if sid else {},
               "game_dir": self._cfg.get("game_dir"), "servers": core.server_list(self._cfg),
               "port": self._cfg.get("port", core.DEFAULT_PORT), "last_friend": self._cfg.get("last_friend", ""),
-              "lang": i18n.get_lang(), "i18n": i18n.table(), "version": VERSION, "kofi": KOFI,
+              "lang": i18n.get_lang(), "i18n": i18n.table(), "version": VERSION,
               "backup_dir": self._cfg.get("backup_dir", "")}
         if with_art:
             st["art"] = art.data_urls(core.app_dir())
@@ -320,7 +319,7 @@ class Api:
         core.copy_to_clipboard(text or "")
 
     def open_url(self, url):
-        if url.startswith(("https://github.com/", "https://x.com/", KOFI)):
+        if url.startswith("https://github.com/"):
             webbrowser.open(url)
 
     def pick_game(self):

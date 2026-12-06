@@ -782,7 +782,7 @@ namespace CrimeSightRevival.Mods
         static void ForfeitClicks()
         {
             _askGw?.KeepTexts();
-            if (Pad.Active) { Pad.Beside(_askYes, "start"); Pad.Beside(_askNo, "b"); }       // the gamepad's buttons
+            if (Pad.Active) Pad.Beside(_askYes, "start");       // the gamepad's button (B, back, has no icon)
             if (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1)) { _hush = true; Answer(false); return; }
             if (!Input.GetMouseButtonDown(0)) return;
             Vector2 mouse = Input.mousePosition;

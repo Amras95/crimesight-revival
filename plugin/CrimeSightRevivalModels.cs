@@ -81,6 +81,7 @@ namespace CrimeSightRevival.Mods
         {
             string sig = "";
             try { var fi = new FileInfo(File_); if (fi.Exists) sig = fi.Length + ":" + fi.LastWriteTimeUtc.Ticks; } catch { }
+            if (Replays.Watching) sig = "";                // a replay is seen with the game's own models and animations
             string json = sig;
             sig += CustomSigs(_swaps) + AnimSigs(_anims);  // a .glb changed with the game open is reloaded too
             if (sig == _sig) return;

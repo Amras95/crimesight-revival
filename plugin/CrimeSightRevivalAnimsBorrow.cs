@@ -133,6 +133,7 @@ namespace CrimeSightRevival.Mods
 
         static void HandleBorrow(GameObject owner, string key)
         {
+            if (Replays.Watching) return;
             if (!_borrowMap.TryGetValue(key, out var from) || from == key) return;
             var root = ModelRoot(owner);
             if (root == null) return;

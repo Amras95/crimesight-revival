@@ -2,8 +2,8 @@
 CRIMESIGHT Revival - credits line on the title screen.
 
 Adds to the title screen's copyright line ("©2022 Konami Digital Entertainment") the
-CREDITS text and, after it, "Contributions by Ashen" translated into each language (like in the game's
-Revival credits and in the launcher). Konami's logo and copyright aren't touched.
+CREDITS text (both authors' names, like the game's Revival credits and the launcher).
+Konami's logo and copyright aren't touched.
 
 How it works: the game's texts are indented JSON inside resources.assets. The affected JSON
 is rewritten without indentation (it takes up much less space), the credit is added and it is padded with spaces
@@ -21,23 +21,7 @@ MSG_ID = "ctg_outgame_title_copyright"
 MARK = "CRIMESIGHT REVIVAL"
 
 # --- Credits (edit here) ---------------------------------------------------------------
-GITHUB = "Amras95"
-TWITTER = "AmrasMithandir"
-CREDITS = f"   ·   {MARK}  —  GitHub: {GITHUB}  ·  X: @{TWITTER}"
-CONTRIBUTOR = "Ashen"
-# "Contributions by" in each of the game's languages (same words as the in-game Revival Credits)
-CONTRIBUTIONS = {
-    "Japanese": f"協力: {CONTRIBUTOR}", "English": f"Contributions by {CONTRIBUTOR}",
-    "French": f"Contributions d'{CONTRIBUTOR}", "Italian": f"Contributi di {CONTRIBUTOR}",
-    "German": f"Beiträge von {CONTRIBUTOR}", "Spanish": f"Contribuciones de {CONTRIBUTOR}",
-    "Portuguese": f"Contribuições de {CONTRIBUTOR}", "Russian": f"При участии {CONTRIBUTOR}",
-    "Korean": f"기여: {CONTRIBUTOR}", "Chinese-cn": f"贡献者：{CONTRIBUTOR}", "Chinese-tw": f"貢獻者：{CONTRIBUTOR}",
-}
-
-
-def credits_for(lang):
-    """The whole Revival part of the line for one of the game's languages (English if it isn't known)."""
-    return CREDITS + "  ·  " + CONTRIBUTIONS.get(lang, CONTRIBUTIONS["English"])
+CREDITS = f"   ·   {MARK}  —  Amras95 & Ashen"
 
 
 def _find_blob(d, at):
@@ -65,7 +49,7 @@ def _apply(data, text):
                 for k, v in list(o.items()):
                     if k != "msg_id" and isinstance(v, str):
                         base = v.split("   ·   " + MARK)[0]
-                        o[k] = base + (text if text is not None else credits_for(k))
+                        o[k] = base + (text if text is not None else CREDITS)
                         changed += 1
             for v in o.values():
                 walk(v)
@@ -129,7 +113,7 @@ def patch(game_dir, text=None):
 
 def is_patched(game_dir, text=None):
     path = os.path.join(game_dir, ASSETS_REL)
-    wanted = [text] if text is not None else [credits_for(k) for k in CONTRIBUTIONS]
+    wanted = [text if text is not None else CREDITS]
     try:
         with open(path, "rb") as f:
             d = f.read()

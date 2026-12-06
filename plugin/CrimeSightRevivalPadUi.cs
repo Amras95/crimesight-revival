@@ -21,6 +21,9 @@
 //   ...its confirmation:     Start  Confirm              B  Cancel
 //   Leave the room:          Start  Confirm              B  Go back
 //   An AI's difficulty:      Y  Only this AI / All       X  Leave the seat free   B  Cancel
+//   Replays list:            D-pad up / down  next / previous row   left / right  row / its Delete (A picks)   B  Close / No
+//   Replay viewer:           D-pad left / right  previous / next turn   X  orders on / off   B  Quit
+//                            (D-pad up: the cog, as everywhere; Quit moves aside for its icon)
 //   Result:                  Start  Close results        B  Next / Back
 //   Rematch:                 Start  Rematch              B  Leave
 //   Wherever the settings cog (or the match's wrench) shows:  D-pad up
@@ -45,7 +48,7 @@ namespace CrimeSightRevival.Mods
 {
     static partial class Pad
     {
-        static Button _uiB, _uiStart, _uiBack, _uiGear, _uiLB, _uiRB, _uiDown, _uiY;
+        static Button _uiB, _uiStart, _uiBack, _uiGear, _uiLB, _uiRB, _uiDown, _uiY, _uiX;
         static Button _uiTabPrev, _uiTabNext;                    // settings tabs (LB / RB)
         static bool _uiTabs;
         static readonly Dictionary<int, TMP_Text> _labelFor = new();          // text of a button that doesn't have it inside
@@ -67,6 +70,8 @@ namespace CrimeSightRevival.Mods
         static int _stampCloseAt = -1;
         static string _uiWhere = "";
         static bool _uiPicker;                                   // an AI's difficulty window (AiPicker)
+        static bool _uiReplays;                                  // the saved replays list (Replays)
+        static bool _uiReplayView;                               // the game's replay viewer (its arrows: no D-pad icons)
         static bool _uiOffer;                                    // a guest's mods offer (ModOffer): Start yes, Y always, B no
         static bool _uiRoster;                                   // the Character Selector (RosterUi): Start save, B close, LB / RB pages
         static bool _uiVote;                                     // a teammate's surrender vote (Team): Start yes, B no
@@ -78,7 +83,7 @@ namespace CrimeSightRevival.Mods
         // doing nothing, so they don't vanish at once when it opens. The gamepad still only goes to the window on
         // top.
         static bool _bgRoom;
-        static Button _bgB, _bgStart, _bgBack, _bgKick, _bgPlus, _bgMinus;
+        static Button _bgStart, _bgBack, _bgKick, _bgPlus, _bgMinus;
         const float Faded = 0.35f;
         static readonly HashSet<string> _overRoom = new()
         {
@@ -119,7 +124,6 @@ namespace CrimeSightRevival.Mods
                 if (!Visible(back)) back = Btn(room.GuestBackTButton);
                 var start = Btn(room.HostStartTButton);
                 if (!Visible(back) && !Visible(start)) continue;
-                if (Visible(back)) _bgB = back;
                 if (Visible(start)) _bgStart = start;
                 if (Visible(room.ChangeRoomSettingButton)) _bgBack = room.ChangeRoomSettingButton;
                 _bgKick = KickButton(room, true);
@@ -145,7 +149,7 @@ namespace CrimeSightRevival.Mods
         {
             if (Time.unscaledTime < _uiNext) return;
             _uiNext = Time.unscaledTime + 0.15f;
-            _uiB = _uiStart = _uiBack = _uiGear = _uiLB = _uiRB = _uiDown = _uiY = null;
+            _uiB = _uiStart = _uiBack = _uiGear = _uiLB = _uiRB = _uiDown = _uiY = _uiX = null;
             _uiTabPrev = _uiTabNext = null;
             _tabFirst = _tabLast = null;
             _uiTabs = false;
@@ -158,13 +162,13 @@ namespace CrimeSightRevival.Mods
             _hintAbove.Clear();
             _tagOnly.Clear();
             _uiTalkClose = null;
-            _uiPicker = false;
+            _uiPicker = _uiReplays = _uiReplayView = false;
             _uiRejoin = false;
             _uiForfeit = false;
             _uiVote = false;
             _uiOffer = _uiRoster = false;
             _bgRoom = false;
-            _bgB = _bgStart = _bgBack = _bgKick = _bgPlus = _bgMinus = null;
+            _bgStart = _bgBack = _bgKick = _bgPlus = _bgMinus = null;
             string where = "";
             try { where = Contexts(); } catch (Exception e) { Warn("room: " + e.Message); }
             try { RoomBehind(where); } catch (Exception e) { Warn("room behind: " + e.Message); }
@@ -184,6 +188,7 @@ namespace CrimeSightRevival.Mods
             if (Rejoin.Asking) { _uiRejoin = true; return "back to the match"; }
             if (AsyncMatch.Asking) { _uiForfeit = true; return "forfeit async match"; }
             if (AiPicker.IsOpen) { _uiPicker = true; return "AI difficulty"; }
+            if (Replays.IsOpen) { _uiReplays = true; return "replays"; }
             if (ModOffer.IsOpen) { _uiOffer = true; return "mods offer"; }
             if (RosterUi.IsOpen) { _uiRoster = true; return "character selector"; }
             if (RevivalCredits.IsOpen && RevivalCredits.CloseButton != null) { _uiB = RevivalCredits.CloseButton; _uiStart = RevivalCredits.JoinButton; return "revival credits"; }
@@ -362,6 +367,18 @@ namespace CrimeSightRevival.Mods
                 _slow = true;                                                // the home screen's diamonds need the cursor on them for a while
                 return "home";
             }
+            // the game's replay viewer: D-pad left / right previous / next turn, X orders on or off (Y stays the
+            // game's View Suspects), B Quit
+            var rp = ReplayPanel();
+            if (rp != null)
+            {
+                if (Shown(rp.QuitButton)) _uiB = rp.QuitButton;
+                if (Shown(rp.LeftButton)) _uiLB = rp.LeftButton;          // (arrows: no icon, the D-pad's are plain)
+                if (Shown(rp.RightButton)) _uiRB = rp.RightButton;
+                if (Shown(rp.PingButton)) { _uiX = rp.PingButton; _tagOnly.Add((rp.PingButton, "x")); }
+                _uiReplayView = true;
+                return "replay";
+            }
             var hud = GetHud();
             if (hud != null && hud.gameObject.activeInHierarchy)
             {
@@ -449,10 +466,29 @@ namespace CrimeSightRevival.Mods
             return RectTransformUtility.WorldToScreenPoint(cam, rt.TransformPoint(rt.rect.center));
         }
 
-        /// <summary>The settings cog that is visible: the menus' and the room's, or the match's.</summary>
+        /// <summary>The game's replay viewer controls, while a replay is on screen.</summary>
+        static ReplayPlayPanel ReplayPanel()
+        {
+            try
+            {
+                if (!ReplayManager.IsReplay()) return null;
+                var p = ReplayManager.Instance?.replayPlayPanel;
+                return p != null && p.gameObject.activeInHierarchy ? p : null;
+            }
+            catch { return null; }
+        }
+
+        /// <summary>The settings cog that is visible: the menus' and the room's, the match's, or the replay's.</summary>
         static Button Gear()
         {
             _gearInGame = false;
+            var rp = ReplayPanel();
+            _gearReplay = rp != null;
+            if (_gearReplay)
+            {
+                _gearInGame = true;                                      // the same size as the match's
+                if (Shown(rp.SettingButton)) return rp.SettingButton;
+            }
             foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameRoomToolButtons>()))
             {
                 var tb = o?.TryCast<OutGameRoomToolButtons>();
@@ -754,6 +790,15 @@ namespace CrimeSightRevival.Mods
                 if (Pressed(START)) startDone = true;               // nothing to do here
                 if (Pressed(BACK)) backDone = true;
             }
+            else if (_uiReplays)
+            {
+                // the cursor (stick, A) picks as with the mouse; D-pad up / down: next / previous row, left / right: row / its Delete
+                if (Pressed(B)) { Replays.CancelList(); _bConsumed = true; _uiNext = 0; }
+                if (Pressed(DUP) || Pressed(DDOWN)) { PointAt(Replays.PadStep(Pressed(DDOWN) ? 1 : -1)); _arrowHeld = true; }
+                if (Pressed(DLEFT) || Pressed(DRIGHT)) { var to = Replays.PadSide(Pressed(DRIGHT) ? 1 : -1); if (to != null) PointAt(to); _arrowHeld = true; }
+                if (Pressed(START)) startDone = true;               // nothing to do here
+                if (Pressed(BACK)) backDone = true;
+            }
             else if (_uiError)
             {
                 // game notice (the host changed, errors): B or Start close it
@@ -793,6 +838,7 @@ namespace CrimeSightRevival.Mods
                     _arrowHeld = true;
                     try { CyclePawn(Pressed(DRIGHT) ? 1 : -1); } catch (Exception e) { Warn("choose character: " + e.Message); }
                 }
+                if (Pressed(X) && Press(_uiX)) _xTaken = true;
                 if (Pressed(Y) && Press(_uiY)) _yTaken = true;
                 else if (Pressed(Y) && AsyncMatch.PadForfeit()) { _yTaken = true; _uiNext = 0; }
                 else if (_uiRoom && Pressed(Y) && _kickCount > 0)
@@ -856,7 +902,7 @@ namespace CrimeSightRevival.Mods
                     if (_labelFor.TryGetValue(b.GetInstanceID(), out var lf) && lf != null) At(lf, btn);
                     else At(b, btn, _hintAbove.Contains(b.GetInstanceID()) ? Above : Left);
                 }
-                Add(_uiB, "b"); Add(_uiStart, "start"); Add(_uiBack, "back");
+                Add(_uiStart, "start"); Add(_uiBack, "back");          // (B, back / cancel, has no icon: as in most games)
                 foreach (var (b, btn) in _tagOnly) Add(b, btn);
                 foreach (var (t, btn) in _tagText) if (t != null) At(t, btn);
                 if (_tabFirst != null && Shown(_tabFirst)) At(_tabFirst, "lb");
@@ -865,16 +911,8 @@ namespace CrimeSightRevival.Mods
                 if (_bgRoom)
                 {
                     void AddBg(Button b, string btn) { if (b != null && Visible(b)) At(b, btn, Left, true); }
-                    AddBg(_bgB, "b"); AddBg(_bgStart, "start"); AddBg(_bgBack, "back");
+                    AddBg(_bgStart, "start"); AddBg(_bgBack, "back");
                 }
-                try
-                {
-                    // the game's notice window: its button
-                    var et = _uiError ? ErrorMessageManager.Instance?.buttonText : null;
-                    var eb = et != null ? et.GetComponentInParent<Button>() : null;
-                    if (eb != null) At(eb, "b"); else if (et != null) At(et, "b");
-                }
-                catch { }
                 float now = Time.unscaledTime;
                 foreach (var kv in _beside)
                     if (kv.Value.until >= now && kv.Value.rt != null && kv.Value.rt.gameObject.activeInHierarchy)
@@ -882,11 +920,10 @@ namespace CrimeSightRevival.Mods
             }
             GearHint();
             try { ButtonHints(want); } catch (Exception e) { Warn("loose icons: " + e.Message); }
-            try { PortraitHints(); } catch (Exception e) { Warn("portrait icons: " + e.Message); }
             try { OverlaySync(); } catch (Exception e) { Warn("3D icons: " + e.Message); }
             try
             {
-                bool room = Active && !_uiPicker;
+                bool room = Active && !_uiPicker && !_uiReplayView;            // (the replay's arrows and Y have their own)
                 bool bg = Active && _bgRoom;                                 // the room behind: paler
                 SideHint(ref _kickHint, room && _uiLB != null ? _uiLB : bg ? _bgKick : null, _kickCount > 1 ? new[] { "y", "dpad_left" } : new[] { "dpad_left" }, bg && !(room && _uiLB != null));
                 SideHint(ref _plusHint, room && _uiRB != null ? _uiRB : bg ? _bgPlus : null, new[] { "dpad_right" }, bg && !(room && _uiRB != null));
@@ -897,61 +934,6 @@ namespace CrimeSightRevival.Mods
         }
 
         static GameObject _kickHint, _plusHint, _downHint, _yHint;
-
-        // The character portraits: D-pad left at the row's left end, D-pad right at its right end, level with
-        // the portraits; they stay there (the choice goes round the row, like a carousel). Hidden when there is
-        // no other character to go to.
-        static GameObject _portraitL, _portraitR;
-
-        static void PortraitHints()
-        {
-            bool showL = false, showR = false;
-            if (Active && _pawnPanel != null && _pawnPanel.activeInHierarchy)
-            {
-                var row = PawnRow();
-                if (row.Count > 0 && RowTarget(row, 1) >= 0)
-                {
-                    if (_portraitL == null) _portraitL = PortraitIcon("dpad_left");
-                    if (_portraitR == null) _portraitR = PortraitIcon("dpad_right");
-                    Place(_portraitL, row[0].card, false);
-                    Place(_portraitR, row[row.Count - 1].card, true);
-                    showL = showR = true;
-                }
-            }
-            if (_portraitL != null && _portraitL.activeSelf != showL) _portraitL.SetActive(showL);
-            if (_portraitR != null && _portraitR.activeSelf != showR) _portraitR.SetActive(showR);
-        }
-
-        static void Place(GameObject icon, RectTransform card, bool right)
-        {
-            if (icon == null || card == null) return;
-            if (icon.transform.parent != card) icon.transform.SetParent(card, false);
-            var rt = icon.GetComponent<RectTransform>();
-            rt.anchorMin = rt.anchorMax = new Vector2(right ? 1f : 0f, 0.5f);
-            rt.pivot = new Vector2(right ? 0f : 1f, 0.5f);
-            rt.anchoredPosition = new Vector2(right ? 8f : -8f, 0f);
-        }
-
-        static GameObject PortraitIcon(string btn)
-        {
-            EnsureIcons();
-            var go = new GameObject("CSR_PadHint:" + btn);
-            go.layer = _pawnPanel.layer;
-            var rt = go.AddComponent<RectTransform>();
-            rt.SetParent(_pawnPanel.transform, false);
-            const float size = 26f;
-            rt.sizeDelta = new Vector2(size, size);
-            var tmp = go.AddComponent<TextMeshProUGUI>();
-            var any = Find<TextMeshProUGUI>();
-            if (any != null) tmp.font = any.font;
-            if (KeyIcons != null) tmp.spriteAsset = KeyIcons;
-            tmp.text = $"<sprite name=\"csr_{btn}\">";
-            tmp.fontSize = size;
-            tmp.alignment = TextAlignmentOptions.Center;
-            tmp.enableWordWrapping = false;
-            tmp.raycastTarget = false;
-            return go;
-        }
 
         /// <summary>Which side of its button (or its text) an icon goes.</summary>
         const int Left = 0, Above = 1, Right = 2;
@@ -1130,11 +1112,36 @@ namespace CrimeSightRevival.Mods
                 if (_gearHint != null && _gearHint.activeSelf != show) _gearHint.SetActive(show);
             }
             catch (Exception e) { Warn("wheel icon: " + e.Message); }
-            try { ManualGap(show && !_gearInGame ? _uiGear : null); } catch (Exception e) { Warn("manual online: " + e.Message); }
-            try { BoxGap(show && _gearInGame ? _uiGear : null); } catch (Exception e) { Warn("wrench box: " + e.Message); }
+            try { ManualGap(show && !_gearInGame && !_gearReplay ? _uiGear : null); } catch (Exception e) { Warn("manual online: " + e.Message); }
+            try { BoxGap(show && _gearInGame && !_gearReplay ? _uiGear : null); } catch (Exception e) { Warn("wrench box: " + e.Message); }
+            try { QuitGap(show && _gearReplay ? _uiGear : null); } catch (Exception e) { Warn("replay quit: " + e.Message); }
         }
 
-        static bool _gearHintGame;
+        static bool _gearHintGame, _gearReplay;
+
+        // The replay viewer's Quit sits just left of the cog, where its D-pad icon goes (as in the match): while
+        // the icon shows, Quit moves left by the icon's width; back on the mouse, it returns.
+        static RectTransform _quit;
+        static Vector3 _quitOrig, _quitSet;
+
+        static void QuitGap(Button gear)
+        {
+            var q = gear != null ? ReplayPanel()?.QuitButton : null;
+            var qrt = q != null ? q.GetComponent<RectTransform>() : null;
+            if (_quit != null && (qrt == null || qrt.Pointer != _quit.Pointer))
+            {
+                if (_quit.localPosition == _quitSet) _quit.localPosition = _quitOrig;
+                _quit = null;
+            }
+            if (qrt == null || _gearHint == null || qrt.parent == null) return;
+            if (_quit == null || qrt.localPosition != _quitSet) { _quit = qrt; _quitOrig = qrt.localPosition; }   // (or the game moved it)
+            var hrt = _gearHint.GetComponent<RectTransform>();
+            var grt = gear.GetComponent<RectTransform>();
+            float w = hrt.TransformVector(new Vector3(hrt.rect.width, 0f, 0f)).magnitude
+                    + grt.TransformVector(new Vector3(grt.rect.width * 0.8f, 0f, 0f)).magnitude;   // so the icon is clearly the cog's
+            _quitSet = _quitOrig + qrt.parent.InverseTransformVector(new Vector3(-w, 0f, 0f));
+            if (qrt.localPosition != _quitSet) qrt.localPosition = _quitSet;
+        }
 
         // The match's wrench is at the end of a box (players, clock): while the D-pad icon is shown,
         // the rest of the box shifts to the left to make room for it and the background stretches to the left.
@@ -1443,9 +1450,8 @@ namespace CrimeSightRevival.Mods
             _tag3d.Clear();
             try { OverlaySync(); } catch { }
             try { ButtonHints(new Dictionary<int, Hint>()); } catch { }
-            try { if (_portraitL != null) _portraitL.SetActive(false); if (_portraitR != null) _portraitR.SetActive(false); } catch { }
             _uiB = _uiStart = _uiBack = _uiGear = _uiLB = _uiRB = null;
-            _uiPicker = false;
+            _uiPicker = _uiReplays = false;
         }
     }
 }

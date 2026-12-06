@@ -99,6 +99,7 @@ namespace CrimeSightRevival.Mods
 
         static void HandleAnim(GameObject owner, string key)
         {
+            if (Replays.Watching) return;
             if (!_anims.ContainsKey(key)) return;
             var root = ModelRoot(owner);
             if (root == null) return;

@@ -7,6 +7,28 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.3 (update / actualización) · Replays and fewer controller icons / Repeticiones y menos iconos de mando
+
+### English
+
+- **Replays**: every match you finish is saved on your PC, the last 10. Open them with the new Replays button in the Play menu. Each one shows the date, the scenario, who played which role and your result, and Delete removes one after asking. The Results screen's Replay button works again too.
+- **Replays use the original look**: no 3D models, new characters or avatar cursor while you watch.
+- **Replays with a controller**: in the list, the D-pad moves between replays and their Delete buttons. While watching, the D-pad changes the turn, X shows or hides the orders and B quits.
+- **Fewer controller icons**: B (back, close, cancel) no longer shows an icon, and neither do the D-pad arrows beside arrow buttons and the match's character portraits. The buttons work as before.
+- **Revival Guide**: a new Replays page. The help text of its button in the Play menu now shows right beside the button.
+- **Credits**: the launcher, the Revival Credits window and the title screen now credit both Amras95 and Ashen, and the Revival Credits window has a cleaner look. The Ko-fi and X links are gone.
+- **New home on GitHub**: the project moved to github.com/AshenAF92/crimesight-revival, and the launcher now gets its updates from there. Old links still work.
+
+### Español
+
+- **Repeticiones**: cada partida que terminas se guarda en tu PC, las 10 últimas. Ábrelas con el nuevo botón Repeticiones del menú Jugar. Cada una muestra la fecha, el escenario, quién llevó cada papel y tu resultado, y Eliminar borra una tras preguntar. El botón Repetición de la pantalla de resultados también vuelve a funcionar.
+- **Las repeticiones usan el aspecto original**: sin modelos 3D, personajes nuevos ni cursor con avatar mientras las ves.
+- **Repeticiones con mando**: en la lista, la cruceta pasa de una repetición a otra y a sus botones Eliminar. Mientras la ves, la cruceta cambia de turno, X muestra u oculta las órdenes y B sale.
+- **Menos iconos de mando**: B (volver, cerrar, cancelar) ya no muestra icono, y tampoco las flechas de la cruceta junto a los botones de flecha y los retratos de los personajes en la partida. Los botones funcionan igual que antes.
+- **Guía Revival**: una página nueva de Repeticiones. El texto de ayuda de su botón en el menú Jugar ahora sale justo al lado del botón.
+- **Créditos**: el lanzador, la ventana de Créditos de Revival y la pantalla de título ahora acreditan a Amras95 y a Ashen, y la ventana de Créditos de Revival tiene un aspecto más limpio. Los enlaces a Ko-fi y X ya no están.
+- **Nuevo hogar en GitHub**: el proyecto se ha mudado a github.com/AshenAF92/crimesight-revival, y el lanzador ahora se actualiza desde ahí. Los enlaces antiguos siguen funcionando.
+
 ## 1.3 (update / actualización) · Fewer questions about 3D models, fixes / Menos preguntas sobre modelos 3D, arreglos
 
 ### English
