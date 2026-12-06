@@ -88,7 +88,7 @@ en [Issues](https://github.com/AshenAF92/crimesight-revival/issues).
 ## Licencia
 
 [GPL-3.0](LICENSE) con [términos adicionales](ADDITIONAL_TERMS.md) (sección 7): hay que mantener la
-atribución al autor y las versiones modificadas deben indicar que lo son y no hacerse pasar por la
+atribución a los autores y las versiones modificadas deben indicar que lo son y no hacerse pasar por la
 original.
 
 ## Créditos
