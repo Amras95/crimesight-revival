@@ -9,8 +9,7 @@ Play CRIMESIGHT (Konami, 2022) again after its official servers shut down.
 </p>
 
 <p align="center">
-<a href="https://github.com/Amras95/crimesight-revival/releases/latest"><b>⬇ Download</b></a> ·
-<a href="https://ko-fi.com/amrasmithandir95">☕ Ko-fi</a>
+<a href="https://github.com/AshenAF92/crimesight-revival/releases/latest"><b>⬇ Download</b></a>
 </p>
 
 
@@ -34,7 +33,7 @@ Play CRIMESIGHT (Konami, 2022) again after its official servers shut down.
 > **Linux / Steam Deck:** new build, still being tested.
 >
 > If you run into any problem, please report it in
-> [Issues](https://github.com/Amras95/crimesight-revival/issues) and I'll fix it.
+> [Issues](https://github.com/AshenAF92/crimesight-revival/issues) and I'll fix it.
 
 - Community project, unofficial and non-profit. Not affiliated with Konami.
 - **You need to own CRIMESIGHT in your Steam library.** No game files, keys or images are included
@@ -46,7 +45,7 @@ Play CRIMESIGHT (Konami, 2022) again after its official servers shut down.
 ## How to play (step by step)
 
 1. Have **CRIMESIGHT installed** from Steam and **Steam running** with your account.
-2. Download **`CrimeSightRevival.exe`** from [the latest release](https://github.com/Amras95/crimesight-revival/releases/latest).
+2. Download **`CrimeSightRevival.exe`** from [the latest release](https://github.com/AshenAF92/crimesight-revival/releases/latest).
 3. Open it. The first time, it takes a few seconds to prepare the keys and artwork from your copy of the
    game. If Windows SmartScreen warns you ("Windows protected your PC"), click *More info* →
    *Run anyway*: this happens with any new program that doesn't have a paid signature.
@@ -119,6 +118,26 @@ reload).
 Hosting from the launcher (**Host a game**, **Play solo**) has no async matches: the server has to stay on
 for days.
 
+### Replays
+
+Every match you finish is saved on your PC, the last 10, and plays again in the game's own replay viewer
+(needs hot reload). The Results screen's **Replay** button works again too.
+
+- **Replays**, in the Play menu, lists them with the date, scenario, who played which role and your result.
+  **Delete** removes one, after asking.
+- In the viewer, the arrows change the turn, **Switch Ping Display** shows or hides everyone's orders and
+  **Quit** goes back. With a controller: the D-pad and X.
+- Replays use the game's original look: no 3D models, new characters or avatars.
+
+### Discord
+
+- **Rich Presence**: while the game is open from the launcher, your Discord friends see what you're doing
+  (in the menus, in a room or in a match, never your role). Turn it off in **Mods → Settings → Discord Rich
+  Presence**.
+- **Invites**: while your room waits for players, pick **Invite to CRIMESIGHT Revival** from the **+**
+  button in a Discord chat. When your friend accepts, their launcher joins your server and the game asks
+  them to join your room.
+
 ### Your progress
 
 Your matches, wins and points are saved **on your PC** (`%APPDATA%\CrimeSightRevival`), not in the game
@@ -135,8 +154,6 @@ With the launcher's **"Your progress"** button you can:
 - **Reset profile…** deletes all your matches, wins, points and tutorial progress and starts from zero.
   Servers and friends' PCs drop your old profile the next time they sync with you, so it never comes back.
   It can't be undone.
-
-Steam Cloud isn't used, because each game's cloud storage is controlled by its publisher.
 
 ## Mods: your own stamps and avatars
 
@@ -182,8 +199,8 @@ mods\
 ### Hot reload (with BepInEx, on by default)
 
 Mod changes appear **while the game is open**, without restarting it. BepInEx is also what makes the
-custom cursor, 3D models, new characters, custom scenarios, controller support and the in-game extras
-(Character Selection, Revival Guide, Revival Credits) work:
+custom cursor, 3D models, new characters, custom scenarios, replays, controller support and the in-game
+extras (Character Selection, Revival Guide, Revival Credits) work:
 
 - When it opens, the launcher downloads [BepInEx](https://github.com/BepInEx/BepInEx) (a mod loader for
   Unity games, 34 MB) **from its GitHub**: it's not bundled. It installs it in the game folder
@@ -260,6 +277,8 @@ new one. The original scenarios are never changed. Playing them needs hot reload
 - **Rejoining a match** you dropped out of (if others are playing, an AI covers your role meanwhile): see
   [If you drop out of a match](#if-you-drop-out-of-a-match).
 - **Async matches** on community servers, with Discord pings: see [Async matches](#async-matches).
+- **Replays** of your last 10 matches: see [Replays](#replays).
+- **Discord** Rich Presence and invites: see [Discord](#discord).
 - Full matches: items, wild dogs, gas leaks, the Assail, final turn, murder, arrest and final deduction,
   with the right cutscene for each side.
 - Wins, draws, losses and points. A win gives 200 against Easy AI, 400 on Normal, 800 on Hard, 1000 on
@@ -290,7 +309,7 @@ new one. The original scenarios are never changed. Playing them needs hot reload
 - In the game: a **Revival Guide** (in the Play menu) that explains what Revival adds, and **Revival
   Credits** (in the Options window).
 - Controller support (Xbox, PlayStation, Switch, Steam Deck) with hot reload turned on. The button layout
-  is in the [wiki](https://github.com/Amras95/crimesight-revival/wiki/Controller).
+  is in the [wiki](https://github.com/AshenAF92/crimesight-revival/wiki/Controller).
 
 ## Platforms
 
@@ -299,7 +318,7 @@ CRIMESIGHT was only released for **Windows 10/11 (64-bit)**. There is no Mac ver
 ### Linux / Steam Deck (testing)
 
 The game runs through **Proton**, and there's a Linux build of the launcher: **`CrimeSightRevival-linux`**
-in [the latest release](https://github.com/Amras95/crimesight-revival/releases/latest).
+in [the latest release](https://github.com/AshenAF92/crimesight-revival/releases/latest).
 
 1. Download it, make it executable (right click → Properties → "Is executable", or
    `chmod +x CrimeSightRevival-linux`) and open it. On Steam Deck, from **Desktop Mode**.
@@ -396,10 +415,7 @@ must be kept, and modified versions must say so and must not pass themselves off
 
 ## Credits
 
-CRIMESIGHT Revival by **Amras95** · [GitHub](https://github.com/Amras95) · [X](https://x.com/AmrasMithandir) ·
-[Ko-fi](https://ko-fi.com/amrasmithandir95)
-
-Contributions by **Ashen** · [GitHub](https://github.com/AshenAF92)
+CRIMESIGHT Revival by **Amras95** ([GitHub](https://github.com/Amras95)) and **Ashen** ([GitHub](https://github.com/AshenAF92))
 
 The launcher icon is an original design made for this project. CRIMESIGHT is a trademark of Konami
 Digital Entertainment; this project is not affiliated with or endorsed by Konami.

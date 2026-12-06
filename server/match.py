@@ -48,6 +48,8 @@ ITEM_MISS, ITEM_MEMO = 0, 9      # Item.Type in the game (0 miss, 1 food, 2 weap
 # server's matches. Only the launcher sets it, on its local server; without it everything stays random.
 forced_roles = None
 ROLE_KEY = {ROLE_DETECTIVE: "detective", ROLE_CRIMINAL: "criminal", ROLE_IRENE: "irene", ROLE_WATSON: "watson"}
+# the roles as the game's texts name them (ctg_name_sherlock...): the plugin's replay list
+REPLAY_ROLE = {ROLE_DETECTIVE: "sherlock", ROLE_CRIMINAL: "moriarty", ROLE_IRENE: "irene", ROLE_WATSON: "watson"}
 
 INSTRUCT_TARGET = 5          # Pawn.InstructData.InstructType.TARGET -> Moriarty's "Assault" (Asalto)
 INSTRUCT_SEARCH = 3          # search a piece of furniture: the server decides which item turns up
@@ -214,6 +216,11 @@ HANDOVER_GRACE = 10         # seconds a command phase waits for a rejoining play
 ASYNC_MAX_MATCHES = 5               # async matches (lobbies included) a player can be in at once
 ASYNC_DEADLINE = 3 * 24 * 3600      # seconds to send orders before their side forfeits
 ASYNC_CHECK = 60                    # how often the deadlines are checked
+# The game's own Replay button (Results screen): after a match the game asks for its turns (user.GetReplay) and plays
+# them with what it recorded itself (ReplayManager.SuccessGetUserReplay reads this format).
+REPLAY_KEEP = 3600                  # seconds a player's last match stays there for the game to ask for it
+REPLAY_PAWN_FLAGS = (("isHungry", 0), ("isInjure", 0), ("isBlind", 0), ("isTired", 0),
+                     ("isKillerCandidate", 1), ("isTargetCandidate", 1))
 # phase starts: an async match is moving (ASYNC_DEADLINE counts from the last one)
 ASYNC_PROGRESS = {"RoleData", "StartCommandPhase", "StartActionPhase", "StartTransitionPhase", "StartSelectionPhase"}
 GHOST_CRIMINAL = "csr-moriarty"   # Moriarty AI of the training rooms (it is not a player of the room)
@@ -272,6 +279,7 @@ class Hub:
         # player id -> how their async matches ended while they were away ({"room", "outcome", "reason"}), until the
         # plugin shows it on their home screen (async_news). In memory only, like the matches.
         self.async_ended = {}
+        self.replays = {}               # player id -> (when, the game's replay of their last match), for user.GetReplay
         self.discord = None             # Discord pings (discordping.Discord), if the server has them set up
         self.seen = {}                  # player id -> when their game disconnected or their launcher offered mods
 
@@ -379,6 +387,23 @@ class Hub:
         """An async match ended while that player was away: news for their home screen."""
         if pid not in room.sessions:
             self.async_ended.setdefault(pid, []).append(entry)
+
+    def keep_replay(self, room):
+        """A match ended: its people can watch it with the game's Replay button (user.GetReplay)."""
+        now = time.time()
+        for pid in [p for p, (at, _) in self.replays.items() if now - at > REPLAY_KEEP]:
+            del self.replays[pid]
+        if not room.replay_turns:
+            return
+        data = room.replay_data()
+        for pid, m in room.members.items():
+            if not m.get("bot") or m.get("covering"):
+                self.replays[pid] = (now, data)
+
+    def replay_of(self, pid):
+        """The game's replay of that player's last match, or None."""
+        at, data = self.replays.get(pid, (0, None))
+        return data if time.time() - at <= REPLAY_KEEP else None
 
     def ensure_async_watch(self):
         if self.async_task is None or self.async_task.done():
@@ -728,6 +753,7 @@ class Room:
         self.open_seats = 0        # seats the host keeps for humans (kicking an AI)
         self.bot_task = None
         self.replay_log = {}       # player_id -> what they got this match, to replay it if they rejoin (record_event)
+        self.replay_turns = []     # each turn's orders and characters, for the game's Replay button (replay_data)
         self.grace = {}            # phase -> wait for a rejoining player's game before it starts (waiting_handover)
         self.acting = False        # between StartActionPhase and the turn's transition
         self.match_order = []      # player order frozen when the match starts (the game keeps its own list)
@@ -2047,6 +2073,7 @@ class Room:
         self.refresh_vars()
         self.match_order = self.ordered_members()
         self.match_id = f"{self.id}-{int(time.time())}-{secrets.token_hex(3)}"
+        self.replay_turns = []
         try:
             self.mlog = matchlog.MatchLog(os.path.dirname(self.hub.api.s.path), self.match_id,
                                           self.current_stage or self.settings.get("stage", ""), self.settings,
@@ -2639,6 +2666,7 @@ class Room:
             criminals.add(GHOST_CRIMINAL)
         order = list(payloads)
         random.shuffle(order)       # Irene, Sherlock and Watson on the same character: drawn
+        given = {}          # player -> the orders they gave (the replay shows who ordered whom)
         for pid in sorted(order, key=lambda x: x in criminals):   # Moriarty last: always wins
             role = self.members.get(pid, {}).get("role")
             pl = payloads[pid].get("payload")
@@ -2647,6 +2675,7 @@ class Room:
                     pl = json.loads(pl)
                 except ValueError:
                     pl = {}
+            given[pid] = [i for i in (pl or {}).get("list", []) or [] if isinstance(i, dict) and "pawnId" in i]
             for item in (pl or {}).get("list", []) or []:
                 if not isinstance(item, dict) or "pawnId" not in item:
                     continue
@@ -2675,6 +2704,7 @@ class Room:
         except Exception:  # noqa: BLE001 - action points must never stop the match
             log.exception("Room %s turn %s: failed checking the turn's actions", self.id, self.turn)
         self.remember(commands, set(from_detective))
+        self.replay_turn(given, commands)
         sides = {p: ("M" if o == GHOST_CRIMINAL or self.side(o) == "moriarty" else "S") for p, o in owner.items()}
         who = {p: ("criminal" if o == GHOST_CRIMINAL else ROLE_KEY.get(self.members.get(o, {}).get("role")), o)
                for p, o in owner.items()}
@@ -2694,6 +2724,33 @@ class Room:
                 d.update({"killer": self.killer, "target": self.target})
             data[key] = d
         return data
+
+    def replay_turn(self, given, commands):
+        """One turn of the game's replay: each player's orders (who ordered whom), every character's order as it was
+        carried out (where they went, what they searched) and how each character was at the start of the turn."""
+        try:
+            pawns = [dict({"pawnId": int(p["pawnId"])}, **{k: int(bool(p.get(k, d))) for k, d in REPLAY_PAWN_FLAGS})
+                     for p in (self.turn_ref or {}).get("pawns") or [] if isinstance(p, dict) and "pawnId" in p]
+            instruction = [{"playerId": self.member_index(pid), "userSide": ROLE_KEY.get(m.get("role"), ""),
+                            "list": [dict(o) for o in given.get(pid, [])]}
+                           for pid, m in self.members.items()]
+            self.replay_turns.append({"instruction": instruction, "command": [dict(c) for c in commands],
+                                      "pawns": pawns})
+        except Exception:  # noqa: BLE001  (the replay must never get in the way of the match)
+            log.exception("Room %s turn %s: could not keep the turn for the replay", self.id, self.turn)
+
+    def replay_data(self):
+        """The game's replay of this match (ReplayManager.SuccessGetUserReplay): the stage, the killer and the
+        target, the item in each piece of furniture and every turn (replay_turn). csrPlayers is ours (the game
+        skips it): every player's name and role for the plugin's replay list, as the game keeps one player per
+        role and not every name."""
+        n = max(self.object_items, default=-1) + 1
+        players = [{"playerId": str(self.member_index(pid)), "name": m.get("name", ""),
+                    "role": REPLAY_ROLE.get(m.get("role"), "")} for pid, m in self.members.items()]
+        players.sort(key=lambda x: int(x["playerId"]))
+        return {"stage": self.current_stage or self.settings.get("stage", ""), "killerPawnId": self.killer,
+                "targetPawnId": self.target, "itemTbl": [self.object_items.get(i, 0) for i in range(n)],
+                "turns": list(self.replay_turns), "csrPlayers": players}
 
     def side(self, pid):
         role = self.members.get(pid, {}).get("role")
@@ -3321,6 +3378,7 @@ class Room:
         finally:
             self.log_call("finish", winner, reason)     # the log is saved with what was written in the profiles
         self.hub.api.s.save()
+        self.hub.keep_replay(self)
 
     def _record_players(self, winner, extra, quitter, reason, draws=frozenset()):
         quitters = {quitter} if isinstance(quitter, str) else set(quitter or ())

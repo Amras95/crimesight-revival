@@ -243,7 +243,6 @@ namespace CrimeSightRevival.Mods
             {
                 Pad.Beside(_allRect, "y");
                 Pad.Beside(_freeRect, "x");
-                Pad.Beside(_cancelRect, "b");
             }
             Vector2 mouse = Input.mousePosition;
             int over = -1;

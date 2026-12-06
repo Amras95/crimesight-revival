@@ -10,7 +10,7 @@ namespace CrimeSightRevival.Mods
 {
     static class Manual
     {
-        public const string Wiki = "https://github.com/Amras95/crimesight-revival/wiki";
+        public const string Wiki = "https://github.com/AshenAF92/crimesight-revival/wiki";
 
         public static void Init(Harmony h)
         {

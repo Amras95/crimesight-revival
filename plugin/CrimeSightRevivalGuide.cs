@@ -169,14 +169,9 @@ namespace CrimeSightRevival.Mods
                     _setposCopy = null;
                     if (sp != null)
                     {
-                        var inCopy = Find(copy.transform, src, sp.transform);
-                        if (inCopy != null) { _setposCopy = inCopy; _setposSrc = null; }
-                        else
-                        {
-                            var spc = UnityEngine.Object.Instantiate(sp, sp.transform.parent, false);
-                            spc.name = "CSR_GuideSetpos";
-                            _setposCopy = spc.transform;
-                        }
+                        var spc = UnityEngine.Object.Instantiate(sp, sp.transform.parent, false);
+                        spc.name = "CSR_GuideSetpos";
+                        _setposCopy = spc.transform;
                     }
                     SetGameText(HelpId, GuideText.Help(Lang()), keep: true);
                     if (_setposCopy != null) m.SetButtonEnterEvent(b, _setposCopy.gameObject, HelpId);
@@ -340,7 +335,7 @@ namespace CrimeSightRevival.Mods
                     if (_cd[i].alpha != _cs[i].alpha) _cd[i].alpha = _cs[i].alpha;
                 }
                 var root = _btn.transform; var sr = _src.transform;
-                var scale = sr.localScale * 0.8f;                                 // 20 % smaller (with a gap, like the rest)
+                var scale = sr.localScale * Smaller;                              // 20 % smaller (with a gap, like the rest)
                 if (root.localScale != scale) root.localScale = scale;
                 if (root.localRotation != sr.localRotation) root.localRotation = sr.localRotation;
 
@@ -355,11 +350,30 @@ namespace CrimeSightRevival.Mods
                 }
                 else want = sr.position + new Vector3(0, -((RectTransform)sr).rect.height * sr.lossyScale.y * 1.1f, 0);
                 if ((root.position - want).sqrMagnitude > 1e-4f) root.position = want;
-                if (_setposCopy != null && _setposSrc != null) _setposCopy.position = _setposSrc.position + (want - sr.position);
+                PlaceHelp(want);
                 if (_label != null) { var txt = ButtonLabel[Lang()]; if (_label.text != txt) _label.text = txt; }
             }
             catch (Exception e) { Plugin.L.LogWarning("[Guide] button (position): " + e.Message); _menu = null; }
         }
+
+        // Where the help text shows. The game copies the marker's localPosition onto the help box (which has another
+        // parent): the marker is moved by what the box should move, in the box's own space. The box hangs from the
+        // button's right corner (as with the game's buttons): as far as the button moved, less what that corner came
+        // in by the copy being smaller.
+        static void PlaceHelp(Vector3 want)
+        {
+            var help = _menu.HelpButtonObject;
+            if (_setposCopy == null || _setposSrc == null || help == null || help.transform.parent == null
+                || _copyButton == null || _srcButton == null) return;
+            var srt = _srcButton.GetComponent<RectTransform>();
+            float corner = srt.rect.width * DiamondShare * _srcButton.lossyScale.x;      // centre to right corner
+            var move = _copyButton.position - _srcButton.position - new Vector3(corner * (1f - Smaller), 0f, 0f);
+            var lp = _setposSrc.localPosition + help.transform.parent.InverseTransformVector(move);
+            if (_setposCopy.localPosition != lp) _setposCopy.localPosition = lp;
+        }
+
+        const float Smaller = 0.8f;
+        const float DiamondShare = 0.29f;     // the drawn diamond's half width, as a share of the button's width
 
         static void AfterMenuText(OutGameSelectGameMenu __instance)
         {

@@ -19,10 +19,7 @@ namespace CrimeSightRevival.Mods
         // ConfigSystem.LangType: ja, en, fr, it, de, es, pt, ru, ko, zh-CN, zh-TW
         static readonly string[] ButtonLabel = { "Revivalクレジット", "Revival Credits", "Crédits Revival", "Crediti Revival",
             "Revival-Credits", "Créditos de Revival", "Créditos do Revival", "Авторы Revival", "Revival 크레딧", "Revival 制作人员", "Revival 製作人員" };
-        static readonly string[] RevivalBy = { "Revival 制作:", "Revival by", "Revival par", "Revival di", "Revival von",
-            "Revival por", "Revival por", "Revival от", "Revival 제작:", "Revival 作者", "Revival 作者" };
-        static readonly string[] ContributionsBy = { "協力:", "Contributions by", "Contributions de", "Contributi di", "Beiträge von",
-            "Contribuciones de", "Contribuições de", "При участии", "기여:", "贡献者", "貢獻者" };
+        static readonly string[] By = { "制作", "by", "par", "di", "von", "por", "por", "Авторы", "제작", "作者", "作者" };
         static readonly string[] JoinLabel = { "コミュニティサーバーに参加", "Join our community server",
             "Rejoindre notre serveur communautaire", "Unisciti al nostro server della community", "Tritt unserem Community-Server bei",
             "Únete a nuestro servidor de la comunidad", "Entre no nosso servidor da comunidade", "Присоединяйтесь к нашему серверу сообщества",
@@ -33,21 +30,20 @@ namespace CrimeSightRevival.Mods
         static readonly Dictionary<string, string> Links = new()
         {
             ["amras_github"] = "https://github.com/Amras95",
-            ["amras_x"] = "https://x.com/AmrasMithandir",
-            ["amras_kofi"] = "https://ko-fi.com/amrasmithandir95",
             ["ashen_github"] = "https://github.com/AshenAF92",
         };
-        const string LinkColor = "#9fb3ff";
+        const string LinkColor = "#1f6e57";          // the Revival Guide's highlight
+        const string ByColor = "#7a756c";
+        static string _hover;                         // the link under the mouse: underlined
 
         static string Body(int lang) =>
             $"<size=125%>CRIMESIGHT Revival</size>\n\n" +
-            $"{RevivalBy[lang]}\n" +
-            $"<size=115%>{Link("amras_github", "Amras95")}</size>\n" +
-            $"<size=85%>{Link("amras_x", "X: @AmrasMithandir")}   ·   {Link("amras_kofi", "Ko-fi")}</size>\n\n" +
-            $"{ContributionsBy[lang]}\n" +
-            $"<size=115%>{Link("ashen_github", "Ashen")}</size>";
+            $"<size=75%><color={ByColor}>{By[lang]}</color></size>\n" +
+            $"<size=120%>{Link("amras_github", "Amras95")}  &  {Link("ashen_github", "Ashen")}</size>";
 
-        static string Link(string id, string text) => $"<link=\"{id}\"><color={LinkColor}><u>{text}</u></color></link>";
+        static string Link(string id, string text) =>
+            id == _hover ? $"<link=\"{id}\"><color={LinkColor}><u>{text}</u></color></link>"
+                         : $"<link=\"{id}\"><color={LinkColor}>{text}</color></link>";
 
         public static void Init(Harmony h)
         {
@@ -196,6 +192,7 @@ namespace CrimeSightRevival.Mods
                 try { AudioManager.PlayOutGameNormalClick(); } catch { }
                 if (_window == null) Build(p);
                 if (_window == null) return;
+                _hover = null;
                 _body.text = Body(Lang());
                 if (_join != null) _join.text = JoinLabel[Lang()];
                 _window.SetActive(true);
@@ -205,6 +202,7 @@ namespace CrimeSightRevival.Mods
                     cg.alpha = 1f; cg.interactable = true; cg.blocksRaycasts = true;
                 }
                 try { p.SetPause(); } catch { }
+                HideOptions(true);
             }
             catch (Exception e) { Plugin.L.LogWarning("[Credits] open: " + e); }
         }
@@ -216,9 +214,35 @@ namespace CrimeSightRevival.Mods
                 if (_window == null) return;
                 try { AudioManager.PlayOutGameCancelReturn(); } catch { }
                 _window.SetActive(false);
+                HideOptions(false);
                 try { _popup?.ResetPause(); } catch { }
             }
             catch (Exception e) { Plugin.L.LogWarning("[Credits] close: " + e); }
+        }
+
+        // Options, under ours: hidden while ours is open, or its buttons show through our paper
+        static CanvasGroup _optionsCg;
+        static float _optionsAlpha = 1f;
+
+        static void HideOptions(bool hide)
+        {
+            try
+            {
+                if (hide)
+                {
+                    if (_popup == null) return;
+                    _optionsCg = _popup.GetComponent<CanvasGroup>();
+                    if (_optionsCg == null) _optionsCg = _popup.gameObject.AddComponent<CanvasGroup>();
+                    _optionsAlpha = _optionsCg.alpha;
+                    _optionsCg.alpha = 0f;
+                }
+                else if (_optionsCg != null)
+                {
+                    _optionsCg.alpha = _optionsAlpha;
+                    _optionsCg = null;
+                }
+            }
+            catch (Exception e) { Plugin.L.LogWarning("[Credits] options: " + e.Message); }
         }
 
         /// <summary>Copies the Options window without its code: it is copied inside a disabled object so
@@ -311,6 +335,23 @@ namespace CrimeSightRevival.Mods
                 joinItem.gameObject.SetActive(true);
             }
 
+            // shorter than Options: two button rows less; the Join button keeps its distance from the bottom
+            // and the text's top follows the list's top
+            var lr = wlist != null ? wlist.TryCast<RectTransform>() : null;
+            if (_step > 0f && lr != null && joinItem != null && joinItem.parent.Pointer == wlist.Pointer && min.x < max.x)
+            {
+                float cut = _step * 2f;
+                float oldTop = Edge(lr, 1), oldBottom = Edge(lr, 0);
+                var jp = joinItem.position;
+                foreach (var (gr, _) in _grown)
+                {
+                    var w = gr != null ? Same(win.transform, src, gr)?.TryCast<RectTransform>() : null;
+                    if (w != null) w.sizeDelta -= new Vector2(0f, cut);
+                }
+                joinItem.position = new Vector3(jp.x, Edge(lr, 0) + (jp.y - oldBottom), jp.z);
+                max.y += Edge(lr, 1) - oldTop;
+            }
+
             var go = new GameObject("CSR_CreditsBody");
             var parent = wlist ?? win.transform;
             go.transform.SetParent(parent, false);
@@ -352,14 +393,15 @@ namespace CrimeSightRevival.Mods
         public static void Frame()
         {
             if (!IsOpen) return;
-            if (_popup == null || !_popup.gameObject.activeInHierarchy) { _window.SetActive(false); return; }
+            if (_popup == null || !_popup.gameObject.activeInHierarchy) { _window.SetActive(false); HideOptions(false); return; }
             if (Input.GetKeyDown(KeyCode.Escape)) { Close(); return; }
-            if (_body == null || !Input.GetMouseButtonDown(0)) return;
+            if (_body == null) return;
             var canvas = _body.canvas;
             var cam = canvas == null || canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
             int i = TMP_TextUtilities.FindIntersectingLink(_body, Input.mousePosition, cam);
-            if (i < 0) return;
-            var id = _body.textInfo.linkInfo[i].GetLinkID();
+            var id = i >= 0 ? _body.textInfo.linkInfo[i].GetLinkID() : null;
+            if (id != _hover) { _hover = id; _body.text = Body(Lang()); }
+            if (id == null || !Input.GetMouseButtonDown(0)) return;
             if (Links.TryGetValue(id, out var url))
             {
                 try { AudioManager.PlayOutGameNormalClick(); } catch { }
@@ -368,6 +410,14 @@ namespace CrimeSightRevival.Mods
         }
 
         // ------------------------------------------------------------ helpers
+        /// <summary>World height of a rect's bottom (corner 0) or top (corner 1).</summary>
+        static float Edge(RectTransform r, int corner)
+        {
+            var c = new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<Vector3>(4);
+            r.GetWorldCorners(c);
+            return c[corner].y;
+        }
+
         /// <summary>The object containing both (the button list).</summary>
         static Transform Common(Transform a, Transform b)
         {

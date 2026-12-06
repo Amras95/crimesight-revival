@@ -328,6 +328,7 @@ namespace CrimeSightRevival.Mods
         /// <summary>After the animations: the custom skeletons copy the pose of the game's.</summary>
         public static void Late()
         {
+            if (Replays.Watching) return;                  // a replay: the game's own models and animations
             LateBorrow();
             LateLinks();
             LateAnims();

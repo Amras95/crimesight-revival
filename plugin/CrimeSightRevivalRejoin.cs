@@ -244,7 +244,7 @@ namespace CrimeSightRevival.Mods
 
         static void Clicks()
         {
-            if (Pad.Active) { Pad.Beside(_yesRect, "start"); Pad.Beside(_noRect, "b"); }      // the gamepad's buttons
+            if (Pad.Active) Pad.Beside(_yesRect, "start");      // the gamepad's button (B, back, has no icon)
             Vector2 mouse = Input.mousePosition;
             bool overYes = _yesRect != null && RectTransformUtility.RectangleContainsScreenPoint(_yesRect, mouse, null);
             bool overNo = _noRect != null && RectTransformUtility.RectangleContainsScreenPoint(_noRect, mouse, null);

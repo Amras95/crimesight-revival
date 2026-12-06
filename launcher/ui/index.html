@@ -107,8 +107,8 @@ footer .path{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 footer a{color:#c9ccff;text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer .ver{margin-left:8px;opacity:.6}
-footer .buttons{margin-left:12px}footer .credits{display:flex;flex-direction:column;line-height:1.45;flex:1 0 auto;margin-left:12px}footer .credits .row2{display:flex;align-items:baseline}
-footer .credits .row2 .ver{margin-left:auto;padding-left:12px}
+footer .buttons{margin-left:12px}footer .credits{display:flex;align-items:baseline;flex:1 0 auto;margin-left:12px}
+footer .credits .ver{margin-left:auto;padding-left:12px}
 footer .updpill{display:none;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;cursor:pointer;text-decoration:none}
 footer .updpill.on{display:inline-block}
 #update .box{display:flex;flex-direction:column;max-height:86vh}
@@ -268,10 +268,8 @@ footer .updpill.on{display:inline-block}
       <button class="btn ghost small" onclick="openMods()" data-t="mods_btn"></button>
     </span>
     <span class="credits">
-      <span><span data-t="revival_by"></span> <a href="#" onclick="api('open_url','https://github.com/Amras95');return false">Amras95</a> ·
-        <a href="#" onclick="api('open_url','https://x.com/AmrasMithandir');return false">@AmrasMithandir</a></span>
-      <span class="row2"><span><span data-t="contributions_by"></span> <a href="#" onclick="api('open_url','https://github.com/AshenAF92');return false">Ashen</a></span>
-        <span class="ver" id="ver"></span><a href="#" class="updpill" id="updpill" onclick="showUpdate();return false"></a></span>
+      <span><span data-t="revival_by"></span> <a href="#" onclick="api('open_url','https://github.com/Amras95');return false">Amras95</a> &amp; <a href="#" onclick="api('open_url','https://github.com/AshenAF92');return false">Ashen</a></span>
+      <span class="ver" id="ver"></span><a href="#" class="updpill" id="updpill" onclick="showUpdate();return false"></a>
     </span>
   </footer>
 </div>
