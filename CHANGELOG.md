@@ -7,6 +7,18 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.4 (update / actualización) · Saved replays fixed / Repeticiones guardadas arregladas
+
+### English
+
+- **Saved replays from other rooms**: a replay from a match with a different number of fuse boxes than your last match could open as a broken match, with no replay controls and nothing working. It now plays normally, older replays included. New replays also keep their match's wild dogs, gas leaks and secret passages.
+- **Right click in the Replays list**: it now closes the list (or the Delete question), like Esc. Before, it also took the Play menu behind it back a step.
+
+### Español
+
+- **Repeticiones guardadas de otras salas**: una repetición de una partida con un número de cajas de fusibles distinto al de tu última partida podía abrirse como una partida rota, sin los controles de repetición y sin que nada funcionara. Ahora se ve con normalidad, también las antiguas. Las repeticiones nuevas guardan además los perros salvajes, las fugas de gas y los pasadizos secretos de su partida.
+- **Clic derecho en la lista de Repeticiones**: ahora cierra la lista (o la pregunta de Eliminar), como Esc. Antes también hacía retroceder el menú Jugar que hay detrás.
+
 ## 1.4 (update / actualización) · The AI doesn't waste orders on items / La IA no malgasta órdenes con objetos
 
 ### English

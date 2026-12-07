@@ -8,6 +8,14 @@
 // in BepInEx/csr_replays, the newest 10. A "Replays" button in the Play menu, a copy of "Search room by ID" beside it,
 // lists them with who played; each has a Delete button (asks first). Picking one puts it back into ReplayManager and starts the game's own viewer (ReplayManager.BootReplay),
 // the same way the Results screen's Replay button does. Leaving the viewer comes back home, without the Results screen.
+//
+// The viewer sets the match up with the match counts the game has NOW (MatchSettings: fuse boxes, passage plans, wild
+// dogs, gas leaks). A real match copies them from its room settings when it starts (GameStartRegister.OnStart); a replay
+// doesn't, so it gets the last match's. A replay from a room with other settings had items the game didn't make,
+// crashed in ReplayManager.IsReplayWeaponItem and played on as a live match. So each replay keeps its match's counts
+// ("counts") and watching one puts them back right before the game makes the match's items (CreateMatchItemList, after
+// the stage has set its own). Replays saved before that only get the fuse box count, worked out from their items.
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -70,6 +78,17 @@ namespace CrimeSightRevival.Mods
             Patch(h, typeof(ReplayManager), "SuccessGetUserReplay", post: nameof(AfterReplayFromServer));
             Patch(h, typeof(OutGameSelectGameMenu), "Start", post: nameof(AfterMenuStart));
             Patch(h, typeof(OutGameManager), "ReplayResult", pre: nameof(BeforeReplayResult));
+            Patch(h, typeof(ItemManager), "CreateMatchItemList", pre: nameof(BeforeItemList));
+            // right click and Esc are the menus' "back": while the list is open the menu behind doesn't get them
+            foreach (var key in new[] { "IsDown", "IsUp", "IsStatus" })
+            {
+                try
+                {
+                    h.Patch(AccessTools.DeclaredMethod(typeof(KeySettingManager), key), postfix: new HarmonyMethod(typeof(Replays).GetMethod(
+                        nameof(AfterKey), System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
+                }
+                catch (Exception e) { Plugin.L.LogWarning("[Replays] KeySettingManager." + key + ": " + e.Message); }
+            }
             Patch(h, typeof(ReplayManager), "QuitReplay", pre: nameof(BeforeQuitReplay));
             foreach (var m in typeof(CursorAvatar).GetMethods())          // IsDisplay() and IsDisplay(isOwn)
                 if (m.Name == "IsDisplay" && m.ReturnType == typeof(bool))
@@ -194,6 +213,9 @@ namespace CrimeSightRevival.Mods
                 w.WriteStartObject("pawnHaveWeaponTurn");
                 if (rm.pawnHaveWeaponTurn != null)
                     foreach (var kv in rm.pawnHaveWeaponTurn) w.WriteNumber(kv.Key, kv.Value);
+                w.WriteEndObject();
+                w.WriteStartObject("counts");                      // the match's MatchSettings (see the top of the file)
+                foreach (var name in CountNames) w.WriteNumber(name, (int)CountProp(name).GetValue(null));
                 w.WriteEndObject();
                 w.WriteStartArray("itemIdTable");
                 if (rm.itemIdTable != null) foreach (int n in rm.itemIdTable) w.WriteNumberValue(n);
@@ -345,11 +367,65 @@ namespace CrimeSightRevival.Mods
                     Plugin.L.LogWarning("[Replays] " + Path.GetFileName(path) + " is not a whole replay");
                     return;
                 }
+                UseCountsOf(r, items);
                 _ours = true;
                 Plugin.L.LogInfo("[Replays] watching " + Path.GetFileName(path) + " (" + data.Count + " entries, " + rm.replayMaxTurn + " turns)");
                 ReplayManager.BootReplay();
             }
-            catch (Exception e) { _ours = false; Plugin.L.LogWarning("[Replays] could not start the replay: " + e); }
+            catch (Exception e) { _ours = false; _wantItems = -1; Plugin.L.LogWarning("[Replays] could not start the replay: " + e); }
+        }
+
+        // the saved replay being started: its counts and how many items it has, until the game makes its item list
+        static Dictionary<string, int> _counts;
+        static int _wantItems = -1;
+
+        static readonly string[] CountNames = { "boardCount", "bywaySketchCount", "maxThreatSpawnCount", "maxGaspipeSpawnCount" };
+
+        static void UseCountsOf(JsonElement r, Il2CppStructArray<int> items)
+        {
+            var seen = new HashSet<int>();
+            foreach (int n in items) seen.Add(n);
+            _wantItems = seen.Count;
+            _counts = null;
+            if (r.TryGetProperty("counts", out var c))
+            {
+                _counts = new Dictionary<string, int>();
+                foreach (var p in c.EnumerateObject()) _counts[p.Name] = p.Value.GetInt32();
+            }
+        }
+
+        /// <summary>Right before the game makes the match's items (after the stage set its counts): the replay's counts
+        /// (see the top of the file).</summary>
+        static void BeforeItemList()
+        {
+            if (_wantItems < 0) return;
+            try
+            {
+                Plugin.L.LogInfo("[Replays] counts before: " + Counts());
+                if (_counts != null)
+                    foreach (var kv in _counts) SetCount(kv.Key, kv.Value);
+                // older replay (or anything else off): as many fuse boxes as the replay's items need
+                int diff = _wantItems - MatchSettings.GetNeedSearchItemCount();
+                if (diff != 0) MatchSettings.boardCount = Math.Max(0, MatchSettings.boardCount + diff);
+                Plugin.L.LogInfo("[Replays] counts for the replay: " + Counts() + "; items " + MatchSettings.GetNeedSearchItemCount() +
+                                 " (the replay has " + _wantItems + ")");
+            }
+            catch (Exception e) { Plugin.L.LogWarning("[Replays] counts: " + e.Message); }
+            _wantItems = -1;
+        }
+
+        static System.Reflection.PropertyInfo CountProp(string name) =>
+            typeof(MatchSettings).GetProperty(name, System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+
+        static void SetCount(string name, int value) => CountProp(name)?.SetValue(null, value);
+
+        static string Counts()
+        {
+            var sb = new StringBuilder();
+            foreach (var p in typeof(MatchSettings).GetProperties(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public))
+                if (p.PropertyType == typeof(int) && p.Name.EndsWith("Count", StringComparison.Ordinal))
+                    sb.Append(p.Name).Append('=').Append(p.GetValue(null)).Append(' ');
+            return sb.ToString().TrimEnd();
         }
 
         static Il2CppSystem.Collections.Generic.Dictionary<string, bool> Flags(JsonElement o)
@@ -369,6 +445,7 @@ namespace CrimeSightRevival.Mods
         static bool BeforeReplayResult()
         {
             _leavingUntil = -1f;
+            _wantItems = -1;            // never into a real match
             if (!_ours) return true;
             _ours = false;
             Plugin.L.LogInfo("[Replays] back from a saved replay: home, without the Results screen");
@@ -890,7 +967,7 @@ namespace CrimeSightRevival.Mods
             if (wheel != 0f && _maxScroll > 0f) Scroll((float)Math.Round((_scroll - Math.Sign(wheel) * _step) / _step) * _step);
             int hot = HotAt(Input.mousePosition);
             if (hot != _hot) { _hot = hot; if (hot != -1) Sfx(AudioManager.PlayOutGameMouseOverButton); }
-            if (Input.GetKeyDown(KeyCode.Escape)) { CancelList(); return; }
+            if (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1)) { CancelList(); return; }
             if (!Input.GetMouseButtonDown(0) || hot == -1) return;
             if (hot == CloseHot || hot == NoHot) CancelList();
             else if (hot == YesHot) Delete(_asking);
@@ -939,6 +1016,24 @@ namespace CrimeSightRevival.Mods
         }
 
         /// <summary>Esc / B: the "Delete?" window goes back to the list, the list closes.</summary>
+        // the back press that closes the list mustn't also take the menu back: hushed until it is let go (a pad button
+        // gets a moment instead)
+        static bool _hushHeld;
+        static float _hushUntil;
+
+        static bool Hushed()
+        {
+            if (_list != null || Time.unscaledTime < _hushUntil) return true;
+            if (_hushHeld && (Input.GetMouseButton(1) || Input.GetKey(KeyCode.Escape))) return true;
+            _hushHeld = false;
+            return false;
+        }
+
+        static void AfterKey(ref bool __result, ref string id)
+        {
+            if (__result && (id == "Cancel" || id == "CancelClick" || id == "RightClick") && Hushed()) __result = false;
+        }
+
         internal static void CancelList()
         {
             Sfx(AudioManager.PlayOutGameCancel);
@@ -949,6 +1044,7 @@ namespace CrimeSightRevival.Mods
         static void CloseList()
         {
             if (_list != null) UnityEngine.Object.Destroy(_list);
+            if (_list != null) { _hushHeld = true; _hushUntil = Time.unscaledTime + 0.3f; }   // the press that closed it
             _list = null; _gw = null; _closeRect = _yesRect = _noRect = null; _asking = null;
             _view = _content = _thumb = null; _scroll = _maxScroll = 0f;
             _rows.Clear();
