@@ -16,11 +16,13 @@ As Sherlock / Watson (for the Nightmare Moriarty):
 - How many matches they win.
 
 Everything is worked out on the PC of whoever acts as the server, with their own matches. With fewer than MIN_MATCHES
-matches in that role there is no profile and the AI plays as Expert.
+matches in that role there is no profile and the AI plays as Expert. A match only counts with at least MIN_TURNS turns
+played (one left on the first turn shows nothing about anyone).
 """
 import math
 
 MIN_MATCHES = 3
+MIN_TURNS = 3
 FEATURES = ("run", "search", "approach", "batting")
 
 
@@ -79,8 +81,9 @@ def _role_of(rec, pid):
 def build(records, pid):
     """A player's profile (by their server player id)."""
     prof = {"as_moriarty": None, "as_sherlock": None}
-    mor = [r for r in records if _role_of(r, pid) == "criminal" and r.get("killer", -1) >= 0]
-    det = [r for r in records if _role_of(r, pid) in ("detective", "watson") and r.get("killer", -1) >= 0]
+    played = [r for r in records if r.get("killer", -1) >= 0 and len(r.get("turns") or []) >= MIN_TURNS]
+    mor = [r for r in played if _role_of(r, pid) == "criminal"]
+    det = [r for r in played if _role_of(r, pid) in ("detective", "watson")]
 
     if len(mor) >= MIN_MATCHES:
         k_sum = dict.fromkeys(FEATURES, 0)

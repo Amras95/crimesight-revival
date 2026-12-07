@@ -98,12 +98,12 @@ def _own_watcher(ctx, cfg, rs, srv=None):
 
 
 def _host_watcher(ctx, cfg, srv):
-    """Host: your mod changes reach the room, and when a player brings mods it asks you whether
-    to download them (if you accept, everyone sees them). Needs hot reload: without it, the
-    game of those already inside couldn't change its stamp list."""
+    """Host: your mod changes reach the room, and a player's stamps and avatars are added as soon as they bring
+    them (they are small; everyone sees them). Needs hot reload: without it, the game of those already inside
+    couldn't change its stamp list."""
     gd = cfg["game_dir"]
     room = srv.room
-    state = {"own": room.rs["hash"], "room": room.rs["hash"], "asked": set()}
+    state = {"own": room.rs["hash"], "room": room.rs["hash"]}
 
     def check():
         live = core.live_mode(gd)
@@ -112,20 +112,13 @@ def _host_watcher(ctx, cfg, srv):
             if own["hash"] != state["own"]:
                 state["own"] = own["hash"]
                 room.set_base([m["folder"] for m in own["mods"]], {m["folder"]: m["name"] for m in own["mods"]})
-        for off in room.pending_list():
-            if off["id"] in state["asked"]:
-                continue
-            state["asked"].add(off["id"])
+        for off in room.pending_list():          # answered offers leave the list: offered again, asked again
             if not live:
                 ctx.log(t("mods_offer_need_live", player=off["player"]))
                 room.answer(off["id"], False)
                 continue
-            auto = bool(cfg.get("guest_mods_always"))   # "Always accept": without asking
-            ask = getattr(ctx, "confirm_offer", None)
-            ok = auto or bool(ask and ask(off))
-            room.answer(off["id"], ok)
-            if ok:
-                ctx.log(t("mods_offer_auto" if auto else "mods_offer_accepted", player=off["player"]))
+            room.answer(off["id"], True)
+            ctx.log(t("mods_offer_accepted", player=off["player"]))
         rs = room.rs
         if live and rs["hash"] != state["room"]:
             state["room"] = rs["hash"]
@@ -186,6 +179,9 @@ def _stages(ctx, cfg, url, password, steam_id, srv=None, room=False):
             if srv is not None:
                 srv.stages.set(stages)
         have = core.stage_publish(gd, stages) if live else {}
+        broken = [s["name"] for s in stages if s["id"] not in have]
+        if broken and not room:                 # yours with problems now (e.g. after a game update): left out
+            ctx.log(t("stage_skipped", names=", ".join(broken)))
         seen = key if room else (srv.stages.key() if srv is not None else "")
         if not core.stage_report(url, password, steam_id, have, seen) and state["fails"] < 5:
             state["fails"] += 1                 # the server didn't get it: repeated on the next pass
@@ -445,6 +441,8 @@ def join(ctx, cfg, steam_id, address, password=""):
         core.save_config(cfg)
     ctx.log(t("checking", url=url))
     info = core.server_info(url)
+    if not core.same_release(core.VERSION, info.get("release", "")):     # only the same release plays together
+        raise ValueError(core.release_error(info.get("release", "")))
     if info.get("password") and not password:
         raise ValueError(t("need_password"))
     # where friends can reach this server for a Discord invite: a server on this PC (joined with 127.0.0.1) has to be
@@ -467,7 +465,7 @@ def join(ctx, cfg, steam_id, address, password=""):
     try:
         # stages are checked every 3 s (the room doesn't allow starting until it has them); mods and models, every 9
         _play(ctx, gd, url, rs, watch=_both(_every(3, _room_watcher(ctx, cfg, url, password, rs)),
-                                            _every(3, _room_models_watcher(ctx, cfg, url, password, rm, offer)),
+                                            _room_models_watcher(ctx, cfg, url, password, rm, offer),
                                             roster, stages, _host_gone_watcher(ctx, url, steam_id, password),
                                             _rejoin_watcher(gd, url, steam_id),
                                             _presence_watcher(cfg, url, steam_id, "join", reach, password)),
@@ -543,9 +541,10 @@ def _room_models(ctx, url, password, models):
                                 progress=lambda n: ctx.log(t("models_downloading", mb=_mb(n))))
 
 
-def _offer_own_models(ctx, url, password, room, wait=60):
-    """Offers your models to the host. First only the list: if they accept, the files they are missing are uploaded and
-    it waits for them to enter the room. Returns (the room's models, offer still unanswered or None)."""
+def _offer_own_models(ctx, url, password, room):
+    """Offers your models to the host (only the list) without waiting for the answer: the game opens with the room's
+    models and, if the host accepts, _room_models_watcher uploads the files they are missing and everyone's game puts
+    them on live. Returns (the room's models, the offer or None)."""
     own = core.my_model_set()
     if not own["hash"]:
         return room, None
@@ -559,49 +558,15 @@ def _offer_own_models(ctx, url, password, room, wait=60):
         return room, None
     if status == "pending":
         ctx.log(t("models_offer_sent"))
-        ctx.log(t("mods_offer_waiting"))
-    deadline = time.time() + wait
-    while time.time() < deadline:
-        if status == "accepted":
-            new = _upload_and_wait(ctx, url, password, room, oid, own, need)
-            return new, None
-        time.sleep(2)
-        status, need = core.offer_models_state(url, password, oid)
-        if status == "rejected":
-            return room, None
-    ctx.log(t("models_offer_timeout"))
     return room, (oid, own)
 
 
-def _upload_and_wait(ctx, url, password, room, oid, own, need, wait=30):
-    """Accepted offer: uploads what the host asks for and downloads the room once it includes them."""
-    if need:
-        ctx.log(t("models_uploading", mb=_mb(sum(own["files"][s]["size"] for s in need if s in own["files"]))))
-        try:
-            core.upload_models(url, password, oid, own, need)
-        except ValueError as e:
-            ctx.log(f"✗ {e}")
-            return room
-    deadline = time.time() + wait
-    while time.time() < deadline:
-        h = (core.server_info(url).get("models") or {}).get("hash", "")
-        if h and h != room.get("hash"):
-            try:
-                new = core.download_models(url, password, h, progress=lambda n: ctx.log(t("models_downloading", mb=_mb(n))))
-            except ValueError as e:
-                ctx.log(f"✗ {e}")
-                return room
-            ctx.log(t("models_offer_ok"))
-            return new
-        time.sleep(2)
-    return room
-
-
 def _room_models_watcher(ctx, cfg, url, password, rm, offer=None):
-    """In someone else's room: if the room's models change, the new ones are downloaded and applied live. If the
-    host accepts your offer late (with the game already open), they are uploaded then."""
+    """In someone else's room: if the room's models change, the new ones are downloaded and applied live. When the
+    host accepts your offer, the files they are missing are uploaded."""
     gd = cfg["game_dir"]
-    state = {"hash": rm.get("hash", ""), "warned": False, "offer": offer, "busy": False}
+    state = {"hash": rm.get("hash", ""), "warned": False, "offer": offer, "busy": False, "tick": 0}
+    steam_id = core.steam_account()[0] if offer else ""
 
     def upload_late(oid, own, need):
         try:
@@ -612,17 +577,22 @@ def _room_models_watcher(ctx, cfg, url, password, rm, offer=None):
             state["busy"] = False
 
     def check():
+        # your open offer every time (3 s: checking it tells the host you're still here); the room's models every 9 s
         if state["offer"] and not state["busy"]:
             oid, own = state["offer"]
-            st, need = core.offer_models_state(url, password, oid)
+            st, need = core.offer_models_state(url, password, oid, steam_id)
             if st == "accepted":
                 state["offer"] = None
+                ctx.log(t("models_offer_ok"))
                 if need:
                     state["busy"] = True
                     ctx.log(t("models_uploading", mb=_mb(sum(own["files"][s]["size"] for s in need if s in own["files"]))))
                     threading.Thread(target=upload_late, args=(oid, own, need), daemon=True).start()
             elif st == "rejected":
                 state["offer"] = None
+        state["tick"] += 1
+        if state["tick"] % 3:
+            return
         h = (core.server_info(url).get("models") or {}).get("hash", "")
         if h == state["hash"]:
             return
@@ -788,7 +758,7 @@ def _host_models_watcher(ctx, cfg, srv):
     accept them (like with stamps). The host's game sees the room's (yours + the accepted ones)."""
     gd = cfg["game_dir"]
     room = srv.models
-    state = {"own": room.base.get("hash", ""), "room": room.ms["hash"], "asked": set()}
+    state = {"own": room.base.get("hash", ""), "room": room.ms["hash"]}
 
     def check():
         live = core.live_mode(gd)
@@ -796,20 +766,32 @@ def _host_models_watcher(ctx, cfg, srv):
         if own["hash"] != state["own"]:
             state["own"] = own["hash"]
             room.set_base(own)
-        for off in room.pending_list():
-            if off["id"] in state["asked"]:
-                continue
-            state["asked"].add(off["id"])
+        for off in room.pending_list():          # answered offers leave the list: offered again, asked again
             if not live:
                 ctx.log(t("mods_offer_need_live", player=off["player"]))
                 room.answer(off["id"], False)
                 continue
-            auto = bool(cfg.get("guest_mods_always"))
+            mode = cfg.get("guest_models", "ask")      # "Guests' mods" setting: ask, always or never
+            gone = lambda pid=off["pid"]: not srv.player_here(pid)  # noqa: E731
+            if gone():                                 # they left before being asked (you were in a match)
+                room.answer(off["id"], False)
+                ctx.log(t("models_offer_gone", player=off["player"]))
+                continue
+            if mode == "never":
+                room.answer(off["id"], False)
+                ctx.log(t("models_offer_never", player=off["player"]))
+                continue
+            auto = mode == "always"
             ask = getattr(ctx, "confirm_offer", None)
             entry = {"name": t("models_room_entry"), "author": "", "stamps": 0, "avatars": 0,
                      "text": t("models_room_count", models=off["models"], anims=off["anims"], mb=_mb(off["bytes"]))}
-            info = dict(off, mods=[entry], text=t("models_offer_text", player=off["player"], mb=_mb(off["bytes"])))
-            ok = auto or bool(ask and ask(info))
+            info = dict(off, mods=[entry], text=t("models_offer_text", player=off["player"]))
+            got = True if auto else (ask(info, gone) if ask else False)
+            if got is None:                            # they left while you were being asked
+                room.answer(off["id"], False)
+                ctx.log(t("models_offer_gone", player=off["player"]))
+                continue
+            ok = bool(got)
             room.answer(off["id"], ok)
             if ok:
                 ctx.log(t("mods_offer_auto" if auto else "mods_offer_accepted", player=off["player"]))
@@ -848,11 +830,11 @@ def _offer_changed_first(cfg, url, password, info):
     return info
 
 
-def _offer_own(ctx, cfg, url, password, room, wait=60):
-    """Offers your mods to the host: if they accept them, you all see them in the room. Returns the mods
-    the room is joined with.
+def _offer_own(ctx, cfg, url, password, room, wait=15):
+    """Sends your stamps and avatars to the room (the host's launcher adds them by itself, if it has hot reload
+    on), so you all see them. Returns the mods the room is joined with.
 
-    It waits for the host to answer BEFORE opening the game: if the game started with the room's mods
+    It waits for them to be in the room BEFORE opening the game: if the game started with the room's mods
     without yours, not finding your stamps it would remove them from your wheel (and save that), and
     when they arrived later they would no longer be set: you would only see the host's."""
     import modpack
@@ -869,7 +851,6 @@ def _offer_own(ctx, cfg, url, password, room, wait=60):
         return room
     if status == "pending":
         ctx.log(t("mods_offer_sent"))
-        ctx.log(t("mods_offer_waiting"))
     mine = {m["uid"] for m in own["mods"]}
     deadline = time.time() + (wait if status == "pending" else 10)
     while time.time() < deadline:

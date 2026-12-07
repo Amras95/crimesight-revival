@@ -41,7 +41,7 @@ CALL, RESULT = 48, 50
 
 # Roles (MatchRoomMember)
 ROLE_RANDOM, ROLE_DETECTIVE, ROLE_CRIMINAL, ROLE_IRENE, ROLE_WATSON = 0, 1, 2, 3, 4
-ITEM_MISS, ITEM_MEMO = 0, 9      # Item.Type in the game (0 miss, 1 food, 2 weapon, ... 9 memo)
+ITEM_MISS, ITEM_BOARD, ITEM_MEMO = 0, 7, 9   # Item.Type in the game (0 miss, 1 food, 2 weapon, ... 7 fuse box plan, 9 memo)
 
 # Launcher developer mode: a function returning {"killer": character, "target": character} (each one
 # "orig:PawnTypeData_X", the id of a new character, or None = random) to pick the killer and the target of this
@@ -120,9 +120,8 @@ QUICK_MODES = [(4, 1, 1), (4, 0, 0), (3, 0, 0), (2, 0, 0)]
 SURRENDER_VOTE_SECONDS = 20          # a teammate who is a person has this long to agree to forfeit
 DEFAULT_AI_DIFFICULTY = "normal"   # can be changed with --ai-difficulty
 STAGES = ["Stage_Yokn", "Stage_Yokn_v1030", "Stage_Yokn_v1040", "Stage_Yokn_v1050", "Stage_Yokn_v1060"]
-# Stages the BepInEx plugin adds (they don't come up in "Random"). The plugin loads the real stage.
-EXTRA_STAGES = ["Stage_Yokn_CSRTest"]
-CUSTOM_STAGE_PREFIX = "Stage_CSR_"      # stages made with the stage creator (one per name)
+# Stages made with the stage creator (the BepInEx plugin adds them; they don't come up in "Random"): one per name
+CUSTOM_STAGE_PREFIX = "Stage_CSR_"
 # While a player lacks the chosen custom stage, their name says so in the room
 # (in the host's language): (their launcher is downloading it, they don't have it and won't get it)
 STAGE_WAIT = {
@@ -720,6 +719,8 @@ class Room:
         self.food_items, self.weapon_items, self.switch_items = set(), set(), set()
         self.events = {}           # player -> actions with points earned in the match
         self.switch_found = set()  # sides that have already found a switchboard plan
+        self.box_finder = {}       # fuse box (furniture) -> side whose order found it ("npc": acting on its own)
+        self.broken_boxes = set()  # fuse boxes already used: broken by Moriarty's side or used to fix the light
         self.turn_attacks = {}     # uniqId attacked this turn -> player who gave the order
         self.turn_potions = set()  # players who gave a heal order this turn
         self.turn_spray_rooms = set()  # rooms gassed with the spray this turn (it also injures)
@@ -745,6 +746,7 @@ class Room:
         self.furniture_at = {}     # furniture -> (x, y, z) in the world x10, above the furniture (for the pings)
         self.watson_done = False   # Watson has already been told there is no food left to discover
         self.ai_mem = ai.new_memory()   # what Sherlock's side has seen (hard AI)
+        self.moriarty_mem = ai.new_memory()  # the same, as far as Moriarty's side can tell
         self.last_view = None
         self.turn_ref = {}         # reference_data from the start of the turn (for the AI and the hazards)
         self.hazard_prob = {}      # "threat"/"gaspipe" -> current probability (doubles on each miss)
@@ -1729,8 +1731,6 @@ class Room:
             return {}
         sync, missing = STAGE_WAIT.get(str(self.owner_lang() or "").upper(), STAGE_WAIT["EN"])
         humans = self.humans()
-        if stage in EXTRA_STAGES:                    # "Test stage": everyone has their own
-            return {p: missing for p in humans if p != self.owner}
         if not stage.startswith(CUSTOM_STAGE_PREFIX):
             return {}
         room_stages = getattr(self.hub.api, "stages", None)
@@ -2047,7 +2047,7 @@ class Room:
             # Solo training: its scripted characters are placed for the original mansion. On another map one of them
             # ended up inside a wall and the first turn never started ("Case 01: The First Killer").
             return "Stage_Yokn"
-        if stage in EXTRA_STAGES or stage.startswith(CUSTOM_STAGE_PREFIX):
+        if stage.startswith(CUSTOM_STAGE_PREFIX):
             if not self.stage_wait(starting=True):
                 return stage
             log.info("Stage %s: not every player has it; playing a normal one", stage)
@@ -2212,7 +2212,7 @@ class Room:
         random.shuffle(items)
         self.object_items = dict(enumerate(items))
         self.item_types = []       # Item.Type of each item, from the plugin ("itemTypes" in the turn data)
-        self.ai_mem = ai.new_memory()
+        self.ai_mem, self.moriarty_mem = ai.new_memory(), ai.new_memory()
         self.watson_food, self.watson_done = set(), False
         self.bot_food = {}
         self.bot_food_turn = {}     # Watson AI -> turn in which it already discovered its furniture with food
@@ -2227,6 +2227,7 @@ class Room:
         self.switch_items = set(range(food + weapons, min(n, food + weapons + sw)))
         self.events = {}
         self.switch_found = set()
+        self.box_finder, self.broken_boxes = {}, set()
         self.turn_attacks = {}
         self.turn_potions = set()
         self.turn_spray_rooms = set()
@@ -2275,6 +2276,48 @@ class Room:
                                                for o in g.get("searchObjects") or []):
                     return g.get("gridId")
         return None
+
+    def plan_items(self):
+        """The fuse box plans of the match list (Item.Type BOARD, from the plugin's "itemTypes"; without it, the
+        guess by position in the list)."""
+        types = getattr(self, "item_types", None) or []
+        if types:
+            return {i for i, t in enumerate(types) if t == ITEM_BOARD}
+        return set(self.switch_items)
+
+    def found_fuseboxes(self):
+        """Fuse boxes everyone knows about and that still work: the furniture where a plan was found (the game shows
+        it to everyone with its dialogue), except the used ones: a broken one ("Fuse Box (Disabled)": the light is
+        fixed from another fuse box) and one used to fix the light are gone. Furniture -> its square."""
+        plans = self.plan_items()
+        broken = getattr(self, "broken_boxes", set())
+        out = {}
+        for obj, item in (getattr(self, "searched", None) or {}).items():
+            if item in plans and obj not in broken:
+                sq = self.object_grid(obj)
+                if sq is not None:
+                    out[obj] = sq
+        return out
+
+    def breakable_fuseboxes(self):
+        """The working fuse boxes Moriarty's side can break: a fuse box found by Sherlock's side is "Protected"
+        ("Someone has made this tamper-proof"), unless Moriarty controlled the character who found it."""
+        finder = getattr(self, "box_finder", {})
+        return {o: sq for o, sq in self.found_fuseboxes().items() if finder.get(o) != "sherlock"}
+
+    def track_fusebox(self, c, side):
+        """Who found each fuse box (the side whose order searched it; "npc" if it acted on its own) and which ones
+        were broken. c: an order as it is carried out (with the item the server resolved)."""
+        try:
+            kind, obj = int(c.get("type", 0)), int(c.get("targetId", -1))
+        except (TypeError, ValueError):
+            return
+        if kind == INSTRUCT_SEARCH and c.get("itemId", -1) in self.plan_items():
+            self.__dict__.setdefault("box_finder", {}).setdefault(obj, side or "npc")
+        elif obj >= 0 and ((kind == INSTRUCT_BOARD and side == "moriarty") or
+                           (kind == INSTRUCT_REPAIR and side == "sherlock")):
+            # the game removes a fuse box once it is broken or used to bring the light back
+            self.__dict__.setdefault("broken_boxes", set()).add(obj)
 
     def objects_with(self, items):
         """Furniture not searched yet that holds any of those items."""
@@ -2580,11 +2623,13 @@ class Room:
         # One view per side (so teammates don't search the same furniture); what each AI knows about
         # where the weapons and the food are is set before it decides (bot_knowledge)
         views = {"moriarty": ai.View(ref, gone), "sherlock": ai.View(ref, gone)}
+        boxes, breakable = self.found_fuseboxes(), self.breakable_fuseboxes()
         for v in views.values():
             v.max_turn = int(self.settings.get("max_turn") or 0) or None
+            v.fuseboxes, v.breakable = dict(boxes), dict(breakable)
         prof = getattr(self, "profiles", None) or {}
         self.ai_mem["prof_moriarty"] = prof.get("moriarty")     # what was learned from people (Nightmare)
-        self.ai_mem["prof_sherlock"] = prof.get("sherlock")
+        self.moriarty_mem["prof_sherlock"] = prof.get("sherlock")
         self.last_view = view = views["sherlock"]
         rng = random.Random()
         cri_players = self.players_by_role([ROLE_CRIMINAL])
@@ -2605,7 +2650,7 @@ class Room:
             if role == ROLE_CRIMINAL:
                 n = max(1, 2 // max(1, len(cri_players)))
                 own, _ = ai.plan_moriarty(views[team], idx, self.killer, self.target, n, diff, rng, taken[team],
-                                          memory=self.ai_mem)
+                                          memory=self.moriarty_mem)
                 if self.solo_support(team) and self.irene_cmds:
                     # What Irene asks for goes first, except an assault: if Moriarty can kill this turn, it kills
                     # (before, Irene's orders took up both of its characters and it never attacked)
@@ -2618,7 +2663,7 @@ class Room:
                     orders = own
             elif role == ROLE_IRENE:
                 orders = ai.plan_irene(views[team], idx, self.killer, self.target, diff, rng, taken[team],
-                                       memory=self.ai_mem)
+                                       memory=self.moriarty_mem)
             elif role == ROLE_DETECTIVE:
                 n = self.detective_orders(pid)
                 orders = ai.plan_sherlock(views[team], idx, n, diff, rng, taken[team], self.ai_mem)
@@ -2704,6 +2749,10 @@ class Room:
         except Exception:  # noqa: BLE001 - action points must never stop the match
             log.exception("Room %s turn %s: failed checking the turn's actions", self.id, self.turn)
         self.remember(commands, set(from_detective))
+        # Moriarty's side only knows its own orders: any other character may have been Sherlock's (except a clash)
+        mine = {p for p, o in owner.items() if o == GHOST_CRIMINAL or self.side(o) == "moriarty"}
+        mine -= {int(c["pawnId"]) for c in commands if c.get("isBatting")}
+        self.remember(commands, {int(c["pawnId"]) for c in commands} - mine, self.moriarty_mem)
         self.replay_turn(given, commands)
         sides = {p: ("M" if o == GHOST_CRIMINAL or self.side(o) == "moriarty" else "S") for p, o in owner.items()}
         who = {p: ("criminal" if o == GHOST_CRIMINAL else ROLE_KEY.get(self.members.get(o, {}).get("role")), o)
@@ -2804,6 +2853,7 @@ class Room:
         # Switchboard plans: Sherlock's side first, for "before Sherlock" in the same turn
         for c in sorted(commands, key=lambda c: self.side(owner.get(int(c["pawnId"]), "")) != "sherlock"):
             pid = owner.get(int(c["pawnId"]))
+            self.track_fusebox(c, None if pid is None else self.side(pid))
             if pid is None:
                 continue
             kind, side = int(c.get("type", 0)), self.side(pid)
@@ -2817,7 +2867,7 @@ class Room:
             elif kind == INSTRUCT_ATTACK:
                 self.turn_attacks[int(c.get("targetId", -1))] = pid     # dogs: checked at the end of the turn
                 self.turn_attack_orders[int(c.get("targetId", -1))] = info["order"]
-            elif kind == INSTRUCT_SEARCH and item in self.switch_items:
+            elif kind == INSTRUCT_SEARCH and item in self.plan_items():
                 if side == "sherlock":
                     self.note(pid, ACT_FOUND_SWITCH)
                     if "moriarty" not in self.switch_found:
@@ -3063,10 +3113,10 @@ class Room:
         diffs = [self.members[p].get("difficulty", "normal") for p in rivals]
         return max(diffs, key=lambda d: order.get(d, 1)) if diffs else "normal"
 
-    def remember(self, commands, ordered_by_sherlock):
+    def remember(self, commands, ordered_by_sherlock, mem=None):
         """What Sherlock's side sees this turn: who acted without them ordering it and on
-        whom Moriarty's hand was noticed (overridden order)."""
-        mem = self.ai_mem
+        whom Moriarty's hand was noticed (overridden order). Into mem (default: Sherlock's memory)."""
+        mem = self.ai_mem if mem is None else mem
         ref = self.turn_ref or {}
         pawns = {int(x["pawnId"]): x for x in ref.get("pawns", []) if isinstance(x, dict) and "pawnId" in x}
         targets = [q for q, x in pawns.items() if x.get("isTargetCandidate", 1)]
@@ -3074,6 +3124,9 @@ class Room:
             p = int(c["pawnId"])
             if c.get("isBatting"):
                 mem["moriarty"].add(p)
+            if p not in ordered_by_sherlock and int(c.get("type", 0)) == INSTRUCT_BOARD:
+                # nobody breaks a fuse box on their own: Moriarty's side sent them (maybe an innocent, to frame them)
+                mem["moved"][p] = mem["moved"].get(p, 0) + 2
             if p in ordered_by_sherlock or int(c.get("type", 0)) not in (2, 3, 4, 5):
                 continue
             # What draws attention: running (nobody runs on their own) or getting close to a possible target
@@ -3087,6 +3140,8 @@ class Room:
             me = pawns.get(p, {})
             dest = next((g for g in me.get("gridList") or [] if g.get("gridId") == c.get("grid")), None)
             if dest is not None:
+                if int(c.get("type", 0)) in (2, 3):
+                    mem.setdefault("evidence", {})[p] = mem["evidence"].get(p, 0) + ai.approach_evidence(me, dest, targets, p)
                 before = {int(o.get("pawnId", -1)): int(o.get("distance", 99)) for o in me.get("pawnList") or []}
                 after = dest.get("pawnDistance") or []
                 for v in targets:
@@ -3106,6 +3161,7 @@ class Room:
                 or not self.players_by_role([ROLE_DETECTIVE, ROLE_WATSON]):
             return []
         view = ai.View(ref, set(self.searched) | self.disabled_objects)
+        view.fuseboxes, view.breakable = self.found_fuseboxes(), self.breakable_fuseboxes()
         view.weapon_objects = set(self.objects_with(self.weapon_items))
         view.food_objects = set(self.objects_with(self.food_items))
         orders, _ = ai.plan_moriarty(view, -1, self.killer, self.target, 2, "normal", random.Random())
@@ -3199,7 +3255,7 @@ class Room:
                 item = self.searched[target]
                 self.log_call("found", self.turn, target, item,
                               "weapon" if item in self.weapon_items else "food" if item in self.food_items
-                              else "plan" if item in self.switch_items else "other")
+                              else "plan" if item in self.plan_items() else "other")
                 c["itemId"] = self.searched[target]
                 self.memo_reveal(c, target)
                 self.searched_now[target] = (self.turn, {k: c[k] for k in ("memoTargetId", "memoItemId") if k in c})
@@ -3314,7 +3370,7 @@ class Room:
         for bot in self.bots():
             m = self.members[bot]
             if m["role"] in (ROLE_DETECTIVE, ROLE_WATSON):
-                guess = ai.accuse(self.last_view, self.killer, m["difficulty"], random.Random(), self.pawn_count,
+                guess = ai.accuse(self.last_view, m["difficulty"], random.Random(), self.pawn_count,
                                   self.ai_mem)
                 # solo with Watson, the Sherlock AI accuses whoever Watson told it (if they still can be)
                 ws = self.watson_suspect

@@ -14,7 +14,7 @@ permissions:
 # Version series: to move to the next one (1.3, 2.0...) just change this. The last number counts
 # the releases already published in the series: the first is X.Y.0, then X.Y.1, X.Y.2...
 env:
-  SERIES: "1.3"
+  SERIES: "1.4"
 
 jobs:
   release:

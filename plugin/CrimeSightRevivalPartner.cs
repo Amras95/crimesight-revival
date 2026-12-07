@@ -16,7 +16,8 @@
 // The furniture map for the AI Watson: every turn the game sends the server a summary of the match
 // (GameManager.CreateServerReferenceData), but furniture only shows on the squares each character can reach.
 // "searchMap": [[furniture, square, x, y, z], ...] with ALL the stage's furniture is added at the start, so
-// the AI Watson can point with a "Search" ping right above any spot with food it discovers.
+// the AI Watson can point with a "Search" ping right above any spot with food it discovers. "csrObjects" adds the
+// gas leaks, dogs, secret passages and items on the floor with their squares, for the AI's special orders.
 using System;
 using System.Text;
 using HarmonyLib;
@@ -476,6 +477,23 @@ namespace CrimeSightRevival.Mods
             catch (Exception e) { Plugin.L.LogWarning("[Map] " + e.Message); }
         }
 
+        /// <summary>"name":[[id, square, ...more], ...] for every object of that type in the house.</summary>
+        static void Objects<T>(StringBuilder sb, string name, Func<T, string> more) where T : Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+        {
+            sb.Append('"').Append(name).Append("\":[");
+            bool first = true;
+            foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<T>()))
+            {
+                var t = o?.TryCast<T>();
+                var co = o?.TryCast<CottageObject>();
+                if (t == null || co == null) continue;
+                if (!first) sb.Append(',');
+                first = false;
+                sb.Append('[').Append(co.UniqId).Append(',').Append(co.GetGridId()).Append(more(t)).Append(']');
+            }
+            sb.Append(']');
+        }
+
         static void After(NetworkManager.JsonStringBuilder __result)
         {
             try
@@ -519,6 +537,28 @@ namespace CrimeSightRevival.Mods
                     }
                 }
                 catch { }
+                // The AI's special orders point at objects of the house the turn summary doesn't place on a square:
+                // "csrObjects": {"gas": [[id, square, active, done]], "dogs": [[id, square, dead]],
+                // "byways": [[id, square, discovered by (role, -1 = not yet), opened]], "drops": [[id, square, item]]}
+                try
+                {
+                    extra.Append("\"csrObjects\":{");
+                    Objects<Gaspipe>(extra, "gas", g => "," + (g.isActivated ? 1 : 0) + "," + (g.isDone ? 1 : 0));
+                    extra.Append(',');
+                    Objects<Threat>(extra, "dogs", t => "," + (t.IsDie() ? 1 : 0));
+                    extra.Append(',');
+                    Objects<Byway>(extra, "byways", b => "," + (b.IsDiscovered() ? (int)b.GetDiscoveredRoleType() : -1)
+                                                         + "," + (b.isOpened ? 1 : 0));
+                    extra.Append(',');
+                    Objects<DropItem>(extra, "drops", d => "," + d.itemId);
+                    extra.Append("},");
+                }
+                catch (Exception e)
+                {
+                    if (!_warned) { _warned = true; Plugin.L.LogWarning("[Map] objects: " + e.Message); }
+                    int at = extra.ToString().LastIndexOf("\"csrObjects\"", StringComparison.Ordinal);
+                    if (at >= 0) extra.Length = at;      // leave it out rather than send half of it
+                }
                 string s = isb.ToString();
                 int start = s.IndexOf('{');              // the summary is a JSON object: inserted right as it opens
                 if (start < 0) return;

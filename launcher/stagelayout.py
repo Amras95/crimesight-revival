@@ -6,6 +6,9 @@ square and with which rotation, and a few player decisions: which connections be
 closed with furniture instead of a door, where there are passages, which windows the wild dogs come in through,
 where the gas comes out and on which squares the characters start.
 
+A room can also come from another stage (its "from"): the game keeps every room, door and piece of furniture
+in a kit it can load at any time (Resources: enviroments/room, enviroments/object), so the plugin loads it from there.
+
 Everything else is worked out here, just as the game builds its stages:
   - each wall gap facing outside has a window;
   - each gap between two rooms has a door, or two pieces of furniture covering it;
@@ -14,7 +17,7 @@ Everything else is worked out here, just as the game builds its stages:
 
   default_layout(cat, scene)  -> the stage's original layout
   derive(cat, layout)         -> pieces, edges to draw and problems (validation)
-  compile_layout(cat, layout) -> what the plugin reads (layout_test.json)
+  compile_layout(cat, layout) -> what the plugin reads (csr_live/stage_<id>.json)
 """
 import math
 
@@ -23,6 +26,7 @@ from stagedata import GRID, MIN_X, MAX_X, MIN_Z, MAX_Z, cell_to_id, edge_cells, 
 
 FORMAT = 1
 PLUGIN_FORMAT = 2
+KIT_ROOMS, KIT_PIECES = "enviroments/room/", "enviroments/object/"     # the game's kit (its own spelling)
 WANT_WOLVES = WANT_GAS = WANT_BYWAYS = 3            # what the game's stages bring
 MAX_ROOMS = 30
 
@@ -51,7 +55,8 @@ def place(cat, stage, r):
     rot = int(r.get("rot", 0)) % 4
     w, d = _footprint(t, rot)
     i, j = int(r["i"]), int(r["j"])
-    return {"src": r["src"], "type": src["type"], "name": src["name"], "rot": rot, "yaw": rot * 90, "i": i, "j": j,
+    return {"src": r["src"], "from": r.get("from"), "kit": bool(src.get("kit")), "type": src["type"], "name": src["name"],
+            "rot": rot, "yaw": rot * 90, "i": i, "j": j,
             "w": w, "d": d, "x": GRID * i - 3 + 3 * w, "z": GRID * j - 3 + 3 * d, "entrance": src["entrance"],
             "cells": [(i + a, j + b) for a in range(w) for b in range(d)]}
 
@@ -83,15 +88,18 @@ def default_layout(cat, scene):
     return lay
 
 
-def _clean(layout, stage):
-    lay = {"format": FORMAT, "name": str(layout.get("name") or "")[:60], "base": layout.get("base"), "rooms": []}
+def _clean(layout, cat):
+    base = layout.get("base")
+    lay = {"format": FORMAT, "name": str(layout.get("name") or "")[:60], "base": base, "rooms": []}
     for r in layout.get("rooms") or []:
         try:
             src, i, j, rot = int(r["src"]), int(r["i"]), int(r["j"]), int(r.get("rot", 0)) % 4
         except (KeyError, TypeError, ValueError):
             continue
-        if 0 <= src < len(stage["rooms"]) and len(lay["rooms"]) < MAX_ROOMS:
-            lay["rooms"].append({"src": src, "i": i, "j": j, "rot": rot})
+        frm = r.get("from") or base                 # a room of another stage: loaded from the game's kit
+        home = cat["stages"].get(frm)
+        if home is not None and 0 <= src < len(home["rooms"]) and len(lay["rooms"]) < MAX_ROOMS:
+            lay["rooms"].append(dict({"src": src, "i": i, "j": j, "rot": rot}, **({"from": frm} if frm != base else {})))
     for name in ("blocked", "byways", "wolves"):
         out = []
         for k in layout.get(name) or []:
@@ -107,20 +115,43 @@ def _clean(layout, stage):
     return lay
 
 
+def _with_kit(cat, stage, lay):
+    """The base stage plus the rooms the layout takes from other stages, each with the pieces that go with it
+    (interior doors and furniture, main door), marked kit: the plugin loads them from the game's kit.
+    Returns that stage and {(from, src): its room index}."""
+    st = dict(stage, rooms=list(stage["rooms"]), pieces=list(stage["pieces"]))
+    index = {}
+    for r in lay["rooms"]:
+        key = (r.get("from"), r["src"])
+        if not key[0] or key in index:
+            continue
+        home = cat["stages"][key[0]]
+        room = home["rooms"][r["src"]]
+        carried = []
+        for c in room["carried"]:
+            if c["where"] == "inner" or c["kind"] == "outdoor":
+                st["pieces"].append(dict(home["pieces"][c["piece"]], kit=True))
+                carried.append(dict(c, piece=len(st["pieces"]) - 1))
+        index[key] = len(st["rooms"])
+        st["rooms"].append(dict(room, carried=carried, kit=True))
+    return st, index
+
+
 def derive(cat, layout):
     """Works out everything that comes from a layout. Returns a dict with:
     layout (clean), rooms, edges (to draw), pieces/hide/locators (for the plugin) and problems."""
-    stage = cat["stages"].get(layout.get("base"))
-    if stage is None:
+    base_stage = cat["stages"].get(layout.get("base"))
+    if base_stage is None:
         raise ValueError(t("stage_err_base"))
-    lay = _clean(layout, stage)
+    lay = _clean(layout, cat)
+    stage, kit = _with_kit(cat, base_stage, lay)
     types = cat["types"]
     problems = []
     err = lambda code, **kw: problems.append({"level": "error", "code": code, **kw})  # noqa: E731
     warn = lambda code, **kw: problems.append({"level": "warn", "code": code, **kw})  # noqa: E731
 
     # ---- rooms and squares
-    rooms = [place(cat, stage, r) for r in lay["rooms"]]
+    rooms = [place(cat, stage, dict(r, src=kit[(r["from"], r["src"])]) if r.get("from") else r) for r in lay["rooms"]]
     if not rooms:
         err("no_rooms")
     cell_room, bad = {}, set()
@@ -345,12 +376,12 @@ def derive(cat, layout):
         warn("few_gas", n=len(gas), want=WANT_GAS)
     if len(locators["byways"]) < WANT_BYWAYS:
         warn("few_byways", n=len(locators["byways"]), want=WANT_BYWAYS)
-    if any(r["entrance"] for r in stage["rooms"]) and not any(p["entrance"] for p in rooms):
+    if any(r["entrance"] for r in base_stage["rooms"]) and not any(p["entrance"] for p in rooms):
         warn("no_entrance")
 
-    hide = [n for n, pc in enumerate(base) if n not in used]
+    hide = [n for n, pc in enumerate(base) if n not in used and not pc.get("kit")]
     clones = len(pieces) - len({p["src"] for p in pieces})
-    return {"layout": lay, "rooms": rooms, "edges": edges, "pieces": pieces, "hide": hide, "locators": locators,
+    return {"layout": lay, "stage": stage, "rooms": rooms, "edges": edges, "pieces": pieces, "hide": hide, "locators": locators,
             "gas": gas, "spawns": spawns, "problems": problems, "ok": not any(p["level"] == "error" for p in problems),
             "stats": {"rooms": len(rooms), "cells": len(cell_room), "pieces": len(pieces), "clones": clones,
                       "doors": len(links), "wolves": len(locators["wolves"]), "gas": len(gas),
@@ -362,16 +393,25 @@ def compile_layout(cat, layout):
     d = derive(cat, layout)
     if not d["ok"]:
         raise ValueError(t("stage_err_layout"))
-    stage = cat["stages"][d["layout"]["base"]]
-    src_room = lambda r: {"name": r["name"], "sx": r["x"], "sz": r["z"], "syaw": r["yaw"]}  # noqa: E731
-    src_piece = lambda p: {"name": p["name"], "sx": p["x"], "sz": p["z"], "syaw": p["yaw"]}  # noqa: E731
+    stage = d["stage"]
+
+    def src_room(r):            # a room of the base stage is found by name and place; a kit one, by its kit name
+        if r.get("kit"):
+            return {"name": r["name"], "kit": KIT_ROOMS + r["name"].split(" (")[0].lower()}
+        return {"name": r["name"], "sx": r["x"], "sz": r["z"], "syaw": r["yaw"]}
+
+    def src_piece(p):
+        if p.get("kit"):
+            return {"name": p["model"], "kit": KIT_PIECES + p["model"].lower(), "y": p["y"]}
+        return {"name": p["name"], "sx": p["x"], "sz": p["z"], "syaw": p["yaw"]}
     rooms = [dict(src_room(stage["rooms"][p["src"]]), x=p["x"], z=p["z"], yaw=p["yaw"], w=GRID * p["w"], d=GRID * p["d"])
              for p in d["rooms"]]
     used_rooms = {p["src"] for p in d["rooms"]}
+    base_rooms = cat["stages"][d["layout"]["base"]]["rooms"]
     cells = [c for p in d["rooms"] for c in p["cells"]]
     return {"format": PLUGIN_FORMAT, "name": d["layout"]["name"], "base": d["layout"]["base"], "navmesh": "rebuild",
             "rooms": rooms,
-            "hide_rooms": [src_room(r) for k, r in enumerate(stage["rooms"]) if k not in used_rooms],
+            "hide_rooms": [src_room(r) for k, r in enumerate(base_rooms) if k not in used_rooms],
             "pieces": [dict(src_piece(stage["pieces"][p["src"]]), x=p["x"], z=p["z"], yaw=p["yaw"]) for p in d["pieces"]],
             "hide": [src_piece(stage["pieces"][n]) for n in d["hide"]],
             "byways": d["locators"]["byways"], "wolves": d["locators"]["wolves"], "gas": d["gas"], "spawns": d["spawns"],

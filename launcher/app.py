@@ -174,8 +174,8 @@ class App:
                     names = "\n".join(f"· {m['name']} — " + (m.get("text") or t("mods_count", stamps=m["stamps"],
                                                                                      avatars=m["avatars"]))
                                       for m in info.get("mods", []))
-                    box.append(messagebox.askyesno(t("mods_offer_title", player=info["player"]),
-                                                   (info.get("text") or t("mods_offer_text", player=info["player"])) +
+                    box.append(messagebox.askyesno(t("models_offer_title", player=info["player"]),
+                                                   info["text"] +
                                                    "\n\n" + names))
                     ev.set()
                 elif kind == "confirm":
@@ -340,7 +340,8 @@ class App:
     def cancelled(self):
         return self.cancel
 
-    def confirm_offer(self, info):
+    def confirm_offer(self, info, gone=None):
+        """(gone: unused here, this simple window can't close its question by itself.)"""
         box, ev = [], threading.Event()
         self.q.put(("offer", (info, box, ev)))
         while not ev.wait(0.3):

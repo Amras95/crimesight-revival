@@ -740,7 +740,6 @@ class Api:
                    "rooms": [{"type": r["type"], "entrance": r["entrance"]} for r in cat["stages"][sc]["rooms"]]}
                   for sc in core.STAGE_BASES if sc in cat["stages"]]
         return {"types": types, "stages": stages, "layouts": self._stage_layouts(), "bep": core.live_mode(gd),
-                "active": core.stage_test_active(gd) if gd else "",
                 "grid": [stagedata.MIN_X, stagedata.MAX_X, stagedata.MIN_Z, stagedata.MAX_Z]}
 
     def _stage_view(self, layout):
@@ -754,7 +753,7 @@ class Api:
                     kw[k] = kw[k] + 1
             probs.append({"level": p["level"], "text": t("stage_p_" + p["code"], **kw),
                           "rooms": [p[k] for k in ("room", "other") if k in p]})
-        keys = ("src", "type", "x", "z", "yaw", "i", "j", "w", "d", "rot", "entrance")
+        keys = ("type", "x", "z", "yaw", "i", "j", "w", "d", "rot", "entrance", "kit")
         return {"layout": d["layout"], "rooms": [{k: r[k] for k in keys} for r in d["rooms"]], "edges": d["edges"],
                 "ok": d["ok"], "problems": probs, "stats": t("stage_stats", **d["stats"])}
 
@@ -777,14 +776,18 @@ class Api:
         except (OSError, ValueError, KeyError, TypeError, IndexError) as e:
             return {"error": t("err_unexpected", err=e)}
 
-    def stage_save(self, layout):
+    def stage_save(self, layout, sid=""):
+        """Saves the stage on screen: sid is the saved stage it came from ("" for a new one)."""
         try:
             view = self._stage_view(layout)
-            if not view["layout"]["name"].strip():
+            name = view["layout"]["name"].strip()
+            if not name:
                 return {"error": t("stage_need_name")}
-            sid = core.stage_save(view["layout"])
+            if core.stage_name_taken(name, sid or None):
+                return {"error": t("stage_name_taken", name=name)}
+            sid = core.stage_save(view["layout"], sid or None)
             msg = "stage_saved_errors" if not view["ok"] else None
-            if sum(1 for it in self._stage_layouts() if it["enabled"]) > core.MAX_GAME_STAGES:
+            if self._stages_on() > core.MAX_GAME_STAGES:
                 self._stage_enable(sid, False)
                 msg = msg or "stage_saved_off"
             live = self._stage_publish()
@@ -808,7 +811,18 @@ class Api:
         return True
 
     def _stage_layouts(self):
-        return core.stage_list(self._cfg.get("stages_disabled", []))
+        """Your saved stages; ok: False if it has problems now (then it doesn't show in the game)."""
+        import stagelayout
+        out = core.stage_list(self._cfg.get("stages_disabled", []))
+        for it in out:
+            try:
+                it["ok"] = stagelayout.derive(self._stage_cat(), core.stage_load(it["id"]))["ok"]
+            except (OSError, ValueError, KeyError, TypeError, IndexError):
+                it["ok"] = False
+        return out
+
+    def _stages_on(self):
+        return sum(1 for it in core.stage_list(self._cfg.get("stages_disabled", [])) if it["enabled"])
 
     def _stage_enable(self, sid, on):
         off = [x for x in self._cfg.get("stages_disabled", []) if x != sid]
@@ -818,7 +832,7 @@ class Api:
         core.save_config(self._cfg)
 
     def stage_toggle(self, sid, on):
-        if on and sum(1 for it in self._stage_layouts() if it["enabled"]) >= core.MAX_GAME_STAGES:
+        if on and self._stages_on() >= core.MAX_GAME_STAGES:
             return {"error": t("stage_too_many", n=core.MAX_GAME_STAGES)}
         self._stage_enable(sid, bool(on))
         self._stage_publish()
@@ -850,7 +864,7 @@ class Api:
         except ValueError as e:
             return {"error": str(e)}
         msg = "stage_imported"
-        if sum(1 for it in self._stage_layouts() if it["enabled"]) > core.MAX_GAME_STAGES:
+        if self._stages_on() > core.MAX_GAME_STAGES:
             self._stage_enable(sid, False)
             msg = "stage_saved_off"
         self._stage_publish()
@@ -865,42 +879,23 @@ class Api:
             return {"error": t("err_unexpected", err=e)}
         return {"ok": True, "layouts": self._stage_layouts()}
 
-    def stage_test(self, layout):
-        gd = self._cfg.get("game_dir")
-        try:
-            view = self._stage_view(layout)
-            if not view["ok"]:
-                return {"error": t("stage_fix_first")}
-            core.stage_test(gd, self._stage_cat(), view["layout"])
-        except ValueError as e:
-            return {"error": str(e)}
-        except (OSError, KeyError, TypeError, IndexError) as e:
-            return {"error": t("err_unexpected", err=e)}
-        return {"ok": True, "msg": t("stage_test_ok"), "active": core.stage_test_active(gd)}
-
-    def stage_test_off(self):
-        try:
-            core.stage_test_clear(self._cfg.get("game_dir") or "")
-        except OSError as e:
-            return {"error": t("err_unexpected", err=e)}
-        return {"ok": True, "msg": t("stage_test_off"), "active": ""}
-
     def answer_mods(self, ok):
         if ok == "always":                      # "Always accept" in the notice
-            self._set_guest_always(True)
+            self._set_guest_models("always")
             ok = True
         self._mods_answer = bool(ok)
         self._mods_event.set()
 
-    def _set_guest_always(self, on):
-        self._cfg["guest_mods_always"] = bool(on)
+    def _set_guest_models(self, mode):
+        self._cfg["guest_models"] = mode
+        self._cfg.pop("guest_mods_always", None)        # the setting's old name (only "always" or not)
         core.save_config(self._cfg)
 
     def guest_mods(self, mode=None):
-        """Host: what to do when a guest brings mods ("ask" or "always")."""
-        if mode in ("ask", "always"):
-            self._set_guest_always(mode == "always")
-        return {"mode": "always" if self._cfg.get("guest_mods_always") else "ask"}
+        """Host: what to do when a guest brings 3D models ("ask", "always" or "never")."""
+        if mode in ("ask", "always", "never"):
+            self._set_guest_models(mode)
+        return {"mode": self._cfg.get("guest_models", "ask")}
 
     def discord_presence(self, on=None):
         """Your Discord Rich Presence while you play (on by default): sessions.py reads it on every check."""
@@ -928,26 +923,31 @@ class Api:
             return True
         return self._ask("confirmMods", info)
 
-    def confirm_offer(self, info):
-        """A guest brings mods: asked in the launcher and also inside the game (with the plugin)."""
+    def confirm_offer(self, info, gone=None):
+        """A guest brings 3D models: asked in the launcher and also inside the game (with the plugin). gone(): True once
+        the guest has left; the question then closes by itself and the answer is None."""
         gd = self._cfg.get("game_dir") or ""
-        oid = str(info.get("id", ""))
+        # each question its own id: the game doesn't show again one it has answered, and the same offer can come
+        # back (offered again after a "No thanks")
+        oid = "%s-%d" % (info.get("id", ""), time.time_ns())
         shown = False
         try:
-            if info.get("text"):                # 3D models: the text and summary come ready-made
-                body = info["text"] + "\n\n" + "\n".join(m.get("text", "") for m in info.get("mods", []))
-            else:
-                body = t("mods_offer_text", player=info.get("player", "?")) + "\n\n" + \
-                    t("mods_count", stamps=info.get("stamps", 0), avatars=info.get("avatars", 0))
-            shown = bool(gd) and core.offer_prompt(gd, oid, t("mods_offer_title", player=info.get("player", "?")),
+            body = info["text"] + "\n\n" + "\n".join(m.get("text", "") for m in info.get("mods", []))
+            shown = bool(gd) and core.offer_prompt(gd, oid, t("models_offer_title", player=info.get("player", "?")),
                                                    body, t("mods_offer_yes"), t("mods_offer_no"),
                                                    t("mods_offer_always"))
         except (OSError, ValueError, KeyError):
             logging.getLogger("crimesight").warning("Could not send the mods notice to the game", exc_info=True)
         try:
-            got = self._ask("confirmOffer", info, poll=(lambda: core.offer_answer(gd, oid)) if shown else None)
+            def poll():
+                if gone and gone():
+                    return "gone"
+                return core.offer_answer(gd, oid) if shown else None
+            got = self._ask("confirmOffer", info, poll=poll)
+            if got == "gone":
+                return None
             if got == "always":                 # "Always accept" from the game
-                self._set_guest_always(True)
+                self._set_guest_models("always")
                 return True
             return bool(got)
         finally:

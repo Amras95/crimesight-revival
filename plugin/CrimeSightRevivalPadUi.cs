@@ -405,6 +405,23 @@ namespace CrimeSightRevival.Mods
             return go.GetComponent<RectTransform>();
         }
 
+        /// <summary>Whether the waiting room is the screen being seen (not just loaded behind the results, say).</summary>
+        internal static bool RoomShown()
+        {
+            try
+            {
+                foreach (var o in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<OutGameRoomWaitingMenuVer2>()))
+                {
+                    var room = o?.TryCast<OutGameRoomWaitingMenuVer2>();
+                    if (room == null || !room.gameObject.activeInHierarchy) continue;
+                    if (Shown(Btn(room.HostBackTButton)) || Shown(Btn(room.GuestBackTButton)) || Shown(Btn(room.HostStartTButton)))
+                        return true;
+                }
+            }
+            catch { }
+            return false;
+        }
+
         static Button Btn(TextButton t)
         {
             Button b = null;

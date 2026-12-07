@@ -14,11 +14,12 @@ def room(**roles):
     r.members = {pid: {"role": role} for pid, role in roles.items()}
     r.id, r.turn, r.killer, r.target = "test", 1, 0, 1
     r.bot_orders = {}
+    r.moriarty_mem = None
     r.ghost_moriarty = lambda: []
     r.resolve_item = dict
     r.npc_orders = lambda by_pawn: []
     r.score_actions = lambda commands, owner: None
-    r.remember = lambda commands, by_sherlock: None
+    r.remember = lambda commands, by_sherlock, mem=None: None
     r.log_call = lambda *a: None
     r.roll_hazard = lambda kind: -1
     return r
@@ -69,6 +70,21 @@ class OrderPriority(unittest.TestCase):
     def test_same_order_as_sherlock_does_not_show(self):
         r = room(moriarty=M.ROLE_CRIMINAL, sherlock=M.ROLE_DETECTIVE)
         self.assertFalse(result(r, {"moriarty": order(3, 22), "sherlock": order(3, 22)})["isBatting"])
+
+
+class Memories(unittest.TestCase):
+    def test_moriarty_side_only_counts_its_own_orders(self):
+        # Sherlock's memory skips what Sherlock ordered; Moriarty's skips everything it didn't order
+        # (it can't tell Sherlock's orders from wandering) and the clash it was told about
+        r = room(moriarty=M.ROLE_CRIMINAL, irene=M.ROLE_IRENE, sherlock=M.ROLE_DETECTIVE)
+        calls = []
+        r.remember = lambda commands, by_sherlock, mem=None: calls.append((set(by_sherlock), mem))
+        two = {"payload": {"list": [{"pawnId": p, "type": 1, "grid": g, "targetId": -1} for p, g in ((4, 11), (5, 12))]}}
+        r.build_action_data({"moriarty": order(3, 33), "irene": order(2, 10), "sherlock": two})
+        r.build_action_data({"moriarty": order(4, 33), "sherlock": two})
+        self.assertEqual(calls[0], ({4, 5}, None))
+        self.assertEqual(calls[1], ({4, 5}, r.moriarty_mem))       # 2 and 3 are Moriarty's own
+        self.assertEqual(calls[3], ({4, 5}, r.moriarty_mem))       # 4 was a clash: Sherlock's, and Moriarty knows
 
 
 if __name__ == "__main__":

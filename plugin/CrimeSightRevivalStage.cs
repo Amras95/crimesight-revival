@@ -1,10 +1,7 @@
 // CRIMESIGHT Revival - stages from the stage creator (BepInEx plugin, optional).
 //
-// Adds to the game's stage list:
-//   - one stage per layout saved in the creator (Stage_CSR_<id>, with the name the
-//     player gave it; BepInEx\csr_live\stages.json says which there are and which file each one is in);
-//   - "Test Stage (CSR)" (Stage_Yokn_CSRTest), to test without saving (layout_test.json); it only
-//     shows in the list while that file exists (the launcher's "Quick test" until "Stop testing").
+// Adds to the game's stage list one stage per layout saved in the creator (Stage_CSR_<id>, with the name the
+// player gave it; BepInEx\csr_live\stages.json says which there are and which file each one is in).
 // The game's stages are never touched: the changes only apply when playing one of
 // ours. Every player in the room needs the plugin.
 //
@@ -13,7 +10,10 @@
 //   - rooms: moved and rotated (with everything inside); the extra ones are hidden and
 //     the repeated ones duplicated;
 //   - doors, furniture covering gaps, windows and main door: the same, piece by piece;
+//   - rooms of other stages (and the doors and furniture that go with them) come from the game's kit, which keeps
+//     every room and piece in Resources (enviroments/room/..., enviroments/object/...): "kit" in the layout;
 //   - wild dog, gas and passage points, and the characters' starting squares;
+//   - search spots (where the game puts the searchable furniture) trimmed like the game's stages: about 2.3 per square;
 //   - navigation (NavMesh) is rebuilt with the game's own NAV_* meshes.
 // The launcher decides where each piece goes (launcher/stagelayout.py); here it is only applied.
 // The title shown when the match starts is the layout's name.
@@ -50,6 +50,8 @@ namespace CrimeSightRevival.Mods
         public float yaw { get; set; }
         public float w { get; set; }
         public float d { get; set; }
+        public string kit { get; set; }         // set: it is loaded from the game's kit (Resources), not found in the stage
+        public float y { get; set; }            // height, for the kit pieces
     }
     public class LByway { public float x { get; set; } public float z { get; set; } public float yaw { get; set; } public int[] shelves { get; set; } }
     public class LWolf { public float x { get; set; } public float z { get; set; } public float yaw { get; set; } public int window { get; set; } }
@@ -80,7 +82,6 @@ namespace CrimeSightRevival.Mods
 
     public static class StageLab
     {
-        public const string TEST_STAGE = "Stage_Yokn_CSRTest";
         const string CUSTOM_PREFIX = "Stage_CSR_";          // saved stages: Stage_CSR_<id>
         const string TITLE_KEY = "csr_stage_title";         // text of the title shown when the match starts
         static string _title = "";
@@ -90,7 +91,7 @@ namespace CrimeSightRevival.Mods
         const string DEFAULT_BASE = "Stage_Yokn";
         static readonly string[] BASES = { "Stage_Yokn", "Stage_Yokn_v1030", "Stage_Yokn_v1040", "Stage_Yokn_v1050", "Stage_Yokn_v1060" };
 
-        static bool _armed;                     // the test stage is going to be played (or is being played)
+        static bool _armed;                     // one of our stages is going to be played (or is being played)
         static StageLayout _cfg;                // layout to apply (null: exact copy of the base)
         static string _base = DEFAULT_BASE;
         static int _doneHandle = int.MinValue;  // scene already rearranged
@@ -99,11 +100,11 @@ namespace CrimeSightRevival.Mods
         static bool _started, _ready, _pending;
         static int _frames, _skipped;
         static GameObject[] _placed = Array.Empty<GameObject>();     // layout piece i -> object
-        static readonly List<(int k, GameObject src, Vector3 pos, Quaternion rot)> _jobs = new();
+        static readonly List<(int k, GameObject src, Vector3 pos, Quaternion rot, Transform parent)> _jobs = new();
+        static readonly Dictionary<string, GameObject> _kit = new();
         static readonly Dictionary<string, Mesh> _readable = new();
         static int _navHandle;                  // our navigation loaded in the engine (0: none)
 
-        static string TestFile => Path.Combine(LiveMods.LiveDir, "layout_test.json");
         static string NavFile => Path.Combine(LiveMods.LiveDir, "navsrc.json");
         static void Log(string s) => Plugin.L.LogInfo("[Stage] " + s);
         static void Warn(string s) => Plugin.L.LogWarning("[Stage] " + s);
@@ -130,22 +131,6 @@ namespace CrimeSightRevival.Mods
                 Patch(t, "Awake", nameof(BeforeAwake));
             Patch(typeof(Stage), "Start", nameof(BeforeStageStart));
             Patch(typeof(NonPlayerCharacterTraitor), "PostProgress", nameof(BeforeWalkEnd));
-            Log("test stage available: " + TEST_STAGE);
-        }
-
-        // ---------------------------------------------------------------- test stage
-        static readonly string[] TestName =
-        {   // ja, en, fr, it, de, es, pt, ru, ko, zh-CN, zh-TW (TextManager order)
-            "テスト用ステージ (CSR)", "Test Stage (CSR)", "Scénario de test (CSR)", "Scenario di prova (CSR)",
-            "Testszenario (CSR)", "Escenario de pruebas (CSR)", "Cenário de testes (CSR)", "Тестовый сценарий (CSR)",
-            "테스트 스테이지 (CSR)", "测试场景 (CSR)", "測試場景 (CSR)",
-        };
-
-        static string TestLabel()
-        {
-            var tm = TextManager.Instance;
-            int lang = tm != null ? (int)tm.GetLangType() : 1;
-            return lang >= 0 && lang < TestName.Length ? TestName[lang] : TestName[1];
         }
 
         static StageEntry[] Index()
@@ -174,13 +159,11 @@ namespace CrimeSightRevival.Mods
             {
                 if (!tm.LangText.ContainsKey(key) || tm.LangText[key] != text) tm.LangText[key] = text;
             }
-            Put("ctg_name_stageName_" + TEST_STAGE, TestLabel());
             foreach (var e in Index()) Put("ctg_name_stageName_" + e.id, string.IsNullOrEmpty(e.name) ? e.id : e.name);
             if (!string.IsNullOrEmpty(_title)) Put(TITLE_KEY, _title);
         }
 
-        // the list in the room settings window: the saved stages and, only while a quick test is
-        // running (layout_test.json exists), the test one; all before "Random"
+        // the list in the room settings window: the saved stages, before "Random"
         static void BeforeStageList(OutGameRoomPopupRoomSetting __instance)
         {
             try
@@ -191,15 +174,13 @@ namespace CrimeSightRevival.Mods
                 for (int i = list.Count - 1; i >= 0; i--)
                 {
                     var n = list[i]?.StageName;
-                    if (n != null && (n == TEST_STAGE || n.StartsWith(CUSTOM_PREFIX))) list.RemoveAt(i);
+                    if (n != null && n.StartsWith(CUSTOM_PREFIX)) list.RemoveAt(i);
                 }
                 int random = list.Count;
                 for (int i = 0; i < list.Count; i++)
                     if (list[i]?.StageName == "Random") { random = i; break; }
                 foreach (var e in Index())
                     list.Insert(random++, new OutGameRoomPopupRoomSetting.StageData { StageName = e.id });
-                if (File.Exists(TestFile))
-                    list.Insert(random, new OutGameRoomPopupRoomSetting.StageData { StageName = TEST_STAGE });
             }
             catch (Exception e) { Plugin.L.LogError(e); }
         }
@@ -208,7 +189,6 @@ namespace CrimeSightRevival.Mods
         static bool Ours(string stageName, out string file, out string title)
         {
             file = null; title = null;
-            if (stageName == TEST_STAGE) { file = TestFile; title = TestLabel(); return true; }
             if (stageName == null || !stageName.StartsWith(CUSTOM_PREFIX)) return false;
             title = stageName;
             foreach (var e in Index())
@@ -260,7 +240,7 @@ namespace CrimeSightRevival.Mods
                 }
                 catch (Exception e) { Warn(Path.GetFileName(file) + " not valid: " + e.Message); }
             }
-            else if (file != TestFile) Warn("cannot find that stage's layout: loading 01 as it is");
+            else Warn("cannot find that stage's layout: loading 01 as it is");
             Log(_cfg == null ? $"'{_title}': exact copy of {_base}"
                 : $"'{_title}' on {_base} ({_cfg.rooms.Length} rooms, {(_cfg.pieces ?? Array.Empty<LPose>()).Length} pieces)");
         }
@@ -324,13 +304,16 @@ namespace CrimeSightRevival.Mods
             static Quaternion Rot(Src s, LPose p) => Quaternion.Euler(0, p.yaw - p.syaw, 0) * s.rot;
             static Vector3 Pos(Src s, LPose p) => new Vector3(p.x, s.pos.y, p.z);
 
-            int moved = 0, cloned = 0, hidden = 0, missing = 0;
+            int moved = 0, cloned = 0, hidden = 0, missing = 0, fromKit = 0;
             var used = new HashSet<int>();
+            Transform roomParent = null;
             // rooms (the repeated ones are duplicated right away: their Awake depends on nothing else)
             foreach (var r in cfg.rooms)
             {
+                if (r.kit != null) continue;
                 var s = Find(r);
                 if (s == null) { missing++; Warn($"cannot find room '{r.name}' at ({r.sx},{r.sz})"); continue; }
+                roomParent ??= s.t.parent;
                 if (used.Add(s.t.GetInstanceID())) { s.t.position = Pos(s, r); s.t.rotation = Rot(s, r); moved++; }
                 else
                 {
@@ -343,22 +326,44 @@ namespace CrimeSightRevival.Mods
             {
                 var s = Find(r);
                 if (s == null) { missing++; continue; }
+                roomParent ??= s.t.parent;
                 s.t.gameObject.SetActive(false); hidden++;
             }
+            foreach (var r in cfg.rooms)
+            {
+                if (r.kit == null) continue;
+                var prefab = Kit(r.kit);
+                if (prefab == null) { missing++; continue; }
+                var c = UnityEngine.Object.Instantiate((UnityEngine.Object)prefab, new Vector3(r.x, prefab.transform.position.y, r.z),
+                                                       KitRot(prefab, r.yaw), roomParent ?? root).Cast<GameObject>();
+                c.name = r.name + " (csr kit)";
+                fromKit++;
+            }
             Physics.SyncTransforms();
-            Log($"rooms: {moved} placed, {cloned} duplicated, {hidden} hidden" + (missing > 0 ? $", {missing} NOT FOUND" : ""));
+            Log($"rooms: {moved} placed, {cloned} duplicated, {fromKit} from the kit, {hidden} hidden" + (missing > 0 ? $", {missing} NOT FOUND" : ""));
 
             // gap pieces. The repeated ones are duplicated later (Stage.Start), with everything initialised.
             var pieces = cfg.pieces ?? Array.Empty<LPose>();
             _placed = new GameObject[pieces.Length];
             moved = hidden = missing = 0;
+            Transform pieceParent = null;
             for (int k = 0; k < pieces.Length; k++)
             {
                 var p = pieces[k];
+                if (p.kit != null) continue;
                 var s = Find(p);
                 if (s == null) { missing++; Warn($"cannot find piece '{p.name}' at ({p.sx},{p.sz})"); continue; }
+                pieceParent ??= s.t.parent;
                 if (used.Add(s.t.GetInstanceID())) { s.t.position = Pos(s, p); s.t.rotation = Rot(s, p); _placed[k] = s.t.gameObject; moved++; }
-                else _jobs.Add((k, s.t.gameObject, Pos(s, p), Rot(s, p)));
+                else _jobs.Add((k, s.t.gameObject, Pos(s, p), Rot(s, p), s.t.parent));
+            }
+            for (int k = 0; k < pieces.Length; k++)      // the kit's, made with the duplicates (Stage.Start)
+            {
+                var p = pieces[k];
+                if (p.kit == null) continue;
+                var prefab = Kit(p.kit);
+                if (prefab == null) { missing++; continue; }
+                _jobs.Add((k, prefab, new Vector3(p.x, p.y, p.z), KitRot(prefab, p.yaw), pieceParent ?? root));
             }
             foreach (var p in cfg.hide ?? Array.Empty<LPose>())
             {
@@ -430,7 +435,7 @@ namespace CrimeSightRevival.Mods
                 {
                     try
                     {
-                        var c = UnityEngine.Object.Instantiate((UnityEngine.Object)j.src, j.pos, j.rot, j.src.transform.parent).Cast<GameObject>();
+                        var c = UnityEngine.Object.Instantiate((UnityEngine.Object)j.src, j.pos, j.rot, j.parent).Cast<GameObject>();
                         c.name = j.src.name + " (csr)";
                         _placed[j.k] = c; n++;
                     }
@@ -441,10 +446,39 @@ namespace CrimeSightRevival.Mods
                 if (n > 0) Log($"duplicated pieces: {n}");
                 if (_skipped > 0) Log($"hidden pieces not initialised: {_skipped}");
                 Locators(__instance, _cfg);
+                try { TrimSearchSpots(_root, _cfg); } catch (Exception e) { Warn("search spots: " + e.Message); }
                 try { FogMask(_root, _cfg); } catch (Exception e) { Warn("fog: " + e.Message); }
             }
             catch (Exception e) { Plugin.L.LogError(e); }
             finally { _ready = true; }
+        }
+
+        // Search spots (SearchPoint): at the start of the match the game puts one piece of searchable furniture per item
+        // on some of the switched-on ones. Stages 02-05 keep about 2.3 per square of floor and switch the rest off
+        // (01 keeps all of its own); rooms from the kit come with all of theirs on. Our stages are trimmed the same way,
+        // so a house of many small rooms doesn't end up with far more places for the furniture than the game's.
+        // Every player switches off the same ones: the order comes from the spots' own positions.
+        const float SPOTS_PER_SQUARE = 2.3f;
+
+        static void TrimSearchSpots(Transform root, StageLayout cfg)
+        {
+            float squares = 0;
+            foreach (var r in cfg.rooms) squares += r.w * r.d / 36f;
+            int keep = Mathf.RoundToInt(SPOTS_PER_SQUARE * squares);
+            var on = new List<(int x, int z, GameObject go)>();
+            foreach (var sp in root.GetComponentsInChildren<SearchPoint>(false))
+            {
+                var p = sp.transform.position;
+                on.Add((Mathf.RoundToInt(p.x * 100), Mathf.RoundToInt(p.z * 100), sp.gameObject));
+            }
+            if (on.Count <= keep) { Log($"search spots: {on.Count}, all kept ({squares:0} squares)"); return; }
+            on.Sort((a, b) => a.x != b.x ? a.x.CompareTo(b.x) : a.z.CompareTo(b.z));
+            int seed = 17;
+            foreach (var s in on) seed = unchecked(seed * 31 + s.x * 7 + s.z);
+            var rng = new System.Random(seed);
+            for (int i = on.Count - 1; i > 0; i--) { int j = rng.Next(i + 1); (on[i], on[j]) = (on[j], on[i]); }
+            for (int i = 0; i < on.Count - keep; i++) on[i].go.SetActive(false);
+            Log($"search spots: {keep} of {on.Count} kept ({squares:0} squares)");
         }
 
         // The fog around the house (GB_Plane_Top / _Under) has a texture with the hole of the original
@@ -546,6 +580,21 @@ namespace CrimeSightRevival.Mods
             }
             Log($"fog: house gap repainted in {n} layers");
         }
+
+        // ---------------------------------------------------------------- the game's kit
+        static GameObject Kit(string path)
+        {
+            if (_kit.TryGetValue(path, out var go) && go != null) return go;
+            try { go = Resources.Load(path)?.TryCast<GameObject>(); }
+            catch (Exception e) { Warn($"kit '{path}': {e.Message}"); go = null; }
+            if (go == null) Warn($"kit '{path}': not in the game");
+            _kit[path] = go;
+            return go;
+        }
+
+        // the kit's piece keeps its own tilt; the layout says which way it faces
+        static Quaternion KitRot(GameObject prefab, float yaw) =>
+            Quaternion.Euler(0, yaw - prefab.transform.eulerAngles.y, 0) * prefab.transform.rotation;
 
         static GameObject Placed(int k) => k >= 0 && k < _placed.Length ? _placed[k] : null;
 

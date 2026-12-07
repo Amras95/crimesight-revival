@@ -418,6 +418,10 @@ async def handle_sync(request):
     pw = request.app.get("password") or ""
     if pw and not hmac.compare_digest(str(body.get("password", "")), pw):
         return web.json_response({"error": "password"}, status=403)
+    # every launcher syncs before opening the game: one of another release is turned away here (one too old to send
+    # its version included)
+    if _other_release(request):
+        return _other_release(request)
     platform, platform_id = body.get("platform", 3), str(body.get("platform_id", ""))
     if not platform_id.isdigit():
         return web.json_response({"error": "platform_id"}, status=400)
@@ -492,7 +496,8 @@ async def handle_roster_select(request):
 
 
 async def handle_info(request):
-    info = {"server": "crimesight-revival", "version": 1, "password": bool(request.app.get("password")),
+    info = {"server": "crimesight-revival", "version": 1, "release": request.app["release"],
+            "password": bool(request.app.get("password")),
             "async": request.app["hub"].async_enabled}     # async matches (the launcher tells the plugin)
     if request.app["hub"].discord is not None:
         info["discord"] = request.app["hub"].discord.client_id      # the launcher's Link Discord button
@@ -569,10 +574,19 @@ def _offer_owner(request):
     return pid
 
 
+def _other_release(request):
+    """A launcher of another release (or too old to say): turned away (same_release)."""
+    if same_release(request.headers.get("X-CSR-Version", ""), request.app["release"]):
+        return None
+    return web.json_response({"error": "version", "release": request.app["release"]}, status=426)
+
+
 async def handle_mods_offer(request):
     """A player offers their mods to the room; the host decides whether to use them."""
     if not _password_ok(request):
         return web.json_response({"error": "password"}, status=403)
+    if _other_release(request):                     # its mods would reach the room, and then it couldn't play
+        return _other_release(request)
     if (request.content_length or 0) > modpack.MAX_PACK_BYTES:
         return web.json_response({"error": "too_big"}, status=413)
     data = await request.read()
@@ -607,6 +621,8 @@ async def handle_models_offer(request):
     """A player offers their models (only the list; the files are uploaded if the host accepts)."""
     if not _password_ok(request):
         return web.json_response({"error": "password"}, status=403)
+    if _other_release(request):
+        return _other_release(request)
     try:
         meta = await request.json()
         status, oid, need = request.app["models"].offer(meta, unquote(request.headers.get("X-CSR-Player", ""))[:40],
@@ -619,6 +635,7 @@ async def handle_models_offer(request):
 async def handle_models_offer_state(request):
     if not _password_ok(request):
         return web.json_response({"error": "password"}, status=403)
+    _offer_owner(request)                   # the guest's launcher checks while it waits: they are still here
     status, need = request.app["models"].state(request.match_info["oid"])
     return web.json_response({"status": status, "need": need})
 
@@ -697,6 +714,9 @@ async def _stage_watch(app):
 
 
 IDLE_RESET = 120      # seconds a player has been gone before a standalone server drops their mods and models
+GUEST_GONE = 60       # seconds without news of a guest (game, or their launcher checking its offer) before the host
+                      # stops being asked about their 3D models. Generous: the launcher sends the offer and only starts
+                      # checking once it has synced, fetched the scenarios and opened the game
 
 
 @web.middleware
@@ -706,14 +726,14 @@ async def _seen(request, handler):
     return await handler(request)
 
 
-def _mods_kept(app, pid):
+def _mods_kept(app, pid, grace=IDLE_RESET):
     """Whether a player's mods and models stay: their game is connected or left less than IDLE_RESET ago, or they
     hold a seat in a match that isn't over (async or not: the others still see their stamps and characters there,
     and they may come back). pid "": an older launcher's offer, with no id; it stays while anyone is around."""
     hub, now = app["hub"], time.time()
     if not pid:
         return bool(hub.sessions) or now - app["last_seen"][0] < IDLE_RESET
-    if any(s.player_id == pid for s in hub.sessions) or now - hub.seen.get(pid, 0) < IDLE_RESET:
+    if any(s.player_id == pid for s in hub.sessions) or now - hub.seen.get(pid, 0) < grace:
         return True
     return any(pid in r.members and not r.members[pid].get("bot") and not r.recorded and r.phase != "ended"
                for r in hub.rooms.values())
@@ -738,14 +758,33 @@ async def _mods_cleanup(app):
     task.cancel()
 
 
+def git_release():
+    """This checkout's release ("1.3.40"): the newest version tag it contains (after a release the server is updated
+    to it; later commits that made no release, like test-only ones, keep it). "dev" without git or tags."""
+    import subprocess
+    try:
+        tag = subprocess.run(["git", "describe", "--tags", "--abbrev=0", "--match", "v*"], capture_output=True,
+                             text=True, timeout=10, cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        tag = ""
+    return tag[1:] if tag.startswith("v") else "dev"
+
+
+def same_release(a, b):
+    """Launchers and servers only play together on the same release; "dev" (run from the code, for testing) plays
+    with any. The launcher checks with the same rule (core.same_release)."""
+    return a == b or "dev" in (a, b)
+
+
 def build_app(password="", public_url=None, ai_difficulty="normal", data_dir=None, mods=None,
               mods_dir=None, owner="", player_mods="ask", mod_names=None, stages=None, stages_dir=None,
-              idle_reset=False, async_matches=False, discord=None):
+              idle_reset=False, async_matches=False, discord=None, release=None):
     """player_mods: "ask" (the host decides from the launcher), "accept" (accepted automatically) or
     "ignore" (dedicated server with nobody to answer).
     idle_reset: standalone server, drop each player's mods once they are gone.
     async_matches: rooms can be async matches (an always-on server: the launcher's Host / Play solo can't).
-    discord: settings for Discord pings about async matches (discordping.load)."""
+    discord: settings for Discord pings about async matches (discordping.load).
+    release: this server's version (the launcher's, when it hosts); by default the checkout's (git_release)."""
     data_dir = data_dir or DATA_DIR
     os.makedirs(data_dir, exist_ok=True)
     cscrypto._keys()  # fails early if there are no keys
@@ -781,6 +820,8 @@ def build_app(password="", public_url=None, ai_difficulty="normal", data_dir=Non
     app["stages"] = api.stages = stageroom.StageRoom(list(stages or []) + stageroom.load_dir(stages_dir))
     app.cleanup_ctx.append(_stage_watch)
     app["password"] = password or ""
+    app["release"] = release or git_release()
+    log.info("Release %s", app["release"])
     app["room"] = modroom.ModRoom(mods, mods_dir, owner=owner,
                                   offers_dir=None if player_mods == "ignore" else os.path.join(data_dir, "mods_offers"),
                                   auto_accept=player_mods == "accept", names=mod_names)
@@ -851,6 +892,14 @@ class BackgroundServer:
             return self.app["hub"].kept_info(pid)
         except Exception:  # noqa: BLE001
             return None
+
+    def player_here(self, pid):
+        """Whether that guest is still around: their game is connected, their launcher checked their offer less than
+        GUEST_GONE ago, or they hold a seat in a match that isn't over."""
+        try:
+            return _mods_kept(self.app, pid, GUEST_GONE)
+        except Exception:  # noqa: BLE001
+            return True
 
     @property
     def models(self):

@@ -44,6 +44,10 @@ class ModsKept(unittest.TestCase):
     def test_left_recently(self):
         self.assertTrue(server._mods_kept(app(seen={"a": 5}), "a"))
 
+    def test_host_question_has_a_shorter_grace(self):
+        self.assertTrue(server._mods_kept(app(seen={"a": 5}), "a", server.GUEST_GONE))
+        self.assertFalse(server._mods_kept(app(seen={"a": server.GUEST_GONE + 1}), "a", server.GUEST_GONE))
+
     def test_others_connected_do_not_keep_them(self):
         self.assertFalse(server._mods_kept(app(connected=["b"], seen={"a": GONE}), "a"))
 
@@ -214,6 +218,70 @@ class ModelRoomPlayers(unittest.TestCase):
         self.assertFalse(os.path.exists(a["1"]))
         self.assertTrue(os.path.exists(a["2"]))
         self.assertEqual(self.room.owners(), {"pb"})
+
+
+class HostModelsAsk(unittest.TestCase):
+    """Host: a guest's 3D models are asked about only while the guest is around (sessions._host_models_watcher)."""
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.room = modelroom.ModelRoom(offers_dir=os.path.join(self.tmp, "offers"))
+        self.here = {"pa"}
+        self.srv = types.SimpleNamespace(models=self.room, player_here=lambda pid: pid in self.here)
+        self.asked, self.logs, self.answer = [], [], False
+        self.cfg = {"game_dir": self.tmp}
+        self.ctx = types.SimpleNamespace(log=self.logs.append, confirm_offer=self.confirm)
+
+    def confirm(self, info, gone):
+        self.asked.append(info["player"])
+        return None if gone() else self.answer
+
+    def offer(self, pid="pa"):
+        ms = dict(modelpack.empty(), swaps={"PawnTypeData_B": "PawnTypeData_E"})
+        ms["hash"] = modelpack.set_hash(ms)
+        return self.room.offer(modelpack.manifest(ms), pid.upper(), pid)
+
+    def check(self):
+        with mock.patch.object(core, "live_mode", return_value=True), \
+                mock.patch.object(core, "my_model_set", return_value=modelpack.empty()), \
+                mock.patch.object(core, "install_models"):
+            sessions._host_models_watcher(self.ctx, self.cfg, self.srv)()
+
+    def test_asked_while_the_guest_is_here(self):
+        self.answer = True
+        status, oid, _ = self.offer()
+        self.assertEqual(status, "pending")
+        self.check()
+        self.assertEqual(self.asked, ["PA"])
+        self.assertEqual(self.room.state(oid)[0], "accepted")
+
+    def test_guest_gone_before_asking_is_dropped(self):
+        _, oid, _ = self.offer()
+        self.here.clear()
+        self.check()
+        self.assertEqual(self.asked, [])
+        self.assertEqual(self.room.state(oid)[0], "rejected")
+        self.assertEqual(self.room.pending_list(), [])
+
+    def test_guest_leaving_during_the_question_drops_it(self):
+        _, oid, _ = self.offer()
+        self.ctx.confirm_offer = lambda info, gone: self.here.clear() or (None if gone() else True)
+        self.check()
+        self.assertEqual(self.room.state(oid)[0], "rejected")
+
+    def test_never_accept(self):
+        self.cfg["guest_models"] = "never"
+        _, oid, _ = self.offer()
+        self.check()
+        self.assertEqual(self.asked, [])
+        self.assertEqual(self.room.state(oid)[0], "rejected")
+
+    def test_offered_again_after_no_is_asked_again(self):
+        self.offer()
+        self.check()
+        self.offer()
+        self.check()
+        self.assertEqual(self.asked, ["PA", "PA"])
 
 
 if __name__ == "__main__":
