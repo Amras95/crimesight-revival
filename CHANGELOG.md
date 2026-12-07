@@ -7,6 +7,18 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.4 (update / actualización) · The AI doesn't waste orders on items / La IA no malgasta órdenes con objetos
+
+### English
+
+- **Items the AI can't carry**: AI players no longer pick up a weapon from the floor, or search out one they know about, with a character who already has a weapon. They also leave food, medicine and Tear Gas Spray alone when the character's two other slots are full. Before, they wasted the order on swapping one item for another.
+- **The killer's food**: when Moriarty's AI killer is hungry and already carries food, it eats its own instead of going for more. While it has room, it sometimes takes a second one to keep as a spare.
+
+### Español
+
+- **Objetos que la IA no puede llevar**: los jugadores IA ya no recogen un arma del suelo, ni registran en busca de una que conocen, con un personaje que ya tiene arma. Tampoco van a por comida, medicina o gas lacrimógeno cuando el personaje tiene llenos sus otros dos huecos. Antes malgastaban la orden en cambiar un objeto por otro.
+- **La comida del asesino**: cuando el asesino IA de Moriarty tiene hambre y ya lleva comida, se come la suya en vez de ir a por más. Mientras le quede hueco, a veces coge una segunda para tenerla de reserva.
+
 ## 1.4 (update / actualización) · Smarter AI and Scenario Creator polish / IA más lista y Creador de escenarios pulido
 
 ### English

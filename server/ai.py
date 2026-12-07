@@ -179,8 +179,10 @@ def order(view, player_index, pid, kind, grid, target_id=-1):
 
 
 def search_or_move(view, idx, pid, grids, rng, prefer=None):
-    """Searches a piece of furniture if there is one at hand; otherwise, moves (optionally towards 'prefer')."""
-    options = [(g, o) for g in grids for o in view.searchable(g)]
+    """Searches a piece of furniture if there is one at hand; otherwise, moves (optionally towards 'prefer').
+    Furniture known to hold a weapon or food is left alone when the character has no room for it (has_room): what
+    it finds would only make it drop something else."""
+    options = [(g, o) for g in grids for o in view.searchable(g) if fits(view, pid, o)]
     if options:
         if prefer is not None:
             options.sort(key=lambda go: (view.danger(go[0]), view.dist(go[0], prefer), rng.random()))
@@ -912,7 +914,8 @@ def claim(view, kind, entry):
 def sherlock_house(view, idx, pool, trusted, room, rng):
     """Sherlock's side, one order at most: fix a gas leak (whoever reaches it, trusted first); otherwise an armed
     character it trusts attacks a dog; otherwise someone it trusts picks up a weapon, medicine or spray from the
-    floor (out of the killer's hands), walking."""
+    floor (out of the killer's hands), walking. Only someone with a free slot for it is sent (has_room): with
+    the slot full, picking it up would only drop something else in its place."""
     if room <= 0:
         return []
     order_by_trust = sorted(pool, key=lambda q: (not trusted(q), rng.random()))
@@ -930,14 +933,38 @@ def sherlock_house(view, idx, pool, trusted, room, rng):
                     claim(view, "dogs", e)
                     return [o]
     for e in view.drops:
-        if item_type(view, e[2]) in (ITEM_WEAPON, ITEM_POTION, ITEM_SPRAY):
+        kind = item_type(view, e[2])
+        if kind in (ITEM_WEAPON, ITEM_POTION, ITEM_SPRAY):
             for q in order_by_trust:
-                if trusted(q):
+                if trusted(q) and has_room(view, q, kind):
                     o = object_order(view, idx, q, PICK, e[1], e[0], walking=True)
                     if o:
                         claim(view, "drops", e)
                         return [o]
     return []
+
+
+def fits(view, pid, furniture):
+    """False if this side knows the furniture holds a weapon or food and the character has no room for it."""
+    if furniture in view.weapon_objects:
+        return has_room(view, pid, ITEM_WEAPON)
+    if furniture in view.food_objects:
+        return has_room(view, pid, ITEM_FOOD)
+    return True
+
+
+def has_room(view, pid, kind):
+    """A character carries one weapon and two other items; picking up one more drops one to make room."""
+    p = view.pawns.get(pid, {})
+    if kind == ITEM_WEAPON:
+        return not p.get("isHaveWeapon")
+    others = 0
+    for i in p.get("itemList") or []:
+        try:
+            others += int(i.get("itemType", -1)) != ITEM_WEAPON
+        except (TypeError, ValueError):
+            continue
+    return others < 2
 
 
 def pick_weapon(view, idx, pid):
@@ -1074,7 +1101,8 @@ def _moriarty_hard_core(view, idx, killer, target, n_orders, rng, taken=(), stal
       witness can end in her room (working out how far each one can walk). In a
       blackout only whoever ends on the same square counts, so it takes advantage of the dark.
     - Its killer always armed and fed: if it has no weapon it goes for the one it knows about (or
-      gets closer to it) and if it is hungry or carries no food, it takes the one it knows.
+      gets closer to it) and if it carries no food, it takes the one it knows (hungry with food on it, it eats its
+      own); armed, it sometimes takes a second while it has room.
     - With a weapon it prefers to stand on the target's square when nobody can see it: if the
       target doesn't move, she falls at the end of the turn without it being revealed.
     - It gives as few orders as possible: each order that clashes with a Sherlock one gives it away. It only uses
@@ -1140,7 +1168,9 @@ def _moriarty_hard_core(view, idx, killer, target, n_orders, rng, taken=(), stal
         extra = with_one_lure(lambda ws: assault_is_certain(view, killer, target, ws))
         if extra is not None:
             return [assault_order(view, idx, killer, target)] + extra, True
-    food = grab(view.food_objects, prefer=target) if not has_food(view, killer) or k.get("isHungry") else None
+    fed = has_food(view, killer)        # hungry with food on it, it eats its own
+    spare = grab(view.food_objects, prefer=target) if has_room(view, killer, ITEM_FOOD) else None
+    food = None if fed else spare
     # 2. When hungry, eat first (hungry, it reaches less far)
     if food and k.get("isHungry"):
         return [food], False
@@ -1150,9 +1180,10 @@ def _moriarty_hard_core(view, idx, killer, target, n_orders, rng, taken=(), stal
             toward(view.weapon_objects) or \
             search_no_food(view, idx, killer, kwalk, rng, prefer=target)
         return ([o] if o else []), False
-    # 3b. Armed and without food on it: get spare food (sometimes, so as not to be predictable)
-    if food and rng.random() < 0.5:
-        return [food], False
+    # 3b. Armed: get food if it has none, or a second one while it has room (sometimes, so as not to be
+    #     predictable; less often for the second)
+    if spare and rng.random() < (0.25 if fed else 0.5):
+        return [spare], False
     # 4. Stand on the target's square without anyone seeing it
     here = next((g for g in kwalk if view.dist(g, target) == 0), None)
     if here is not None:

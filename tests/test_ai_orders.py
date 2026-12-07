@@ -354,6 +354,22 @@ class House(unittest.TestCase):
             self.assertEqual([(o["grid"], o["targetId"]) for o in pick], [(12, 90)], diff)
         self.assertFalse(self.of(self.sherlock("hard", self.scene(drops=[[90, 12, 2]])), ai.PICK))
 
+    def test_only_someone_with_a_free_slot_picks_up(self):
+        # one weapon slot and two for other items: with the slot full, picking up only drops something else
+        food = {"itemType": 1, "itemId": 0}
+        full = {"itemList": [food, dict(food, itemId=1)]}
+        for armed, flags, item in (({1}, {}, 6), ({2}, {}, 6), ({1, 2}, {}, 6),
+                                   ((), {1: full}, 10), ((), {2: full}, 11), ((), {1: full, 2: full}, 10)):
+            busy = set(armed) | set(flags)
+            for diff in DIFFS:
+                for seed in range(5):
+                    r = self.scene(armed=armed, flags=flags, drops=[[90, 12, item]])
+                    pick = self.of(self.sherlock(diff, r, seed), ai.PICK)
+                    self.assertFalse([o for o in pick if o["pawnId"] in busy], (busy, item, diff, seed))
+        # an armed one with one other item still has room for medicine
+        r = self.scene(armed={1, 2}, flags={1: {"itemList": [food]}, 2: {"itemList": [food]}}, drops=[[90, 12, 10]])
+        self.assertEqual([o["targetId"] for o in self.of(self.sherlock("hard", r), ai.PICK)], [90])
+
     def test_one_item_one_picker(self):
         # Sherlock plans first, then Watson with the same view: the same weapon isn't sent for twice (seen in a
         # real match, 2026-12-07)
@@ -464,6 +480,40 @@ class Search(unittest.TestCase):
                                           random.Random(seed), memory=ai.new_memory())
                 got += sum(1 for o in orders if o["type"] == ai.SEARCH)
             self.assertGreater(got, 10, diff)
+
+    def test_no_search_for_what_there_is_no_room_for(self):
+        # Moriarty's side knows what the furniture holds: an armed character doesn't search a weapon out, nor one
+        # with two other items food (it would drop something; seen in real matches, 2026-12-07)
+        food = {"itemType": 1, "itemId": 0}
+        furn = {33: 20, 34: 21}                      # next to character 4 at (3, 5)
+        for armed, flags, known in (({4}, {}, "weapon_objects"),
+                                    ((), {4: {"itemList": [food, dict(food, itemId=1)]}}, "food_objects")):
+            for seed in range(20):
+                v = view(ref(SCENE, armed=armed, flags=flags, furniture=furn), boxes=False)
+                getattr(v, known).add(20)
+                o = ai.search_or_move(v, 0, 4, v.grids(4), random.Random(seed))
+                self.assertNotEqual((o["type"], o["targetId"]), (ai.SEARCH, 20), (known, seed))
+            v = view(ref(SCENE, furniture=furn), boxes=False)  # with room, it may
+            v.weapon_objects.add(20)
+            self.assertIn(20, {ai.search_or_move(v, 0, 4, v.grids(4), random.Random(s))["targetId"] for s in range(20)})
+
+    def test_killer_food(self):
+        # hungry with food on it, it eats its own: it doesn't rush for more, but armed it sometimes takes a second
+        # while it has room (a spare, and one less for the others); with no room, never
+        food = {"itemType": 1, "itemId": 0}
+        furn = {4: 20}                                # next to the killer at (0, 3)
+        counts = []
+        for items, ever in (([], True), ([food], True), ([food, dict(food, itemId=1)], False)):
+            got = 0
+            for seed in range(40):
+                v = view(ref(SCENE, armed={0}, furniture=furn, flags={0: {"isHungry": 1, "itemList": items}}),
+                         boxes=False)
+                v.food_objects.add(20)
+                orders, _ = ai.plan_moriarty(v, 0, 0, 1, 2, "hard", random.Random(seed), memory=ai.new_memory())
+                got += any(o["pawnId"] == 0 and o["type"] == ai.SEARCH and o["targetId"] == 20 for o in orders)
+            self.assertEqual(got > 0, ever, len(items))
+            counts.append(got)
+        self.assertGreater(counts[0], counts[1])  # hungry without food: food first; with one, only sometimes
 
 
 if __name__ == "__main__":
