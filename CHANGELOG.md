@@ -16,8 +16,10 @@ actualización.
 - **No cheating**: an AI only plans with what a player in its role can know.
 - **Nightmare**: it learns from your matches of at least 3 turns. Until you have 3 of them in that role, it plays like Expert.
 - **Scenario Creator**: saving keeps you on the same scenario, and it asks before leaving with unsaved changes or deleting. Undo and redo, rooms from every scenario, a list grouped by size with names, right-click for doors, windows and gas, and a Starting area you can drag. Quick test is gone.
+- **Revival Guide**: the Scenario Creator page shows the creator as it is now.
 - **Same version to play together**: you can only join a server running the same release as your launcher. If they differ, the launcher tells you.
-- **Mods in a room**: the question about a guest's 3D models closes by itself if the guest leaves.
+- **Guests' mods**: when someone joins your room, their stamps and avatars are always added. Only their 3D models depend on "Guests' mods" in the Mods window, which now has a third choice, Never accept, next to Ask me and Always accept.
+- **The 3D models question in the game**: it now uses the game's own window, sized to its text, and only shows while you're in the room. It closes by itself if the guest leaves.
 
 ### Español
 
@@ -26,8 +28,10 @@ actualización.
 - **Sin trampas**: una IA solo planea con lo que puede saber un jugador en su papel.
 - **Pesadilla**: aprende de tus partidas de al menos 3 turnos. Hasta que tengas 3 en ese papel, juega como Experto.
 - **Creador de escenarios**: guardar te deja en el mismo escenario, y pregunta antes de salir con cambios sin guardar o de borrar. Deshacer y rehacer, salas de todos los escenarios, una lista agrupada por tamaño con nombres, clic derecho para puertas, ventanas y gas, y un Área de salida que puedes arrastrar. La prueba rápida ya no está.
+- **Guía Revival**: la página del Creador de escenarios enseña el creador tal como es ahora.
 - **Misma versión para jugar juntos**: solo puedes entrar en un servidor con la misma versión que tu lanzador. Si no coinciden, el lanzador te lo dice.
-- **Mods en una sala**: la pregunta sobre los modelos 3D de un invitado se cierra sola si el invitado se va.
+- **Mods de los invitados**: cuando alguien entra en tu sala, sus stickers y avatares se añaden siempre. Solo sus modelos 3D dependen de «Mods de los invitados» en la ventana de Mods, que ahora tiene una tercera opción, No aceptar nunca, junto a Preguntarme y Aceptar siempre.
+- **La pregunta de los modelos 3D en el juego**: ahora usa la ventana del propio juego, del tamaño de su texto, y solo sale mientras estás en la sala. Se cierra sola si el invitado se va.
 
 ## 1.3 (update / actualización) · Shorter turns and a new wiki / Turnos más cortos y una wiki nueva
 
