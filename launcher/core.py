@@ -15,6 +15,7 @@ import hashlib, json, logging, os, re, shutil, socket, subprocess, sys, threadin
 
 from i18n import t
 import netssl
+from version import VERSION
 netssl.install()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -685,7 +686,7 @@ class LocalServer:
         if not getattr(LocalServer, "_logging", False):
             server.setup_logging(data_dir())
             LocalServer._logging = True
-        self.bg = server.BackgroundServer(host="0.0.0.0" if public else "127.0.0.1", port=port,
+        self.bg = server.BackgroundServer(host="0.0.0.0" if public else "127.0.0.1", port=port, release=VERSION,
                                           password=password, data_dir=data_dir(), mods=mods or [],
                                           owner=mod_owner(), player_mods=player_mods, mod_names=names,
                                           stages=stages or [])
@@ -706,6 +707,10 @@ class LocalServer:
     @property
     def models(self):
         return self.bg.models
+
+    def player_here(self, pid):
+        """Whether the player with that id is still around (a guest who left isn't asked about)."""
+        return self.bg.player_here(pid)
 
     def kept(self, steam_id):
         """Seat this server keeps for you after your game closed mid-match: (room, seconds left, AI covers you) or None."""
@@ -1956,7 +1961,7 @@ def offer_models(url, password, ms, player, steam_id=""):
     try:
         with _http(url + "/revival/models/offer", password, data=body, method="POST", timeout=30,
                    headers={"Content-Type": "application/json", "X-CSR-Player": quote(player or "?"),
-                            "X-CSR-Platform-Id": str(steam_id or "")}) as r:
+                            "X-CSR-Platform-Id": str(steam_id or ""), "X-CSR-Version": VERSION}) as r:
             a = json.loads(r.read())
     except urllib.error.HTTPError as e:
         if e.code == 404:                  # server from an older version
@@ -1967,9 +1972,11 @@ def offer_models(url, password, ms, player, steam_id=""):
     return a.get("status", "ignored"), a.get("id", ""), list(a.get("need") or [])
 
 
-def offer_models_state(url, password, oid):
+def offer_models_state(url, password, oid, steam_id=""):
+    """The host's answer to your offer. Checking also tells the server you're still here (steam_id)."""
     try:
-        with _http(url + "/revival/models/offer/" + oid, password, timeout=15) as r:
+        with _http(url + "/revival/models/offer/" + oid, password, headers={"X-CSR-Platform-Id": str(steam_id or "")},
+                   timeout=15) as r:
             a = json.loads(r.read())
         return a.get("status", "rejected"), list(a.get("need") or [])
     except (urllib.error.URLError, OSError, ValueError):
@@ -2278,7 +2285,8 @@ def offer_mods(url, password, rs, player, steam_id="", timeout=60):
         return "none"
     req = urllib.request.Request(url + "/revival/mods/offer", data=modpack.pack(rs), method="POST",
                                  headers={"X-CSR-Password": password or "", "X-CSR-Player": quote(player or "?"),
-                                          "X-CSR-Platform-Id": str(steam_id or ""), "Content-Type": "application/zip"})
+                                          "X-CSR-Platform-Id": str(steam_id or ""), "Content-Type": "application/zip",
+                                          "X-CSR-Version": VERSION})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read()).get("status", "ignored")
@@ -2377,6 +2385,24 @@ def first_reachable(addresses, timeout=5):
     for th in threads:
         th.join(timeout + 1)
     return next((a for a in addresses if found.get(a)), None)
+
+
+def same_release(a, b):
+    """Launchers and servers only play together on the same release; "dev" (run from the code) plays with any. The
+    server checks with the same rule (server.same_release)."""
+    return a == b or "dev" in (a, b)
+
+
+def release_error(theirs):
+    """The message for a server of another release ("" if it is too old to say which)."""
+    def key(v):
+        try:
+            return tuple(int(x) for x in v.split("."))
+        except ValueError:
+            return ()
+    if theirs and key(theirs) > key(VERSION):
+        return t("err_release_update", mine=VERSION, theirs=theirs)
+    return t("err_release_host", mine=VERSION, theirs=theirs or "?")
 
 
 def server_info(url, timeout=6):
@@ -2522,13 +2548,20 @@ def sync_profile(url, steam_id, password=""):
     user = _local_user(st, steam_id)
     body = json.dumps({"platform": 3, "platform_id": steam_id, "password": password,
                        "profile": stats.export_profile(user)}).encode()
-    req = urllib.request.Request(url + "/revival/sync", body, {"Content-Type": "application/json"})
+    req = urllib.request.Request(url + "/revival/sync", body, {"Content-Type": "application/json",
+                                                               "X-CSR-Version": VERSION})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             remote = json.load(r)
     except urllib.error.HTTPError as e:
         if e.code == 403:
             raise ValueError(t("err_password"))
+        if e.code == 426:                   # another release
+            try:
+                theirs = json.load(e).get("release", "")
+            except ValueError:
+                theirs = ""
+            raise ValueError(release_error(theirs))
         raise ValueError(t("err_sync_rejected", code=e.code))
     except urllib.error.URLError as e:
         raise ValueError(t("err_sync_failed", url=url, reason=e.reason))
@@ -2702,10 +2735,23 @@ def stage_load(sid):
 
 
 def stage_save(layout, sid=None):
-    """Saves a layout. Without sid, the file name comes from the name (and overwrites the one with the same name)."""
-    sid = sid or _stage_slug(layout.get("name"))
+    """Saves a layout. With the sid of a saved stage it stays that stage (even after a rename); without one it's a new
+    stage, whose file name comes from its name (never another stage's file). Returns its id."""
+    sid = os.path.basename(str(sid or ""))
+    if not sid or not os.path.isfile(os.path.join(stages_dir(), sid + ".json")):
+        taken, base, n = {it["id"] for it in stage_list()}, _stage_slug(layout.get("name")), 1
+        sid = base
+        while sid in taken:
+            n += 1
+            sid = f"{base}-{n}"
     _write_json(os.path.join(stages_dir(), sid + ".json"), layout)
     return sid
+
+
+def stage_name_taken(name, sid=None):
+    """Another saved stage already has that name (not counting the stage being saved)."""
+    key = str(name or "").strip().casefold()
+    return any(it["id"] != sid and str(it["name"]).strip().casefold() == key for it in stage_list())
 
 
 def stage_delete(sid):
@@ -2751,9 +2797,8 @@ def stage_import(path, cat):
     except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
         raise ValueError(t("stage_import_bad"))
     lay["name"] = lay["name"].strip() or os.path.splitext(os.path.basename(path))[0][:60]
-    taken = {it["id"] for it in stage_list()}
     base_name, n = lay["name"], 1
-    while _stage_slug(lay["name"]) in taken:
+    while stage_name_taken(lay["name"]):
         n += 1
         lay["name"] = f"{base_name} ({n})"
     return stage_save(lay)
@@ -2783,26 +2828,6 @@ def stage_report(url, password, steam_id, have, seen="", timeout=10):
             return True
     except (urllib.error.URLError, ValueError):
         return False              # server from an older version
-
-
-STAGE_TEST_FILE = "layout_test.json"
-
-
-def stage_test(game_dir, cat, layout):
-    """Leaves the layout ready to play in the "Test Stage (CSR)" (needs the plugin)."""
-    import stagedata, stagelayout
-    if not live_mode(game_dir):
-        raise ValueError(t("stage_need_bep"))
-    compiled = stagelayout.compile_layout(cat, layout)
-    d = live_dir(game_dir)
-    os.makedirs(d, exist_ok=True)
-    nav = stagedata.nav_path(stage_cache_dir())
-    if os.path.isfile(nav):
-        dst = os.path.join(d, "navsrc.json")
-        if not os.path.isfile(dst) or os.path.getsize(dst) != os.path.getsize(nav):
-            shutil.copyfile(nav, dst)
-    _write_json(os.path.join(d, STAGE_TEST_FILE), compiled)
-    return compiled
 
 
 STAGE_INDEX_FILE = "stages.json"
@@ -2875,22 +2900,6 @@ def _stage_publish(game_dir, stages, cat=None):
         if os.path.isfile(nav) and (not os.path.isfile(dst) or os.path.getsize(dst) != os.path.getsize(nav)):
             shutil.copyfile(nav, dst)
     return have
-
-
-def stage_test_active(game_dir):
-    """Name of the layout that will be played in the test stage ("" if no test is running: the stage is then hidden)."""
-    try:
-        with open(os.path.join(live_dir(game_dir), STAGE_TEST_FILE), encoding="utf-8") as f:
-            lay = json.load(f)
-        return lay.get("name") or "?" if lay.get("format") == 2 else ""
-    except (OSError, ValueError, TypeError):
-        return ""
-
-
-def stage_test_clear(game_dir):
-    p = os.path.join(live_dir(game_dir), STAGE_TEST_FILE)
-    if os.path.isfile(p):
-        os.remove(p)
 
 
 # ------------------------------------------------------------------ progress backups

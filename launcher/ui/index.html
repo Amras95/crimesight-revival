@@ -329,7 +329,7 @@ footer .updpill.on{display:inline-block}
           <div class="currow"><div class="info"><small data-t="guest_mods_desc"></small></div></div>
           <div class="curctl">
             <select id="guestmods" class="small" onchange="guestMods(this.value)">
-              <option value="ask" data-t="guest_mods_ask"></option><option value="always" data-t="guest_mods_always"></option>
+              <option value="ask" data-t="guest_mods_ask"></option><option value="always" data-t="guest_mods_always"></option><option value="never" data-t="guest_mods_never"></option>
             </select>
           </div>
         </div>
@@ -465,21 +465,12 @@ footer .updpill.on{display:inline-block}
         <label data-t="stage_base"></label><select id="stbase" onchange="SE.setBase(this.value)"></select>
         <label data-t="stage_name"></label><input id="stname" maxlength="60">
         <button class="btn small" onclick="SE.save()" data-t="stage_save"></button>
-        <button class="btn ghost small" id="stdel" onclick="SE.del()" data-t="stage_delete"></button>
       </div>
     </div>
     <div class="sbody">
       <div class="sleft">
-        <div class="stools" id="sttools">
-          <button data-tool="move" onclick="SE.setTool('move')" data-t="stage_tool_move"></button>
-          <button data-tool="gas" onclick="SE.setTool('gas')" data-t="stage_tool_gas"></button>
-          <button data-tool="spawn" onclick="SE.setTool('spawn')" data-t="stage_tool_spawn"></button>
-        </div>
         <div class="shelp" id="sthelp"></div>
-        <div class="ssel" id="stsel">
-          <button class="btn ghost small" onclick="SE.rotate()" data-t="stage_rotate"></button>
-          <button class="btn ghost small" onclick="SE.remove()" data-t="stage_remove"></button>
-        </div>
+        <div class="sspawn" id="stspawn"><i>S</i><span data-t="stage_l_spawn"></span></div>
         <div class="sub" data-t="stage_add"></div>
         <div class="spal" id="stpal"></div>
       </div>
@@ -507,13 +498,24 @@ footer .updpill.on{display:inline-block}
       </div>
     </div>
     <div class="sfoot">
-      <span id="stactive"></span>
+      <button class="btn ghost small" id="stundo" onclick="SE.undo()" data-t="stage_undo"></button>
+      <button class="btn ghost small" id="stredo" onclick="SE.redo()" data-t="stage_redo"></button>
+      <button class="btn ghost small" id="strot" onclick="SE.rotate()" data-t="stage_rotate" disabled></button>
+      <button class="btn ghost small" id="strem" onclick="SE.remove()" data-t="stage_remove" disabled></button>
+      <span class="sgap"></span>
       <button class="btn ghost small" onclick="SE.setBase(document.getElementById('stbase').value)" data-t="stage_original"></button>
-      <button class="btn ghost small" id="ststop" onclick="SE.stop()" data-t="stage_test_stop"></button>
-      <button class="btn small" id="sttest" onclick="SE.test()" data-t="stage_test"></button>
       <button class="btn ghost small" onclick="SE.close()" data-t="close"></button>
     </div>
     <div class="sload" id="stload"><div class="spinner"></div><div id="stloadmsg"></div></div>
+  </div>
+</div>
+<div class="modal" id="stask">
+  <div class="box">
+    <p id="staskt" style="color:#fff;font-size:14px"></p>
+    <div class="actions">
+      <button class="btn ghost small" id="staskno" data-t="stage_keep"></button>
+      <button class="btn small" style="--c:#d9434f" id="staskyes"></button>
+    </div>
   </div>
 </div>
 <script>
@@ -843,8 +845,8 @@ window.ui={
   bepDone(t,err){$('#bepbar').classList.remove('on');toast(t);loadBep()},
   closeOffer(){$('#modoffer').classList.remove('on')},
   confirmOffer(info){
-    $('#modoffert').textContent=T('mods_offer_title',{player:info.player});
-    $('#modofferp').textContent=info.text||T('mods_offer_text',{player:info.player});
+    $('#modoffert').textContent=T('models_offer_title',{player:info.player});
+    $('#modofferp').textContent=info.text;
     $('#modofferl').innerHTML=(info.mods||[]).map(m=>`<div><b>${esc(m.name)}</b> — ${esc(modCount(m))}</div>`).join('');
     $('#modoffer').classList.add('on')},
   confirmMods(info){

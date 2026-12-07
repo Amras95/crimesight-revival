@@ -7,6 +7,28 @@ Before pushing a version with news, add a new block at the top with its two sect
 El primer bloque (desde el primer `## ` hasta el siguiente) es el que el lanzador enseña al ofrecer una
 actualización.
 
+## 1.4 (update / actualización) · Smarter AI and Scenario Creator polish / IA más lista y Creador de escenarios pulido
+
+### English
+
+- **The AI uses every order**: besides moving, searching and Assailing, AI players now pick up items, heal, give food, use Tear Gas Spray, attack wild dogs and traitors, break and fix fuse boxes, fix gas leaks and open secret passages. AI teammates never send two characters to the same thing in one turn.
+- **Each difficulty plays to its name**: Easy makes many mistakes, Normal some, Hard fewer, Expert rarely and Nightmare none, for every role.
+- **No cheating**: an AI only plans with what a player in its role can know.
+- **Nightmare**: it learns from your matches of at least 3 turns. Until you have 3 of them in that role, it plays like Expert.
+- **Scenario Creator**: saving keeps you on the same scenario, and it asks before leaving with unsaved changes or deleting. Undo and redo, rooms from every scenario, a list grouped by size with names, right-click for doors, windows and gas, and a Starting area you can drag. Quick test is gone.
+- **Same version to play together**: you can only join a server running the same release as your launcher. If they differ, the launcher tells you.
+- **Mods in a room**: the question about a guest's 3D models closes by itself if the guest leaves.
+
+### Español
+
+- **La IA usa todas las órdenes**: además de mover, registrar y Atacar, los jugadores IA ahora recogen objetos, curan, dan comida, usan el gas lacrimógeno, atacan a perros salvajes y traidores, rompen y arreglan cajas de fusibles, arreglan fugas de gas y abren pasadizos secretos. Los compañeros IA nunca mandan a dos personajes a lo mismo en un turno.
+- **Cada dificultad juega como dice su nombre**: Fácil comete muchos errores, Normal algunos, Difícil menos, Experto pocas veces y Pesadilla ninguno, en todos los papeles.
+- **Sin trampas**: una IA solo planea con lo que puede saber un jugador en su papel.
+- **Pesadilla**: aprende de tus partidas de al menos 3 turnos. Hasta que tengas 3 en ese papel, juega como Experto.
+- **Creador de escenarios**: guardar te deja en el mismo escenario, y pregunta antes de salir con cambios sin guardar o de borrar. Deshacer y rehacer, salas de todos los escenarios, una lista agrupada por tamaño con nombres, clic derecho para puertas, ventanas y gas, y un Área de salida que puedes arrastrar. La prueba rápida ya no está.
+- **Misma versión para jugar juntos**: solo puedes entrar en un servidor con la misma versión que tu lanzador. Si no coinciden, el lanzador te lo dice.
+- **Mods en una sala**: la pregunta sobre los modelos 3D de un invitado se cierra sola si el invitado se va.
+
 ## 1.3 (update / actualización) · Shorter turns and a new wiki / Turnos más cortos y una wiki nueva
 
 ### English

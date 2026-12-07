@@ -169,7 +169,8 @@ class ModelRoom:
 
     def pending_list(self):
         with self.lock:
-            return [{"id": k, "player": v["player"], **modelpack.summary(v["ms"])} for k, v in self.pending.items()]
+            return [{"id": k, "player": v["player"], "pid": v["pid"], **modelpack.summary(v["ms"])}
+                    for k, v in self.pending.items()]
 
     def answer(self, oid, accept):
         with self.lock:
